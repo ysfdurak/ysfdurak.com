@@ -161,6 +161,40 @@ if __name__ == '__main__':
     unittest.main()
 
 
+class CevrimdisiIddiasi(unittest.TestCase):
+    """Kurulum belgesi pakette olmayan özelliği vaat etmez (26 Aralık 2026: dört projede belge PWA diyordu, uygulamada yoktu)."""
+    BELGE = '# Kurulum\n\n**HTTPS gerekir:** uygulama telefona kurulabilir (PWA) ve çevrimdışı çalışır.\n'
+
+    def kos(self, dosyalar, belge):
+        k, h = tempfile.mkdtemp(), tempfile.mkdtemp()
+        for yol, icerik in {**dosyalar, 'LICENSE.md': 'PolyForm Shield 1.0.0', 'KURULUM.md': belge}.items():
+            os.makedirs(os.path.dirname(os.path.join(k, yol)) or k, exist_ok=True)
+            open(os.path.join(k, yol), 'w', encoding='utf-8').write(icerik)
+        return subprocess.run([sys.executable, BETIK, os.path.join(k, 'web'), os.path.join(h, 'paket'), '--ad', 'Deneme', '--surum', '1.0.0', '--kurulum', 'KURULUM.md'],
+                              capture_output=True, text=True, cwd=k)
+
+    def test_iddia_var_ozellik_yok_paket_durur(self):
+        r = self.kos({'web/index.html': '<p>x</p>'}, self.BELGE)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn('KURULUM.md:3', r.stderr)
+        self.assertIn('sw.js', r.stderr)
+        self.assertIn('.webmanifest', r.stderr)
+
+    def test_yalniz_biri_varsa_da_durur(self):
+        r = self.kos({'web/index.html': '<p>x</p>', 'web/sw.js': '// x'}, self.BELGE)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertNotIn('sw.js (service worker)', r.stderr)
+        self.assertIn('.webmanifest', r.stderr)
+
+    def test_iddia_var_ozellik_var_paket_cikar(self):
+        r = self.kos({'web/index.html': '<p>x</p>', 'web/sw.js': '// x', 'web/manifest.webmanifest': '{}'}, self.BELGE)
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_iddia_yoksa_ozellik_aranmaz(self):
+        r = self.kos({'web/index.html': '<p>x</p>'}, '# Kurulum\n\nBoş liste: uygulama internetsiz (yalnız kurum ağında) çalışır. Works fully offline on the intranet.\n')
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+
 class KosulluIzleme(unittest.TestCase):
     def test_ayara_bagli_betik_paketi_durdurmaz(self):
         # Kesit SQL: sayaç betiği yalnız config.js'te kod varsa yüklenir; pakette ayar boş → koşullu not, hata değil

@@ -1,0 +1,12 @@
+<!-- bolum: Claude'un çalışma ortamı -->
+### Çevrimdışı testi tarayıcının kendi önbelleğiyle geçiyordu, önbellek listesi eksikken de yeşildi
+**Etiket:** proje=measure-sieve · tarih=2026-12-26 · ciddiyet=orta · bulan=claude · uygulanir=hepsi
+**Nerede:** measure-sieve, sorgu-haritasi · `tests/ekran/cevrimdisi_testi.py`, `web/js/app.js` (26 Aralık 2026; taslak dalda, yayına çıkmadı)
+**Ne oldu:** Yeni yazılan çevrimdışı testi, service worker'ın önbellek listesinden `js/core.js` silindiğinde de geçti. Ayrıca worker yerel adreste de kaydedilecek şekilde yazılmıştı; Sorgu Haritası'nda `route()` ile bir dosyayı engelleyen `motor_yok_testi.py` kırmızıya döndü, çünkü dosya worker üzerinden yine yüklendi.
+**Kök neden:** İki ayrı neden. (1) Yerel test sunucusu önbellek başlığı göndermiyordu; tarayıcı dosyaları kendi HTTP önbelleğinde tuttu ve internet kesilince oradan verdi. Test worker'ı değil tarayıcının önbelleğini sınıyordu. (2) "route kullanan test service worker'ı engeller" kuralı 24 Aralık'ta deftere girmişti; işe başlarken defterde service worker kayıtları listelendi ama okunmadı.
+**Nasıl yakalandı:** (1) Ters deneyle: listeden bir dosya silinip test koşuldu, yeşil kaldı. (2) Var olan ekran testleri yeni yapıyla koşulunca.
+**Düzeltme:** Test sunucusu `Cache-Control: no-store` gönderiyor; ters deney artık kırmızı. Worker yalnız HTTPS'te kaydediliyor (Sırdaş ve İngilizce Atölyesi'ndeki koşul); çevrimdışı testi worker'ı kendisi kaydediyor. `motor_yok_testi.py` worker'ı engelliyor.
+**Kural:** Çevrimdışı çalışmayı sınayan test, dosyanın service worker önbelleğinden geldiğini kanıtlar: sunucu `no-store` gönderir ve listeden bir dosya silinince testin kırmızıya döndüğü bir kez elle görülür. Yeni işe başlarken defterde bulunan kayıt açılıp okunur, başlığına bakıp geçilmez.
+**Koruma:** `tests/cevrimdisi.test.mjs` (kayıt yalnız HTTPS, liste web/ ile aynı) ve `tests/ekran/cevrimdisi_testi.py` (`no-store` sunucu) iki depoda CI'da koşar (measure-sieve #58, sorgu-haritasi #69). Ortak: yok: çevrimdışı testi henüz ortak şablonda değil; üç kapı yapısı öteki depolara yayılırken `sablonlar/ekran-testleri` altına alınacak.
+**Türdeş:** Duruş, Sırdaş ve Zaman Etüdü'nün tarayıcı sürümünde service worker var ama uygulamayı internetsiz açan bir test bulunamadı; "çevrimdışı çalışır" iddiası orada uçtan uca sınanmıyor. Duruş worker'ı yerel http'de de kaydediyor ve ekran testleri `route()` kullanıyor; etkisine bakılmadı.
+**Anahtar:** service worker, çevrimdışı, HTTP önbelleği, no-store, ters deney, sessiz yeşil, route, Playwright, defter okunmadı

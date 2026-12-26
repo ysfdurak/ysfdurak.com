@@ -173,3 +173,19 @@ Denetim: 35 depo, 223 bulgu (22 kritik). Düzeltmeler yedi pakette (A–G).
 - **Ana sayfa bağlantısı varsayımı zayıfladı:** İngilizce Atölyesi'nde aynı derinlikteki sayfaların yarısı dizinde. Türkçe rehberlerdeki sonucu 4 Ocak ölçümü gösterecek.
 - **İzleme:** 4 Ocak 2027 görevi "Tarandı, dizine eklenmedi" listesindeki Türkçe rehber sayısını 22 ile karşılaştırır.
 - **Koruma:** `scripts/ic-baglanti.test.mjs`; hata defterinde "Türkçe ana sayfa rehberlere doğrudan bağlanmıyordu".
+
+## Kullanım yolları: her projede aynı üç kapı (26 Aralık 2026)
+- **Durum:** Portföyde gerçek kullanıcı yok. İnceleme üç engel gösterdi: (1) büyük şirkette çalışan kişi izinsiz program kuramıyor, makro çalıştıramıyor ve şirket dosyasını dış bir siteye koyamıyor; (2) Windows programları imzasız olduğu için "Tanınmayan yayımcı" uyarısıyla açılıyor; (3) depoların açılış sayfaları tutarsız: biri "Kurulumsuz dene" ile, öteki teknik karşılaştırma tablosuyla başlıyor.
+- **Karar (kullanıcı):** Her projede aynı üç kapı, aynı adla ve aynı sırada durur:
+  1. **Dene** (EN: *Try it*): sitede, örnek veriyle; kurulum ve hesap yok.
+  2. **Kendi bilgisayarında çalıştır** (EN: *Run it on your own computer*): kurulum izni gerektirmeyen en hafif yol. Tarayıcı araçlarında tarayıcıdan "Yükle" (çevrimdışı çalışır); masaüstü sürümü olanlarda tarayıcı uygulaması ile Windows programı yan yana.
+  3. **Kurumda kur** (EN: *Deploy it in your organisation*): kurum kiti.
+- **Karar (kullanıcı, iki sürüm):** Tarayıcı ve Windows sürümleri aynı işi yapar ve eşit sunulur; amaç kişinin hangisini kullanabiliyorsa onu kullanmasıdır. Biri öne alınmaz. Fark varsa seçim satırında tek cümleyle yazılır. İki sürümlü projede eşdeğerlik denetimi zorunludur (Duruş `tools/masaustu-esit.mjs`, Zaman Etüdü `Shared/esdeger-ornekler.json`).
+- **Karar (kullanıcı, mağaza):** Microsoft Store'a girilmez. İki program için ayrı hesap, inceleme süreci ve istatistik kaynağı değmez.
+- **Öneri (Claude; kullanıcı ayrıca karar vermedi):** Kod imzalama sertifikası alınmasın. Windows'un uyarısı imzaya değil dosyanın indirilme geçmişine bakıyor (2024'ten beri pahalı sertifika da uyarıyı kaldırmıyor); indirme sayısı azken sertifika uyarıyı gidermez. Uyarının nedeni ve dosyayı doğrulama yolu indirme bağlantısının yanında yazılır.
+- **İlke:** Site demoyu gösterir; gerçek veriyle çalışmak isteyen ikinci ya da üçüncü kapıyı kullanır. Kimseden şirket dosyasını siteye koyması istenmez.
+- **Uygulama (ilk tur, taslak):** Ölçü Eleği (measure-sieve #58) ve Sorgu Haritası (sorgu-haritasi #69) uygulama olarak yüklenir ve çevrimdışı çalışır hâle geldi, açılış sayfaları üç kapıyla başlıyor; Duruş'ta açılış sayfası (durus-ergonomi #97). Kullanıcı bu üç projeyi LinkedIn'de tanıdıklarına özel mesajla gösterecek; yapı öteki depolara o denemenin sonucuna göre yayılır.
+- **Yayılırken:** tarama kuralı (açılış sayfasında üç kapı var mı, bağlantılar açılıyor mu), çevrimdışı testinin ortak şablona alınması, her kapının ayrı sayılması, "verin nereye gidiyor, neden imza yok" için tek ortak sayfa.
+- **Bulundu:** dört projenin kurulum belgesi olmayan çevrimdışı çalışmayı vaat ediyordu; hata defterinde "Kurulum belgesi uygulamada olmayan çevrimdışı çalışmayı vaat ediyordu". Düzeltmeler: measure-sieve #58 (özellik eklendi), kiyas #53, tesvik-laboratuvari #39, sentetik-veri-atolyesi #51 (belge düzeltildi).
+- **Bedel:** İki sürümü eşit tutmak her değişiklikte çift iş. Windows kapısında uyarı kalır. Çevrimdışı çalışan her projede önbellek adını güncelleme yükü gelir (CI denetler).
+- **Koruma:** `araclar/kurulum/statik_paket.py` (`cevrimdisi_iddiasi`); depolarda `tools/sw-liste.mjs`, `tools/sw-kontrol.mjs`, `tests/ekran/cevrimdisi_testi.py`.
