@@ -1,20 +1,32 @@
-// docs/YAPILACAKLAR.md'yi GitHub'la eşitler: açık PR bloğunu baştan üretir, işaretli maddelerden bitenleri siler.
-// Kurallar ve işaret biçimi: scripts/yapilacaklar-kural.mjs. Commit'i iş akışı atar (.github/workflows/yapilacaklar-esitle.yml).
+// Açık işler listesini GitHub'la eşitler: açık PR bloğunu baştan üretir, işaretli maddelerden bitenleri düşer ve
+// sonucu canlı liste issue'suna yazar. Kurallar ve işaret biçimi: scripts/yapilacaklar-kural.mjs.
 //
-// Yerelde deneme (dosyayı yazar, commit atmaz):  GH_CLI=1 node scripts/yapilacaklar-esitle.mjs
-// Yalnız göster (dosyaya dokunmaz):               GH_CLI=1 KURU=1 node scripts/yapilacaklar-esitle.mjs
-import { readFileSync, writeFileSync, appendFileSync } from 'node:fs';
+// Liste bu depoda DURMAZ (26 Aralık 2026): kaynak dosya (YAPILACAKLAR.md) ve canlı issue gizli depodadır
+// (YAPILACAKLAR_DEPO, varsayılan ysfdurak/yapilacaklar). Bu betik açık depoda koşar çünkü gizli depoda Actions
+// dakikası ödeme sınırına takılıyor (hata defteri 24 ve 25 Aralık); gizli depoya YAPILACAKLAR_TOKEN ile uzanır.
+// Açık deponun iş günlüğü ve özeti herkese açıktır: liste metni günlüğe YAZILMAZ, yalnız sayılar (raporMetni).
+//
+// Yerelde deneme (listeyi yerel dosyadan okur, issue'ya dokunmaz):
+//   GH_CLI=1 LISTE_DOSYASI=../yapilacaklar/YAPILACAKLAR.md ISSUE_AC=false node scripts/yapilacaklar-esitle.mjs
+import { readFileSync, appendFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { bitenleriCikar, prBlogu, blokYerlestir } from './yapilacaklar-kural.mjs';
+import { bitenleriCikar, prBlogu, blokYerlestir, raporMetni } from './yapilacaklar-kural.mjs';
 
 const SAHIP = 'ysfdurak';
-const DOSYA = new URL('../docs/YAPILACAKLAR.md', import.meta.url);
+const LISTE_DEPO = process.env.YAPILACAKLAR_DEPO || `${SAHIP}/yapilacaklar`;
+const LISTE_YOL = 'YAPILACAKLAR.md';
+const LISTE_JETON = process.env.YAPILACAKLAR_TOKEN;
 const BASARILI = new Set(['success']);
+if (!process.env.LISTE_DOSYASI && !LISTE_JETON) {
+  console.log(`::error::YAPILACAKLAR_TOKEN yok: liste ${LISTE_DEPO} deposundan okunamaz. Jetonun süresi dolduysa yenile (docs/kararlar.md, 26 Aralık 2026).`);
+  process.exit(1);
+}
 
 // Açık depolar iş akışının kendi jetonuyla okunur; IZLEME_TOKEN yalnız gizli depolara (izinleri dar, PR izni olmayabilir).
 const envanter = JSON.parse(readFileSync(new URL('../araclar/portfoy/envanter.json', import.meta.url), 'utf8')).depolar;
 const GIZLI = Object.entries(envanter).filter(([, v]) => (v.tur || []).includes('gizli')).map(([k]) => k);
-const jeton = (yol) => (GIZLI.some((d) => yol.startsWith(`/repos/${SAHIP}/${d}/`)) && process.env.IZLEME_TOKEN) || process.env.GITHUB_TOKEN;
+const jeton = (yol) => (yol.startsWith(`/repos/${LISTE_DEPO}/`) && LISTE_JETON)
+  || (GIZLI.some((d) => yol.startsWith(`/repos/${SAHIP}/${d}/`)) && process.env.IZLEME_TOKEN) || process.env.GITHUB_TOKEN;
 
 // null: bulunamadı (404). Diğer hatalar fırlatılır; tek depoda hata bütün işi düşürmesin diye çağıran yakalar.
 async function gh(yol) {
@@ -66,36 +78,35 @@ async function bittiMi(i) {
     if (!r) return null;
     const sinir = i.sonra ? new Date(`${i.sonra}T00:00:00Z`) : new Date(0);
     return (r.workflow_runs || []).some((w) => BASARILI.has(w.conclusion) && new Date(w.created_at) >= sinir);
-  } catch (e) { console.log(`! ${i.tur} ${i.depo}: ${e.message}`); return null; }
+  } catch { console.log(`! ${i.tur} işaretine bakılamadı`); return null; }
 }
 
 // Erişim sorunu "açık PR yok" diye yazılmasın: depoların yarısından fazlasına bakılamadıysa dosyaya dokunmadan kırmızı biter.
 if (bakilamayanDepo.length * 2 > DEPOLAR.length) { console.log(`::error::${bakilamayanDepo.length}/${DEPOLAR.length} depoya bakılamadı; liste değiştirilmedi.`); process.exit(1); }
-const eski = readFileSync(DOSYA, 'utf8');
+// Liste gizli depodan okunur (yerel denemede LISTE_DOSYASI). 404 ya da yetki hatası "boş liste" sayılmaz: kırmızı biter.
+async function listeOku() {
+  if (process.env.LISTE_DOSYASI) return readFileSync(process.env.LISTE_DOSYASI, 'utf8');
+  const r = await fetch(`https://api.github.com/repos/${LISTE_DEPO}/contents/${LISTE_YOL}`, { headers: { accept: 'application/vnd.github.raw+json', authorization: `Bearer ${LISTE_JETON}` } });
+  if (!r.ok) { console.log(`::error::Liste okunamadı: ${LISTE_DEPO}/${LISTE_YOL} → HTTP ${r.status}. 401: jetonun süresi dolmuş; 404: jetonun bu depoya Contents: Read izni yok ya da dosya yok.`); process.exit(1); }
+  return r.text();
+}
+const eski = await listeOku();
 const { metin: ara, silinen, bakilamayan } = await bitenleriCikar(eski, bittiMi);
 const yeni = blokYerlestir(ara, prBlogu(prler, bakilamayanDepo));
 
-const rapor = [
-  `${DEPOLAR.length} depo tarandı: ${prler.length} açık PR${bakilamayanDepo.length ? `, bakılamayan: ${bakilamayanDepo.join(', ')}` : ''}.`,
-  ...silinen.map((s) => `✔ Bitti, listeden çıktı: ${s}`),
-  ...bakilamayan.map((s) => `? Bakılamadı, madde kaldı: ${s}`),
-  yeni === eski ? 'Liste zaten güncel.' : 'Liste güncellendi.',
-].join('\n');
+// Günlük ve özet herkese açık: madde metni değil yalnız sayılar yazılır (raporMetni bunu testle korur).
+const rapor = raporMetni({ depo: DEPOLAR.length, pr: prler.length, bakilamayanDepo, silinen, bakilamayan, degisti: yeni !== eski });
 console.log(rapor);
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Yapılacaklar eşitleme\n\n${rapor.replace(/\n/g, '\n\n')}\n`);
-// Commit mesajı için: iş akışı bu dosyayı okur.
-if (process.env.MESAJ_DOSYASI) writeFileSync(process.env.MESAJ_DOSYASI, ['Yapılacaklar: GitHub ile eşitlendi', '', ...silinen.map((s) => `- bitti: ${s}`), `- açık PR: ${prler.length}`].join('\n') + '\n');
-if (!process.env.KURU && yeni !== eski) writeFileSync(DOSYA, yeni);
 
-// 2b. Canlı liste issue'su (20 Aralık 2026): main'e yazmak PR ister ve bot PR'ında zorunlu "kontrol" onay bekler;
-// kuralı delmemek için güncel liste main'e değil "yapilacaklar" etiketli sabit issue'ya yazılır. Dosya elle tutulan
-// kaynak olarak kalır; Claude listeyi aktarırken bu issue'yu okur, dosyayı düzenlerken biten maddeleri siler.
-const CANLI_REPO = process.env.GITHUB_REPOSITORY;
-const CANLI_JETON = process.env.GITHUB_TOKEN;
-if (CANLI_REPO && CANLI_JETON && process.env.ISSUE_AC !== 'false') {
+// 2b. Canlı liste issue'su (20 Aralık 2026; 26 Aralık'ta gizli depoya taşındı). Dosya elle tutulan kaynak olarak kalır;
+// Claude listeyi aktarırken bu issue'yu okur, dosyayı düzenlerken biten maddeleri siler.
+const CANLI_REPO = LISTE_DEPO;
+const CANLI_JETON = LISTE_JETON;
+if (CANLI_JETON && process.env.ISSUE_AC !== 'false') {
   const api = async (yol, method = 'GET', govde) => {
     const r = await fetch(`https://api.github.com${yol}`, { method, headers: { authorization: `Bearer ${CANLI_JETON}`, accept: 'application/vnd.github+json', 'content-type': 'application/json' }, body: govde && JSON.stringify(govde) });
-    if (!r.ok && r.status !== 422) throw new Error(`GitHub API ${r.status} ${method} ${yol}`);
+    if (!r.ok && r.status !== 422) throw new Error(`GitHub API ${r.status} ${method} ${yol.replace(/\?.*/, '')}`);
     return r.status === 204 ? null : r.json();
   };
   const ETIKET = 'yapilacaklar';
@@ -103,14 +114,14 @@ if (CANLI_REPO && CANLI_JETON && process.env.ISSUE_AC !== 'false') {
   // Listeyi değiştiren ama birleşmemiş PR'lar (20 Aralık 2026: sunucu bölümünü boşaltan #458 açık beklerken liste
   // "güncel" diye aktarıldı). Okuyan kişi ve Claude, dosyanın henüz bu PR'ları içermediğini başta görsün.
   const listePrleri = [];
-  for (const p of prler.filter((x) => x.depo === 'ysfdurak.com')) {
+  for (const p of prler.filter((x) => `${SAHIP}/${x.depo}` === CANLI_REPO)) {
     const dosyalar = (await api(`/repos/${CANLI_REPO}/pulls/${p.no}/files?per_page=100`)) || [];
-    if (dosyalar.some((f) => f.filename === 'docs/YAPILACAKLAR.md')) listePrleri.push(`[#${p.no}](${p.url}) ${p.baslik.replace(/[[\]]/g, '')}`);
+    if (dosyalar.some((f) => f.filename === LISTE_YOL)) listePrleri.push(`[#${p.no}](${p.url}) ${p.baslik.replace(/[[\]]/g, '')}`);
   }
   const ust = [
     '<!-- yapilacaklar-canli -->',
     ...(listePrleri.length ? [`> ⚠️ **Bekleyen liste güncellemesi:** ${listePrleri.join(' · ')}. Bu PR'lar birleşmeden aşağıdaki liste eksik ya da eski olabilir.`, '>'] : []),
-    `> Canlı liste: \`docs/YAPILACAKLAR.md\` + GitHub'dan üretilen PR listesi. Her eşitlemede yenilenir (son: ${new Date().toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' })}). Elle düzenleme dosyada yapılır.`,
+    `> Canlı liste: \`${LISTE_YOL}\` (bu depo) + GitHub'dan üretilen PR listesi. Her eşitlemede yenilenir (son: ${new Date().toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' })}). Elle düzenleme dosyada yapılır.`,
     ...(silinen.length ? ['>', '> **Kendiliğinden biten, dosyadan silinecek:** ' + silinen.join(' · ')] : []),
     '',
   ].join('\n');
@@ -118,15 +129,16 @@ if (CANLI_REPO && CANLI_JETON && process.env.ISSUE_AC !== 'false') {
   const acik = ((await api(`/repos/${CANLI_REPO}/issues?state=open&labels=${ETIKET}&per_page=5`)) || [])[0];
   if (acik) await api(`/repos/${CANLI_REPO}/issues/${acik.number}`, 'PATCH', { body: govde });
   else await api(`/repos/${CANLI_REPO}/issues`, 'POST', { title: '📋 Yapılacaklar (canlı liste)', labels: [ETIKET], body: govde });
-  console.log(`Canlı liste issue'su ${acik ? `#${acik.number} güncellendi` : 'açıldı'}.`);
+  console.log(`Canlı liste issue'su ${acik ? 'güncellendi' : 'açıldı'} (gizli depo).`);
 }
 
 // 3. Bekleyen onay bildirimi (19 Aralık 2026): 3 günü geçen PR'lar "bekleyen-pr" etiketli tek issue'da toplanır.
 // GitHub issue açılınca ve yoruma e-posta atar: ilk kez eşik geçilince issue açılır, sonra listeye yeni PR girdikçe yorum
 // düşer (her çalışmada değil); hiç bekleyen kalmayınca kapanır. Eşik: BEKLEME_GUN (varsayılan 3).
-const REPO = process.env.GITHUB_REPOSITORY;
-const YAZ = process.env.GITHUB_TOKEN;
-if (REPO && YAZ && process.env.ISSUE_AC !== 'false') {
+// 26 Aralık 2026: bu issue da gizli depoda; gizli depoların PR başlıkları açık depoya düşmesin.
+const REPO = LISTE_DEPO;
+const YAZ = LISTE_JETON;
+if (YAZ && process.env.ISSUE_AC !== 'false') {
   const { bekleyenler } = await import('./portfoy-otomasyon-kural.mjs');
   const yaz = async (yol, method, govde) => {
     const r = await fetch(`https://api.github.com${yol}`, { method, headers: { authorization: `Bearer ${YAZ}`, accept: 'application/vnd.github+json', 'content-type': 'application/json' }, body: govde && JSON.stringify(govde) });

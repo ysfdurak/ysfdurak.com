@@ -1,4 +1,4 @@
-// docs/YAPILACAKLAR.md eşitlemesinin saf kuralları (scripts/yapilacaklar-esitle.mjs kullanır, .test.mjs dener).
+// Açık işler listesi (gizli depodaki YAPILACAKLAR.md) eşitlemesinin saf kuralları (scripts/yapilacaklar-esitle.mjs kullanır, .test.mjs dener).
 //
 // Neden (19 Aralık 2026): liste elle tutuluyordu; aynı gün paralel sohbetlerde birleşen dört PR ve açılan beş yeni PR
 // listeye girmedi, kullanıcı "güncel değil" diyene kadar fark edilmedi. Elle tutulan listenin geride kalması o gün
@@ -130,4 +130,16 @@ export function blokYerlestir(metin, blok) {
   const b = metin.indexOf(BLOK_SONU);
   if (a < 0 || b < a) throw new Error(`YAPILACAKLAR.md'de ${BLOK_BASI} … ${BLOK_SONU} işaretleri yok`);
   return metin.slice(0, a) + blok + metin.slice(b + BLOK_SONU.length);
+}
+
+// İş günlüğüne ve iş özetine yazılan rapor. Eşitleme açık depoda koşar, günlüğü herkes okur; liste ise gizli depodadır
+// (26 Aralık 2026: liste açık depodayken sunucu adımları, fatura durumu ve açık güvenlik işleri dışarıdan okunuyordu).
+// Bu yüzden rapor madde metni taşımaz, yalnız sayı: silinen ve bakılamayan maddelerin adı canlı issue'da görünür.
+export function raporMetni({ depo, pr, bakilamayanDepo = [], silinen = [], bakilamayan = [], degisti }) {
+  return [
+    `${depo} depo tarandı: ${pr} açık PR${bakilamayanDepo.length ? `, bakılamayan depo: ${bakilamayanDepo.length}` : ''}.`,
+    ...(silinen.length ? [`✔ Biten ve listeden çıkan madde: ${silinen.length}`] : []),
+    ...(bakilamayan.length ? [`? Bakılamayan, listede kalan madde: ${bakilamayan.length}`] : []),
+    degisti ? 'Liste güncellendi.' : 'Liste zaten güncel.',
+  ].join('\n');
 }
