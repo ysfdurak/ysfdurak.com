@@ -214,6 +214,13 @@ Açıları sahada açıölçerle ölçmek zordur. Fotoğraf veya videodan bir ka
 
 [Duruş](https://durus.ysfdurak.com/) bu işi tarayıcıda yapar: önce iş türünü sorar ve ona uyan yöntemi açar (yük kaldırma ve hareketli işte REBA, oturarak ya da sabit istasyonda RULA, çok sayıda duruşta [OWAS](/tr/rehber/owas-nedir/)). Eklem noktalarını görüntüden bulur, açıları ölçer ve sonucu tek sayfalık Excel ya da PDF form olarak verir. Fotoğraf yoksa açıları çizim üzerinden göz kararı seçebilirsiniz. Görüntü cihazınızdan çıkmaz, kurulum ve hesap gerekmez. Bu yazıdaki örnek hesap da Duruş'un REBA tablolarıyla doğrulandı.
 
+## Mevzuat ne istiyor?
+
+REBA hiçbir yönetmelikte adıyla geçmez. Mevzuat yöntemi değil, değerlendirmenin yapılmasını ister: işveren risk değerlendirmesi yapmak ya da yaptırmakla yükümlüdür (6331 sayılı İş Sağlığı ve Güvenliği Kanunu, Madde 10). Nasıl yapılacağını **İş Sağlığı ve Güvenliği Risk Değerlendirmesi Yönetmeliği** anlatır (Resmî Gazete 29.12.2012, sayı 28512); değerlendirme çok tehlikeli işyerlerinde en geç iki, tehlikeli işyerlerinde dört, az tehlikeli işyerlerinde altı yılda bir yenilenir.
+
+REBA'nın buradaki yeri, kas-iskelet tehlikesini "ergonomik risk var" cümlesinden çıkarıp puana bağlamaktır: hangi istasyonun önce ele alınacağı ve alınan önlemin işe yarayıp yaramadığı aynı puanla gösterilir. Kaldırma işlerinde ayrıca Elle Taşıma İşleri Yönetmeliği uygulanır; ayrıntısı [NIOSH kaldırma denklemi](/tr/rehber/niosh-kaldirma-denklemi/) rehberinde. Bu bölüm bilgilendirme içindir, hukuki görüş değildir.
+
 ## Kaynaklar
 
 - Hignett, S. ve McAtamney, L. (2000). Rapid Entire Body Assessment (REBA). *Applied Ergonomics*, 31(2), 201–205.
+- İş Sağlığı ve Güvenliği Risk Değerlendirmesi Yönetmeliği. *Resmî Gazete*, 29 Aralık 2012, sayı 28512.

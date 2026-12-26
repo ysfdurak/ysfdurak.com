@@ -123,6 +123,17 @@ test('WBGT: yaş termometre glob değerinin üstündeyse ölçüm şüphelidir; 
   assert.ok(H.wbgt({ ...t, gunes: 1, tnw: 31, tg: 38, ta: 30 }).supheli);
 });
 
+test('NIOSH: ikinci örnek (üst rafa yerleştirme) başlangıç 0,52, varış 1,09, önlem sonrası 0,61; iki dilde aynı sayılar', () => {
+  const ortak = { kg: 8, A: 0, F: 2, sure: 0, kavrama: 0 };
+  const bas = H.niosh({ ...ortak, H: 30, V: 75, D: 70 }), varis = H.niosh({ ...ortak, H: 50, V: 145, D: 70 }), sonra = H.niosh({ ...ortak, H: 35, V: 105, D: 30 });
+  const iki = (x) => x.toFixed(2), bir = (x) => x.toFixed(1);
+  assert.deepEqual([bir(bas.rwl), iki(bas.li), bir(varis.rwl), iki(varis.li), bir(sonra.rwl), iki(sonra.li)], ['15.4', '0.52', '7.3', '1.09', '13.2', '0.61']);
+  assert.deepEqual([iki(bas.m.HM), iki(bas.m.DM), iki(varis.m.VM), iki(sonra.m.HM), iki(sonra.m.VM), iki(sonra.m.DM), iki(bas.m.FM)], ['0.83', '0.88', '0.79', '0.71', '0.91', '0.97', '0.91']);
+  const tr = readFileSync('src/pages/tr/rehber/niosh-kaldirma-denklemi.md', 'utf8'), en = readFileSync('src/pages/en/guides/niosh-lifting-equation.md', 'utf8');
+  for (const s of ['**15,4 kg**', '**7,3 kg**', '**0,52**', '**1,09**', 'RWL 13,2 kg', '**LI 0,61**']) assert.ok(tr.includes(s), `TR: ${s}`);
+  for (const s of ['**15.4 kg**', '**7.3 kg**', '**0.52**', '**1.09**', 'RWL rises to 13.2 kg', 'LI falls to 0.61']) assert.ok(en.includes(s), `EN: ${s}`);
+});
+
 test('NIOSH: D sınırı 175 cm; dört NIOSH metni sınırı ve toparlanmayı yazar', () => {
   const g = { kg: 10, H: 30, V: 20, A: 0, F: 1, sure: 0, kavrama: 0 };
   assert.ok(H.niosh({ ...g, D: 175 }).rwl > 0); assert.equal(H.niosh({ ...g, D: 176 }).rwl, 0);
