@@ -43,6 +43,8 @@ jobs:
         run: node scripts/eposta-kontrolu.mjs
       - name: İç bağlantılar
         run: node scripts/baglanti-kontrolu.mjs
+      - name: Ana sayfadan her rehbere bağlantı, gezinti yolu, eski adres yönlendirmeleri (Search Console)
+        run: node --test scripts/ic-baglanti.test.mjs
       - name: Sağlık kontrolü hedef listesi (her canlı projede sayfa işareti var mı)
         run: node scripts/saglik-kontrolu.mjs --liste
       - name: Hata defteri soru bankasını üret (depoda tutulmaz)
