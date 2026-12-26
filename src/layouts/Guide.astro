@@ -11,7 +11,7 @@ import Eposta from '../components/Eposta.astro';
 import { REHBER_ESLEME, REHBER_KUMELERI, rehberYazilari } from '../data/rehber';
 import { GUIDE_GROUPS_EN, guidesEn } from '../data/guides-en';
 
-const { frontmatter: fm } = Astro.props;
+const { frontmatter: fm, rawContent } = Astro.props;
 const path = Astro.url.pathname;
 const lang = path.startsWith('/en/') ? 'en' : 'tr';
 const L = lang === 'en'
@@ -66,6 +66,19 @@ const gezinti = {
     { '@type': 'ListItem', position: 3, name: fm.title, item: url },
   ],
 };
+const siteAdi = new URL(SITE.url).hostname;
+const yayinci = { '@type': 'Organization', name: siteAdi, url: SITE.url };
+
+// SSS işaretlemesi: yazıdaki "## Sık sorulanlar" / "## Sık sorulan sorular" / "## Frequently asked questions"
+// bölümünde "**Soru?** cevap" biçimindeki paragraflardan üretilir; metin tek kaynaktan gelir, elle yazılmaz.
+const duzMetin = (m: string) => m.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*([^*]+)\*\*/g, '$1').replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim();
+const sss = (() => {
+  const ham: string = typeof rawContent === 'function' ? rawContent() : '';
+  const bolum = ham.split(/^## +(?:Sık sorulan(?:lar| sorular)|Frequently asked questions|Common questions)\s*$/im)[1];
+  if (!bolum) return [];
+  return bolum.split(/^## /m)[0].split(/\n\s*\n/).map((p) => p.trim().match(/^\*\*(.+?\?)\*\*\s+([\s\S]+)$/)).filter(Boolean)
+    .map((m) => ({ '@type': 'Question', name: duzMetin(m![1]), acceptedAnswer: { '@type': 'Answer', text: duzMetin(m![2]) } }));
+})();
 const makale = {
   '@type': 'Article',
   headline: fm.title,
@@ -74,17 +87,19 @@ const makale = {
   dateModified: fm.updated,
   datePublished: fm.published ?? fm.updated,
   mainEntityOfPage: url,
-  author: { '@type': 'Person', name: SITE.name, url: SITE.url },
+  // Yazar ve yayıncı olarak site gösterilir (26 Aralık 2026 kararı: rehberlerde kişi adı yerine site adı).
+  author: yayinci,
+  publisher: yayinci,
   ...(fm.image ? { image: new URL(fm.image, SITE.url).href } : {}),
 };
-const jsonLd = { '@context': 'https://schema.org', '@graph': [makale, gezinti] };
+const jsonLd = { '@context': 'https://schema.org', '@graph': [makale, gezinti, ...(sss.length ? [{ '@type': 'FAQPage', mainEntity: sss }] : [])] };
 ---
 
 <Base lang={lang} altPath={fm.alt} title={fm.title} titleSuffix={false} description={fm.description} path={path} jsonLd={jsonLd} image={fm.image}>
   <article class="wrap project guide">
     <p class="crumb"><a href={L.crumbUrl}>{L.crumb}</a></p>
     <h1>{fm.title}</h1>
-    <p class="meta">Yusuf Durak · {L.updated}: <time datetime={fm.updated}>{updatedText}</time></p>
+    <p class="meta">{siteAdi} · {L.updated}: <time datetime={fm.updated}>{updatedText}</time></p>
     {
       fm.tool && (
         <aside class={fm.tool.shot ? 'tool-box has-shot' : 'tool-box'}>
