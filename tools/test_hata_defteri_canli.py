@@ -76,7 +76,8 @@ class Duzeltme(unittest.TestCase):
         # Ölçü Eleği #29, Bütçe #49, Sırdaş #32: "düzeltildi" kaydı birleşmeden haftalarca kaldı
         metin = kayit('Düzeltildi denen', 'zimmet', '`tests/a.test.js`', 'zimmet#33 ile.')
         d = {'tests/a.test.js': '', '.github/workflows/t.yml': 'run: node --test'}
-        for durum, kirmizi in (('acik', True), ('kapandi', True), ('birlesti', False), ('pr-degil', False)):
+        # 'sirada': düzeltme projenin taslak "Sıradaki sürüm" PR'ında (sürüm düzeni); birleşmeden kapanırsa 'kapandi' kırmızı
+        for durum, kirmizi in (('acik', True), ('kapandi', True), ('birlesti', False), ('pr-degil', False), ('sirada', False)):
             ayk = denetle(metin, DEPOLAR, lambda a: [depo(d)], lambda *a, _d=durum: _d)[0]
             self.assertEqual(bool(ayk), kirmizi, durum)
 
@@ -89,6 +90,15 @@ class Duzeltme(unittest.TestCase):
         self.assertEqual(len(sorgular), 1)
         self.assertEqual(o, {('emanet', 'pr', 5): 'acik', ('kesit-sql', 'pr', 2): None, ('zimmet', 'pr', 33): 'birlesti', ('zimmet', 'pr', 1563): 'pr-degil'})
         self.assertEqual(atif_durumu('zimmet', 'pr', 33, o), 'birlesti')   # ağa çıkmadan
+
+    def test_siradaki_surum_taslagi(self):
+        # 25 Aralık 2026: emanet#102 (taslak "Sıradaki sürüm") atfı ortak şablon PR'ını kırmızıya düşürdü
+        o = {}
+        veri = {'a0': {'pullRequest': {'state': 'OPEN', 'isDraft': True, 'title': 'Sıradaki sürüm'}},
+                'a1': {'pullRequest': {'state': 'OPEN', 'isDraft': True, 'title': 'Başka taslak'}},
+                'a2': {'pullRequest': {'state': 'OPEN', 'isDraft': False, 'title': 'Sıradaki sürüm'}}}
+        onden_doldur([('emanet', 'pr', 102), ('emanet', 'pr', 103), ('emanet', 'pr', 104)], o, lambda q: {'data': veri})
+        self.assertEqual(o, {('emanet', 'pr', 102): 'sirada', ('emanet', 'pr', 103): 'acik', ('emanet', 'pr', 104): 'acik'})
 
     def test_toplu_sorgu_basarisizsa_onbellek_bos(self):
         o = {}

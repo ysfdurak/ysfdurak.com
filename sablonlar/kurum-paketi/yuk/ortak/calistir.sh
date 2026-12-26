@@ -349,6 +349,10 @@ docker logs "$HKAP" 2>&1 | grep TANI_YAVAS | awk '{print $3,$4,$6,$7}' | sort | 
 grep -h "ilk bağlantı hatası" "$SONUC/$HEDEF"/oynat-*.txt 2>/dev/null || true
 echo "::endgroup::"
 ONEK="$ONEK" KIP="$KIP" HEDEF="$HEDEF" ACIK="$ACIK" YUKLU="$YUKLU" SONUC="$SONUC" BURASI="$BURASI" python3 "$BURASI/ozet.py"
+# Taban borcu (25 Aralık 2026): kural sıkılaşınca bulunan, sahibi ve son tarihi belli bilinen bulgu işi kırmızı yapmaz;
+# işareti borc-*.txt'ye taşınır, ozet.md'ye "BORÇ (bilinen)" satırı eklenir. Süresi dolan borç yine kırmızıdır.
+TABAN_PY="${TABAN_PY:-$BURASI/../../../../araclar/portfoy/taban.py}"
+[ -f "$TABAN_PY" ] && python3 "$TABAN_PY" yuk "$SONUC" "$KIP" "$HEDEF" >/dev/null || true
 cat "$SONUC/ozet.md"
 # Kaydı uygulamaya ulaşmayan proje (yalnız statik dosya) ölçülmüş sayılmaz: iş kırmızı biter (19 Aralık 2026, Emanet kurum)
 GECERSIZ=""
@@ -358,6 +362,9 @@ for f in "$SONUC"/gecersiz-*.txt; do [ -e "$f" ] && GECERSIZ="$GECERSIZ $(basena
 HATALI=""
 for f in "$SONUC"/hatali-*.txt; do [ -e "$f" ] && HATALI="$HATALI $(basename "$f" .txt | sed 's/^hatali-//') ($(head -1 "$f"))"; done
 [ -n "$HATALI" ] && echo "::error::Yükte sorun: $HATALI (ayrıntı ozet.md)"
+BORC=""
+for f in "$SONUC"/borc-*.txt; do [ -e "$f" ] && BORC="$BORC $(basename "$f" .txt | sed 's/^borc-//') ($(head -1 "$f"))"; done
+[ -n "$BORC" ] && echo "::warning::Bilinen taban borcu (kırmızı sayılmadı, araclar/portfoy/taban-borcu.json):$BORC"
 if [ "${TEMIZLE:-0}" = "1" ]; then
   for p in $ACIK; do docker rm -f "$ONEK$(q 'print(d[sys.argv[1]]["kap"])' "$p")" >/dev/null 2>&1 || true; docker volume rm -f "yuk-$p-veri" >/dev/null 2>&1 || true; done
   docker network rm yuk >/dev/null 2>&1 || true
