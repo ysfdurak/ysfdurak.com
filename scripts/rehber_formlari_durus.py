@@ -81,4 +81,5 @@ def _uret(p, s, g, hedef, sayfalar):
 
 if __name__ == '__main__':
     uret(Path(sys.argv[1]).resolve())
+    import pdf_baglanti; pdf_baglanti.hepsi()   # rehber adresi tıklanır, belge bilgisi tek biçim (scripts/pdf_baglanti.py)
     for f in sorted(CIKTI.iterdir()): print(f.name, f.stat().st_size)

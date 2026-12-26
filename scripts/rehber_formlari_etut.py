@@ -215,7 +215,7 @@ def pdfler():
             for dil in ('tr', 'en'):
                 ce = (lambda x: x) if dil == 'tr' else en_html
                 yol = f'{ad}-formu' if dil == 'tr' else f'{EN_AD[ad]}-worksheet'; h = ce(f(False) + f(True)); baslik = h.split('<h1>')[1].split('</h1>')[0]
-                s.set_content(f"<!doctype html><html lang='{dil}'><head><title>{baslik} | Yusuf Durak</title><style>{EK}</style></head><body>{h}</body></html>")
+                s.set_content(f"<!doctype html><html lang='{dil}'><head><title>{baslik}</title><style>{EK}</style></head><body>{h}</body></html>")
                 s.pdf(path=str(CIKTI / f'{yol}.pdf'), prefer_css_page_size=True, print_background=True, tagged=True)
                 if ad != 'balik-kilcigi':
                     s.set_viewport_size({'width': 1060, 'height': 600}); s.set_content(f"<!doctype html><html lang='{dil}'><head><style>{EK}body{{padding:16px}}</style></head><body>{ce(f(True))}</body></html>")
@@ -229,4 +229,5 @@ def en_html(x):
 
 if __name__ == '__main__':
     for f in (zaman_xlsx, ornekleme_xlsx, hat_xlsx, kilcik_xlsx, pdfler): f()
+    import pdf_baglanti; pdf_baglanti.hepsi()   # rehber adresi tıklanır, belge bilgisi tek biçim (scripts/pdf_baglanti.py)
     for ad, en in EN_AD.items(): print(ad, *[(CIKTI / x).stat().st_size for x in (f'{ad}-formu.xlsx', f'{ad}-formu.pdf', f'{en}-worksheet.xlsx', f'{en}-worksheet.pdf')])

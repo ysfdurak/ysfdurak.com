@@ -136,7 +136,7 @@ def pdfler():
         b = pw.chromium.launch(); s = b.new_page()
         for ad, h, dil, yatay in (('fine-kinney-tablosu', fk_html(tr), 'tr', 1), ('fine-kinney-worksheet', fk_html(en), 'en', 1)):
             baslik = h.split('<h1>')[1].split('</h1>')[0]
-            s.set_content(f"<!doctype html><html lang='{dil}'><head><title>{baslik} | Yusuf Durak</title><style>{CSS.replace('size:A4', 'size:A4 landscape') if yatay else CSS}</style></head><body>{h}</body></html>")
+            s.set_content(f"<!doctype html><html lang='{dil}'><head><title>{baslik}</title><style>{CSS.replace('size:A4', 'size:A4 landscape') if yatay else CSS}</style></head><body>{h}</body></html>")
             s.pdf(path=str(CIKTI / f'{ad}.pdf'), prefer_css_page_size=True, print_background=True, tagged=True)
         b.close()
 
@@ -144,4 +144,5 @@ if __name__ == '__main__':
     CIKTI.mkdir(parents=True, exist_ok=True)
     for d in ('tr', 'en'): fk_xlsx(d)
     pdfler()
+    import pdf_baglanti; pdf_baglanti.hepsi()   # rehber adresi tıklanır, belge bilgisi tek biçim (scripts/pdf_baglanti.py)
     for f in sorted(CIKTI.iterdir()): print(f.name, f.stat().st_size)
