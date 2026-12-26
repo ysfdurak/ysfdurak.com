@@ -1,6 +1,6 @@
 <!-- bolum: Arayüz -->
 ### Pusula ve İvme: tarih kutuları telefonda satırından 3 px taşıyordu
-**Etiket:** proje=ivme-oneri-kaizen,pusula-is-takip · tarih=2026-12-26 · ciddiyet=dusuk · bulan=ci-test · uygulanir=ui
+**Etiket:** proje=ivme-oneri-kaizen,pusula-is-takip · tarih=2026-12-26 · ciddiyet=dusuk · bulan=ci-test · uygulanir=hepsi
 **Nerede:** pusula-is-takip › `src/styles.css` `.log-list time` (Ayarlar › yetki geçmişi); ivme-oneri-kaizen › `app/globals.css` `.two-col` (Kullanıcılar › "İlk gün / Son gün")
 **Ne oldu:** 600 harflik boşluksuz metin yazıldıktan sonra iki ekranda da kutu içeriği telefon genişliğinde 3 px taştı. Veri ve işlem etkilenmedi.
 **Kök neden:** Pusula: tarih sütunu `width:92px` ile sabitti ve satır kırılmıyordu; metin sütundan genişti. İvme: `1fr 1fr` ızgarada tarih kutusunun kendi en az genişliği sütunu büyüttü.
