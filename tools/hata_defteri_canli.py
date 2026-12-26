@@ -390,12 +390,18 @@ def denetle(metin, depolar, getir, durum):
         return onbellek[ad]
 
     for baslik, proje, koruma, duzeltme in kayitlar(metin):
+        # Düzeltmesi taslak "Sıradaki sürüm" PR'ında bekleyen kaydın koruyan testi de o PR'dadır: ana dalda yokluğu aykırılık
+        # değil, bekleyiştir (26 Aralık 2026: "sırada" yalnız düzeltme satırında tanınıyordu; koruma satırı aynı kaydı kırmızı
+        # yapıyor, sıradaki sürüme giren her düzeltmenin defter kaydı PR'ını durduruyordu). PR birleşince dosya aranır.
+        sirada = {d for d, tur, deger in duzeltme_atiflari(duzeltme, proje, depolar) if durum(d, tur, deger) == 'sirada'}
         for aday, yol in koruma_yollari(koruma, proje, depolar):
             okunan = [(a, x) for a in aday for x in depo(a)]
             okunamayan = [a for a in aday if not depo(a)]
             bulunan = [(a, d, d.bul(yol)) for a, d in okunan if d.bul(yol)]
             if not bulunan and okunamayan:   # test okunamayan depoda olabilir
                 bakilamadi.update(okunamayan)
+                continue
+            if not bulunan and sirada & set(aday):   # test o deponun Sıradaki sürüm PR'ıyla gelecek
                 continue
             bakilan += 1
             if not bulunan:
