@@ -85,6 +85,13 @@ ivme/rapor-olusturucu.webp | Rapor oluşturucu: kazanç ve puan raporları, Exce
 **Alternatifler:** Tek JSON: pilotu hızlı kurdurdu, ama her kayıtta bütün veri okunup yazılıyordu.
 **Anahtar:** satır başına öneri, tek JSON'dan geçiş, çakışma 0
 
+### Büyük veri: dar tablo, kelime dizini, sayfa sayfa eski kayıt
+**Nerede:** `lib/veri/arsiv.ts`, `lib/veri/benzer-dizin.ts`, `app/use-arsiv.tsx`; tablolar: `ws_liste`, `ws_kisi`, `ws_kelime`
+**Ne işe yarar:** Süzme ve sayım, öneri başına ~3 KB metni okumadan dar bir tablodan cevaplanır. Tabloyu uygulama değil, veritabanı tetikleyicileri doldurur; unutulan yazma yolu olmaz. Benzer öneri, kitabın arkasındaki dizin gibi önceden yazılmış kelime listesinden bulunur. Açılışta açık işler ve en yeni 1.000 kapanmış öneri gelir, eskiler istendikçe iner; toplamlar özet sorgusundan geldiği için baştan doğrudur.
+**Senin projelerinde:** 100.000 öneride müdürün ekranı 8,6 sn'den 0,5 sn'ye, yöneticininki 22 sn'den 0,9 sn'ye, benzer öneri araması 16 sn'den 0,06 sn'ye indi (27 Aralık 2026, yerel deneme).
+**Alternatifler:** PostgreSQL'e geçmek: yapı aynı kalsaydı bütün metni okumak orada da yavaş olurdu. Hesaplanan sütun: denendi, SQLite onu dizinden okuyamadığı için sayım yine metne gidiyordu.
+**Anahtar:** ws_liste, tetikleyici, kelime dizini, sayfa sayfa yükleme, 100.000 öneri
+
 ### Kimlik ve oturum
 **Ne işe yarar:** Kullanıcı adı ve parola; parola PBKDF2 (Web Crypto, 100.000 tur) ile özetleniyor. Oturum çerezi HttpOnly + Secure + SameSite=Strict, belirteç veritabanında özetle. Demoda rol seçerek şifresiz giriş.
 **Alternatifler:** bcrypt/argon2 (Workers'ta yerel destek yok). Kurumda Entra ID ile tek oturum eklenebilir; 1.2.0'da kişiler Microsoft 365'ten aktarılabiliyor.
