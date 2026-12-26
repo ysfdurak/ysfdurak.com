@@ -48,3 +48,26 @@ test('Search Console 404 listesindeki eski proje adresleri yönlendiriliyor ve h
     assert.ok(existsSync(join(DIST, k[1], 'index.html')), `${eski} → ${k[1]} hedefi derlemede yok`);
   }
 });
+
+// Rehber şablonu: yazar olarak site, SSS bölümü varsa aynı sayıda soruyla FAQPage (metin yazıdan üretilir).
+test('rehberlerde yazar site adı; SSS başlığı olan her rehberde FAQPage soru sayısı sayfadakiyle aynı', () => {
+  let sssli = 0;
+  for (const klasor of ['tr/rehber', 'en/guides']) {
+    for (const ad of rehberler(klasor)) {
+      const html = oku(`${klasor}/${ad}/index.html`);
+      const cizge = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
+      const makale = cizge.find((x) => x['@type'] === 'Article');
+      assert.deepEqual([makale.author['@type'], makale.author.name], ['Organization', 'ysfdurak.com'], ad);
+      assert.match(html, /<p class="meta">ysfdurak\.com · /, `${ad}: görünen satırda site adı yok`);
+      const bolum = html.split(/<h2[^>]*>(?:Sık sorulan(?:lar| sorular)|Frequently asked questions|Common questions)<\/h2>/)[1];
+      const sss = cizge.find((x) => x['@type'] === 'FAQPage');
+      if (!bolum) { assert.equal(sss, undefined, `${ad}: SSS bölümü yokken FAQPage var`); continue; }
+      sssli++;
+      const sorular = [...bolum.split(/<h2/)[0].matchAll(/<p><strong>(.+?\?)<\/strong>/g)].length;
+      assert.ok(sorular >= 2, `${ad}: SSS bölümünde ${sorular} soru`);
+      assert.equal(sss?.mainEntity.length, sorular, `${ad}: FAQPage soru sayısı sayfadakiyle aynı değil`);
+      for (const q of sss.mainEntity) assert.ok(q.acceptedAnswer.text.length > 40 && !/[\[\]*]/.test(q.acceptedAnswer.text), `${ad}: "${q.name}" cevabı boş ya da biçim işareti taşıyor`);
+    }
+  }
+  assert.ok(sssli >= 19, `SSS'li rehber sayısı düştü: ${sssli}`);
+});

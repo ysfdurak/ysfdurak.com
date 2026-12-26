@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "NIOSH kaldırma denklemi: hesaplayıcı, tablolar ve Excel formu"
 description: "NIOSH kaldırma denklemi hesaplayıcı: önerilen ağırlık sınırı (RWL), kaldırma indeksi (LI), altı çarpan, sıklık tablosu, ücretsiz Excel ve PDF form, depo örneği."
-updated: "2026-12-16"
+updated: "2026-12-26"
 image: "/img/durus/og.jpg"
 alt: "/en/guides/niosh-lifting-equation/"
 tool:
@@ -153,6 +153,18 @@ Tek bir önlemle iş "kabul edilebilir" sınırın altına iner. Tutamaklı kasa
 - **Ölçüleri varış noktasında almak.** Ölçüler kaldırmanın başlangıcında alınır. İndirme sırasında da kontrol gerekiyorsa varış noktası ayrıca hesaplanır.
 - **Farklı ağırlık ve yükseklikleri tek hesaba sıkıştırmak.** Bir kişi farklı yükleri farklı yüksekliklerden alıyorsa her görev ayrı hesaplanıp bileşik indeks (CLI) bulunur.
 - **LI'yı "kişi bu yükü kaldıramaz" diye okumak.** LI bir risk göstergesidir. LI 1'in üstündeki işlerde zaman içinde bel yaralanması riski artar.
+
+## Sık sorulanlar
+
+**Kaldırma indeksi (LI) kaç olmalı?** 1 ya da altında olmalı. LI 1'in altındaysa iş çoğu çalışan için güvenli kabul edilir; 1'in üstünde risk artar. Yaygın pratik okumada 3'ün üstü yüksek risk sayılır ve iş yeniden tasarlanır.
+
+**NIOSH'a göre en fazla kaç kilo kaldırılabilir?** En iyi koşullarda 23 kg: yük gövdeye yakın, bel hizasında, dönmeden, seyrek ve iyi tutamakla kaldırılıyorsa. Koşullar kötüleştikçe sınır düşer; yukarıdaki örnekte 12 kg'lık koli için önerilen sınır 6,5 kg çıktı.
+
+**RWL ile LI arasındaki fark nedir?** RWL o koşullarda önerilen ağırlık sınırıdır ve kilogramla ifade edilir. LI, kaldırılan yükün RWL'ye oranıdır ve birimi yoktur. RWL "bu işte en fazla ne kaldırılmalı" sorusuna, LI "mevcut yük sınırın kaç katı" sorusuna cevap verir.
+
+**LI 1'in üstündeyse önce neyi düzeltmeli?** En küçük çarpanı; riski en çok o koşul artırır. Örnekte bu yatay mesafeydi (HM 0,63): palet yükseltici çalışanı yüke yaklaştırıp koliyi bel hizasına getirince LI 1,84'ten 0,92'ye indi.
+
+**NIOSH denklemi hangi işlerde kullanılmaz?** Tek elle ya da oturarak kaldırmada, itme-çekmede ve yükün yürüyerek uzun mesafe taşındığı işlerde. Bunlar için [KIM](/tr/rehber/kim-yontemi-kaldirma-tasima/) ya da Liberty Mutual (Snook) tabloları kullanılır.
 
 ## Hesabı uygulamada yapmak
 

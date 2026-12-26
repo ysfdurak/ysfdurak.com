@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "REBA nedir, nasıl hesaplanır? Tablolar, hesaplayıcı ve Excel formu"
 description: "REBA adım adım: Tablo A, B ve C, sayfa içi hesaplayıcı, ücretsiz Excel ve PDF form, depo örneği, risk düzeyleri ve önlem sonrası karşılaştırma."
-updated: "2026-12-16"
+updated: "2026-12-26"
 image: "/img/durus/og.jpg"
 alt: "/en/guides/reba-assessment/"
 tool:
@@ -195,6 +195,18 @@ Risk yarıya indi ama hâlâ orta düzeyde. Bir sonraki adım yükü azaltmak (d
 - **Yalnızca bir anı puanlamak.** İşin en zorlayıcı ve en sık tekrarlanan duruşlarını ayrı ayrı puanlayın.
 - **Sol ve sağ tarafı karıştırmak.** Grup B'yi daha çok yüklenen taraf için hesaplayın ya da iki tarafı ayrı puanlayın.
 - **Skoru tek başına karar sanmak.** REBA bir önceliklendirme aracıdır. Yüksek skorlu işlerde ayrıntılı inceleme ve çalışanın görüşü gerekir.
+
+## Sık sorulanlar
+
+**REBA puanı kaç olmalı?** "Geçer not" yoktur; puan düştükçe risk azalır. 1 önemsiz, 2–3 düşük, 4–7 orta, 8–10 yüksek, 11–15 çok yüksek risktir. 8 ve üzeri çıkan duruş kısa sürede incelenip değiştirilmelidir; 4–7 arasında da inceleme ve önlem gerekir.
+
+**REBA ile RULA arasındaki fark nedir?** REBA tüm vücudu, bacaklar dahil puanlar ve duruşun sık değiştiği kaldırma, yerleştirme gibi işlere uyar. RULA kol, bilek ve boyna daha ayrıntılı bakar; masa başı ve el-kol ağırlıklı işlerde tercih edilir. Ayrıntısı [RULA ve REBA farkı](/tr/rehber/rula-nedir-reba-farki/) rehberinde.
+
+**REBA'da hangi duruş puanlanır?** İşin en zorlayıcı duruşu ile en sık tekrarlanan duruşu ayrı ayrı puanlanır. Tek bir anı puanlamak işi olduğundan iyi ya da kötü gösterebilir.
+
+**REBA puanı yüksek çıkarsa ne yapılır?** Puan dökümünde en çok puan alan bölgeye bakılır. Örnekte gövde, üst kol ve yük öne çıktığı için palet bel hizasına kaldırıldı ve puan 10'dan 5'e indi. Önlemden sonra duruş aynı yöntemle yeniden puanlanır.
+
+**REBA açı ölçmeden yapılabilir mi?** Yapılabilir ama 20°, 45° ve 60° sınırlarına yakın duruşlarda gözle tahmin puanı bir basamak oynatabilir. Açı ölçmeden hızlı tarama gerekiyorsa [OWAS](/tr/rehber/owas-nedir/) bu iş için tasarlanmıştır.
 
 ## REBA'yı fotoğraf veya videodan hesaplamak
 
