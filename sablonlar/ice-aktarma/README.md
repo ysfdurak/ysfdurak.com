@@ -132,7 +132,8 @@ benzeyen kod sayfaları tanınmaz. BOM'suz UTF-16 `metin-degil` hatası verir.
   `sutunuCoz(degerler, dil)` ile okunursa aynı sütundaki tek okunuşlu hücre ("2,5") virgülün ondalık olduğunu gösterir ve
   hücre `{deger: 1.125, durum: 'sayi', sutundan: true}` döner. Kanıt yoksa ya da çelişiyorsa belirsiz kalır.
 - `₺`, `TL`, `$`, `€` atılır; `%15` 15 döner ve `yuzde: true`; `(1.234)`, `(-1.234)`, `1.234-`,
-  `−1.234` (U+2212) ve sayıya bitişik `–1.234` eksidir, `10-20`, `250-A`, `-5-` geçersizdir (K3 eki); `inf`, `NaN`, `1e400` geçersizdir.
+  `−1.234` (U+2212) ve sayıya bitişik `–1.234` eksidir, `10-20`, `250-A`, `-5-` geçersizdir (K3 eki);
+  boş yerine yazılan tek tire (`-`, `₺ -`) `bos` döner; `inf`, `NaN`, `1e400` geçersizdir.
 
 ## Sürüm notları
 

@@ -796,6 +796,10 @@ def _sayi_degeri(t, eksi):
     return 0 if d == 0 else d
 
 
+# Boş yerine tek başına yazılan tire ("-", "₺ -"; muhasebe biçiminde sıfır ya da boş) boş sayılır.
+TEK_TIRE = re.compile(r'(?:₺|TL|TRY|\$|€|USD|EUR)?\s*[-\u2010-\u2015\u2212]\s*(?:₺|TL|TRY|\$|€|USD|EUR)?', re.I)
+
+
 def _eksi_duzle(s):
     """Eksi yazımları (K3 eki): −250 (U+2212) ve bitişik –250 düz eksi olur; tire yalnız başta ya da sondaysa eksidir."""
     s = re.sub(r'(?i)^(\(?\s*(?:₺|TL|TRY|\$|€|USD|EUR)?\s*)(?:[\u2010\u2011\u2212\ufe63\uff0d]|[\u2012\u2013](?=\S))', r'\1-', s)
@@ -814,6 +818,8 @@ def sayi_coz(v, dil=None):
         return {'deger': None, 'durum': 'bos'}
     s = _kirp(str(v))
     if not s:
+        return {'deger': None, 'durum': 'bos'}
+    if TEK_TIRE.fullmatch(s):
         return {'deger': None, 'durum': 'bos'}
     eksi = yuzde = False
     if len(s) > 2 and s[0] == '(' and s[-1] == ')':
