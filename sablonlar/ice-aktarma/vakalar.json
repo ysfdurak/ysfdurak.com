@@ -1,5 +1,5 @@
 {
- "_aciklama": "ice-aktarma.mjs ve ice_aktarma.py aynı vakalarla sınanır. 'hex': dosya baytları, 'metin': yapıştırılan metin. Seçenek ve sonuç adları JS yazımıyla (Python testi snake_case'e çevirir).",
+ "_aciklama": "ice-aktarma.mjs ve ice_aktarma.py aynı vakalarla sınanır. 'hex': dosya baytları, 'metin': yapıştırılan metin. Seçenek ve sonuç adları JS yazımıyla (Python testi snake_case'e çevirir). 1.2.0 vakalarının beklenen değerleri elle yazıldı (okuyan kodun çıktısından alınmadı); kaynağı 27 Aralık 2026 zor veri turunun yeniden üretim dosyaları.",
  "metin": [
   {
    "ad": "cp1254 Ayşe Işık",
@@ -66,6 +66,17 @@
    "ad": "BOM'lu ama bozuk UTF-8",
    "hex": "efbbbf61ff62",
    "hata": "kodlama"
+  },
+  {
+   "ad": "BOM'suz yarım UTF-8 (son bayt düşmüş): 1254 diye okunmaz",
+   "hex": "c59e656869723bc4b07a6d69720a4179c59f653b49c56b0a",
+   "hata": "kodlama"
+  },
+  {
+   "ad": "cp1254 büyük harf ve kıvrık kesme (Ü’ geçerli UTF-8 dizisine benzer ama metin 1254)",
+   "hex": "4bd65052dc924edc4e3b47dc4d52dcd0dc924e450a",
+   "metin": "KÖPRÜ’NÜN;GÜMRÜĞÜ’NE\n",
+   "kodlama": "windows-1254"
   }
  ],
  "sayi": [
@@ -749,6 +760,26 @@
   [
    "﻿SEP=|\r\na;b|c\r\n",
    "|"
+  ],
+  [
+   "Yıldız Ev & Yaşam, Kasım 2026 sipariş raporu\nSipariş No;Müşteri;Tarih;Adet;Tutar\n100000;Bora Lojistik;10.05.2026;5;14.122,03\n100001;Ege Yapı;11.05.2026;2;1.250,50\n100002;Anka Mobilya;12.05.2026;1;7,50\nRapor sonu, 3 satır\n",
+   ";"
+  ],
+  [
+   "Rapor, Kasım 2026\nİkinci başlık, not\n\nNo;Ad;Tutar\n1;A;1,5\n2;B;2,5\n3;C;3,5\n4;D;4,5\n5;E;5,5\n6;F;6,5\n7;G;7,5\n8;H;8,5\n9;I;9,5\n10;J;10,5\nRapor sonu, 10 satır\n",
+   ";"
+  ],
+  [
+   "kod;ad;tutar;sehir\nA1;Vida;12,50;Bursa\nA2;7,25;Izmir\nA3;Pul;1,10;Ankara\n",
+   ";"
+  ],
+  [
+   "No;Müşteri, Ünvan;Adres\n1;Bora, A.Ş.;Kadıköy, İstanbul\n2;Ege, Ltd.;Konak, İzmir\n3;Anka, A.Ş.;Osmangazi, Bursa\n",
+   ";"
+  ],
+  [
+   "no,ad,adres,ulke\n1,M1,\"Sk 1; No 1\",TR\n2,M2,\"Sk 2; No 2\",TR\n3,M3,\"Sk 3; No 3\",DE\n",
+   ","
   ]
  ],
  "csv": [
@@ -1378,25 +1409,15 @@
    }
   },
   {
-   "ad": "başlıksız fazla sütun atılmaz",
+   "ad": "başlıkta olmayan sütun: satır kaydırılmaz, başlık veriyle uyuşmuyor (1.1.0'da 'Sütun C' eklenip okunuyordu)",
    "metin": "Ad;Soyad\nAli;Kaya;fazla\n",
-   "beklenen": {
-    "ayrac": ";",
-    "basliklar": [
-     "Ad",
-     "Soyad",
-     "Sütun C"
-    ],
-    "satirlar": [
-     {
-      "satir": 2,
-      "hucreler": [
-       "Ali",
-       "Kaya",
-       "fazla"
-      ]
-     }
-    ]
+   "hata": "baslik-uyusmuyor",
+   "ayrinti": {
+    "beklenen": 2,
+    "bulunan": 3,
+    "sayi": 1,
+    "veri": 1,
+    "yon": "fazla"
    }
   },
   {
@@ -1491,6 +1512,487 @@
     "atlananlar": [],
     "baslikSatiri": 2
    }
+  },
+  {
+   "ad": "başlığın sonunda boş hücre varsa adsız sütun korunur",
+   "metin": "Ad;Soyad;\nAli;Kaya;not\nVeli;Ak;\n",
+   "beklenen": {
+    "basliklar": [
+     "Ad",
+     "Soyad",
+     "Sütun C"
+    ],
+    "satirlar": [
+     {
+      "satir": 2,
+      "hucreler": [
+       "Ali",
+       "Kaya",
+       "not"
+      ]
+     },
+     {
+      "satir": 3,
+      "hucreler": [
+       "Veli",
+       "Ak",
+       ""
+      ]
+     }
+    ],
+    "atlananlar": [],
+    "uyarilar": [],
+    "ozet": {
+     "veri": 2,
+     "okunan": 2,
+     "atlanan": 0
+    }
+   }
+  },
+  {
+   "ad": "K4 fazla alan: sütun kaymaz, satır hücreleriyle atlananlarda (excel-araclari b1)",
+   "metin": "kod;ad;tutar;sehir\nA1;Vida;12,50;Bursa\nA2;Somun; M8;7,25;Izmir\nA3;Pul;1,10;Ankara\n",
+   "beklenen": {
+    "ayrac": ";",
+    "basliklar": [
+     "kod",
+     "ad",
+     "tutar",
+     "sehir"
+    ],
+    "satirlar": [
+     {
+      "satir": 2,
+      "hucreler": [
+       "A1",
+       "Vida",
+       "12,50",
+       "Bursa"
+      ]
+     },
+     {
+      "satir": 4,
+      "hucreler": [
+       "A3",
+       "Pul",
+       "1,10",
+       "Ankara"
+      ]
+     }
+    ],
+    "atlananlar": [
+     {
+      "satir": 3,
+      "neden": "alan-fazla",
+      "alan": 5,
+      "beklenen": 4,
+      "hucreler": [
+       "A2",
+       "Somun",
+       "M8",
+       "7,25",
+       "Izmir"
+      ]
+     }
+    ],
+    "uyarilar": [
+     {
+      "kod": "alan-sayisi",
+      "sayi": 1,
+      "fazla": 1,
+      "eksik": 0,
+      "ilk": 3,
+      "beklenen": 4,
+      "veri": 3
+     }
+    ],
+    "ozet": {
+     "veri": 3,
+     "okunan": 2,
+     "atlanan": 1
+    }
+   }
+  },
+  {
+   "ad": "K4 eksik alan (excel-araclari b8)",
+   "metin": "kod;ad;tutar;sehir\nA1;Vida;12,50;Bursa\nA2;7,25;Izmir\nA3;Pul;1,10;Ankara\n",
+   "beklenen": {
+    "ayrac": ";",
+    "satirlar": [
+     {
+      "satir": 2,
+      "hucreler": [
+       "A1",
+       "Vida",
+       "12,50",
+       "Bursa"
+      ]
+     },
+     {
+      "satir": 4,
+      "hucreler": [
+       "A3",
+       "Pul",
+       "1,10",
+       "Ankara"
+      ]
+     }
+    ],
+    "atlananlar": [
+     {
+      "satir": 3,
+      "neden": "alan-eksik",
+      "alan": 3,
+      "beklenen": 4,
+      "hucreler": [
+       "A2",
+       "7,25",
+       "Izmir"
+      ]
+     }
+    ],
+    "uyarilar": [
+     {
+      "kod": "alan-sayisi",
+      "sayi": 1,
+      "fazla": 0,
+      "eksik": 1,
+      "ilk": 3,
+      "beklenen": 4,
+      "veri": 3
+     }
+    ],
+    "ozet": {
+     "veri": 3,
+     "okunan": 2,
+     "atlanan": 1
+    }
+   }
+  },
+  {
+   "ad": "K4 kapanmayan tırnak: açıldığı satırla hata (önünde çok satırlı geçerli hücre var)",
+   "metin": "ad,not\nAli,\"iki\nsatır\"\nVeli,\"kapanmıyor\nAyşe,x\n",
+   "hata": "kapanmayan-tirnak",
+   "ayrinti": {
+    "satir": 3,
+    "dosyaSatiri": 4
+   }
+  },
+  {
+   "ad": "çoğu satır fazla alanlı: veri atılmaz, başlık uyuşmuyor (excel-araclari-2-02)",
+   "metin": "no,ad,adres,ulke\n1,M1,Sk 1, No 1,TR\n2,M2,Sk 2, No 2,TR\n3,M3,Sk 3, No 3,TR\n4,M4,Sk 4,DE\n",
+   "hata": "baslik-uyusmuyor",
+   "ayrinti": {
+    "beklenen": 4,
+    "bulunan": 5,
+    "sayi": 3,
+    "veri": 4,
+    "yon": "fazla"
+   }
+  },
+  {
+   "ad": "tırnak içinde satır sonu, ayraç ve çift tırnak geçerli (is-uygulamalari-2-2-01)",
+   "metin": "no;aciklama;islem\r\n1;\"Bant durdu;\r\nmotor \"\"M3\"\" ısındı\";\"rulman değişti\"\r\n2;kısa;yok\r\n",
+   "beklenen": {
+    "satirlar": [
+     {
+      "satir": 2,
+      "hucreler": [
+       "1",
+       "Bant durdu;\r\nmotor \"M3\" ısındı",
+       "rulman değişti"
+      ]
+     },
+     {
+      "satir": 3,
+      "hucreler": [
+       "2",
+       "kısa",
+       "yok"
+      ]
+     }
+    ],
+    "atlananlar": [],
+    "uyarilar": [],
+    "ozet": {
+     "veri": 2,
+     "okunan": 2,
+     "atlanan": 0
+    }
+   }
+  },
+  {
+   "ad": "başlıksız dosya: ilk satır sayı ve tarih, başlık yapılmaz",
+   "metin": "1001;10.05.2026;12,50\n1002;11.05.2026;7,25\n",
+   "beklenen": {
+    "baslikSatiri": 0,
+    "basliklar": [
+     "Sütun A",
+     "Sütun B",
+     "Sütun C"
+    ],
+    "satirlar": [
+     {
+      "satir": 1,
+      "hucreler": [
+       "1001",
+       "10.05.2026",
+       "12,50"
+      ]
+     },
+     {
+      "satir": 2,
+      "hucreler": [
+       "1002",
+       "11.05.2026",
+       "7,25"
+      ]
+     }
+    ],
+    "uyarilar": [
+     {
+      "kod": "baslik-yok-gibi",
+      "satir": 1
+     }
+    ],
+    "ozet": {
+     "veri": 2,
+     "okunan": 2,
+     "atlanan": 0
+    }
+   }
+  },
+  {
+   "ad": "başlık satırı elle verilirse sayı satırı başlık olur",
+   "metin": "2024;2025\n10;20\n",
+   "secenekler": {
+    "baslikSatiri": 1
+   },
+   "beklenen": {
+    "baslikSatiri": 1,
+    "basliklar": [
+     "2024",
+     "2025"
+    ],
+    "satirlar": [
+     {
+      "satir": 2,
+      "hucreler": [
+       "10",
+       "20"
+      ]
+     }
+    ],
+    "uyarilar": []
+   }
+  },
+  {
+   "ad": "virgüllü üst başlık ve dip satırı olan noktalı virgüllü rapor (kiyas-sentetik-2-01)",
+   "metin": "Yıldız Ev & Yaşam, Kasım 2026 sipariş raporu\nSipariş No;Müşteri;Tarih;Adet;Tutar\n100000;Bora Lojistik;10.05.2026;5;14.122,03\n100001;Ege Yapı;11.05.2026;2;1.250,50\n100002;Anka Mobilya;12.05.2026;1;7,50\nRapor sonu, 3 satır\n",
+   "beklenen": {
+    "ayrac": ";",
+    "baslikSatiri": 2,
+    "basliklar": [
+     "Sipariş No",
+     "Müşteri",
+     "Tarih",
+     "Adet",
+     "Tutar"
+    ],
+    "satirlar": [
+     {
+      "satir": 3,
+      "hucreler": [
+       "100000",
+       "Bora Lojistik",
+       "10.05.2026",
+       "5",
+       "14.122,03"
+      ]
+     },
+     {
+      "satir": 4,
+      "hucreler": [
+       "100001",
+       "Ege Yapı",
+       "11.05.2026",
+       "2",
+       "1.250,50"
+      ]
+     },
+     {
+      "satir": 5,
+      "hucreler": [
+       "100002",
+       "Anka Mobilya",
+       "12.05.2026",
+       "1",
+       "7,50"
+      ]
+     }
+    ],
+    "atlananlar": [
+     {
+      "satir": 6,
+      "neden": "alan-eksik",
+      "alan": 1,
+      "beklenen": 5,
+      "hucreler": [
+       "Rapor sonu, 3 satır"
+      ]
+     }
+    ],
+    "uyarilar": [
+     {
+      "kod": "alan-sayisi",
+      "sayi": 1,
+      "fazla": 0,
+      "eksik": 1,
+      "ilk": 6,
+      "beklenen": 5,
+      "veri": 4
+     }
+    ],
+    "ozet": {
+     "veri": 4,
+     "okunan": 3,
+     "atlanan": 1
+    }
+   }
+  },
+  {
+   "ad": "Kiril (cp1251) dosya: bozuk harf sessiz geçmez, uyarı",
+   "hex": "c7e0eae0e73bcae0e8e5edf20a313bcceef1eae2e00a",
+   "beklenen": {
+    "kodlama": "windows-1254",
+    "uyarilar": [
+     {
+      "kod": "kodlama-supheli",
+      "neden": "baska-kod-sayfasi"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "UTF-16 BE BOM, çok satırlı hücre",
+   "hex": "feff00410064003b004e006f0074000a00220049015f0131006b0022003b00220061000a00620022000a",
+   "beklenen": {
+    "kodlama": "utf-16be",
+    "basliklar": [
+     "Ad",
+     "Not"
+    ],
+    "satirlar": [
+     {
+      "satir": 2,
+      "hucreler": [
+       "Işık",
+       "a\nb"
+      ]
+     }
+    ],
+    "uyarilar": []
+   }
+  },
+  {
+   "ad": "ters bölüyle kaçırılmış ayraç sessiz kalmaz",
+   "metin": "ulke,kod\nTanzania\\, United Republic of,834\nTurkey,792\n",
+   "beklenen": {
+    "satirlar": [
+     {
+      "satir": 2,
+      "hucreler": [
+       "Tanzania, United Republic of",
+       "834"
+      ]
+     },
+     {
+      "satir": 3,
+      "hucreler": [
+       "Turkey",
+       "792"
+      ]
+     }
+    ],
+    "uyarilar": [
+     {
+      "kod": "ters-bolu-kacis",
+      "sayi": 1
+     }
+    ]
+   }
+  },
+  {
+   "ad": "yanlış yerdeki tırnak çifti satır yutmuş olabilir: alan sayısı tutsa da uyarı",
+   "metin": "no;ad;il\n1;\"A;I\n2;B\";J\n3;C;K\n",
+   "beklenen": {
+    "satirlar": [
+     {
+      "satir": 2,
+      "hucreler": [
+       "1",
+       "A;I\n2;B",
+       "J"
+      ]
+     },
+     {
+      "satir": 3,
+      "hucreler": [
+       "3",
+       "C",
+       "K"
+      ]
+     }
+    ],
+    "uyarilar": [
+     {
+      "kod": "cok-satirli-hucre",
+      "sayi": 1,
+      "ilk": 2
+     }
+    ],
+    "ozet": {
+     "veri": 2,
+     "okunan": 2,
+     "atlanan": 0
+    }
+   }
+  },
+  {
+   "ad": "iki ayraç da tutarlı bölüyorsa seçim sessiz kalmaz",
+   "metin": "a|b;c\nx|y;z\nq|w;e\n",
+   "beklenen": {
+    "ayrac": ";",
+    "basliklar": [
+     "a|b",
+     "c"
+    ],
+    "uyarilar": [
+     {
+      "kod": "ayrac-belirsiz",
+      "ayrac": ";",
+      "diger": "|",
+      "adaylar": [
+       {
+        "ayrac": ";",
+        "genislik": 2,
+        "uyan": 3,
+        "govde": 3,
+        "ust": 0,
+        "alt": 0
+       },
+       {
+        "ayrac": "|",
+        "genislik": 2,
+        "uyan": 3,
+        "govde": 3,
+        "ust": 0,
+        "alt": 0
+       }
+      ]
+     }
+    ]
+   }
   }
  ],
  "ayir": [
@@ -1563,6 +2065,505 @@
     ]
    ],
    ";"
+  ]
+ ],
+ "sec": [
+  [
+   "Yıldız Ev & Yaşam, Kasım 2026 sipariş raporu\nSipariş No;Müşteri;Tarih;Adet;Tutar\n100000;Bora Lojistik;10.05.2026;5;14.122,03\n100001;Ege Yapı;11.05.2026;2;1.250,50\n100002;Anka Mobilya;12.05.2026;1;7,50\nRapor sonu, 3 satır\n",
+   {
+    "ayrac": ";",
+    "kesin": true,
+    "ust": 1,
+    "alt": 1,
+    "adaylar": [
+     {
+      "ayrac": ";",
+      "genislik": 5,
+      "uyan": 4,
+      "govde": 4,
+      "ust": 1,
+      "alt": 1
+     }
+    ]
+   }
+  ],
+  [
+   "Rapor, Kasım 2026\nİkinci başlık, not\n\nNo;Ad;Tutar\n1;A;1,5\n2;B;2,5\n3;C;3,5\n4;D;4,5\n5;E;5,5\n6;F;6,5\n7;G;7,5\n8;H;8,5\n9;I;9,5\n10;J;10,5\nRapor sonu, 10 satır\n",
+   {
+    "ayrac": ";",
+    "kesin": true,
+    "ust": 2,
+    "alt": 1,
+    "adaylar": [
+     {
+      "ayrac": ";",
+      "genislik": 3,
+      "uyan": 11,
+      "govde": 11,
+      "ust": 2,
+      "alt": 1
+     }
+    ]
+   }
+  ],
+  [
+   "a|b;c\nx|y;z\nq|w;e\n",
+   {
+    "ayrac": ";",
+    "kesin": false,
+    "diger": "|"
+   }
+  ],
+  [
+   "Ad;Tutar\nAli;1,5\nVeli;2,5\n",
+   {
+    "ayrac": ";",
+    "kesin": true,
+    "adaylar": [
+     {
+      "ayrac": ";",
+      "genislik": 2,
+      "uyan": 3,
+      "govde": 3,
+      "ust": 0,
+      "alt": 0
+     }
+    ]
+   }
+  ],
+  [
+   "sep=,\na;b,c\n1;2,3",
+   {
+    "ayrac": ",",
+    "kesin": true,
+    "adaylar": []
+   }
+  ],
+  [
+   "tek sütun\nx\ny\n",
+   {
+    "ayrac": ";",
+    "kesin": true,
+    "adaylar": []
+   }
+  ]
+ ],
+ "alan": [
+  {
+   "ad": "hepsi tutuyor",
+   "satirlar": [
+    [
+     "a",
+     "b",
+     "c"
+    ],
+    [
+     "1",
+     "2",
+     "3"
+    ],
+    [
+     "4",
+     "5",
+     "6"
+    ]
+   ],
+   "baslik": 0,
+   "beklenen": {
+    "genislik": 3,
+    "atlananlar": [],
+    "uyari": null
+   }
+  },
+  {
+   "ad": "fazla ve eksik alan; sondaki boş hücre ve boş satır sayılmaz",
+   "satirlar": [
+    [
+     "rapor"
+    ],
+    [
+     "a",
+     "b",
+     "c"
+    ],
+    [
+     "1",
+     "2",
+     "3"
+    ],
+    [
+     "4",
+     "5",
+     "6",
+     "7"
+    ],
+    [
+     "8",
+     "9"
+    ],
+    [
+     "10",
+     "11",
+     "12",
+     "",
+     ""
+    ],
+    [
+     ""
+    ],
+    [
+     "13",
+     "14",
+     "15"
+    ]
+   ],
+   "baslik": 1,
+   "beklenen": {
+    "genislik": 3,
+    "atlananlar": [
+     {
+      "satir": 4,
+      "neden": "alan-fazla",
+      "alan": 4,
+      "beklenen": 3,
+      "hucreler": [
+       "4",
+       "5",
+       "6",
+       "7"
+      ]
+     },
+     {
+      "satir": 5,
+      "neden": "alan-eksik",
+      "alan": 2,
+      "beklenen": 3,
+      "hucreler": [
+       "8",
+       "9"
+      ]
+     }
+    ],
+    "uyari": {
+     "kod": "alan-sayisi",
+     "sayi": 2,
+     "fazla": 1,
+     "eksik": 1,
+     "ilk": 4,
+     "beklenen": 3,
+     "veri": 5
+    }
+   }
+  },
+  {
+   "ad": "başlığın sonundaki boş hücre: çoğunluk dolduruyorsa adsız sütun",
+   "satirlar": [
+    [
+     "a",
+     "b",
+     ""
+    ],
+    [
+     "1",
+     "2",
+     "x"
+    ],
+    [
+     "3",
+     "4",
+     "y"
+    ],
+    [
+     "5",
+     "6",
+     ""
+    ]
+   ],
+   "baslik": 0,
+   "beklenen": {
+    "genislik": 3,
+    "atlananlar": [],
+    "uyari": null
+   }
+  },
+  {
+   "ad": "başlığın sonundaki boş hücre: azınlık dolduruyorsa fazla alan (b13)",
+   "satirlar": [
+    [
+     "a",
+     "b",
+     "c",
+     "",
+     ""
+    ],
+    [
+     "1",
+     "2",
+     "3"
+    ],
+    [
+     "4",
+     "5",
+     "6",
+     "7"
+    ],
+    [
+     "8",
+     "9",
+     "10"
+    ]
+   ],
+   "baslik": 0,
+   "beklenen": {
+    "genislik": 3,
+    "atlananlar": [
+     {
+      "satir": 3,
+      "neden": "alan-fazla",
+      "alan": 4,
+      "beklenen": 3,
+      "hucreler": [
+       "4",
+       "5",
+       "6",
+       "7"
+      ]
+     }
+    ],
+    "uyari": {
+     "kod": "alan-sayisi",
+     "sayi": 1,
+     "fazla": 1,
+     "eksik": 0,
+     "ilk": 3,
+     "beklenen": 3,
+     "veri": 3
+    }
+   }
+  },
+  {
+   "ad": "tam yarısı fazla: atlanır, hata değil",
+   "satirlar": [
+    [
+     "a",
+     "b"
+    ],
+    [
+     "1",
+     "2",
+     "3"
+    ],
+    [
+     "4",
+     "5"
+    ]
+   ],
+   "baslik": 0,
+   "beklenen": {
+    "genislik": 2,
+    "atlananlar": [
+     {
+      "satir": 2,
+      "neden": "alan-fazla",
+      "alan": 3,
+      "beklenen": 2,
+      "hucreler": [
+       "1",
+       "2",
+       "3"
+      ]
+     }
+    ],
+    "uyari": {
+     "kod": "alan-sayisi",
+     "sayi": 1,
+     "fazla": 1,
+     "eksik": 0,
+     "ilk": 2,
+     "beklenen": 2,
+     "veri": 2
+    }
+   }
+  },
+  {
+   "ad": "çoğu fazla: başlık uyuşmuyor (excel-araclari-2-02, b4)",
+   "satirlar": [
+    [
+     "no",
+     "ad",
+     "adres",
+     "ulke"
+    ],
+    [
+     "1",
+     "M1",
+     "Sk 1",
+     " No 1",
+     "TR"
+    ],
+    [
+     "2",
+     "M2",
+     "Sk 2",
+     " No 2",
+     "TR"
+    ],
+    [
+     "3",
+     "M3",
+     "Sk 3",
+     "DE"
+    ]
+   ],
+   "baslik": 0,
+   "hata": "baslik-uyusmuyor",
+   "ayrinti": {
+    "beklenen": 4,
+    "bulunan": 5,
+    "sayi": 2,
+    "veri": 3,
+    "yon": "fazla"
+   }
+  },
+  {
+   "ad": "çoğu eksik: başlık uyuşmuyor",
+   "satirlar": [
+    [
+     "a",
+     "b",
+     "c"
+    ],
+    [
+     "1",
+     "2"
+    ],
+    [
+     "3",
+     "4"
+    ],
+    [
+     "5",
+     "6",
+     "7"
+    ]
+   ],
+   "baslik": 0,
+   "hata": "baslik-uyusmuyor",
+   "ayrinti": {
+    "beklenen": 3,
+    "bulunan": 2,
+    "sayi": 2,
+    "veri": 3,
+    "yon": "eksik"
+   }
+  }
+ ],
+ "veriSatiri": [
+  [
+   [
+    "1",
+    "2,5",
+    "10.05.2026"
+   ],
+   true
+  ],
+  [
+   [
+    "2024",
+    "2025"
+   ],
+   true
+  ],
+  [
+   [
+    "2026-12-27 14:30",
+    "",
+    "7"
+   ],
+   true
+  ],
+  [
+   [
+    "K0000",
+    "Parça 0",
+    "IZM",
+    "1"
+   ],
+   false
+  ],
+  [
+   [
+    "Ad",
+    "Tutar"
+   ],
+   false
+  ],
+  [
+   [
+    "",
+    ""
+   ],
+   false
+  ],
+  [
+   [
+    "1.500",
+    "%15",
+    "(3)"
+   ],
+   true
+  ]
+ ],
+ "suphe": [
+  [
+   "41643b536f7961640d0a4179fe653b49fefd6b0d0a",
+   null
+  ],
+  [
+   "618162",
+   "tanimsiz-bayt"
+  ],
+  [
+   "c7e0eae0e73bcae0e8e5edf20a",
+   "baska-kod-sayfasi"
+  ],
+  [
+   "4bd65052dc924edc4e3b47dc4d52dcd0dc924e450a",
+   null
+  ],
+  [
+   "41643bc59e656869720a",
+   null
+  ]
+ ],
+ "uyariMetni": [
+  [
+   {
+    "kod": "alan-sayisi",
+    "sayi": 176,
+    "fazla": 170,
+    "eksik": 6,
+    "ilk": 42,
+    "beklenen": 14,
+    "veri": 830
+   },
+   "176 satırın alan sayısı başlıkla tutmuyor (başlıkta 14 alan; 170 satırda fazla, 6 satırda eksik); ilk örnek: satır 42. Bu satırlar alınmadı: toplamlar eksik olabilir."
+  ],
+  [
+   {
+    "kod": "ayrac-belirsiz",
+    "ayrac": ";",
+    "diger": "\t",
+    "adaylar": []
+   },
+   "Ayraç \";\" seçildi, ama dosya sekme ile de tutarlı bölünüyor; sütunlar yanlışsa ayracı elle seçin."
+  ],
+  [
+   {
+    "kod": "baslik-yok-gibi",
+    "satir": 1
+   },
+   "Başlık yok gibi görünüyor: 1. satırın bütün hücreleri sayı ya da tarih. Sütunlar numaralandı, bu satır veri olarak alındı."
   ]
  ]
 }

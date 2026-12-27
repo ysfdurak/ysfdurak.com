@@ -1,11 +1,21 @@
 // ice-aktarma.mjs türleri. Kaynak: ysfdurak.com/sablonlar/ice-aktarma/ice-aktarma.d.mts (esitle.sh TypeScript projesine birlikte kopyalar)
 export type Dil = 'tr' | 'en' | null;
-export type HataKodu = 'bos' | 'xlsx' | 'xls' | 'metin-degil' | 'kodlama' | 'bayt-siniri' | 'satir-siniri' | 'baslik-yok';
+export type HataKodu = 'bos' | 'xlsx' | 'xls' | 'metin-degil' | 'kodlama' | 'bayt-siniri' | 'satir-siniri' | 'baslik-yok' | 'kapanmayan-tirnak' | 'baslik-uyusmuyor';
 export interface SayiSonucu { deger: number | null; durum: 'sayi' | 'bos' | 'gecersiz' | 'belirsiz'; adaylar?: [number, number]; yuzde?: boolean; sutundan?: boolean }
 export interface Satir { satir: number; hucreler: string[]; kayit?: Record<string, string> }
-export interface Atlanan { satir: number; neden: 'bos-satir' | 'ornek' | 'uzun-hucre'; sutun?: string }
+export interface Atlanan { satir: number; neden: 'bos-satir' | 'ornek' | 'uzun-hucre' | 'alan-fazla' | 'alan-eksik'; sutun?: string; alan?: number; beklenen?: number; hucreler?: string[] }
+export interface AyracAdayi { ayrac: string; genislik: number; uyan: number; govde: number; ust: number; alt: number }
+export interface AyracSecimi { ayrac: string; kesin: boolean; diger?: string; ust: number; alt: number; adaylar: AyracAdayi[] }
+export type Uyari =
+  | { kod: 'ayrac-belirsiz'; ayrac: string; diger: string; adaylar: AyracAdayi[] }
+  | { kod: 'alan-sayisi'; sayi: number; fazla: number; eksik: number; ilk: number; beklenen: number; veri: number }
+  | { kod: 'baslik-yok-gibi'; satir: number }
+  | { kod: 'kodlama-supheli'; neden: 'tanimsiz-bayt' | 'baska-kod-sayfasi' }
+  | { kod: 'ters-bolu-kacis'; sayi: number }
+  | { kod: 'cok-satirli-hucre'; sayi: number; ilk: number };
+export interface AlanDenetimi { genislik: number; atlananlar: Atlanan[]; uyari: Uyari | null }
 export interface Tablo {
-  basliklar: string[]; anahtarlar: string[]; satirlar: Satir[]; atlananlar: Atlanan[]; kodlama: string; ayrac: string; baslikSatiri: number;
+  basliklar: string[]; anahtarlar: string[]; satirlar: Satir[]; atlananlar: Atlanan[]; uyarilar: Uyari[]; ozet: { veri: number; okunan: number; atlanan: number }; kodlama: string; ayrac: string; baslikSatiri: number;
   eslesme?: Record<string, number>; eksik?: string[]; eslenmeyenler?: string[];
 }
 export interface Secenekler {
@@ -16,12 +26,18 @@ export const SURUM: string;
 export const SINIRLAR: { bayt: number; satir: number; hucre: number };
 export const HATA_METINLERI: Record<string, string>;
 export class IceAktarmaHatasi extends Error {
-  constructor(kod: HataKodu, ayrinti?: { sinir?: number; bulunan?: number });
-  kod: HataKodu; ayrinti: { sinir?: number; bulunan?: number };
+  constructor(kod: HataKodu, ayrinti?: Record<string, number | string>);
+  kod: HataKodu; ayrinti: { sinir?: number; bulunan?: number; satir?: number; dosyaSatiri?: number; beklenen?: number; sayi?: number; veri?: number; yon?: 'fazla' | 'eksik'; neden?: string };
 }
 export function metinCoz(baytlar: Uint8Array | ArrayBuffer): { metin: string; kodlama: string };
 export function csvAyristir(metin: string, ayrac: string, enCok?: number): string[][];
+export function kodlamaSuphesi(baytlar: Uint8Array | ArrayBuffer): 'tanimsiz-bayt' | 'baska-kod-sayfasi' | null;
+export function ayracSec(metin: string): AyracSecimi;
 export function ayracBul(metin: string): string;
+export function satirlariOku(metin: string, secenekler?: { ayrac?: string | null }): { satirlar: string[][]; ayrac: string; uyarilar: Uyari[] };
+export function alanSayisiDenetle(satirlar: string[][], baslikIndeksi?: number): AlanDenetimi;
+export function veriSatiriMi(hucreler: unknown[]): boolean;
+export function uyariMetni(uyari: Uyari): string;
 export function satirlaraAyir(metin: string, ayrac?: string | null): { satirlar: string[][]; ayrac: string };
 export function baslikAnahtari(b: unknown): string;
 export function basliklariEsle(basliklar: string[], alanlar: Record<string, string[]>): { eslesme: Record<string, number>; eksik: string[]; eslenmeyenler: string[] };

@@ -81,6 +81,57 @@ test('tabloOku: sessiz atma yok, satır numarası Excel satırı (d, g, h)', () 
   }
 });
 
+// ---- 1.2.0: bozuk dosya sessizce okunmaz (ortak kural K4). Beklenen değerler vakalar.json'da elle yazılıdır.
+
+test('ayracSec: üst ve dip satır oylanmaz, ondalık virgül ayraç değil, yakın aday uyarıdır (j)', () => {
+  for (const [m, b] of V.sec) { const s = P.ayracSec(m); for (const [k, d] of Object.entries(b)) assert.deepEqual(s[k], d, `${JSON.stringify(m)}: ${k}`); }
+  for (const [m, a] of V.ayrac) assert.equal(P.ayracSec(m).ayrac, a);
+});
+
+test('alanSayisiDenetle: tutmayan satır kaydırılmaz, çoğu tutmuyorsa başlık uyuşmuyor (k, K4)', () => {
+  for (const v of V.alan) {
+    if (v.hata) { const e = hataKodu(() => P.alanSayisiDenetle(v.satirlar, v.baslik)); assert.equal(e.kod, v.hata, v.ad); assert.deepEqual(e.ayrinti, v.ayrinti, v.ad); }
+    else assert.deepEqual(P.alanSayisiDenetle(v.satirlar, v.baslik), v.beklenen, v.ad);
+  }
+});
+
+test('K4: fazla alan, eksik alan ve kapanmayan tırnak; uyarı var ve okunan + atlanan = veri satırı', () => {
+  const ad = a => V.tablo.find(v => v.ad.startsWith(a));
+  for (const [a, neden] of [['K4 fazla alan', 'alan-fazla'], ['K4 eksik alan', 'alan-eksik']]) {
+    const t = P.tabloOku(ad(a).metin);
+    assert.equal(t.uyarilar.filter(u => u.kod === 'alan-sayisi').length, 1, a);
+    assert.match(P.uyariMetni(t.uyarilar[0]), /ilk örnek: satır 3\. Bu satırlar alınmadı: toplamlar eksik olabilir\.$/);
+    assert.equal(t.atlananlar[0].neden, neden);
+    assert.ok(t.satirlar.every(r => r.hucreler.length === 4 && r.hucreler[3] !== ''), 'sütun kaymadı');
+  }
+  const e = hataKodu(() => P.tabloOku(ad('K4 kapanmayan').metin));
+  assert.equal(e.kod, 'kapanmayan-tirnak'); assert.equal(e.ayrinti.dosyaSatiri, 4);
+  assert.throws(() => P.satirlariOku('a;b\n"x;1\n'), { kod: 'kapanmayan-tirnak' });
+  assert.deepEqual(P.satirlaraAyir('a;b\n"x;1\n').satirlar, [['a', 'b'], ['x;1\n']], 'satirlaraAyir eskisi gibi sessiz (dönüşü değişmedi)');
+  for (const v of V.tablo) {
+    if (v.hata) continue;
+    const t = P.tabloOku(girdi(v), v.secenekler || {});
+    assert.equal(t.ozet.okunan + t.ozet.atlanan, t.ozet.veri, v.ad);
+    assert.equal(t.ozet.okunan, t.satirlar.length); assert.equal(t.ozet.atlanan, t.atlananlar.length);
+  }
+});
+
+test('veriSatiriMi, kodlamaSuphesi, uyariMetni (m, n)', () => {
+  for (const [h, b] of V.veriSatiri) assert.equal(P.veriSatiriMi(h), b, JSON.stringify(h));
+  for (const [hex, b] of V.suphe) assert.equal(P.kodlamaSuphesi(bayt(hex)), b, hex);
+  for (const [u, m] of V.uyariMetni) assert.equal(P.uyariMetni(u), m);
+});
+
+test('uygulamanın yazdığı dosya geri okunur: çok satırlı, ayraçlı, tırnaklı hücreler (gidiş dönüş)', () => {
+  const satirlar = [['No', 'Açıklama', 'İşlem', 'Not']];
+  for (let i = 1; i <= 200; i++) satirlar.push([String(i), `Bant ${i} durdu;\r\nmotor "M${i}" ısındı`, i % 3 ? 'rulman\ndeğişti' : '12" boru, 3 adet', i % 5 ? '' : 'a;b']);
+  for (const ayrac of [';', ',', '\t', '|']) {
+    const t = P.tabloOku(P.csvYaz(satirlar, { ayrac }), { ornekDenetimi: false });
+    assert.deepEqual([t.basliklar, ...t.satirlar.map(r => r.hucreler)], satirlar, ayrac);
+    assert.deepEqual([t.ayrac, t.uyarilar, t.atlananlar], [ayrac, [], []]);
+  }
+});
+
 test('SURUM ve Python eşi aynı sürümde', () => {
   const py = readFileSync(new URL('./ice_aktarma.py', import.meta.url), 'utf8');
   assert.match(P.SURUM, /^\d+\.\d+\.\d+$/);
