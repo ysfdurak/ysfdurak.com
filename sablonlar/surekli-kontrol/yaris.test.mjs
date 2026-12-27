@@ -144,3 +144,8 @@ test("esitle.sh yarışı kopyalar, iş akışını bir kez kurar", () => {
   assert.notEqual(spawnSync("bash", [sh, k, "a b;c"]).status, 0);
   rmSync(k, { recursive: true });
 });
+test("uyarı görünüm başına verilebilir: ekranda söylenen, pakette söylenmeyen fark sessizdir", () => {
+  const c = (uyari) => ({ gorunum: { ekran: { a: 2 }, paket: { a: 2 } }, uyari });
+  assert.equal(denetle({ a: 1 }, c({ ekran: true })).sessiz, true);
+  assert.equal(denetle({ a: 1 }, c({ ekran: true, paket: true })).sessiz, false);
+});
