@@ -94,7 +94,7 @@ test('rol: deneme sayacı eşzamanlı yanlışlarla aşılmaz', async () => {
   await assert.rejects(dene('h', async () => { throw new Error('veritabanı'); })); assert.equal((await dene('h', bekle(false))).kalan, 4);
 });
 test('klasik betikler ve türler güncel (değilse: node sablonlar/ortak-cati/klasik-uret.mjs)', () => {
-  const iste = createRequire(import.meta.url), mod = { arayuz: A, zaman: Z, metin: M };
+  const iste = createRequire(import.meta.url), mod = { arayuz: A, zaman: Z, metin: M, 'saat-dilimi': S };
   for (const ad of Object.keys(KLASIK)) {
     assert.equal(oku(`./${ad}.klasik.cjs`), uret(ad, oku(`./${ad}.mjs`)));
     assert.deepEqual(Object.keys(iste(`./${ad}.klasik.cjs`)).sort(), Object.keys(mod[ad]).sort());
