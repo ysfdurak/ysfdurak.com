@@ -52,6 +52,8 @@ sayılar yeniden sorulur.
 
 - `beklenen` iç içe olabilir: sayı, metin, doğru/yanlış, `null` ya da liste. Program reddetmeliyse `{"hata": "red"}`.
 - `mutlak`: alanın son adına göre pay. `adlar`: özetteki sözcükler; boş olan yazılmaz.
+- `agir` (dosyanın başında, `tolerans` gibi): en ağır yanlışların alan adları, ör. `["yanlisAday"]`. Bu alanda gerileme hiçbir kümede gerekçeyle
+  geçilemez; iki sürüm de yanlışsa ancak `bilinen.json` → `acik`'ta yazıyorsa yeşil kalır. Listenin değişmesi özette büyük yazılır.
 - `bilinemez: "neden"`: doğru sayı girdiden çıkmıyor, uygulama yaklaşık değer verip uyarıyor. Özete yalnız sayısı yazılır; uyarı kaybolursa kırmızı.
 
 ## Uyarlayıcı
@@ -96,6 +98,7 @@ Başka dildeki uygulamayı `uyarlayici.mjs` alt süreçle çağırabilir.
 
 - `gundelik` kümesinde ana dal doğru, PR yanlış.
 - Öteki kümede aynı durum, `bilinen.json` → `kabul`'de gerekçesi yoksa.
+- `agir` alanlardan biri yanlış: hangi küme olursa olsun.
 - Uyarısız yeni yanlış. Taze sorularda (`--sessiz-kirmizi 1`) listede olmayan her uyarısız yanlış.
 - Eski kayıt bugün başka sonuç veriyor, uygulama söylemiyor ve gerekçesi yazılı değil.
 - Eski kayıt sayısı ya da karşılaştırılan alan sayısı ana dala göre azaldı.

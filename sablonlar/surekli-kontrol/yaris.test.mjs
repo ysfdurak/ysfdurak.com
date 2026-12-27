@@ -149,3 +149,12 @@ test("uyarı görünüm başına verilebilir: ekranda söylenen, pakette söylen
   assert.equal(denetle({ a: 1 }, c({ ekran: true })).sessiz, true);
   assert.equal(denetle({ a: 1 }, c({ ekran: true, paket: true })).sessiz, false);
 });
+test("ağır alan: gerekçe geçmez, iki sürümün de yanlış yapması yetmez, yalnız bilinen açık geçer", () => {
+  const p = (e, y, bilinen) => yarisi({ sorular: [soru("s1", "zor")], eski: { s1: e }, yeni: { s1: y }, bilinen, agir: ["a"] }).kirmizi.length;
+  const kabul = { kabul: [{ soru: "s1", neden: "bilerek" }] }, acik = { acik: [{ soru: "s1", neden: "biliniyor" }] };
+  assert.equal(p(cevap(10), cevap(9), kabul), 1);
+  assert.equal(p(cevap(10), cevap(10, 3), kabul), 0, "ağır olmayan alanda gerekçe geçer");
+  assert.equal(p(cevap(9), cevap(9)), 1);
+  assert.equal(p(cevap(9), cevap(9), acik), 0);
+  assert.equal(p(cevap(10), cevap(9), acik), 1, "listede olsa da doğruyken bozulan kırmızıdır");
+});
