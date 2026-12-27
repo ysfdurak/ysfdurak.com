@@ -134,6 +134,27 @@
       "hedef": "butce-sapmasi-rapor-otomasyonu/v5.12.0/butce-sapmasi-excel-makro-5.12.0.zip",
       "adet": 1,
       "neden": "Kullanıcı: 25 Aralık 2026 Windows denemesi; Claude'un verdiği bağlantıdan kendi bilgisayarına indirdi."
+    },
+    {
+      "tarih": "2026-12-04",
+      "tur": "release",
+      "hedef": "sorgu-haritasi/v0.7.0/sorgu-haritasi-0.7.0.vsix",
+      "adet": 1,
+      "neden": "Kullanıcının bilgisayarında VS Code denemesi: Claude'un verdiği PowerShell komutu indirip kurdu. 27 Aralık 2026'da sohbet kaydından sonradan yazıldı."
+    },
+    {
+      "tarih": "2026-12-07",
+      "tur": "release",
+      "hedef": "sorgu-haritasi/v0.7.3/sorgu-haritasi-0.7.3.vsix",
+      "adet": 2,
+      "neden": "VS Code denemesi: dosyayı bir kez kullanıcı (Claude'un bağlantısıyla), bir kez Claude (özet doğrulaması) indirdi. 27 Aralık 2026'da sohbet kaydından sonradan yazıldı."
+    },
+    {
+      "tarih": "2026-12-07",
+      "tur": "release",
+      "hedef": "sorgu-haritasi/v0.7.3/SHA256SUMS.txt",
+      "adet": 1,
+      "neden": "Claude: 0.7.3 .vsix özet doğrulaması. 27 Aralık 2026'da sohbet kaydından sonradan yazıldı."
     }
   ]
 }
