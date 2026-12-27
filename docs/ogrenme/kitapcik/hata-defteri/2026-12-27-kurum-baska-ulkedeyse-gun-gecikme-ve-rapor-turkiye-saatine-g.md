@@ -1,6 +1,6 @@
 <!-- bolum: Ürün ve iş mantığı -->
 ### Kurum başka ülkedeyse gün, gecikme ve rapor Türkiye saatine göre kesiliyordu (İvme, Pusula)
-**Etiket:** proje=ivme-oneri-kaizen,pusula-is-takip · tarih=2026-12-27 · ciddiyet=orta · bulan=kullanıcı · uygulanir=hepsi
+**Etiket:** proje=ivme-oneri-kaizen,pusula-is-takip · tarih=2026-12-27 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
 **Nerede:** İvme `lib/i18n.ts`, `lib/veri/arsiv.ts`, `lib/outbox.ts`, `kurulum/baslat.sh`; Pusula `src/shared/*`, `src/lib/*`, `server/mail/*` (30'a yakın yer).
 **Ne oldu:** Paket İngilizce sunuluyor ve kuruma hazır, ama saat dilimi kodda sabitti. New York'taki kurumda 16.00'dan sonra girilen öneri raporda ertesi güne yazılır, Londra'da 17.00 terminli iş 14.00'te gecikmiş sayılırdı. İvme 2.5.1 ekrandaki saati de Türkiye'ye sabitleyince yorumun saati de yanlış görünür oldu. Bilinen yurt dışı kurulum yok; veri bozulmadı.
 **Kök neden:** "Gün UTC değil Türkiye günüdür" kuralı doğruydu ama "Türkiye", kurumun saati yerine geçen bir varsayımdı ve ürün İngilizceye açılırken yeniden sorulmadı. Testlerin hepsi Türkiye'de duran kurumu deniyordu.
