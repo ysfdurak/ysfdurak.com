@@ -7,6 +7,7 @@ aktarma) `sablonlar/ice-aktarma/` altındadır.
 |---|---|---|---|
 | 2 Arayüz | `arayuz.mjs` | `sayiAlaniKoru()`, `bosDurum({baslik, aciklama, dugme, tikla})` | Odaktaki sayı alanı fare tekerleğiyle değişmez. Boş liste, ne yapılacağını söyler |
 | 3 Tarih | `zaman.mjs`, `zaman.py` | `trGunu`, `yerelGun`, `trSaati`, `trAni`, `trIso`, `gunOku`, `gunYaz`, `gunEkle`, `gunFarki`, `ayEkle`, `vardiyaGunu` | "Bugün" UTC günü değildir (aşağıda). Ay sonu: 31 Ocak + 1 ay = 28 Şubat, sonraki ay yine 31 |
+| 3b Saat dilimi | `saat-dilimi.mjs` (`--klasik`: `OrtakSaat`) | `saatDilimiKur`, `saatDilimi`, `kurulumGunu`, `kurulumSaati`, `kurulumYerel`, `kurulumAni`, `gunAraligi`, `gunSonu` | Yurt dışında da kurulabilen çok kullanıcılı üründe `trGunu` yerine: gün, gecikme ve rapor kurulumun ayarındaki saate göre kesilir (varsayılan Türkiye) |
 | 4 Arama | `metin.mjs`, `metin.py` | `ara`, `katla`, `adAnahtari`, `adBul`, `bulunamadi` | I/ı/İ/i ve aksan farkı aramayı bozmaz. Bilinmeyen değerde boş liste değil, "bunu mu demek istediniz" |
 | 5 MCP kapısı | `mcp-kapisi.mjs` | `ozet`, `sunulanAnahtar`, `anahtarBul`, `sayfala`, `veriNotu`, `ciftKayitPenceresi` | Anahtar bellekte özet olarak durur; kesilen yanıt toplamı söyler (`docs/MCP_TURU.md`) |
 | 6 Rol ve yetki | `rol-yetki.mjs` | `ROLLER`, `gorur`, `gorunenler`, `YetkiHatasi`, `denemeSayaci` | `docs/ROLLER.md` tablosunun kodu. **Hazır parça: hiçbir projeye takılmadı** |
@@ -20,10 +21,13 @@ aktarma) `sablonlar/ice-aktarma/` altındadır.
 `Intl` bilerek kullanılmadı: her çağrıda nesne kurmak liste ekranlarını yavaşlatıyordu. Türkiye 2016'dan beri sabit UTC+3;
 bu değişirse tek yer burasıdır.
 
+**Arayüz dili saat dilimi değildir.** İngilizce kullanan kurum Türkiye'de olabilir; saat ayrı bir ayardır (27 Aralık 2026). Yalnız gün
+taşıyan metin ("2026-12-31") hiçbir dilime çevrilmez, UTC olarak yazdırılır: yoksa UTC'nin gerisindeki ülkede bir gün önce görünür.
+
 ## Projeye kopyalama
 
 ```bash
-bash sablonlar/ortak-cati/esitle.sh <arayuz|zaman|metin|mcp-kapisi|rol-yetki> <proje> <hedef yol> [--klasik]
+bash sablonlar/ortak-cati/esitle.sh <arayuz|zaman|saat-dilimi|metin|mcp-kapisi|rol-yetki> <proje> <hedef yol> [--klasik]
 ```
 
 Hedef `.py` ise Python eşi, `--klasik` ise modülsüz sayfa için genel nesne (`OrtakArayuz`, `OrtakZaman`, `OrtakMetin`) kopyalanır.

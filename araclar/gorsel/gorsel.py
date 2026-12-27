@@ -84,7 +84,46 @@ TASMA_JS = """() => {
 }"""
 
 
+# Değişen alanın hangi öğe olduğu (27 Aralık 2026): Kıvılcım masaüstünde iki gece "yayın değişmeden %2.25" bulgusu çıktı, fark
+# görüntüsü iş çıktısındaydı ve oturumdan indirilemedi; maskeye hangi seçicinin gireceği tahminle aranıyordu. Her çekimde
+# görünen öğelerin kutusu yazılır, değişen piksellerin kutusuyla kesişen en küçük öğeler bulgu satırına seçici olarak girer.
+OGELER_JS = """() => {
+  const ad = x => x.tagName.toLowerCase() + (x.id ? '#' + x.id : '') + (x.classList[0] ? '.' + x.classList[0] : '');
+  const yol = e => { const p = e.parentElement; return p && p !== document.body ? ad(p) + ' > ' + ad(e) : ad(e); };
+  const W = innerWidth, H = innerHeight, sonuc = [];
+  for (const e of document.querySelectorAll('body *')) {
+    const st = getComputedStyle(e);
+    if (st.visibility === 'hidden' || st.display === 'none' || +st.opacity === 0) continue;
+    const r = e.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2 || r.bottom <= 0 || r.right <= 0 || r.top >= H || r.left >= W) continue;
+    const metin = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').trim().replace(/\\s+/g, ' ');
+    sonuc.push({ s: yol(e), r: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)], t: metin.slice(0, 30) });
+    if (sonuc.length >= 1500) break;
+  }
+  return sonuc;
+}"""
+
+
+def degisen_ogeler(kutu, *listeler, en_cok=3):
+    """Değişen piksellerin kutusuyla (x0, y0, x1, y1) kesişen en küçük öğeler: önce kutunun büyük kısmını kaplayanlar."""
+    x0, y0, x1, y1 = kutu
+    adaylar = {}
+    for liste in listeler:
+        for o in liste or []:
+            x, y, w, h = o['r']
+            kx, ky = max(0, min(x1, x + w) - max(x0, x)), max(0, min(y1, y + h) - max(y0, y))
+            if kx * ky == 0:
+                continue
+            # Öğenin ne kadarı değişen alanda (küçük, tam içerde olan asıl nedendir) ve değişen alanın ne kadarını kaplıyor.
+            puan = (kx * ky) / (w * h) + (kx * ky) / max(1, (x1 - x0) * (y1 - y0))
+            anahtar = o['s'] + ('«' + o['t'] + '»' if o.get('t') else '')
+            if puan > adaylar.get(anahtar, (0,))[0]:
+                adaylar[anahtar] = (puan, w * h)
+    return [a for a, _ in sorted(adaylar.items(), key=lambda kv: (-kv[1][0], kv[1][1]))[:en_cok]]
+
+
 def fark_yuzde(a_yol, b_yol, fark_yol):
+    fark_yuzde.kutu = None
     a, b = Image.open(a_yol).convert('RGB'), Image.open(b_yol).convert('RGB')
     if a.size != b.size:
         return 100.0
@@ -93,6 +132,7 @@ def fark_yuzde(a_yol, b_yol, fark_yol):
     if yuzde > FARK_ESIK:
         kirmizi = Image.new('RGB', a.size, (230, 30, 30))
         Image.composite(kirmizi, b, f).save(fark_yol)
+        fark_yuzde.kutu = f.getbbox()
     return round(yuzde, 2)
 
 
@@ -125,11 +165,25 @@ def cek(tarayici, ad, adres, maske, cikti, beklenen=()):
                 kayit['etiket'] = s.evaluate(ETIKET_JS)
                 kayit['adsiz'] = adsizlar(s)
             s.screenshot(path=str(cikti / f'{ad}-{gorunum}.png'))
+            try:
+                (cikti / f'{ad}-{gorunum}.json').write_text(json.dumps(s.evaluate(OGELER_JS), ensure_ascii=False), encoding='utf-8')
+            except Exception:
+                pass
         except Exception as e:
             kayit['acilmadi'] = f'{type(e).__name__}: {str(e).splitlines()[0][:160]}'
         c.close()
         sonuc[gorunum] = kayit
     return sonuc
+
+
+def alan_metni(onceki, cikti, ad, gorunum, kutu):
+    """Bulgu satırına eklenecek yer: değişen piksellerin kutusu ve kesişen öğeler (önceki ve bugünkü çekimden)."""
+    if not kutu:
+        return ''
+    oku = lambda d: json.loads((d / f'{ad}-{gorunum}.json').read_text(encoding='utf-8')) if (d / f'{ad}-{gorunum}.json').exists() else []
+    x0, y0, x1, y1 = kutu
+    ogeler = degisen_ogeler(kutu, oku(onceki), oku(cikti))
+    return f'; değişen alan x={x0} y={y0} {x1 - x0}×{y1 - y0} px' + (f'; öğe: {", ".join(ogeler)}' if ogeler else '')
 
 
 def main():
@@ -180,12 +234,13 @@ def main():
                 fark = fark_yuzde(once, simdi, cikti / f'{ad}-{gorunum}-fark.png') if once.exists() else None
                 say = 0
                 if fark is not None and fark > FARK_ESIK:
+                    nerede = alan_metni(onceki, cikti, ad, gorunum, getattr(fark_yuzde, 'kutu', None))
                     if ayni_yayin:
                         say = eski.get(gorunum, 0) + 1
                         (bulgular if say >= 2 else gozden).append(
-                            f'{etiket}: yayın değişmeden ilk ekran %{fark} değişti' + (f' ({say}. koşu üst üste)' if say >= 2 else ' (izleniyor)'))
+                            f'{etiket}: yayın değişmeden ilk ekran %{fark} değişti' + (f' ({say}. koşu üst üste)' if say >= 2 else ' (izleniyor)') + nerede)
                     else:
-                        gozden.append(f'{etiket}: yeni yayın, ilk ekran %{fark} değişti: fark görüntüsüne bak')
+                        gozden.append(f'{etiket}: yeni yayın, ilk ekran %{fark} değişti: fark görüntüsüne bak' + nerede)
                 yd[gorunum] = say
                 satirlar.append(f'| {ad} | {gorunum} | {"–" if fark is None else "%" + str(fark)} | {len(k["hatalar"])} | {"var" if k.get("tasma") else "–"} |')
             yeni_durum[ad] = yd
