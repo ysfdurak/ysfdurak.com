@@ -24,9 +24,11 @@ iş kuralı, ileti metinleri) projede kalır.
 |---|---|---|
 | Kodlama | `metinCoz(baytlar)` | UTF-8 BOM, UTF-16 LE/BE BOM, katı UTF-8, olmazsa Windows-1254. NUL bayt ya da çok denetim karakteri: `metin-degil`. Zip: `xlsx`, OLE: `xls` |
 | Kodlama kuşkusu | `kodlamaSuphesi(baytlar)` | Windows-1254 diye okunan dosyada başka kod sayfası izi: `tanimsiz-bayt`, `baska-kod-sayfasi` ya da `null`. Yarım kalmış UTF-8 ise `metinCoz` `kodlama` hatası verir (1254 diye okuyup her harfi bozmaz) |
-| Ayraç | `ayracSec(metin)`, `ayracBul(metin)` | `; \t , \|` içinden bütün tablo için bir kez, tırnak dışında sayarak; `sep=;` bildirimi; tek sütundaki "1,5" ayraç sayılmaz, `2024,2025` ve `1,2,3` sütundur. Üstteki rapor adı ve alttaki dip satırı oylanmaz; başka ayraçla okununca sayı hücresinde kalan virgül ondalıktır. `ayracSec` seçimi gerekçesiyle döner: `{ayrac, kesin, diger?, ust, alt, adaylar}` |
+| Ayraç | `ayracSec(metin)`, `ayracBul(metin)` | `; \t , \|` içinden bütün tablo için bir kez, tırnak dışında sayarak; `sep=;` bildirimi; tek sütundaki "1,5" ayraç sayılmaz, `2024,2025` ve `1,2,3` sütundur. Üstteki rapor adı ve alttaki dip satırı oylanmaz; başka ayraçla okununca sayı hücresinde kalan virgül ondalıktır. Kapanmayan tırnak adayın oyunu düşürmez; tek sütunlu dosyada `tekSutun: true` döner ve hücre içi `;` bölünmez. `ayracSec` seçimi gerekçesiyle döner: `{ayrac, kesin, diger?, ust, alt, adaylar}` |
 | Ham satırlar | `satirlariOku(metin, {ayrac})`, `satirlaraAyir(metin)` | `{satirlar, ayrac, uyarilar}`; kapanmayan tırnakta `kapanmayan-tirnak` hatası. Ters bölüyle kaçırılmış ayraç (`Tanzania\, United…`) satır genişliğini düzeltiyorsa tanınır ve `ters-bolu-kacis` uyarısı çıkar. Başlığı kendi kuralıyla bulan proje (Kıyas, Otopano, ShiftFlow) bunu kullanır. `satirlaraAyir` eski dönüşüyle (`{satirlar, ayrac}`, Python'da ikili) ve sessiz haliyle durur; yeni kod `satirlariOku` çağırır |
-| Alan sayısı (K4) | `alanSayisiDenetle(satirlar, baslikIndeksi)` | Başlıkla tutmayan satır kaydırılmaz: `{genislik, atlananlar: [{satir, neden, alan, beklenen, hucreler}], uyari}`. Veri satırlarının yarısından çoğu tutmuyorsa `baslik-uyusmuyor` hatası |
+| Alan sayısı (K4) | `alanSayisiDenetle(satirlar, baslikIndeksi, ayrac)` | `{genislik, atlananlar: [{satir, neden, alan, beklenen, hucreler}], doldurulanlar: [satir], onayGerekir, uyarilar}`. Fazla alanlı satır atlanır (yarıdan çoğu fazlaysa `baslik-uyusmuyor` hatası); sonda eksik alan boş hücre sayılır; hücreleri sütun türüne uymayan kısa satır (alan ortadan düşmüş) atlanır; kısa satırlar yarıdan çoksa `onayGerekir`. `baslikIndeksi` -1: başlık yok |
+| Tam liste yazma | `yazmaEngeli(t)` | Listede olmayanı pasife alan, hurdaya ayıran, silen akış yazmadan önce çağırır. `null` değilse yazma durur: `{onayGerekir, satirlar: [{satir, neden}]}` |
+| Cümleler | `uyariMetni(u, dil)`, `kodMetni(kod, dil)` | Uyarı ve neden kodlarının Türkçe (`'tr'`) ve İngilizce (`'en'`) cümlesi, kipsiz: kullanıcıya kod gösterilmez, kopyada metin değiştirilmez |
 | Başlıksız | `veriSatiriMi(hucreler)` | Dolu hücrelerinin hepsi sayı ya da tarih olan satır başlık olamaz |
 | CSV | `csvAyristir(metin, ayrac)` | RFC 4180; tırnak yalnız hücre başında açılır (`12" boru` düz metin) |
 | Başlık | `baslikAnahtari`, `basliklariEsle(basliklar, alanlar)`, `baslikSatiriBul` | "ID" → `id` (ıd değil), "EMAIL", "İl", BOM; başlık ilk satırda olmayabilir; boş başlık "Sütun C", tekrar " (2)" |
@@ -44,12 +46,15 @@ const t = tabloOku(new Uint8Array(await dosya.arrayBuffer()), { alanlar: { sicil
 // t.atlananlar: [{ satir: 3, neden: 'ornek' }, { satir: 7, neden: 'bos-satir' }, { satir: 9, neden: 'uzun-hucre', sutun: 'Not' },
 //                { satir: 12, neden: 'alan-fazla', alan: 5, beklenen: 4, hucreler: ['A2', 'Somun', 'M8', '7,25', 'Izmir'] }]
 // t.uyarilar: [{ kod: 'alan-sayisi', sayi: 1, fazla: 1, eksik: 0, ilk: 12, beklenen: 4, veri: 40 }]   metni: uyariMetni(u)
-// t.ozet: { veri: 40, okunan: 37, atlanan: 3 }   okunan + atlanan = veri (her zaman)
+// t.doldurulanlar: [18]; t.onayGerekir: false   (true ise kullanıcı önizlemeyi onaylamadan kaydedilmez)
+// t.baslikSatiri: 1, t.baslikHucreleri: ['Sicil No', …]   başlık yapılan satır; arayüz gösterir, "ilk satır başlık" kutusunu sunar
+// t.ozet: { veri: 40, okunan: 37, atlanan: 3, doldurulan: 1 }   okunan + atlanan = veri (her zaman); doldurulan okunanın içinde
 // t.eksik: bulunamayan alanlar; t.eslenmeyenler: hiçbir alana gitmeyen sütunlar (kullanıcıya gösterilir)
 ```
 
 Seçenekler: `ayrac`, `alanlar`, `baslikSatiri` (Excel satır no), `enCokSatir` (100 000), `enCokBayt` (50 MB),
-`enUzunHucre` (32 767), `ornekDenetimi` (açık), `bosBaslik` (`'Sütun {harf}'`). Sınır aşılınca kesip almaz, hata verir.
+`enUzunHucre` (32 767), `ornekDenetimi` (açık), `bosBaslik` (`'Sütun {harf}'`),
+`baslikVar` (`false`: ilk dolu satırdan başlayarak her satır veridir; `true`: sayı satırı da başlıktır; verilmezse paket karar verir). Sınır aşılınca kesip almaz, hata verir.
 
 ### Hatalar ve nedenler
 
@@ -59,26 +64,32 @@ fiziksel satır), `baslik-uyusmuyor` (`{beklenen, bulunan, sayi, veri, yon}`). A
 `uzun-hucre`, `alan-fazla`, `alan-eksik` (son ikisi `alan`, `beklenen` ve ham `hucreler` ile). Türkçe varsayılan metinler
 `HATA_METINLERI`'nde; proje kodu kendi i18n anahtarına çevirir.
 
-### Uyarılar (1.2.0)
+### Uyarılar
 
 `tabloOku` ve `satirlariOku` dosyayı okur ama sessiz kalmaz: `uyarilar` listesi boş değilse arayüz **her birini gösterir**
 (`uyariMetni(u)` Türkçe varsayılan metni verir; proje `u.kod` ile kendi diline çevirebilir).
 
 | `kod` | Ne zaman | Alanlar |
 |---|---|---|
-| `alan-sayisi` | Alan sayısı başlıkla tutmayan satırlar atlandı; toplamlar eksik olabilir | `sayi`, `fazla`, `eksik`, `ilk` (Excel satırı), `beklenen`, `veri` |
+| `alan-dolduruldu` | Sonunda alan eksik satırlar boş hücreyle dolduruldu | `sayi`, `ilk`, `beklenen`, `veri` |
+| `onay-gerekir` | Satırların yarısından çoğu başlıktan kısa: boş son sütunlar mı yazılmamış, ortadan sütun mu düşmüş, dosyadan anlaşılmaz (`onayGerekir: true`) | `sayi`, `beklenen`, `veri` |
+| `alan-sayisi` | Fazla alanlı ya da ortadan alanı düşmüş satırlar atlandı; toplamlar eksik olabilir | `sayi`, `fazla`, `eksik`, `ilk` (Excel satırı), `beklenen`, `veri` |
 | `ayrac-belirsiz` | İkinci bir ayraç da dosyayı tutarlı bölüyor; kullanıcı ayracı elle seçebilmeli (`ayrac` seçeneği) | `ayrac`, `diger`, `adaylar` |
 | `baslik-yok-gibi` | İlk dolu satırın bütün hücreleri sayı ya da tarih: başlık yapılmadı, sütunlar numaralandı (`baslikSatiri: 0`). Başlık gerçekten oysa `baslikSatiri` seçeneğiyle verilir | `satir` |
 | `kodlama-supheli` | Dosya Windows-1254 diye okundu ama başka kod sayfası izi var; harfler bozuk olabilir | `neden` |
 | `ters-bolu-kacis` | Ters bölüyle yazılmış ayraç hücre içi sayıldı | `sayi` |
 | `cok-satirli-hucre` | Çok satırlı bir hücrede bir satır dolusu ayraç var: yanlış yerdeki tırnak çifti satır yutmuş olabilir | `sayi`, `ilk` |
 
-Kural (K4): alan sayısı tutmayan satır **kaydırılmaz ve alınmaz**; `atlananlar`'da hücreleriyle döner ki kullanıcı görebilsin.
-Satırların yarısından çoğu tutmuyorsa satır atılmaz, dosya `baslik-uyusmuyor` hatasıyla reddedilir. Tırnak içindeki satır sonu,
-ayraç ve `""` geçerlidir (RFC 4180); yalnız dosya sonuna kadar kapanmayan tırnak hatadır.
+Kural (K4): sütun kaydırılmaz. Fazla alanlı satır **alınmaz**, `atlananlar`'da hücreleriyle döner. Kısa satır **atılmaz**: boş son
+hücresinin ayracını yazmayan dosya sağlamdır; doldurulur ve sayılır. Yalnız hücreleri sütunların baskın türüne (sayı, tarih, saat)
+uymuyorsa alan ortadan düşmüştür ve satır atlanır. Tırnak içindeki satır sonu, ayraç ve `""` geçerlidir (RFC 4180); yalnız dosya
+sonuna kadar kapanmayan tırnak hatadır.
 
 **Bilinen sınır:** başlıksız dosya yalnız ilk satırı tümüyle sayı ya da tarihse tanınır; ilk satırında metin olan başlıksız
-dosyada (`K0000;Parça 0;IZM;1`) o satır yine başlık olur. Kodlama kuşkusu sezgiseldir: Orta Avrupa (1250) gibi 1254'e çok
+dosyada (`K0000;Parça 0;IZM;1`) o satır yine başlık olur; bu yüzden `baslikHucreleri` gösterilir ve `baslikVar: false` sunulur.
+Ortadan alanı düşen satır türü aynı bir sütuna kayıyorsa (iki metin sütunu) fark edilmez, doldurulanlar arasında sayılır: ölçümde kaymış
+satırların %8'i, sağlam satırlar da kısaysa %28'i. İlk sütunu metin olan tabloda dip not ("Rapor sonu") da kısa satırdır: doldurulup alınır.
+Üst satırı başlık kadar geniş rapor adı (`Rapor;;x`) başlık sanılabilir. Kodlama kuşkusu sezgiseldir: Orta Avrupa (1250) gibi 1254'e çok
 benzeyen kod sayfaları tanınmaz. BOM'suz UTF-16 `metin-degil` hatası verir.
 
 ### Sayı ve belirsizlik
@@ -97,6 +108,20 @@ benzeyen kod sayfaları tanınmaz. BOM'suz UTF-16 `metin-degil` hatası verir.
 
 ## Sürüm notları
 
+### 2.0.0 (27 Aralık 2026): sonda eksik alan satırı düşürmez
+
+Bağımsız denetim (ortak-sablon-3-01…05) 1.2.0'ın sağlam satırları attığını gösterdi; 1.2.0 hiçbir projeye dağıtılmadı.
+
+- **Davranış (1.1.0'dan geçene):** `tabloOku` artık satır düşürebilir (fazla alan, ortadan düşmüş alan) ve iki yeni hata verir
+  (`kapanmayan-tirnak`, `baslik-uyusmuyor`). Çağıran `uyarilar`, `atlananlar`, `doldurulanlar`, `onayGerekir` alanlarını göstermek zorundadır.
+- **Sonda eksik alan** boş hücreyle doldurulur (`doldurulanlar`, `alan-dolduruldu`); çoğu kısaysa ret yerine `onayGerekir`. Türü uymayan kısa
+  satır atlanır. `NULL`, `N/A`, `yok`, `-` tür kanıtı sayılmaz.
+- **`yazmaEngeli`**: tam liste yazan akışlar için tek kapı.
+- **Ayraç:** orta alanda açılan ve kapanmayan tırnak virgülü kazandırmıyor; boş son hücreleri yazılmamış, seyrek ve tek sütunlu dosyalar doğru.
+- **Başlık:** `baslikHucreleri`, `baslikVar`. Birleşmiş iki satır başlık sanılmaz.
+- **Metinler** kipsiz ve iki dilde (`HATA_METINLERI_EN`, `kodMetni`, `uyariMetni(u, 'en')`).
+- `alanSayisiDenetle` dönüşü değişti: `uyari` yerine `uyarilar`, ek olarak `doldurulanlar`, `onayGerekir`; `yon: 'eksik'` hatası kalktı.
+
 ### 1.2.0 (27 Aralık 2026): bozuk dosya sessizce okunmaz
 
 Zor veri turunun bulguları (kiyas-sentetik-2-01, excel-araclari-2-02 ve 2-03, is-uygulamalari-2-2-01; ortak kural K4):
@@ -108,13 +133,11 @@ Zor veri turunun bulguları (kiyas-sentetik-2-01, excel-araclari-2-02 ve 2-03, i
   hücreleriyle döner; çoğunluk tutmuyorsa `baslik-uyusmuyor`. Yeni: `alanSayisiDenetle`, `tabloOku` sonucunda `uyarilar`, `ozet`.
   **Davranış değişikliği:** başlığında olmayan sütunu bütün satırlarında taşıyan dosya (`Ad;Soyad` + `Ali;Kaya;fazla`) artık
   hata verir (1.1.0 "Sütun C" ekleyip okuyordu). Başlıkta boş hücre varsa (`Ad;Soyad;`) adsız sütun eskisi gibi korunur.
-  Sondaki alanı eksik satır da artık boş hücreyle doldurulmaz, atlanır.
+  (Sondaki alanı eksik satır 1.2.0'da atlanıyordu; 2.0.0 bunu geri aldı.)
 - **Tırnak:** dosya sonuna kadar kapanmayan tırnak `kapanmayan-tirnak` hatasıdır (`tabloOku`, `satirlariOku`); çok satırlı hücre
   geçerlidir. `csvAyristir` ve `satirlaraAyir` eski dönüşleriyle durur.
 - **Başlıksız dosya:** bütün hücreleri sayı ya da tarih olan ilk satır başlık yapılmaz (`baslik-yok-gibi`, `baslikSatiri: 0`).
 - **Kodlama:** BOM'suz yarım UTF-8 artık Windows-1254 diye okunmaz (`kodlama` hatası); başka kod sayfası izi `kodlama-supheli`.
 - İki eş 2.000 rastgele CSV'de aynı sonucu verir (CI'da koşar); 622 sağlam CSV'de 1.1.0 ile çıktı birebir aynıdır.
 
-Kopyayı güncelleyen proje: `esitle.sh` ile dosyayı yeniler, `tabloOku` sonucundaki `uyarilar`'ı ve `alan-fazla`/`alan-eksik`
-nedenli `atlananlar`'ı ekranda gösterir, yeni iki hata kodunu (`kapanmayan-tirnak`, `baslik-uyusmuyor`) kendi i18n'ine ekler.
-`satirlaraAyir` kullanan proje `satirlariOku` + `alanSayisiDenetle`'ye geçer.
+Kopyayı güncelleyen proje yukarıdaki 2.0.0 notuna uyar; `satirlaraAyir` kullanan proje `satirlariOku` + `alanSayisiDenetle`'ye geçer.
