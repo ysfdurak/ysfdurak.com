@@ -31,6 +31,11 @@ def depo_kur(dosyalar):
     return d
 
 
+class HepsiVar(set):
+    def __contains__(self, _):
+        return True
+
+
 def kurallar(dosyalar):
     _, B = tara.tara(depo_kur(dosyalar))
     return {(k, y) for _, k, _, y in B}
@@ -523,6 +528,18 @@ class PortfoyAralikKurallari(unittest.TestCase):
         self.assertIn('utc-gun', {k for k, _ in kurallar({'web/app.js': kotu})})
         self.assertNotIn('utc-gun', {k for k, _ in kurallar({'tests/a.test.js': kotu, 'tools/x.mjs': kotu})})
         self.assertNotIn('utc-gun', {k for k, _ in kurallar({'web/app.js': "const bugun = trGunu();\nconst an = new Date().toISOString();\n"})})
+
+    def test_sabit_saat_dilimi(self):
+        kotu = {'web/app.js': "const g = new Date(t).toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul' });\n",
+                'src/a.js': "const s = Date.parse(g + 'T23:59:59+03:00');\n", 'lib/b.ts': 'const y = new Date(Date.now() + 3 * 3600e3);\n',
+                'c.py': 'TR = timezone(timedelta(hours=3))\n'}
+        temiz = {'web/app.js': "const g = f(t, { timeZone: saatDilimi() });\n// eskiden timeZone: 'Europe/Istanbul'\n", 'src/ortak-zaman.js': kotu['src/a.js'],
+                 'src/a.js': 'const ucSaat = 3 * 3600e3; if (yas > ucSaat) sil();\n', 'tests/a.test.js': kotu['web/app.js']}
+        with mock.patch.object(tara, 'SAAT_AYARLI', HepsiVar()):
+            self.assertEqual({y for k, y in kurallar(kotu) if k == 'sabit-saat-dilimi'}, set(kotu))
+            self.assertFalse([k for k, _ in kurallar(temiz) if k == 'sabit-saat-dilimi'])
+        self.assertFalse([k for k, _ in kurallar(kotu) if k == 'sabit-saat-dilimi'], 'yalnız başka ülkede kurulabilecek ürünlerde')
+        self.assertLessEqual({'ivme-oneri-kaizen', 'pusula-is-takip', 'destek-merkezi'}, tara.SAAT_AYARLI)
 
     def test_sayi_alani_tekerlek(self):
         alan = '<input id="n" type="number" min="1">'

@@ -1,9 +1,9 @@
-// arayuz.mjs, zaman.mjs, metin.mjs → *.klasik.cjs: modül yükleyemeyen sayfalar için aynı kodun klasik betik hali.
-// Tarayıcıda OrtakArayuz, OrtakZaman, OrtakMetin; Node'da ayrıca require(). Kullanım: node sablonlar/ortak-cati/klasik-uret.mjs
+// arayuz.mjs, zaman.mjs, metin.mjs, saat-dilimi.mjs → *.klasik.cjs: modül yükleyemeyen sayfalar için aynı kodun klasik betik hali.
+// Tarayıcıda OrtakArayuz, OrtakZaman, OrtakMetin, OrtakSaat; Node'da ayrıca require(). Kullanım: node sablonlar/ortak-cati/klasik-uret.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-export const KLASIK = { arayuz: 'OrtakArayuz', zaman: 'OrtakZaman', metin: 'OrtakMetin' };
+export const KLASIK = { arayuz: 'OrtakArayuz', zaman: 'OrtakZaman', metin: 'OrtakMetin', 'saat-dilimi': 'OrtakSaat' };
 export function uret(ad, kod) {
   const adlar = [...kod.matchAll(/^export (?:const|function|class) ([A-Za-z_]\w*)/gm)].map(m => m[1]);
   const govde = kod.replace(/^export (?=(?:const|function|class) )/gm, '').replace(`sablonlar/ortak-cati/${ad}.mjs`, `sablonlar/ortak-cati/${ad}.klasik.cjs`);

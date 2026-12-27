@@ -35,8 +35,11 @@ AY_ADLI = re.compile(r"month: ?['\"]short['\"]|xlDate\(|d mmm yyyy|d MMM yyyy|'J
 try:
     INGILIZCE = {k for k, v in json.load(open(os.path.join(KOK, 'araclar/portfoy/envanter.json'), encoding='utf-8'))['depolar'].items()
                  if (v.get('ingilizce') or {}).get('durum') == 'var'} - {'ysfdurak.com'}
+    # Başka ülkede kurulabilecek çok kullanıcılı ürünler: İngilizcesi var, kuruma hazır, sunucusu var (kural: sabit-saat-dilimi).
+    SAAT_AYARLI = {k for k, v in json.load(open(os.path.join(KOK, 'araclar/portfoy/envanter.json'), encoding='utf-8'))['depolar'].items()
+                   if k in INGILIZCE and (v.get('kurum') or {}).get('durum') == 'hazir' and {'vps', 'worker'} & set(v.get('tur') or [])}
 except (OSError, KeyError, ValueError):
-    INGILIZCE = set()
+    INGILIZCE, SAAT_AYARLI = set(), set()
 
 
 def kopya_ozu(t):
@@ -826,6 +829,19 @@ def tara(d, audit=False):
         n = len(re.findall(r'new Date\(\)\s*\.toISOString\(\)\s*\.(?:slice|substring)\(\s*0\s*,\s*10\s*\)', yorum_satirsiz(oku(os.path.join(d, f)), f)))
         if n:
             b('düşük', 'utc-gun', f'"Bugün" UTC günüyle alınıyor ({n} yer); gece 00.00-03.00 arasında bir gün geride kalır: ortak-cati/zaman.mjs trGunu() ya da yerelGun()', f)
+
+    # --- Sabit Türkiye saati (27 Aralık 2026): İngilizcesi olan ve kuruma sunulan çok kullanıcılı ürün başka ülkede kurulabilir.
+    # Orada gün, gecikme ve rapor kurumun saatine göre kesilmeli: sablonlar/ortak-cati/saat-dilimi.mjs.
+    if depo in SAAT_AYARLI:
+        SABIT = r"timeZone\s*:\s*['\"]Europe/Istanbul|T\d\d:\d\d(?::\d\d(?:\.\d+)?)?\+03:00['\"`]|\+\s*3 ?\* ?(?:3_?600_?000|3600e3|36e5)|'\+3 hours'"
+        SABIT_PY = r"timedelta\(hours=3\)|ZoneInfo\(['\"]Europe/Istanbul"
+        for f in [f for f in F if f.endswith(BETIK + ('.py',)) and not f.startswith(tuple(a for a in ATLA if a != 'lib/') + URUN_DISI)   # kendi kodunu lib/'de tutanlar
+                  and not re.search(r'(^|/)(tests?|node_modules|dist|vendor)/|\.test\.|\.min\.', f)]:
+            if re.search(r'(^|/)(ortak-zaman|saat-dilimi)\.m?js$', f):
+                continue
+            n = len(re.findall(SABIT_PY if f.endswith('.py') else SABIT, yorum_satirsiz(oku(os.path.join(d, f)), f)))
+            if n:
+                b('orta', 'sabit-saat-dilimi', f'Türkiye saati kodda sabit ({n} yer); yurt dışındaki kurumda gün ve gecikme yanlış olur: ortak-cati/saat-dilimi.mjs', f)
 
     # --- Sayı alanı tekerlekte değişmesin (ortak çatı paket 2): hata defterinde yedi projede tekrarlandı; ekran testi olmayan
     # depoda kimse yakalamıyordu. Sayı alanı olan arayüzde sayiAlaniKoru() ya da eşdeğeri aranır.
