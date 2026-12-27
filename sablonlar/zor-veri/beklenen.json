@@ -1,0 +1,73 @@
+{
+  "alan-fazla.csv": {
+    "kural": "K4",
+    "veri_satiri": 6,
+    "alan_sayisi_tutmayan": 2,
+    "ilk_ornek_satir": 4,
+    "bekleme": "Sütunlar kaydırılmaz. Uyarı: 2 satırın alan sayısı başlıkla tutmuyor; ilk örnek: satır 4. Okunan + atlanan = 6. Tutan 4 satırın adet toplamı 25."
+  },
+  "alan-eksik.csv": {
+    "kural": "K4",
+    "veri_satiri": 6,
+    "alan_sayisi_tutmayan": 2,
+    "ilk_ornek_satir": 3,
+    "bekleme": "Eksik alan boş sayılıp sessizce geçilmez. Uyarı: 2 satırın alan sayısı başlıkla tutmuyor; ilk örnek: satır 3. Okunan + atlanan = 6."
+  },
+  "kapanmamis-tirnak.csv": {
+    "kural": "K4",
+    "veri_satiri": 6,
+    "tirnak_satiri": 4,
+    "bekleme": "Kapanmamış tırnak satır 4 diye bildirilir. Satır 4 ve sonrası tek hücreye yutulup sessizce atlanmaz; içe aktarma ya durur ya da okunan + atlanan = 6 tutar ve atlananın nedeni yazar."
+  },
+  "sayi-yazimi.csv": {
+    "kural": "K3",
+    "belirsiz_sutunlar": [
+      "tutar_ing",
+      "oran_ing"
+    ],
+    "toplam_ingilizce": {
+      "tutar_ing": 23875,
+      "oran_ing": 1.35
+    },
+    "toplam_turkce_okunursa": {
+      "tutar_ing": 23.875,
+      "oran_ing": 1350
+    },
+    "toplam_tutar_tr": 23876.0,
+    "bekleme": "tutar_ing ve oran_ing iki türlü okunabilir (tek ayraç + üç hane): araç hangi yazımı seçtiğini açıkça söyler, kullanıcı değiştirebilir, seçilene kadar toplam \"kesin değil\" görünür. tutar_tr belirsiz değildir: 23.876,00."
+  },
+  "anahtarlar.csv": {
+    "kural": "K3",
+    "ayri_anahtar": 7,
+    "bekleme": "Yedi ayrı anahtar: 1E3 ile 1000, 5E2 ile 500, 00123 ile 123, -123 ile 123 eşleşmez. Baştaki sıfır için bilinçli eşleştirme varsa kullanıcıya gösterilir ve geri alınabilir; işaret ve üs asla kendiliğinden düzeltilmez."
+  },
+  "tarih-yazimlari.csv": {
+    "kural": "K3",
+    "ayni_gun": "2026-01-11",
+    "taninan_satir": 11,
+    "taninmayan_satir": 1,
+    "excel_seri": 46033,
+    "bekleme": "İlk 11 satır aynı gündür (11 Ocak 2026); iki sürüm karşılaştırılırken yazım farkı \"değişti\" sayılmaz. Son satır tanınmaz: \"tarih olarak tanınmadı, metin olarak karşılaştırıldı\" notu çıkar, sessizce boş ya da başka tarih olmaz."
+  },
+  "harf-anahtarlari.csv": {
+    "kural": "K3",
+    "eslesen": 4,
+    "eslesmeyen": 1,
+    "bekleme": "Karşılaştırma büyük küçük harfe duyarsızsa ilk dört satır eşleşir (I, İ, ı, i tek harf sayılır); son satır eşleşmez (ANK-03, ank-04)."
+  },
+  "zaman-damgalari.csv": {
+    "kural": "K1",
+    "turkiye_gunu": {
+      "1": "2026-11-30",
+      "2": "2026-12-01",
+      "3": "2026-12-31",
+      "4": "2027-01-01"
+    },
+    "ay_sayilari": {
+      "2026-11": 1,
+      "2026-12": 2,
+      "2027-01": 1
+    },
+    "bekleme": "UTC 20:30 Türkiye 23:30: aynı günde kalır. UTC 21:30 Türkiye 00:30: sonraki güne, aya ve yıla sayılır. Kasım 1, Aralık 2, Ocak 2027 1 kayıt."
+  }
+}

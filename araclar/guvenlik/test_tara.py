@@ -455,6 +455,81 @@ class ApacheNotice(unittest.TestCase):
     def test_shield_notice_istemez(self):
         self.assertNotIn('lisans', [k for k, *_ in kurallar({'LICENSE.md': 'PolyForm Shield 1.0.0', 'index.html': '<p>x</p>'})])
 
+class ZorVeri(unittest.TestCase):
+    """27 Aralık 2026 zor veri turu, K1 ve K2 (docs/KONTROL_LISTESI.md "Kural: zor veri"): gün UTC ile kesiliyor, sabit üst sınır."""
+    def bul(self, dosyalar, kural):
+        _, B = tara.tara(depo_kur(dosyalar))
+        return sorted((y, int(re.search(r'satır (\d+)', m).group(1))) for _, k, m, y in B if k == kural)
+
+    def test_utc_gun_js_yakalanir(self):
+        kod = ("const bugun = new Date().toISOString().slice(0, 10);\n"
+               "const ay = d.toISOString().slice(0,7);\n"
+               "const g = new Date(ts).toISOString().split('T')[0];\n"
+               "const kova = `${new Date(k.created_at).getUTCFullYear()}-${new Date(k.created_at).getUTCMonth() + 1}`;\n"
+               "const yil = new Date().getUTCFullYear();\n"
+               "const g2 = new Date(Date.parse(gun + 'T00:00:00Z') + 86400000).toISOString().slice(0, 10);\n"   # yalnız tarih: geçer
+               "const tr = new Date(an + 3 * 3_600_000).toISOString().slice(0, 7);\n"                            # kaydırılmış: geçer
+               "const y2 = hucre.getUTCFullYear();\n")                                                           # Excel tarihi: geçer
+        self.assertEqual(self.bul({'server/rapor.js': kod}, 'utc-gun'), [('server/rapor.js', n) for n in (1, 2, 3, 4, 5)])
+
+    def test_utc_gun_sql_yakalanir_saat_dilimli_gecer(self):
+        kod = ("const a = db.prepare(\"SELECT * FROM kayit WHERE gun = date('now')\");\n"
+               "const b = await sql`SELECT count(*) FROM cagri WHERE created_at::date >= CURRENT_DATE - 90`;\n"
+               "const c = `SELECT DATE_TRUNC('month', olusturma) AS ay FROM oneri GROUP BY 1`;\n"
+               "const d = \"SELECT * FROM kayit WHERE gun = date('now', '+3 hours')\";\n"
+               "const e = `SELECT (created_at AT TIME ZONE 'Europe/Istanbul')::date FROM cagri`;\n"
+               "const f = `SELECT DATE_TRUNC('month', olusturma AT TIME ZONE 'Europe/Istanbul') FROM oneri`;\n"
+               "const g = await sql`SELECT * FROM plan WHERE gun = ${gun}::date AND bitis < $1::date`;\n")
+        self.assertEqual(self.bul({'lib/rapor.ts': kod}, 'utc-gun'), [('lib/rapor.ts', 1), ('lib/rapor.ts', 2), ('lib/rapor.ts', 3)])
+        self.assertEqual(self.bul({'db/gorunum.sql': "-- created_at::date yorumda\nSELECT created_at::date FROM a;\n"}, 'utc-gun'), [('db/gorunum.sql', 2)])
+
+    def test_utc_gun_python_yakalanir_bugun_yalniz_sunucuda(self):
+        kod = "import datetime\nfrom datetime import date\ng = datetime.datetime.utcnow().date()\nb = date.today()\n"
+        self.assertEqual(self.bul({'uygulama/rapor.py': kod, 'Dockerfile': 'FROM python:3.14\n'}, 'utc-gun'), [('uygulama/rapor.py', 3), ('uygulama/rapor.py', 4)])
+        self.assertEqual(self.bul({'uygulama/rapor.py': kod}, 'utc-gun'), [('uygulama/rapor.py', 3)])   # masaüstü: cihazın günü doğrudur
+
+    def test_utc_gun_test_dosya_adi_yorum_ve_not_gecer(self):
+        gecer = {'tests/rapor.test.js': "const b = new Date().toISOString().slice(0, 10);\n",
+                 'tools/tohum.mjs': "const b = new Date().toISOString().slice(0, 10);\n",
+                 'server/yedek.js': "const dosyaAdi = `yedek-${new Date().toISOString().slice(0, 10)}.json`;\n"
+                                    "a.download = 'rapor-' + new Date().toISOString().slice(0, 10);\n"
+                                    "// new Date().toISOString().slice(0, 10) yorumda geçer\n"
+                                    "const iso = new Date().toISOString().slice(0, 10); // utc-bilerek: dış API UTC günü ister\n"
+                                    "const tam = new Date().toISOString();\n"
+                                    "const gun = new Date(Date.UTC(y, a, g)).getUTCDate();\n",
+                 'uygulama/x.py': "g = datetime.utcnow().date()  # utc-bilerek: günlük dosyası UTC\n"}
+        self.assertEqual(self.bul(gecer, 'utc-gun'), [])
+
+    def test_sessiz_ust_sinir_yakalanir(self):
+        kod = ("const r = db.prepare('SELECT * FROM ariza WHERE donem = ? ORDER BY id DESC LIMIT 100000').all(d);\n"
+               "const son = gecmis.slice(-500).concat(kayitlar.slice(0, 20000));\n"
+               "const e = await prisma.etiket.findMany({ where, take: 20000 });\n"
+               "const g = gecmis.slice(-5000);\n"
+               "const limit = Math.min(f.limit ?? 100_000, 100_000);\n"
+               "export const ETIKET_AZAMI = 20_000;\n")
+        self.assertEqual(self.bul({'server/ozet.js': kod}, 'sessiz-ust-sinir'), [('server/ozet.js', n) for n in (1, 2, 3, 4, 5, 6)])
+        self.assertEqual(self.bul({'uygulama/ozet.py': 'S = "SELECT * FROM etiket LIMIT 20000"\n'}, 'sessiz-ust-sinir'), [('uygulama/ozet.py', 1)])
+
+    def test_sessiz_ust_sinir_kucuk_sayi_metin_not_ve_test_gecer(self):
+        gecer = {'server/liste.js': "const r = db.prepare('SELECT * FROM ariza LIMIT 200').all();\n"
+                                    "const ilk = kayitlar.slice(0, 50);\n"
+                                    "const not = String(govde.not || '').slice(0, 2000);\n"
+                                    "const ad = girdi.trim().slice(0, 1000);\n"
+                                    "const hata = e.message.slice(0, 4000);\n"
+                                    "const sorun = norm(r.problem).slice(0, 6000);\n"
+                                    "ctx = (ctx + x).slice(-2000);\n"
+                                    "const r2 = sorgu('SELECT * FROM ariza LIMIT 100000'); // sinir-bildiriliyor: arayüzde 'ilk 100.000 kayıt' yazar\n"
+                                    "// LIMIT 100000 yorumda geçer\n",
+                 'tests/yuk/senaryo.js': "const r = kayitlar.slice(0, 20000);\n"}
+        self.assertEqual(self.bul(gecer, 'sessiz-ust-sinir'), [])
+
+    def test_yer_dosyadir_satir_kayinca_eski_bulgu_yeni_sayilmaz(self):
+        import pr_tara
+        once = tara.tara(depo_kur({'server/a.js': "const b = new Date().toISOString().slice(0, 10);\n"}))[1]
+        sonra = tara.tara(depo_kur({'server/a.js': "\n\nconst b = new Date().toISOString().slice(0, 10);\nconst r = k.slice(0, 5000);\n"}))[1]
+        self.assertEqual([b[1] for b in pr_tara.yeni_bulgular(sonra, once)], ['sessiz-ust-sinir'])
+
+
 if __name__ == '__main__':
     unittest.main()
 

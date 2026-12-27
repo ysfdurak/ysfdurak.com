@@ -61,6 +61,7 @@ bulgu olur.
 | 33 | Sorular bilmeden çözülemiyor ve doğal dille yazılmış: yanlış şık gerçek yanılgı, boy ve kelime ipucu yok, senaryolar aynı kalıpta değil | soru, senaryo ya da test içeren her proje | yazım kuralları `docs/SORU_YAZMA_KURALLARI.md` (ilk sorudan önce okunur), araçlar `sablonlar/soru-denetimi/`; `tara.py` → `soru-denetimi`; projede `kor-cozucu.cjs` testi her PR'da |
 | 34 | Uçtan uca, iki dilde: iş baştan sona **her dilde ayrı** yapılır ve yol üstündeki her şeye bakılır: örnek veri ve girdi dosyaları, ayar dosyası ve ayar ekranı, her sekme/sayfa (gizli olmayan bütün Excel sayfaları), açılır liste seçenekleri, uyarı ve hata iletileri, indirilen her dosyanın her sayfası, dosya ve klasör adları, posta metni. Seçim değiştirilir ve sonucun değiştiği görülür (İngilizce şablonda "Original budget" seçimi hiçbir şeyi değiştirmiyordu). Başlığa ya da ilk ekrana bakıp "İngilizcesi tamam" denmez | İngilizcesi olan her proje (tek dilli projede aynı tur Türkçe yapılır) | ekran testinin `turkce` bölümü (`sablonlar/ekran-testleri`): bütün İngilizce ekranlar ve indirilen dosyalar taranır, Türkçe kalan metin kırmızıdır, ayarsız koşar; Excel, makro, masaüstü ürününde projenin kendi testi (Bütçe Sapma `test_ingilizce.py`, Otopano `html/test/ingilizce.js`, ShiftFlow `tests/test_ingilizce_ornek.py`) ve gerçek programda her sayfaya bakış |
 | 35 | Sayfa, betiğinin kullandığı ortak parçayı kendisi yüklüyor (yoksa sayfa boş açılır) | birden çok sayfası olan | `tara.py` → `ortak-betik-eksik` |
+| 36 | Zor veri: gün sınırı Türkiye saatiyle, sessiz üst sınır yok, sayı ve tarih yazımı tahmin edilmez, bozuk dosya sessizce okunmaz, okunamayan parça "yok" sonucu doğurmaz | tarih, özet ya da dosya işleyen her proje | aşağıda "Kural: zor veri"; `tara.py` → `utc-gun`, `sessiz-ust-sinir`; girdi takımı `sablonlar/zor-veri/` |
 
 ## Kural: atlanan denetim bulgudur
 
@@ -70,6 +71,60 @@ bulgu olur.
   yeniden bulgu verir, rapora "süresi dolan istisna" satırı düşer. Aylık turda 30 gün içinde dolacaklar sorulur.
 - **Yeniden değerlendirme tetikleri:** büyük sürüm, yeni giriş/entegrasyon, yeni sunucu, istisnanın dayandığı
   koşulun değişmesi (ör. "kurum kipinde ölçüm kapalı" artık doğru değilse).
+
+## Kural: zor veri (27 Aralık 2026)
+
+27 Aralık 2026 zor veri turunda (74 doğrulanmış bulgu) aynı beş hata türü ayrı ayrı projelerde çıktı. Her proje kendi çözümünü
+uydurmaz; kural ve çözüm biçimi hepsinde aynıdır. Bu bölüm beş kuralın tek yeridir; başka belge buraya bağlanır, metni kopyalamaz.
+
+| Kural | Ortak koruma |
+|---|---|
+| K1 gün sınırı | `tara.py` → `utc-gun` (her projenin PR'ında; bilinçli kullanım satırına `utc-bilerek: <neden>`); davranış testi `sablonlar/zor-veri/zaman-damgalari.csv` |
+| K2 sessiz üst sınır | `tara.py` → `sessiz-ust-sinir` (sınırı söyleyen satıra `sinir-bildiriliyor: <nerede>`); davranış testi projede: sınır + 1 kayıt |
+| K3 sayı ve tarih yazımı | statik yakalanmaz; ortak girdi takımı `sablonlar/zor-veri/` (`anahtarlar.csv`, `sayi-yazimi.csv`, `tarih-yazimlari.csv`, `harf-anahtarlari.csv`) |
+| K4 bozuk dosya | statik yakalanmaz; `sablonlar/zor-veri/` (`alan-fazla.csv`, `alan-eksik.csv`, `kapanmamis-tirnak.csv`) |
+| K5 okunamayan parça | ortak koruma yok (girdi türü projeye özgü); projede "tanınmayan girdi → bilinmiyor" testi |
+
+Girdi takımındaki her dosyanın beklenen sonucu `sablonlar/zor-veri/BENIOKU.md` ve `beklenen.json` içindedir. Dosya ya da tarihli
+kayıt okuyan her proje takımı kendi testine kopyalar ve her PR'da koşar.
+
+### K1. Gün, ay ve dönem sınırı Türkiye saatiyledir
+"Bugün", "bu hafta", "bu ay", dönem raporu, seri (art arda gün), "son N gün" hesapları UTC gününü kullanmaz.
+- Sunucu (kurum uygulaması): gün `Europe/Istanbul` saatine göre kesilir. PostgreSQL: `(ts AT TIME ZONE 'Europe/Istanbul')::date`.
+  SQLite: `date(ts, '+3 hours')`. JS: `new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(d)`.
+  Python: `zoneinfo.ZoneInfo('Europe/Istanbul')`. Ortak yardımcı `sablonlar/ortak-cati/zaman.mjs` (`trGunu()`, `yerelGun()`); depoda yardımcı varsa o kullanılır, ikincisi yazılmaz.
+- Yalnız tarayıcıda çalışan kişisel uygulama (sunucusu yok): cihazın YEREL günü kullanılır (`toISOString().slice(0,10)` yasak).
+- Koruma testi (her düzeltmede): UTC 21:30'da (Türkiye 00:30) ayın son günü atılan kayıt SONRAKİ aya/güne sayılır;
+  UTC 20:30'daki kayıt aynı günde kalır.
+
+### K2. Sessiz üst sınır yok
+- Sayı, toplam, ortalama, Pareto gibi ÖZETLER kesilmiş listeden hesaplanmaz: veritabanında (COUNT, SUM) ya da bütün kayıt üzerinden hesaplanır.
+- Liste ve dışa aktarma sınırlanabilir, ama sınıra takıldığında ekranda ve dosyada açıkça yazar: "ilk N kayıt gösteriliyor, toplam M".
+  Dışa aktarma mümkünse sınırsız (akışla) yazılır; değilse dosyanın sonuna ve arayüze not düşülür.
+- Sınır belgede de yazar (DURUM.md "Bilinen sınır").
+- Koruma testi: sınır + 1 kayıtla özetin gerçek sayıyı verdiği; dışa aktarmanın ya tam olduğu ya da "kesildi" notunu taşıdığı.
+
+### K3. Sayı ve tarih yazımı sessizce tahmin edilmez
+- ANAHTAR (kod, numara, kimlik) sütunu metindir: sayıya çevrilmez. "1E3" ile "1000", "-123" ile "123", "00123" ile "123" ayrı değerlerdir.
+  Bilinçli eşleştirme kuralı varsa (baştaki sıfır, sonda boşluk) kullanıcıya gösterilir ve geri alınabilir; işaret ya da üs asla "güvenli düzeltme" değildir.
+- Sayı sütununda yazım belirsizse (bütün değerler `12,500` ya da `0.685` gibi tek ayraç + üç hane) araç seçimini AÇIKÇA söyler ve
+  kullanıcı değiştirebilir; seçim yapılana kadar o sütunun toplamı "kesin değil" diye işaretlenir. Arayüz dili İngilizceyse varsayılan İngilizce yazımdır.
+- Tarih: desteklenen yazımlar belgede listelenir ve en az şunları kapsar: `GG.AA.YYYY`, `G.A.YYYY`, `GG.AA.YY`, `GG/AA/YYYY`, `GG-AA-YYYY`,
+  `YYYY-AA-GG`, `YYYY/AA/GG`, `G Ocak YYYY`, `G Oca YYYY`, `GG-Mon-YY`, Excel seri numarası. Tanınmayan yazım "değişti" diye sayılmaz:
+  sütun "tarih olarak tanınmadı, metin olarak karşılaştırıldı" notuyla bildirilir.
+- Harf: karşılaştırma büyük küçük harfe duyarsız deniyorsa Türkçe I/İ/ı/i için de duyarsızdır (`toLocaleLowerCase('tr')` tek başına yetmez:
+  `IST` ile `ist` eşleşmeli; iki tarafı da hem `tr` hem düz küçültüp karşılaştır ya da I, İ, ı, i harflerini tek harfe indir).
+
+### K4. Bozuk dosya sessizce okunmaz
+- CSV'de bir satırın alan sayısı başlıkla tutmuyorsa sütunlar kaydırılmaz: satır sayısı ve ilk örnek satır numarasıyla uyarı çıkar
+  ("176 satırın alan sayısı başlıkla tutmuyor; ilk örnek: satır 42"). Kapanmamış tırnak satır numarasıyla bildirilir.
+- İçe aktarma özeti her zaman tutar: okunan + atlanan = dosyadaki veri satırı. Atlanan 0 değilse neden atlandığı yazar.
+- Koruma testi: alan sayısı fazla, alan sayısı eksik ve kapanmamış tırnak içeren üç dosya; her birinde uyarı var ve sayılar tutuyor.
+
+### K5. Okunamayan parça "yok" sonucu doğurmaz
+Bir aracın okuyamadığı ya da tanımadığı girdi parçası (dosya düzeni, ifade türü, komut) "kullanılmıyor", "boş", "bağlı değil" gibi
+bir sonuca dönüşmez. Sonuç "bilinmiyor" olur ve neyin okunamadığı ekranda yazar. Silme ya da temizleme öneren araç, okunamayan parça
+varken o öneriyi yapmaz.
 
 ## Kural: zamana bağlı testler
 

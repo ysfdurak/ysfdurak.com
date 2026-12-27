@@ -132,6 +132,11 @@
       "kural": "soru-denetimi",
       "yer": "",
       "neden": "main yalnız yayın kopyasıdır; tests/soru-denetimi.cjs kaynak dalında her PR'da koşar."
+    },
+    {
+      "kural": "utc-gun",
+      "yer": "^c\\d+\\.js$|^ders/",
+      "neden": "Ders içeriği: SQL öğreten örnek sorgular (CURRENT_DATE, DATE_TRUNC); ürünün kendi gün hesabı değil."
     }
   ],
   "kesit-powerbi": [
@@ -177,6 +182,11 @@
       "kural": "soru-denetimi",
       "yer": "",
       "neden": "main yalnız yayın kopyasıdır; tests/soru-denetimi.cjs kaynak dalında her PR'da koşar."
+    },
+    {
+      "kural": "utc-gun",
+      "yer": "^c\\d+\\.js$|^ders/",
+      "neden": "Ders içeriği: SQL öğreten örnek sorgular (CURRENT_DATE, DATE_TRUNC); ürünün kendi gün hesabı değil."
     }
   ],
   "kalkan": [
