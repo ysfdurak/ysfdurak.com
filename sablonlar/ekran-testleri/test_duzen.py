@@ -69,6 +69,15 @@ class Duzen(unittest.TestCase):
     def test_duzgun_sayfada_bulgu_yok(self):
         self.assertEqual(self.bulgular(DUZGUN), "")
 
+    def test_denetlenemeyen_cek_sec_dugmesi_sessiz_gecilmez(self):
+        """27 Aralık 2026: tıklama hatası yutuluyordu; denetim hiç yapılmamışken bölüm yeşildi."""
+        ortu = '<div style="position:fixed;inset:0;z-index:9"></div>'
+        b = self.bulgular(BAS + '<button onclick="g.click()">Fotoğraf seç</button><input type=file id=g accept="image/*" hidden multiple>' + ortu + "</main>", self.YALNIZ_DUZEN)
+        self.assertIn('"Fotoğraf seç" denetlenemedi', b)
+        # kendi kamera ekranını açan düğme dosya seçici açmaz: bulgu değildir; kapanan ekranın öteki düğmesi de
+        b = self.bulgular(BAS + '<div id=k><button onclick="k.hidden=true;v.hidden=false">Fotoğraf çek</button><button>Galeriden dosya seç</button></div><p id=v hidden>Kamera ekranı</p></main>', self.YALNIZ_DUZEN)
+        self.assertNotIn("çek/seç", b)
+
     YALNIZ_DUZEN = {"bos": [], "yok": {"kayma": "ayrı sınanır", "bos": "formu olmayan sayfa"}}
 
     def test_acilista_gorunen_hata_kutusu_kirmizidir(self):

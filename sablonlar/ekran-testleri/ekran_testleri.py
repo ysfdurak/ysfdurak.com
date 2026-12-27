@@ -296,6 +296,37 @@ def dosya_metinleri(yol, ad):
     return []
 
 
+def dosya_secici(sayfa, eylem, sure=4000):
+    """Eylemi yapar, açılan dosya seçiciyi döndürür; `sure` ms içinde açılmazsa None (düğme seçici açmıyor). Yakalama kurulamazsa hata.
+
+    `with sayfa.expect_file_chooser(): tikla()` yarışa açıktır: Playwright yakalama isteğini yanıtını beklemeden yollar, yüklü makinede
+    tıklama ondan önce işlenir, düğme tıklanır ama olay gelmez (27 Aralık 2026: 80 denemede 23). Dinleyici önce kurulur, sayfaya
+    eklenmeyen bir deneme girdisiyle çalıştığı görülür, sonra eylem yapılır."""
+    gelen = []
+
+    def dinle(secici):
+        gelen.append(secici)
+    sayfa.on("filechooser", dinle)
+    try:
+        for _ in range(100):
+            sayfa.evaluate("() => { const i = document.createElement('input'); i.type = 'file'; i.click() }")
+            sayfa.wait_for_timeout(20)
+            if gelen:
+                break
+        else:
+            raise Error("dosya seçici yakalanamıyor (deneme girdisi olay üretmedi)")
+        sayfa.wait_for_timeout(50)   # deneme girdisinin geciken olayı eyleminki sanılmasın
+        gelen.clear()
+        eylem()
+        for _ in range(max(1, sure // 20)):
+            if gelen:
+                return gelen[0]
+            sayfa.wait_for_timeout(20)
+        return None
+    finally:
+        sayfa.remove_listener("filechooser", dinle)
+
+
 class Kosu:
     def __init__(self, tarayici, adres, ayar, tohum=None, adet=None):
         self.tohum, self.adet, self.gorulen, self.oturum = tohum, adet, set(), {}
@@ -574,18 +605,22 @@ class Kosu:
     def cek_sec(self, s):
         sorun = []
         for d in s.locator("button:visible, label:visible, [role=button]:visible").all():
+            yazi = ""
             try:
+                if not d.is_visible() or not d.is_enabled():   # önceki tıklama ekranı değiştirmiş olabilir
+                    continue
                 yazi = " ".join(d.inner_text(timeout=1000).split())
                 cek, sec = re.search(CEK, yazi, re.I), re.search(SEC, yazi, re.I)
                 if len(yazi) > 60 or bool(cek) == bool(sec):
                     continue
-                with s.expect_file_chooser(timeout=1200) as f:
-                    d.click(timeout=1000)
-                kamera = f.value.element.get_attribute("capture") is not None
+                f = dosya_secici(s, lambda: d.click(timeout=3000))
+                if f is None:   # dosya alanı açmayan düğme (ör. kendi kamera ekranı): bu kuralın konusu değil
+                    continue
+                kamera = f.element.get_attribute("capture") is not None
                 if kamera != bool(cek):
                     sorun.append(f"\"{yazi}\" {'kamerayı' if kamera else 'dosya seçiciyi'} açıyor")
-            except Error:   # dosya alanı açmayan düğme (ör. kendi kamera ekranı): bu kuralın konusu değil
-                continue
+            except Error as e:   # sessizce geçilirse denetim yapılmamışken yeşil görünür
+                sorun.append(f"\"{yazi or 'düğme'}\" denetlenemedi: {str(e).splitlines()[0][:80]}")
         return sorun
 
     def bos(self, k):
