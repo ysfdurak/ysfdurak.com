@@ -160,7 +160,7 @@ test("uçtan uca: hatayı gizleyen hakem değişikliği yeşil geçmez, dosyanı
   const r = calistir(pr, ana, "mjs");
   assert.match(r.metin, /DEĞİŞEN DOSYA: hesap\.mjs/);
   assert.equal(r.kod, 1, r.metin);
-  assert.match(r.metin, /ana daldaki hakem yeni kodda 1 soruda "toplam" yanlış diyor/);
+  assert.match(r.metin, /ana daldaki hakemin yanlış dediğine PR'daki hakem demiyor: toplam \(g-2\)/);
   for (const k of [ana, pr]) rmSync(k, { recursive: true });
 });
 test("esitle.sh yarışı kopyalar, iş akışını bir kez kurar", () => {
