@@ -26,6 +26,7 @@ iş kuralı, ileti metinleri) projede kalır.
 | Kodlama kuşkusu | `kodlamaSuphesi(baytlar)` | Windows-1254 diye okunan dosyada başka kod sayfası izi: `tanimsiz-bayt`, `baska-kod-sayfasi` ya da `null`. Yarım kalmış UTF-8 ise `metinCoz` `kodlama` hatası verir (1254 diye okuyup her harfi bozmaz) |
 | Ayraç | `ayracSec(metin)`, `ayracBul(metin)` | `; \t , \|` içinden bütün tablo için bir kez, tırnak dışında sayarak; `sep=;` bildirimi; tek sütundaki "1,5" ayraç sayılmaz, `2024,2025` ve `1,2,3` sütundur. Üstteki rapor adı ve alttaki dip satırı oylanmaz; başka ayraçla okununca sayı hücresinde kalan virgül ondalıktır. Kapanmayan tırnak adayın oyunu düşürmez; tek sütunlu dosyada `tekSutun: true` döner ve hücre içi `;` bölünmez. `ayracSec` seçimi gerekçesiyle döner: `{ayrac, kesin, diger?, ust, alt, adaylar}` |
 | Ham satırlar | `satirlariOku(metin, {ayrac})`, `satirlaraAyir(metin)` | `{satirlar, ayrac, uyarilar}`; kapanmayan tırnakta `kapanmayan-tirnak` hatası. Ters bölüyle kaçırılmış ayraç (`Tanzania\, United…`) satır genişliğini düzeltiyorsa tanınır ve `ters-bolu-kacis` uyarısı çıkar. Başlığı kendi kuralıyla bulan proje (Kıyas, Otopano, ShiftFlow) bunu kullanır. `satirlaraAyir` eski dönüşüyle (`{satirlar, ayrac}`, Python'da ikili) ve sessiz haliyle durur; yeni kod `satirlariOku` çağırır |
+| Başlığın yeri | `baslikBul(satirlar, alanlar)`, `baslikSatiriBul(satirlar, alanlar)` | `{indeks, uyarilar}` ya da yalnız indeks (0 tabanlı, boş dosyada -1). `alanSayisiDenetle`'ye bu indeks verilir, 0 yazılmaz |
 | Alan sayısı (K4) | `alanSayisiDenetle(satirlar, baslikIndeksi, ayrac)` | `{genislik, atlananlar: [{satir, neden, alan, beklenen, hucreler}], doldurulanlar: [satir], onayGerekir, uyarilar}`. Fazla alanlı satır atlanır (yarıdan çoğu fazlaysa `baslik-uyusmuyor` hatası); sonda eksik alan boş hücre sayılır; hücreleri sütun türüne uymayan kısa satır (alan ortadan düşmüş) atlanır; kısa satırlar yarıdan çoksa `onayGerekir`. `baslikIndeksi` -1: başlık yok |
 | Tam liste yazma | `yazmaEngeli(t)` | Listede olmayanı pasife alan, hurdaya ayıran, silen akış yazmadan önce çağırır. `null` değilse yazma durur: `{onayGerekir, satirlar: [{satir, neden}]}` |
 | Listede olmayanı kapatma | `kapanacaklar(mevcutAnahtarlar, gelenAnahtarlar, {satirlar, onaylanan})`, `kapanacakMetni(k, dil)` | Okuyucudan bağımsız ikinci kapı: `{kapanacak, sayi, mevcut, oran, bosAnahtarlar, onayGerekir, kapat}`. Yazmadan önce hesaplanır ve gösterilir; yalnız `kapat` kapatılır. Aşağıda |
@@ -99,6 +100,7 @@ fiziksel satır), `baslik-uyusmuyor` (`{beklenen, bulunan, sayi, veri, yon}`). A
 | `alan-sayisi` | Fazla alanlı ya da ortadan alanı düşmüş satırlar atlandı; toplamlar eksik olabilir | `sayi`, `fazla`, `eksik`, `ilk` (Excel satırı), `beklenen`, `veri`, `yutulan` (varsa) |
 | `ayrac-belirsiz` | İkinci bir ayraç da dosyayı tutarlı bölüyor; kullanıcı ayracı elle seçebilmeli (`ayrac` seçeneği) | `ayrac`, `diger`, `adaylar` |
 | `baslik-yok-gibi` | İlk dolu satırın bütün hücreleri sayı ya da tarih: başlık yapılmadı, sütunlar numaralandı (`baslikSatiri: 0`). Başlık gerçekten oysa `baslikSatiri` seçeneğiyle verilir | `satir` |
+| `baslik-iki-katli` | Üst üste iki satır da başlığa benziyor, hiçbir sütunun türü seçimi doğrulamıyor. `ust`: grup adı sayılan üst satır; `alt`: başlık yapılmayan alt satır. Yanlışsa `baslikSatiri` seçeneğiyle verilir | `satir`, `ust` ya da `alt` |
 | `kodlama-supheli` | Dosya Windows-1254 diye okundu ama başka kod sayfası izi var; harfler bozuk olabilir | `neden` |
 | `ters-bolu-kacis` | Ters bölüyle yazılmış ayraç hücre içi sayıldı | `sayi` |
 | `cok-satirli-hucre` | Çok satırlı hücrenin içindeki satır tablonun satırına benziyor (sütun türleri ve ilk sütunun yazımı): yanlış yerdeki tırnak çifti satır yutmuş olabilir. Satır alınır | `sayi`, `ilk`, `satirlar`, `yutulan`, `yutulanlar` |
@@ -134,6 +136,17 @@ benzeyen kod sayfaları tanınmaz. BOM'suz UTF-16 `metin-degil` hatası verir.
 - `₺`, `TL`, `$`, `€` atılır; `%15` 15 döner ve `yuzde: true`; `(1.234)` eksidir; `inf`, `NaN`, `1e400` geçersizdir.
 
 ## Sürüm notları
+
+### 2.4.0 (27 Aralık 2026): karışık sütun satır atlatmaz, iki katlı başlık söylenir
+
+Kapanış yarışında 1.1.0'ın doğru okuyup 2.3.0'ın yanlış okuduğu girdilerin nedenleri. Yeni: `baslikBul` / `baslik_bul`, uyarı `baslik-iki-katli`.
+
+- **Karışık sütun:** türün payı, bakılan hücre düşülünce %80'in altındaysa (düz sayı ve harfli kod) sütun tür kanıtı sayılmaz: sonu kısa satır
+  doldurulur ve sayılır. Eşik %90 olunca kaymış satırların %27'si içeri giriyordu, %80'de sınır (%20) tutuyor.
+- **Beklenmeyen tek değer:** sayı ya da tarih sütunundaki aykırı hücre, satırın hücreleri araya boşluk konarak öteki sütunlara oturmuyorsa kayma
+  değildir (`MAT870;0000000830;04.04.2025`: tarih yerinde). Kod, hiç kod taşımayan metin sütununa oturmaz.
+- **İki katlı metin başlık:** `Sevk;;Tutar;` altında dolu ve yinelenmeyen adlar varsa adlar alt satırdandır; `baslik-iki-katli` ile söylenir.
+- **Bilinen sınır:** üst satırın yalnız son sütunu adsızsa üst satır başlık kalır, uyarı çıkar.
 
 ### 2.3.0 (27 Aralık 2026): başlık en geniş tutarlı bloktan
 

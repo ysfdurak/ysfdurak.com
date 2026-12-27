@@ -2650,6 +2650,104 @@
      "Tutar"
     ]
    }
+  },
+  {
+   "ad": "düz sayı ve harfli kod karışık sütun: sonu kısa sağlam satır atlanmaz, doldurulur",
+   "metin": "Fiş;Raf;Açıklama\r\n2804150368;C-28;x\r\n8712052293;C-40;y\r\nTRN2568305;C-07\r\nTRN2580621;A-07\r\n3234241370;C-34;z\r\n",
+   "beklenen": {
+    "atlananlar": [],
+    "ozet": {
+     "veri": 5,
+     "okunan": 5,
+     "atlanan": 0,
+     "doldurulan": 2
+    }
+   }
+  },
+  {
+   "ad": "iki katlı metin başlık: adlar alt satırdan, söylenir",
+   "metin": "Sevk;;Tutar;\r\nDurum;Birim;Unvan;Ürün\r\nAçık;Adet;Ada Ltd;Vida\r\nKapalı;Koli;Efe Ltd;Somun\r\n",
+   "beklenen": {
+    "baslikSatiri": 2,
+    "basliklar": [
+     "Durum",
+     "Birim",
+     "Unvan",
+     "Ürün"
+    ],
+    "uyarilar": [
+     {
+      "kod": "baslik-iki-katli",
+      "satir": 2,
+      "ust": 1
+     }
+    ],
+    "ozet": {
+     "veri": 2,
+     "okunan": 2,
+     "atlanan": 0,
+     "doldurulan": 0
+    }
+   }
+  },
+  {
+   "ad": "adsız sütunlu başlığın altında kod taşıyan satır başlık yapılmaz",
+   "metin": "Kod;;Renk;\r\nA1;Vida;gri;x\r\nA2;Somun;ak;y\r\n",
+   "beklenen": {
+    "baslikSatiri": 1,
+    "ozet": {
+     "veri": 2,
+     "okunan": 2,
+     "atlanan": 0,
+     "doldurulan": 0
+    }
+   }
+  },
+  {
+   "ad": "yalnız son sütunu adsız başlık yerinde kalır, altındaki tam metin satır söylenir",
+   "metin": "Ürün;Renk;Şehir;\r\nVida;gri;Van;Ece\r\nSomun;ak;Ordu;Can\r\n",
+   "beklenen": {
+    "baslikSatiri": 1,
+    "uyarilar": [
+     {
+      "kod": "baslik-iki-katli",
+      "satir": 1,
+      "alt": 2
+     }
+    ],
+    "ozet": {
+     "veri": 2,
+     "okunan": 2,
+     "atlanan": 0,
+     "doldurulan": 0
+    }
+   }
+  },
+  {
+   "ad": "karışık kod sütununun ilk satırı başlık yapılmaz",
+   "metin": "Ürün;;Renk;Kişi;\r\nPul;Van;ak;Ece Kaya;ZX96039\r\nVida;Ordu;ak;Nil Su;20\r\nSomun;İzmir;ak;Can Er;52\r\n",
+   "beklenen": {
+    "baslikSatiri": 1,
+    "ozet": {
+     "veri": 3,
+     "okunan": 3,
+     "atlanan": 0,
+     "doldurulan": 0
+    }
+   }
+  },
+  {
+   "ad": "tarih yerine oturan satırda beklenmeyen kod: kayma değildir, doldurulur",
+   "metin": "Malzeme;Müşteri;Tarih;Açıklama\r\n0000086708;0000000100;09.10.2026;x y\r\n0000001411;0000074064;02.02.2025;sevk edildi\r\n0000004489;0000000514;06.03.2026;x y\r\n0000078501;0000006066;20.08.2025;x y\r\n0000074757;0000074758;03.06.2024;x y\r\nMAT870;0000000830;04.04.2025\r\n",
+   "beklenen": {
+    "atlananlar": [],
+    "ozet": {
+     "veri": 6,
+     "okunan": 6,
+     "atlanan": 0,
+     "doldurulan": 1
+    }
+   }
   }
  ],
  "ayir": [

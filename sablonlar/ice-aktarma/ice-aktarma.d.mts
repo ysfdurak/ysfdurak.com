@@ -14,6 +14,7 @@ export type Uyari =
   | { kod: 'alan-dolduruldu'; sayi: number; ilk: number; beklenen: number; veri: number }
   | { kod: 'onay-gerekir'; sayi: number; beklenen: number; veri: number }
   | { kod: 'baslik-yok-gibi'; satir: number }
+  | { kod: 'baslik-iki-katli'; satir: number; ust?: number; alt?: number }
   | { kod: 'kodlama-supheli'; neden: 'tanimsiz-bayt' | 'baska-kod-sayfasi' }
   | { kod: 'ters-bolu-kacis'; sayi: number }
   | { kod: 'kayma-supheli'; sayi: number; ilk: number; beklenen: number; veri: number; satirlar: number[] }
@@ -52,6 +53,7 @@ export function uyariMetni(uyari: Uyari, dil?: 'tr' | 'en'): string;
 export function satirlaraAyir(metin: string, ayrac?: string | null): { satirlar: string[][]; ayrac: string };
 export function baslikAnahtari(b: unknown): string;
 export function basliklariEsle(basliklar: string[], alanlar: Record<string, string[]>): { eslesme: Record<string, number>; eksik: string[]; eslenmeyenler: string[] };
+export function baslikBul(satirlar: string[][], alanlar?: Record<string, string[]> | null): { indeks: number; uyarilar: Uyari[] };
 export function baslikSatiriBul(satirlar: string[][], alanlar?: Record<string, string[]> | null): number;
 export function sayiCoz(v: unknown, dil?: Dil): SayiSonucu;
 export function sayiOku(v: unknown, dil?: Dil): number | null;
