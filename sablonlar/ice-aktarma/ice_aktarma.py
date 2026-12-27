@@ -695,8 +695,23 @@ def baslik_satiri_bul(satirlar, alanlar=None):
     for i, r in enumerate(bak):
         d = dolu(r)
         if d and len(d) * 5 >= en_genis * 3 and any(sayi_coz(h)['durum'] == 'gecersiz' for h in d):
-            return _altta_baslik(bak, _ustte_baslik(bak, i))
+            return _dar_baslik(bak, _altta_baslik(bak, _ustte_baslik(bak, i)))
     return next((i for i, r in enumerate(bak) if dolu(r)), -1)
+
+
+def _sutun_kaniti(tur, i, c):
+    # c sütunu: i. satırda metin, altında hep aynı türde (sayı, tarih, saat) en az iki hücre
+    t = [r[c] for r in tur[i + 1:] if len(r) > c and r[c]]
+    return len(tur[i]) > c and tur[i][c] == 'metin' and len(t) > 1 and t[0] != 'metin' and all(x == t[0] for x in t)
+
+
+def _dar_baslik(bak, i):
+    # Adsız sütunlu başlığın ("Kod;" altında "C;1") yerine ilk veri satırı başlık yapılmasın (kural ve gerekçe ice-aktarma.mjs darBaslik)
+    ust = [k for k in range(i) if _son_dolu(bak[k])]
+    if not ust or all(len(bak[k]) < len(bak[i]) for k in ust) or len(ust) < i - ust[0]:
+        return i
+    tur = [[_hucre_turu(h) for h in r] for r in bak]
+    return i if any(_sutun_kaniti(tur, i, c) for c in range(len(bak[i]))) else ust[0]
 
 
 def _altta_baslik(bak, i):
@@ -711,10 +726,10 @@ def _altta_baslik(bak, i):
         return dolu[j] >= en and all(t == 'metin' for t in tur[j])
     k = i if metin(i) else next((j for j in range(i + 1, len(bak)) if metin(j)), i)
     for c in range(en) if k > i else ():
-        t = {r[c] for r in tur[k + 1:] if len(r) > c and r[c]}
-        if len(t) == 1 and 'metin' not in t and sum(1 for r in tur[k + 1:] if len(r) > c and r[c]) > 1 \
-                and not any(len(r) > c and r[c] in t for r in tur[i:k]):
-            return k
+        if _sutun_kaniti(tur, k, c):
+            t = next(r[c] for r in tur[k + 1:] if len(r) > c and r[c])
+            if not any(len(r) > c and r[c] == t for r in tur[i:k]):
+                return k
     return i
 
 

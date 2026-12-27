@@ -2567,6 +2567,35 @@
      "Depo"
     ]
    }
+  },
+  {
+   "ad": "adsız sütunlu başlık yerinde kalır, ilk veri satırı başlık yapılmaz",
+   "metin": "Item,\nC,1\nD,2\n",
+   "beklenen": {
+    "baslikSatiri": 1,
+    "basliklar": [
+     "Item",
+     "Sütun B"
+    ],
+    "ozet": {
+     "veri": 2,
+     "okunan": 2,
+     "atlanan": 0,
+     "doldurulan": 0
+    }
+   }
+  },
+  {
+   "ad": "ayraçla doldurulmuş rapor adı atlanır",
+   "metin": "Stok Raporu;;\r\nKod;Ad;Adet\r\nK1;Vida;3\r\nK2;Somun;4\r\n",
+   "beklenen": {
+    "baslikSatiri": 2,
+    "basliklar": [
+     "Kod",
+     "Ad",
+     "Adet"
+    ]
+   }
   }
  ],
  "ayir": [

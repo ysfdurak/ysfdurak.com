@@ -566,7 +566,7 @@ export function baslikSatiriBul(satirlar, alanlar = null) {
   if (!enGenis) return -1;
   for (let i = 0; i < bak.length; i++) {
     const d = dolu(bak[i]);
-    if (d.length && d.length * 5 >= enGenis * 3 && d.some(h => sayiCoz(h).durum === 'gecersiz')) return alttaBaslik(bak, ustteBaslik(bak, i));
+    if (d.length && d.length * 5 >= enGenis * 3 && d.some(h => sayiCoz(h).durum === 'gecersiz')) return darBaslik(bak, alttaBaslik(bak, ustteBaslik(bak, i)));
   }
   return bak.findIndex(r => dolu(r).length > 0);
 }
@@ -580,10 +580,23 @@ function alttaBaslik(bak, i) {
   const tur = bak.map(r => r.slice(0, en).map(hucreTuru)), metin = j => dolu[j] >= en && tur[j].every(t => t === 'metin');
   const k = metin(i) ? i : tur.findIndex((_, j) => j > i && metin(j));
   for (let c = 0; k > i && c < en; c++) {
-    const t = tur.slice(k + 1).map(r => r[c]).filter(Boolean);
-    if (t.length > 1 && t[0] !== 'metin' && t.every(x => x === t[0]) && !tur.slice(i, k).some(r => r[c] === t[0])) return k;
+    const t = sutunKaniti(tur, k, c);
+    if (t && !tur.slice(i, k).some(r => r[c] === t)) return k;
   }
   return i;
+}
+// c sütunu i. satırda metin, altında hep aynı türde (sayı, tarih, saat) en az iki hücreyse o tür; değilse null
+function sutunKaniti(tur, i, c) {
+  const t = tur.slice(i + 1).map(r => r[c]).filter(Boolean);
+  return tur[i][c] === 'metin' && t.length > 1 && t[0] !== 'metin' && t.every(x => x === t[0]) ? t[0] : null;
+}
+// Adsız sütunları olan başlık ("Kod;" altında "C;1") rapor adı sanılıp ilk veri satırı başlık yapılmasın: üstte tablo kadar ayraçlı satır
+// varsa ve arada boş satır yoksa, seçilen satırın altında türü belli bir sütun aranır; yoksa ilk dolu satır başlıktır.
+function darBaslik(bak, i) {
+  const ust = []; for (let k = 0; k < i; k++) if (sonDolu(bak[k])) ust.push(k);
+  if (!ust.length || ust.every(k => bak[k].length < bak[i].length) || ust.length < i - ust[0]) return i;
+  const tur = bak.map(r => r.map(hucreTuru));
+  return bak[i].some((_, c) => sutunKaniti(tur, i, c)) ? i : ust[0];
 }
 
 // Seçilen satır tablonun olağan genişliğinden genişse (birleşmiş iki satır, fazla alan) ve üstünde olağan genişlikte, bütün

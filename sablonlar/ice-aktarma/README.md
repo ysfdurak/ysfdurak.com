@@ -146,6 +146,7 @@ Eski/yeni sürüm yarışının ve altıncı turun (6-03) bıraktığı eksikler
   doğrudan veren için bir şey değişmez.
 - **Ayraç uyarısı:** öteki ayraç seçilen tablonun tam başlığında hiç geçmiyorsa (adresteki virgüller) `ayrac-belirsiz` çıkmaz.
 - **Başlık:** dar tablonun üstündeki bilgi satırı (`Şirket;1000`, `Dönem;01.11.2026;30.11.2026`) başlık sanılmaz; kanıt altındaki sütunun türüdür.
+  Adsız sütunu olan başlık (`Item,` altında `C,1`) artık yerinde kalır; ilk veri satırı başlık yapılıyordu.
 
 ### 2.1.0 (27 Aralık 2026): yıkıcı işlemin güvenliği okuyucuya bağlanmaz
 
