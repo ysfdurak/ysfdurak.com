@@ -2596,6 +2596,60 @@
      "Adet"
     ]
    }
+  },
+  {
+   "ad": "bilgi satırı veri satırından çok olsa da başlık geniş blokta",
+   "metin": "Şirket;1000\r\nKullanıcı;AYSE\r\nDepo;A1\r\nTarih;27.12.2026\r\nSaat;08:30\r\n\r\nKod;Ad;Tutar;Giriş\r\nK1;Vida;5,50;01.12.2026\r\nK2;Somun;6,50;02.12.2026\r\n",
+   "beklenen": {
+    "baslikSatiri": 7,
+    "basliklar": [
+     "Kod",
+     "Ad",
+     "Tutar",
+     "Giriş"
+    ],
+    "ozet": {
+     "veri": 2,
+     "okunan": 2,
+     "atlanan": 0,
+     "doldurulan": 0
+    }
+   }
+  },
+  {
+   "ad": "iki sütunlu listenin üstünde sayılı bilgi satırı",
+   "metin": "Şirket;1000\r\nSorumlu;Telefon\r\nAyşe;(0532) 111 22 33\r\nCan;0216 555 44 33\r\n",
+   "beklenen": {
+    "baslikSatiri": 2,
+    "basliklar": [
+     "Sorumlu",
+     "Telefon"
+    ]
+   }
+  },
+  {
+   "ad": "uzun sıfırlı SAP kodu kısa satırı düşürmez",
+   "metin": "Kod;Ad;Not\r\nAB-1;Vida;x\r\nCD-2;Somun;y\r\nEF-3;Pul;z\r\n000000000000024456;Rulman\r\nGH-4;Kayış;t\r\nIJ-5;Conta;u\r\n",
+   "beklenen": {
+    "atlananlar": [],
+    "ozet": {
+     "veri": 6,
+     "okunan": 6,
+     "atlanan": 0,
+     "doldurulan": 1
+    }
+   }
+  },
+  {
+   "ad": "virgüllü açıklama ve tutar: ayraç noktalı virgül",
+   "metin": "Stok Listesi\r\nAçıklama;Tutar\r\ngecikti, bilgi verildi;10.897,11\r\nkısmi, kalanı yarın;5.120,40\r\nsayım, yeniden;871,05\r\n",
+   "beklenen": {
+    "ayrac": ";",
+    "basliklar": [
+     "Açıklama",
+     "Tutar"
+    ]
+   }
   }
  ],
  "ayir": [
@@ -2780,14 +2834,6 @@
       "uyan": 8,
       "govde": 8,
       "ust": 0,
-      "alt": 1
-     },
-     {
-      "ayrac": ",",
-      "genislik": 4,
-      "uyan": 7,
-      "govde": 7,
-      "ust": 1,
       "alt": 1
      }
     ]

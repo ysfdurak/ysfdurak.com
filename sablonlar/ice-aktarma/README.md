@@ -135,6 +135,17 @@ benzeyen kod sayfaları tanınmaz. BOM'suz UTF-16 `metin-degil` hatası verir.
 
 ## Sürüm notları
 
+### 2.3.0 (27 Aralık 2026): başlık en geniş tutarlı bloktan
+
+Rövanşta 1.1.0'ın doğru okuyup 2.2.0'ın yanlış okuduğu dokuz girdinin nedenleri. API değişmedi.
+
+- **Başlık:** `Şirket;1000` gibi bilgi satırları tablo satırından çok olduğunda başlık sanılıyordu. Ölçü artık en sık değil, art arda iki
+  satırda tutan en geniş blok. Sayı taşıyan bilgi satırının altındaki iki sütunlu liste de bulunur.
+- **Uzun kod:** 12 ve daha çok haneli, sıfırla başlayan kod (`000000000000024456`) sayı kanıtı değildir; sağlam kısa satırı düşürmez.
+- **Ayraç:** tutar sütunundaki virgül ondalıktır; açıklama sütunundaki virgüller bunu değiştirmez.
+- **Bellek (JS):** 200.000 satırda en çok 485 → 302 MB (tek okuma); kazanç tırnaksız hücrenin tek parça alınmasından.
+- **Bilinen sınır:** tek sütunlu listede rapor adı ve virgüllü açıklama ayırt edilemez; iki sütunu da metin olan listenin üstündeki bilgi satırı başlık sanılır.
+
 ### 2.2.0 (27 Aralık 2026): kaç satırın eksik olduğu söylenir
 
 Eski/yeni sürüm yarışının ve altıncı turun (6-03) bıraktığı eksikler. Dönüşe yalnız alan eklendi, silinen ve adı değişen yok.

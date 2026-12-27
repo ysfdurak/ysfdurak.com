@@ -33,8 +33,10 @@
 //   (t) Tırnağın yuttuğu dosya satırları sayılır (`yutulan`): "1 satır atlandı" derken 12 satır eksik olmasın.  (u) `…;"` ile biten satırdan sonra
 //       yutulan satır kırpılmamış hücreden anlaşılır.  (v) Seçilen tablonun tam başlığında hiç geçmeyen ayraç rakip sayılmaz.
 //   (y) Dar tablonun üstündeki bilgi satırı ("Şirket;1000") başlık yapılmaz.
+// 2.3.0 (27 Aralık 2026, rövanş sonrası): başlık en geniş tutarlı bloktan seçilir (bilgi satırı tablodan çok olsa da); 12 haneden uzun
+//   sıfırla başlayan kod sayı kanıtı değildir; tutar sütunundaki virgül, açıklamalar virgüllü olsa da ayraç yapılmaz; bellek azaldı.
 
-export const SURUM = '2.2.0';
+export const SURUM = '2.3.0';
 export const SINIRLAR = { bayt: 50 * 1024 * 1024, satir: 100000, hucre: 32767 };   // hücre: Excel'in hücre sınırı
 
 // Metinler kipsizdir (okuyana seslenmez): her projede aynen gösterilebilir, kopyada elle değişiklik gerekmez.
@@ -179,7 +181,8 @@ function csvCoz(metin, ayrac, enCok = Infinity) {
       satir.push(hucre); satirlar.push(satir); satir = []; hucre = ''; no++;
       i += c === '\r' && metin[i + 1] === '\n' ? 2 : 1; basla = i; continue;
     }
-    hucre += c; i++;
+    let j = i + 1; while (j < n) { const d = metin[j]; if (d === ayrac || d === '\r' || d === '\n') break; j++; }
+    hucre += metin.slice(i, j); i = j;   // tırnaksız hücre tek parça alınır (harf harf eklemek bellek çöpü üretiyordu)
   }
   let acik = null;
   if (satirlar.length < enCok && (satir.length || basla < n)) {
@@ -259,6 +262,17 @@ const basliktaYok = (o, en) => { const b = en.dolu[en.ust]; return en.genislik >
   b.slice(0, en.genislik).every(h => !bosMu(h) && !h.includes(o.ayrac) && sayiCoz(h).durum === 'gecersiz'); };
 const ayracYakin = (o, en) => !(en.tam && !o.tam) && !basliktaYok(o, en) &&
   2 * o.uyan * o.uyan * (Math.min(o.genislik, 50) - 1) * en.govde >= en.uyan * en.uyan * (Math.min(en.genislik, 50) - 1) * o.govde;
+// Virgülsüz tam başlığın altında, dolu hücrelerinin hepsi sayı ve en az yarısı virgüllü bir sütun varsa virgül ondalıktır; açıklama
+// sütunundaki "gecikti, bilgi verildi" bunu değiştirmez.
+function tutarSutunu(o) {
+  const b = o.dolu[o.ust], G = o.genislik; if (sonDolu(b) !== G || b.some(h => h.includes(','))) return false;
+  const govde = o.dolu.slice(o.ust + 1, o.dolu.length - o.alt);
+  for (let c = 0; c < G; c++) {
+    const h = govde.filter(r => r.length > c && !bosMu(r[c])).map(r => kirp(r[c]));
+    if (h.length > 1 && h.filter(x => x.includes(',')).length * 2 >= h.length && h.every(x => sayiCoz(x).durum !== 'gecersiz')) return true;
+  }
+  return false;
+}
 export function ayracSec(metin) {
   metin = metin.replace(/^\uFEFF/, '');
   const bildirim = SEP.exec(metin); if (bildirim) return { ayrac: bildirim[1], kesin: true, ust: 0, alt: 0, adaylar: [] };
@@ -271,7 +285,7 @@ export function ayracSec(metin) {
       // Tırnağın yuttuğu satır ("34.545,81\n2") parçalarıyla sayılır: tek hatalı tırnak virgülü ayraç yapmasın
       const h = o.dolu.slice(o.ust + 1, o.dolu.length - o.alt).flat()
         .flatMap(x => (COK_SATIR.test(x) ? x.split(SATIR_SONU).flatMap(p => p.split(o.ayrac)) : x)).filter(x => x.includes(','));
-      return h.length > 0 && h.every(x => sayiCoz(x).durum !== 'gecersiz');
+      return (h.length > 0 && h.every(x => sayiCoz(x).durum !== 'gecersiz')) || tutarSutunu(o);
     };
     if ((once && once.tam) || olcum.some(o => o !== virgul && ondalik(o))) olcum = olcum.filter(o => o !== virgul);
   }
@@ -477,10 +491,11 @@ function enSik(sayilar) {
   return en;
 }
 // Hücrenin türü: 'tarih' | 'saat' | 'sayi' | 'metin'; boş hücre ve "değer yok" yazımları ("-", NULL, N/A, yok) null (kanıt sayılmaz)
+const UZUN_KOD = /^0[0-9]{11,}$/;
 const SAAT = /^[0-9]{1,2}:[0-9]{2}(:[0-9]{2})?$/, YOK = /^([-\u2013\u2014]+|#?n\/a|null|none|nan|yok|\?)$/i;
 function hucreTuru(h) {
   const s = kirp(String(h ?? ''));
-  if (s === '' || YOK.test(s)) return null;
+  if (s === '' || YOK.test(s) || UZUN_KOD.test(s)) return null;   // 000000000000024456: SAP kodu, sayı kanıtı değil
   return TARIH.test(s) ? 'tarih' : SAAT.test(s) ? 'saat' : sayiCoz(s).durum !== 'gecersiz' ? 'sayi' : 'metin';
 }
 /**
@@ -566,7 +581,10 @@ export function baslikSatiriBul(satirlar, alanlar = null) {
   if (!enGenis) return -1;
   for (let i = 0; i < bak.length; i++) {
     const d = dolu(bak[i]);
-    if (d.length && d.length * 5 >= enGenis * 3 && d.some(h => sayiCoz(h).durum === 'gecersiz')) return darBaslik(bak, alttaBaslik(bak, ustteBaslik(bak, i)));
+    if (d.length && d.length * 5 >= enGenis * 3 && d.some(h => sayiCoz(h).durum === 'gecersiz')) {
+      const u = ustteBaslik(bak, i), k = alttaBaslik(bak, u);
+      return k !== u ? k : darBaslik(bak, u);
+    }
   }
   return bak.findIndex(r => dolu(r).length > 0);
 }
@@ -575,11 +593,19 @@ export function baslikSatiriBul(satirlar, alanlar = null) {
 // tarih varsa altındaki ilk tam genişlikte ve hep metin satır başlık olabilir. Kanıt: onun altında hep aynı türde (sayı, tarih, saat; en
 // az iki hücre) bir sütun var ve aradaki hiçbir satır o sütunda bu türü taşımıyor (taşısa veri satırıdır: "Ürün;2024" başlıktır).
 function alttaBaslik(bak, i) {
-  const dolu = bak.map(sonDolu), en = enSik(dolu.filter(w => w));
+  const dolu = bak.map(sonDolu), w = dolu.filter(x => x), en = Math.max(0, ...w.slice(1).map((x, j) => Math.min(x, w[j])));   // en geniş tutarlı blok: art arda en az iki satır
   if (en < 2) return i;
   const tur = bak.map(r => r.slice(0, en).map(hucreTuru)), metin = j => dolu[j] >= en && tur[j].every(t => t === 'metin');
   const k = metin(i) ? i : tur.findIndex((_, j) => j > i && metin(j));
+  // Seçilen satır sayı ya da tarih taşıyorsa (yıl değilse) adları olan bir başlık değildir: aradaki satırların türü engel sayılmaz; kanıt,
+  // altındaki bütün hücrelerinde rakam olan ve kendi hücresinde rakam olmayan sütundur (telefon, kod, tutar).
+  const bilgi = tur[i].some((t, c) => t && t !== 'metin' && !/^(19|20)[0-9][0-9]$/.test(kirp(bak[i][c])));
   for (let c = 0; k > i && c < en; c++) {
+    if (bilgi) {
+      const alt = bak.slice(k + 1).filter(r => r.length > c && !bosMu(r[c])).map(r => r[c]);
+      if (alt.length > 1 && !/[0-9]/.test(bak[k][c]) && alt.every(h => /[0-9]/.test(h))) return k;
+      continue;
+    }
     const t = sutunKaniti(tur, k, c);
     if (t && !tur.slice(i, k).some(r => r[c] === t)) return k;
   }
@@ -604,6 +630,7 @@ function darBaslik(bak, i) {
 function ustteBaslik(bak, i) {
   const boy = bak.filter(r => r.some(h => !bosMu(h))).map(r => r.length), L = enSik(boy);
   if (L < 2 || bak[i].length <= L || boy.filter(x => x === L).length * 2 < boy.length) return i;
+  const alt = bak.slice(i + 1).find(r => sonDolu(r)); if (alt && alt.length > L) return i;   // altı da geniş: birleşmiş satır değil, tablonun kendisi
   const j = bak.findIndex((r, k) => k < i && r.length === L && !r.some(bosMu) && r.some(h => sayiCoz(h).durum === 'gecersiz'));
   return j < 0 ? i : j;
 }
@@ -850,7 +877,8 @@ export function tabloOku(girdi, secenekler = {}) {
     basliksiz = secenekler.baslikVar !== true && veriSatiriMi(ham[bi]) && !(alanlar && Object.keys(basliklariEsle(ham[bi].map(kirp), alanlar).eslesme).length);
   }
   // Hücre: korumayı al (korumalıysa olduğu gibi), değilse kenar boşluğunu kırp
-  const temiz = r => r.map(h => korumaAl(h) ?? kirp(h));
+  const temizle = h => korumaAl(h) ?? kirp(h);
+  const temiz = r => (r.some(h => temizle(h) !== h) ? r.map(temizle) : r);   // değişmeyen satır kopyalanmaz (bellek)
   const bas = basliksiz ? [] : temiz(ham[bi]), ilkVeri = basliksiz ? bi : bi + 1;
   const govde = ham.slice(ilkVeri).map(temiz);
   while (govde.length && govde[govde.length - 1].every(h => h === '')) govde.pop();   // dosya sonundaki boş satırlar
@@ -870,7 +898,7 @@ export function tabloOku(girdi, secenekler = {}) {
   if (basliksiz && secenekler.baslikVar !== false) uyarilar.push({ kod: 'baslik-yok-gibi', satir: bi + 1 });
   for (const u of denetim.uyarilar) uyarilar.push('ilk' in u ? { ...u, ilk: u.ilk + kaydir, ...(u.satirlar ? { satirlar: u.satirlar.map(n => n + kaydir) } : {}) } : u);
   govde.forEach((r, j) => {
-    const satir = ilkVeri + 1 + j, hucreler = Array.from({ length: genislik }, (_, i) => r[i] ?? '');
+    const satir = ilkVeri + 1 + j, hucreler = r.length === genislik ? r : Array.from({ length: genislik }, (_, i) => r[i] ?? '');
     if (r.every(h => h === '')) return sonuc.atlananlar.push({ satir, neden: 'bos-satir' });
     const t = tutmayan.get(satir);
     if (t) return sonuc.atlananlar.push({ satir, neden: t.neden, alan: t.alan, beklenen: t.beklenen, hucreler: r, ...(t.yutulan ? { yutulan: t.yutulan } : {}) });
