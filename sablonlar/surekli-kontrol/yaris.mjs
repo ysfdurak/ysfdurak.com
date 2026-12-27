@@ -157,7 +157,7 @@ export function duzenekFarki({ fark, dosya = [], gerekce = {}, tolerans, eskiKay
   return { buyuk, kirmizi };
 }
 
-const say = (v) => (typeof v === "number" ? String(Number(v.toPrecision(7))) : v === null ? "boş" : String(v)).slice(0, 60);
+const say = (v) => (typeof v === "number" ? String(Number(v.toPrecision(7))) : v === null || v === "" ? "boş" : String(v)).slice(0, 60);
 const kisa = (l, n = 6) => l.slice(0, n).join(", ") + (l.length > n ? ` ve ${l.length - n} soru daha` : "");
 
 /** "hesap › adim › Topla › katki" → "Ekran: Topla, standarda katkı (sn)". Sözcükler soru dosyasındaki "adlar"dan; listede olmayan parça (adım adı) olduğu gibi kalır. */
