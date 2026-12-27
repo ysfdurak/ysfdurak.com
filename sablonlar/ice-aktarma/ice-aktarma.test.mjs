@@ -88,7 +88,7 @@ test('ayracSec: üst ve dip satır oylanmaz, ondalık virgül ayraç değil, yak
   for (const [m, a] of V.ayrac) assert.equal(P.ayracSec(m).ayrac, a);
 });
 
-test('alanSayisiDenetle: tutmayan satır kaydırılmaz, çoğu tutmuyorsa başlık uyuşmuyor (k, K4)', () => {
+test('alanSayisiDenetle: fazla alan atlanır, sonda eksik doldurulur, türe uymayan atlanır, çoğu kısaysa onay (k, o, K4)', () => {
   for (const v of V.alan) {
     if (v.hata) { const e = hataKodu(() => P.alanSayisiDenetle(v.satirlar, v.baslik)); assert.equal(e.kod, v.hata, v.ad); assert.deepEqual(e.ayrinti, v.ayrinti, v.ad); }
     else assert.deepEqual(P.alanSayisiDenetle(v.satirlar, v.baslik), v.beklenen, v.ad);
@@ -97,13 +97,11 @@ test('alanSayisiDenetle: tutmayan satır kaydırılmaz, çoğu tutmuyorsa başl�
 
 test('K4: fazla alan, eksik alan ve kapanmayan tırnak; uyarı var ve okunan + atlanan = veri satırı', () => {
   const ad = a => V.tablo.find(v => v.ad.startsWith(a));
-  for (const [a, neden] of [['K4 fazla alan', 'alan-fazla'], ['K4 eksik alan', 'alan-eksik']]) {
-    const t = P.tabloOku(ad(a).metin);
-    assert.equal(t.uyarilar.filter(u => u.kod === 'alan-sayisi').length, 1, a);
-    assert.match(P.uyariMetni(t.uyarilar[0]), /ilk örnek: satır 3\. Bu satırlar alınmadı: toplamlar eksik olabilir\.$/);
-    assert.equal(t.atlananlar[0].neden, neden);
-    assert.ok(t.satirlar.every(r => r.hucreler.length === 4 && r.hucreler[3] !== ''), 'sütun kaymadı');
-  }
+  const fazla = P.tabloOku(ad('K4 fazla alan').metin), eksik = P.tabloOku(ad('K4 eksik alan').metin);
+  assert.deepEqual([fazla.uyarilar.map(u => u.kod), fazla.atlananlar[0].neden], [['alan-sayisi'], 'alan-fazla']);
+  assert.match(P.uyariMetni(fazla.uyarilar[0]), /ilk örnek: satır 3\. Bu satırlar alınmadı: toplamlar eksik olabilir\.$/);
+  assert.ok(fazla.satirlar.every(r => r.hucreler.length === 4 && r.hucreler[3] !== ''), 'sütun kaymadı');
+  assert.deepEqual([eksik.uyarilar.map(u => u.kod), eksik.doldurulanlar], [['alan-dolduruldu'], [3]]);
   const e = hataKodu(() => P.tabloOku(ad('K4 kapanmayan').metin));
   assert.equal(e.kod, 'kapanmayan-tirnak'); assert.equal(e.ayrinti.dosyaSatiri, 4);
   assert.throws(() => P.satirlariOku('a;b\n"x;1\n'), { kod: 'kapanmayan-tirnak' });
@@ -119,7 +117,21 @@ test('K4: fazla alan, eksik alan ve kapanmayan tırnak; uyarı var ve okunan + a
 test('veriSatiriMi, kodlamaSuphesi, uyariMetni (m, n)', () => {
   for (const [h, b] of V.veriSatiri) assert.equal(P.veriSatiriMi(h), b, JSON.stringify(h));
   for (const [hex, b] of V.suphe) assert.equal(P.kodlamaSuphesi(bayt(hex)), b, hex);
-  for (const [u, m] of V.uyariMetni) assert.equal(P.uyariMetni(u), m);
+  for (const [u, m, dil] of V.uyariMetni) assert.equal(P.uyariMetni(u, dil), m);
+});
+
+test('yazmaEngeli: listede olmayanı pasife alan akış atlanan, doldurulan ya da onay bekleyen dosyayla yazmaz (p)', () => {
+  for (const v of V.engel) assert.deepEqual(P.yazmaEngeli(P.tabloOku(v.metin)), v.beklenen, v.ad);
+});
+
+test('metinler kipsiz ve iki dilde: her kodun cümlesi var, "siz" ya da "sen" demez', () => {
+  assert.deepEqual(Object.keys(P.HATA_METINLERI), Object.keys(P.HATA_METINLERI_EN));
+  const uyari = kod => ({ kod, ayrac: ';', diger: ',', sayi: 2, fazla: 1, eksik: 1, ilk: 3, beklenen: 4, veri: 9, satir: 1 });
+  const kodlar = ['ayrac-belirsiz', 'alan-sayisi', 'alan-dolduruldu', 'onay-gerekir', 'baslik-yok-gibi', 'kodlama-supheli', 'ters-bolu-kacis', 'cok-satirli-hucre'];
+  for (const dil of ['tr', 'en']) for (const k of kodlar) assert.ok(P.uyariMetni(uyari(k), dil).length > 40 && !P.uyariMetni(uyari(k), dil).includes('undefined'), k);
+  const tr = [...Object.values(P.HATA_METINLERI), ...kodlar.map(k => P.uyariMetni(uyari(k)))].join(' ');
+  assert.doesNotMatch(tr, /(?<!\p{L})(yükleyin|yükle|bölün|böl|silin|sil|seçin|seç|değiştirin|karşılaştırın)(?!\p{L})|\p{L}n[ıiuü]z(la|le|i|ı)?(?!\p{L})/u);
+  assert.equal(P.kodMetni('alan-eksik'), P.HATA_METINLERI['alan-eksik']); assert.equal(P.kodMetni('bos', 'en'), P.HATA_METINLERI_EN.bos);
 });
 
 test('uygulamanın yazdığı dosya geri okunur: çok satırlı, ayraçlı, tırnaklı hücreler (gidiş dönüş)', () => {
@@ -136,7 +148,7 @@ test('SURUM ve Python eşi aynı sürümde', () => {
   const py = readFileSync(new URL('./ice_aktarma.py', import.meta.url), 'utf8');
   assert.match(P.SURUM, /^\d+\.\d+\.\d+$/);
   assert.ok(py.includes(`SURUM = '${P.SURUM}'`), 'ice_aktarma.py SURUM farklı');
-  assert.deepEqual(Object.keys(P.HATA_METINLERI).sort(), [...py.matchAll(/^ {4}'([a-z-]+)': '/gm)].map(m => m[1]).sort());
+  assert.deepEqual(Object.keys(P.HATA_METINLERI).sort(), [...py.slice(0, py.indexOf('HATA_METINLERI_EN')).matchAll(/^ {4}'([a-z-]+)': '/gm)].map(m => m[1]).sort());
 });
 
 test('tür dosyası bütün dışa aktarılanları yazar', () => {

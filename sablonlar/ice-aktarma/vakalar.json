@@ -1,5 +1,5 @@
 {
- "_aciklama": "ice-aktarma.mjs ve ice_aktarma.py aynı vakalarla sınanır. 'hex': dosya baytları, 'metin': yapıştırılan metin. Seçenek ve sonuç adları JS yazımıyla (Python testi snake_case'e çevirir). 1.2.0 vakalarının beklenen değerleri elle yazıldı (okuyan kodun çıktısından alınmadı); kaynağı 27 Aralık 2026 zor veri turunun yeniden üretim dosyaları.",
+ "_aciklama": "ice-aktarma.mjs ve ice_aktarma.py aynı vakalarla sınanır. 'hex': dosya baytları, 'metin': yapıştırılan metin. Seçenek ve sonuç adları JS yazımıyla (Python testi snake_case'e çevirir). 1.2.0 ve 2.0.0 vakalarının beklenen değerleri elle yazıldı (okuyan kodun çıktısından alınmadı); kaynağı 27 Aralık 2026 zor veri turunun yeniden üretim dosyaları ve bağımsız denetimin (ortak-sablon-3) girdileri.",
  "metin": [
   {
    "ad": "cp1254 Ayşe Işık",
@@ -1545,7 +1545,8 @@
     "ozet": {
      "veri": 2,
      "okunan": 2,
-     "atlanan": 0
+     "atlanan": 0,
+     "doldurulan": 0
     }
    }
   },
@@ -1609,12 +1610,13 @@
     "ozet": {
      "veri": 3,
      "okunan": 2,
-     "atlanan": 1
+     "atlanan": 1,
+     "doldurulan": 0
     }
    }
   },
   {
-   "ad": "K4 eksik alan (excel-araclari b8)",
+   "ad": "K4 eksik alan, az örnek (3 satır): alan ortadan düşmüş olsa da tür kanıtı yok; doldurulur ve söylenir (excel-araclari b8)",
    "metin": "kod;ad;tutar;sehir\nA1;Vida;12,50;Bursa\nA2;7,25;Izmir\nA3;Pul;1,10;Ankara\n",
    "beklenen": {
     "ayrac": ";",
@@ -1629,6 +1631,15 @@
       ]
      },
      {
+      "satir": 3,
+      "hucreler": [
+       "A2",
+       "7,25",
+       "Izmir",
+       ""
+      ]
+     },
+     {
       "satir": 4,
       "hucreler": [
        "A3",
@@ -1638,25 +1649,15 @@
       ]
      }
     ],
-    "atlananlar": [
-     {
-      "satir": 3,
-      "neden": "alan-eksik",
-      "alan": 3,
-      "beklenen": 4,
-      "hucreler": [
-       "A2",
-       "7,25",
-       "Izmir"
-      ]
-     }
+    "atlananlar": [],
+    "doldurulanlar": [
+     3
     ],
+    "onayGerekir": false,
     "uyarilar": [
      {
-      "kod": "alan-sayisi",
+      "kod": "alan-dolduruldu",
       "sayi": 1,
-      "fazla": 0,
-      "eksik": 1,
       "ilk": 3,
       "beklenen": 4,
       "veri": 3
@@ -1664,8 +1665,9 @@
     ],
     "ozet": {
      "veri": 3,
-     "okunan": 2,
-     "atlanan": 1
+     "okunan": 3,
+     "atlanan": 0,
+     "doldurulan": 1
     }
    }
   },
@@ -1717,7 +1719,8 @@
     "ozet": {
      "veri": 2,
      "okunan": 2,
-     "atlanan": 0
+     "atlanan": 0,
+     "doldurulan": 0
     }
    }
   },
@@ -1758,7 +1761,8 @@
     "ozet": {
      "veri": 2,
      "okunan": 2,
-     "atlanan": 0
+     "atlanan": 0,
+     "doldurulan": 0
     }
    }
   },
@@ -1856,7 +1860,8 @@
     "ozet": {
      "veri": 4,
      "okunan": 3,
-     "atlanan": 1
+     "atlanan": 1,
+     "doldurulan": 0
     }
    }
   },
@@ -1954,7 +1959,8 @@
     "ozet": {
      "veri": 2,
      "okunan": 2,
-     "atlanan": 0
+     "atlanan": 0,
+     "doldurulan": 0
     }
    }
   },
@@ -1992,6 +1998,368 @@
       ]
      }
     ]
+   }
+  },
+  {
+   "ad": "denetim 3-01: son sütun boş, ayracı yazılmamış; satır alınır, dosya reddedilmez, onay istenir",
+   "metin": "Sicil;Ad;Birim;Not\r\n1;Ali;A\r\n",
+   "beklenen": {
+    "satirlar": [
+     {
+      "satir": 2,
+      "hucreler": [
+       "1",
+       "Ali",
+       "A",
+       ""
+      ]
+     }
+    ],
+    "atlananlar": [],
+    "doldurulanlar": [
+     2
+    ],
+    "onayGerekir": true,
+    "uyarilar": [
+     {
+      "kod": "alan-dolduruldu",
+      "sayi": 1,
+      "ilk": 2,
+      "beklenen": 4,
+      "veri": 1
+     },
+     {
+      "kod": "onay-gerekir",
+      "sayi": 1,
+      "beklenen": 4,
+      "veri": 1
+     }
+    ],
+    "ozet": {
+     "veri": 1,
+     "okunan": 1,
+     "atlanan": 0,
+     "doldurulan": 1
+    }
+   }
+  },
+  {
+   "ad": "denetim 3-01: boş son hücreler her satırda değişik uzunlukta, adreste virgül var; ayraç yine ;",
+   "metin": "Sipariş No;Müşteri;Adres;Açıklama;Ek Not\nSP1;Ali Er;Atatürk Cad. No:5, Kat 2, Kadıköy\nSP2;Ayşe;İkitelli OSB, B Blok, Başakşehir;acil\nSP3;Can;Organize San., İzmir, Bornova\nSP4;Ece;Çınarlı, Konak, İzmir;;x\nSP5;Naz;Merkez Mah., 12/4, Bursa\n",
+   "beklenen": {
+    "ayrac": ";",
+    "satirlar": [
+     {
+      "satir": 2,
+      "hucreler": [
+       "SP1",
+       "Ali Er",
+       "Atatürk Cad. No:5, Kat 2, Kadıköy",
+       "",
+       ""
+      ]
+     },
+     {
+      "satir": 3,
+      "hucreler": [
+       "SP2",
+       "Ayşe",
+       "İkitelli OSB, B Blok, Başakşehir",
+       "acil",
+       ""
+      ]
+     },
+     {
+      "satir": 4,
+      "hucreler": [
+       "SP3",
+       "Can",
+       "Organize San., İzmir, Bornova",
+       "",
+       ""
+      ]
+     },
+     {
+      "satir": 5,
+      "hucreler": [
+       "SP4",
+       "Ece",
+       "Çınarlı, Konak, İzmir",
+       "",
+       "x"
+      ]
+     },
+     {
+      "satir": 6,
+      "hucreler": [
+       "SP5",
+       "Naz",
+       "Merkez Mah., 12/4, Bursa",
+       "",
+       ""
+      ]
+     }
+    ],
+    "atlananlar": [],
+    "doldurulanlar": [
+     2,
+     3,
+     4,
+     6
+    ],
+    "onayGerekir": true
+   }
+  },
+  {
+   "ad": "denetim 3-03: orta alanda açılıp kapanmayan tırnak virgüle kaydırmaz",
+   "metin": "Sipariş No;Müşteri;Tutar\r\nSP98080;\"Mehmet Kaya;91.851,54\r\nSP2;Ali Er;12.040,10\r\nSP3;Can;7.310,25\r\nSP4;Ece;1.105,00\r\n",
+   "hata": "kapanmayan-tirnak",
+   "ayrinti": {
+    "satir": 2,
+    "dosyaSatiri": 2
+   }
+  },
+  {
+   "ad": "denetim 3-05: tek sütunlu metinde hücre içi ; ayraç değildir",
+   "metin": "Ürün\nSomun; paslanmaz\n\"Şişe 0,5 L\"\n",
+   "beklenen": {
+    "basliklar": [
+     "Ürün"
+    ],
+    "satirlar": [
+     {
+      "satir": 2,
+      "hucreler": [
+       "Somun; paslanmaz"
+      ]
+     },
+     {
+      "satir": 3,
+      "hucreler": [
+       "Şişe 0,5 L"
+      ]
+     }
+    ],
+    "atlananlar": [],
+    "uyarilar": []
+   }
+  },
+  {
+   "ad": "denetim 3-05: seyrek tablo (İptal,,) tek sütun sanılmaz",
+   "metin": "Durum,Saat,Adres\r\nİptal,,\r\nAçık,18:42,\r\nAçık,,\r\n",
+   "beklenen": {
+    "ayrac": ",",
+    "basliklar": [
+     "Durum",
+     "Saat",
+     "Adres"
+    ],
+    "satirlar": [
+     {
+      "satir": 2,
+      "hucreler": [
+       "İptal",
+       "",
+       ""
+      ]
+     },
+     {
+      "satir": 3,
+      "hucreler": [
+       "Açık",
+       "18:42",
+       ""
+      ]
+     },
+     {
+      "satir": 4,
+      "hucreler": [
+       "Açık",
+       "",
+       ""
+      ]
+     }
+    ],
+    "uyarilar": []
+   }
+  },
+  {
+   "ad": "başlık yapılan satırın içeriği döner (metinli başlıksız dosya tanınamaz, arayüz gösterir)",
+   "metin": "K0000;Parça 0;IZM;1\nK0001;Parça 1;IZM;2\n",
+   "beklenen": {
+    "baslikSatiri": 1,
+    "baslikHucreleri": [
+     "K0000",
+     "Parça 0",
+     "IZM",
+     "1"
+    ],
+    "satirlar": [
+     {
+      "satir": 2,
+      "hucreler": [
+       "K0001",
+       "Parça 1",
+       "IZM",
+       "2"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ad": "baslikVar false: ilk satır veridir",
+   "metin": "K0000;Parça 0;IZM;1\nK0001;Parça 1;IZM;2\n",
+   "secenekler": {
+    "baslikVar": false
+   },
+   "beklenen": {
+    "baslikSatiri": 0,
+    "baslikHucreleri": [],
+    "basliklar": [
+     "Sütun A",
+     "Sütun B",
+     "Sütun C",
+     "Sütun D"
+    ],
+    "satirlar": [
+     {
+      "satir": 1,
+      "hucreler": [
+       "K0000",
+       "Parça 0",
+       "IZM",
+       "1"
+      ]
+     },
+     {
+      "satir": 2,
+      "hucreler": [
+       "K0001",
+       "Parça 1",
+       "IZM",
+       "2"
+      ]
+     }
+    ],
+    "uyarilar": []
+   }
+  },
+  {
+   "ad": "baslikVar true: sayı satırı da başlıktır",
+   "metin": "2024;2025\n10;20\n",
+   "secenekler": {
+    "baslikVar": true
+   },
+   "beklenen": {
+    "baslikSatiri": 1,
+    "basliklar": [
+     "2024",
+     "2025"
+    ],
+    "baslikHucreleri": [
+     "2024",
+     "2025"
+    ],
+    "uyarilar": []
+   }
+  },
+  {
+   "ad": "birleşmiş iki satır başlık sanılmaz",
+   "metin": "no;ad;il\n1;Ali;İzmir\n2;Can;Bursa;3;Ece;Van\n4;Naz;Muş\n",
+   "beklenen": {
+    "baslikSatiri": 1,
+    "satirlar": [
+     {
+      "satir": 2,
+      "hucreler": [
+       "1",
+       "Ali",
+       "İzmir"
+      ]
+     },
+     {
+      "satir": 4,
+      "hucreler": [
+       "4",
+       "Naz",
+       "Muş"
+      ]
+     }
+    ],
+    "atlananlar": [
+     {
+      "satir": 3,
+      "neden": "alan-fazla",
+      "alan": 6,
+      "beklenen": 3,
+      "hucreler": [
+       "2",
+       "Can",
+       "Bursa",
+       "3",
+       "Ece",
+       "Van"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "ad": "tırnağın yuttuğu satır kısa kalırsa doldurulmaz, atlanır",
+   "metin": "no;ad;il\n1;\"A;I\n2;B;J\"\n3;C;K\n4;D;L\n",
+   "beklenen": {
+    "satirlar": [
+     {
+      "satir": 3,
+      "hucreler": [
+       "3",
+       "C",
+       "K"
+      ]
+     },
+     {
+      "satir": 4,
+      "hucreler": [
+       "4",
+       "D",
+       "L"
+      ]
+     }
+    ],
+    "atlananlar": [
+     {
+      "satir": 2,
+      "neden": "alan-eksik",
+      "alan": 2,
+      "beklenen": 3,
+      "hucreler": [
+       "1",
+       "A;I\n2;B;J"
+      ]
+     }
+    ],
+    "doldurulanlar": []
+   }
+  },
+  {
+   "ad": "doldurulan örnek satır dolduruldu sayılmaz",
+   "metin": "Sicil;Ad;Not\nÖRNEK-1;Ali\n1;Can;x\n2;Ece;y\n",
+   "beklenen": {
+    "atlananlar": [
+     {
+      "satir": 2,
+      "neden": "ornek"
+     }
+    ],
+    "doldurulanlar": [],
+    "uyarilar": [],
+    "ozet": {
+     "veri": 3,
+     "okunan": 2,
+     "atlanan": 1,
+     "doldurulan": 0
+    }
    }
   }
  ],
@@ -2146,6 +2514,22 @@
     "kesin": true,
     "adaylar": []
    }
+  ],
+  [
+   "Sütun 2|Sütun 1\tx\nA|B\ty\nad\tz\n#\tq\nx|y|z\tw\nbir\tiki\nuc\tdort\n#|b\tc\n",
+   {
+    "ayrac": "\t",
+    "kesin": true
+   }
+  ],
+  [
+   "Ürün\nSomun; paslanmaz\nVida\n",
+   {
+    "ayrac": ";",
+    "kesin": true,
+    "tekSutun": true,
+    "adaylar": []
+   }
   ]
  ],
  "alan": [
@@ -2172,11 +2556,13 @@
    "beklenen": {
     "genislik": 3,
     "atlananlar": [],
-    "uyari": null
+    "doldurulanlar": [],
+    "onayGerekir": false,
+    "uyarilar": []
    }
   },
   {
-   "ad": "fazla ve eksik alan; sondaki boş hücre ve boş satır sayılmaz",
+   "ad": "fazla alan atlanır, sonda eksik alan doldurulur; sondaki boş hücre ve boş satır sayılmaz",
    "satirlar": [
     [
      "rapor"
@@ -2232,27 +2618,30 @@
        "6",
        "7"
       ]
-     },
-     {
-      "satir": 5,
-      "neden": "alan-eksik",
-      "alan": 2,
-      "beklenen": 3,
-      "hucreler": [
-       "8",
-       "9"
-      ]
      }
     ],
-    "uyari": {
-     "kod": "alan-sayisi",
-     "sayi": 2,
-     "fazla": 1,
-     "eksik": 1,
-     "ilk": 4,
-     "beklenen": 3,
-     "veri": 5
-    }
+    "doldurulanlar": [
+     5
+    ],
+    "onayGerekir": false,
+    "uyarilar": [
+     {
+      "kod": "alan-sayisi",
+      "sayi": 1,
+      "fazla": 1,
+      "eksik": 0,
+      "ilk": 4,
+      "beklenen": 3,
+      "veri": 5
+     },
+     {
+      "kod": "alan-dolduruldu",
+      "sayi": 1,
+      "ilk": 5,
+      "beklenen": 3,
+      "veri": 5
+     }
+    ]
    }
   },
   {
@@ -2283,7 +2672,9 @@
    "beklenen": {
     "genislik": 3,
     "atlananlar": [],
-    "uyari": null
+    "doldurulanlar": [],
+    "onayGerekir": false,
+    "uyarilar": []
    }
   },
   {
@@ -2330,15 +2721,19 @@
       ]
      }
     ],
-    "uyari": {
-     "kod": "alan-sayisi",
-     "sayi": 1,
-     "fazla": 1,
-     "eksik": 0,
-     "ilk": 3,
-     "beklenen": 3,
-     "veri": 3
-    }
+    "doldurulanlar": [],
+    "onayGerekir": false,
+    "uyarilar": [
+     {
+      "kod": "alan-sayisi",
+      "sayi": 1,
+      "fazla": 1,
+      "eksik": 0,
+      "ilk": 3,
+      "beklenen": 3,
+      "veri": 3
+     }
+    ]
    }
   },
   {
@@ -2374,15 +2769,19 @@
       ]
      }
     ],
-    "uyari": {
-     "kod": "alan-sayisi",
-     "sayi": 1,
-     "fazla": 1,
-     "eksik": 0,
-     "ilk": 2,
-     "beklenen": 2,
-     "veri": 2
-    }
+    "doldurulanlar": [],
+    "onayGerekir": false,
+    "uyarilar": [
+     {
+      "kod": "alan-sayisi",
+      "sayi": 1,
+      "fazla": 1,
+      "eksik": 0,
+      "ilk": 2,
+      "beklenen": 2,
+      "veri": 2
+     }
+    ]
    }
   },
   {
@@ -2426,7 +2825,7 @@
    }
   },
   {
-   "ad": "çoğu eksik: başlık uyuşmuyor",
+   "ad": "çoğu kısa: satır atılmaz, onay gerekir (1.2.0 dosyayı reddediyordu)",
    "satirlar": [
     [
      "a",
@@ -2448,13 +2847,326 @@
     ]
    ],
    "baslik": 0,
-   "hata": "baslik-uyusmuyor",
-   "ayrinti": {
-    "beklenen": 3,
-    "bulunan": 2,
-    "sayi": 2,
-    "veri": 3,
-    "yon": "eksik"
+   "beklenen": {
+    "genislik": 3,
+    "atlananlar": [],
+    "doldurulanlar": [
+     2,
+     3
+    ],
+    "onayGerekir": true,
+    "uyarilar": [
+     {
+      "kod": "alan-dolduruldu",
+      "sayi": 2,
+      "ilk": 2,
+      "beklenen": 3,
+      "veri": 3
+     },
+     {
+      "kod": "onay-gerekir",
+      "sayi": 2,
+      "beklenen": 3,
+      "veri": 3
+     }
+    ]
+   }
+  },
+  {
+   "ad": "türe uymayan kısa satır: tutar sütununda ad var, alan ortadan düşmüş (denetim politika C)",
+   "baslik": 0,
+   "satirlar": [
+    [
+     "no",
+     "ad",
+     "tutar",
+     "not"
+    ],
+    [
+     "1",
+     "Ali",
+     "1,50",
+     "x"
+    ],
+    [
+     "2",
+     "Ali",
+     "2,50",
+     "x"
+    ],
+    [
+     "3",
+     "Ali",
+     "3,50",
+     "x"
+    ],
+    [
+     "4",
+     "Ali",
+     "4,50",
+     "x"
+    ],
+    [
+     "5",
+     "Ali",
+     "5,50",
+     "x"
+    ],
+    [
+     "6",
+     "7,50",
+     "acil"
+    ],
+    [
+     "7",
+     "Can",
+     "8,50"
+    ]
+   ],
+   "beklenen": {
+    "genislik": 4,
+    "atlananlar": [
+     {
+      "satir": 7,
+      "neden": "alan-eksik",
+      "alan": 3,
+      "beklenen": 4,
+      "hucreler": [
+       "6",
+       "7,50",
+       "acil"
+      ]
+     }
+    ],
+    "doldurulanlar": [
+     8
+    ],
+    "onayGerekir": false,
+    "uyarilar": [
+     {
+      "kod": "alan-sayisi",
+      "sayi": 1,
+      "fazla": 0,
+      "eksik": 1,
+      "ilk": 7,
+      "beklenen": 4,
+      "veri": 7
+     },
+     {
+      "kod": "alan-dolduruldu",
+      "sayi": 1,
+      "ilk": 8,
+      "beklenen": 4,
+      "veri": 7
+     }
+    ]
+   }
+  },
+  {
+   "ad": "metin sütunundaki tek tük sayı ve NULL, N/A satırı düşürmez (ShiftFlow ve Kıyas verisindeki \"yok\" yazımları)",
+   "baslik": 0,
+   "satirlar": [
+    [
+     "ad",
+     "adres",
+     "tutar",
+     "not"
+    ],
+    [
+     "Ali",
+     "Kadıköy",
+     "5",
+     "x"
+    ],
+    [
+     "Ali",
+     "Kadıköy",
+     "5",
+     "x"
+    ],
+    [
+     "Ali",
+     "Kadıköy",
+     "5",
+     "x"
+    ],
+    [
+     "Ali",
+     "Kadıköy",
+     "5",
+     "x"
+    ],
+    [
+     "Ali",
+     "Kadıköy",
+     "5",
+     "x"
+    ],
+    [
+     "Can",
+     "12",
+     "7"
+    ],
+    [
+     "Ece",
+     "Bornova",
+     "NULL"
+    ],
+    [
+     "Naz",
+     "Konak",
+     "-"
+    ]
+   ],
+   "beklenen": {
+    "genislik": 4,
+    "atlananlar": [],
+    "doldurulanlar": [
+     7,
+     8,
+     9
+    ],
+    "onayGerekir": false,
+    "uyarilar": [
+     {
+      "kod": "alan-dolduruldu",
+      "sayi": 3,
+      "ilk": 7,
+      "beklenen": 4,
+      "veri": 8
+     }
+    ]
+   }
+  },
+  {
+   "ad": "başka ayraçla yazılmış satır tek hücrede kalır: doldurulmaz",
+   "baslik": 0,
+   "satirlar": [
+    [
+     "no",
+     "ad",
+     "tutar"
+    ],
+    [
+     "1",
+     "Ali",
+     "5"
+    ],
+    [
+     "1",
+     "Ali",
+     "5"
+    ],
+    [
+     "1",
+     "Ali",
+     "5"
+    ],
+    [
+     "1",
+     "Ali",
+     "5"
+    ],
+    [
+     "1",
+     "Ali",
+     "5"
+    ],
+    [
+     "2,Can,7"
+    ]
+   ],
+   "beklenen": {
+    "genislik": 3,
+    "atlananlar": [
+     {
+      "satir": 7,
+      "neden": "alan-eksik",
+      "alan": 1,
+      "beklenen": 3,
+      "hucreler": [
+       "2,Can,7"
+      ]
+     }
+    ],
+    "doldurulanlar": [],
+    "onayGerekir": false,
+    "uyarilar": [
+     {
+      "kod": "alan-sayisi",
+      "sayi": 1,
+      "fazla": 0,
+      "eksik": 1,
+      "ilk": 7,
+      "beklenen": 3,
+      "veri": 6
+     }
+    ]
+   }
+  },
+  {
+   "ad": "başlık yok (-1): genişlik en sık alan sayısı",
+   "baslik": -1,
+   "satirlar": [
+    [
+     "K0",
+     "Vida",
+     "5"
+    ],
+    [
+     "K1",
+     "Somun",
+     "6"
+    ],
+    [
+     "K2",
+     "Pul"
+    ],
+    [
+     "K3",
+     "Boru",
+     "7",
+     "fazla"
+    ]
+   ],
+   "beklenen": {
+    "genislik": 3,
+    "atlananlar": [
+     {
+      "satir": 4,
+      "neden": "alan-fazla",
+      "alan": 4,
+      "beklenen": 3,
+      "hucreler": [
+       "K3",
+       "Boru",
+       "7",
+       "fazla"
+      ]
+     }
+    ],
+    "doldurulanlar": [
+     3
+    ],
+    "onayGerekir": false,
+    "uyarilar": [
+     {
+      "kod": "alan-sayisi",
+      "sayi": 1,
+      "fazla": 1,
+      "eksik": 0,
+      "ilk": 4,
+      "beklenen": 3,
+      "veri": 4
+     },
+     {
+      "kod": "alan-dolduruldu",
+      "sayi": 1,
+      "ilk": 3,
+      "beklenen": 3,
+      "veri": 4
+     }
+    ]
    }
   }
  ],
@@ -2556,7 +3268,7 @@
     "diger": "\t",
     "adaylar": []
    },
-   "Ayraç \";\" seçildi, ama dosya sekme ile de tutarlı bölünüyor; sütunlar yanlışsa ayracı elle seçin."
+   "Ayraç \";\" seçildi, ama dosya sekme ile de tutarlı bölünüyor; sütunlar yanlışsa ayraç elle seçilmeli."
   ],
   [
    {
@@ -2564,6 +3276,132 @@
     "satir": 1
    },
    "Başlık yok gibi görünüyor: 1. satırın bütün hücreleri sayı ya da tarih. Sütunlar numaralandı, bu satır veri olarak alındı."
+  ],
+  [
+   {
+    "kod": "alan-dolduruldu",
+    "sayi": 3,
+    "ilk": 5,
+    "beklenen": 4,
+    "veri": 40
+   },
+   "3 satırın sonunda alan eksikti, boş hücre sayıldı (başlıkta 4 alan; ilk örnek: satır 5). Bu satırlar önizlemede kontrol edilmeli."
+  ],
+  [
+   {
+    "kod": "onay-gerekir",
+    "sayi": 30,
+    "beklenen": 4,
+    "veri": 40
+   },
+   "Satırların çoğunda (40 satırın 30 tanesi) başlıktakinden az alan var. Boş son sütunlar yazılmamış ya da ortadan bir sütun düşmüş olabilir; dosyadan anlaşılmıyor. Sütunlar önizlemede kontrol edilip onaylanmadan kaydedilmemeli."
+  ],
+  [
+   {
+    "kod": "alan-sayisi",
+    "sayi": 2,
+    "fazla": 1,
+    "eksik": 1,
+    "ilk": 7,
+    "beklenen": 4,
+    "veri": 40
+   },
+   "2 row(s) were not imported because their number of fields does not match the header (header: 4 fields; too many in 1, missing in 1); first one: row 7. Totals may be incomplete.",
+   "en"
   ]
+ ],
+ "engel": [
+  {
+   "ad": "temiz dosya: yazılabilir",
+   "metin": "No;Yer\nZZ-1;A\nZZ-2;B\n",
+   "beklenen": null
+  },
+  {
+   "ad": "aradaki boş satır engel değil",
+   "metin": "No;Yer\nZZ-1;A\n\nZZ-2;B\n",
+   "beklenen": null
+  },
+  {
+   "ad": "nabiz: 5 maddenin son ikisinde durum alanı yok",
+   "metin": "Tip;Madde;Durum\nforklift;Fren;aktif\nforklift;Korna;aktif\nforklift;Çatal;aktif\nforklift;Lastik\nforklift;Işık\n",
+   "beklenen": {
+    "onayGerekir": false,
+    "satirlar": [
+     {
+      "satir": 5,
+      "neden": "dolduruldu"
+     },
+     {
+      "satir": 6,
+      "neden": "dolduruldu"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "ariza-defteri: fazla alanlı satır",
+   "metin": "Kod;Ad;Rol;Vardiya\nK-YENI4;Ali;operator;1\nK-YENI5;Ece;operator;2\nK-YENI6;Can;Yeni;operator;1\n",
+   "beklenen": {
+    "onayGerekir": false,
+    "satirlar": [
+     {
+      "satir": 4,
+      "neden": "alan-fazla"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "emanet: üçüncü satırda yer alanı yok",
+   "metin": "No;Tür;Yer\nZZ-1;yazıcı;A\nZZ-2;terminal;B\nZZ-3;yazıcı\n",
+   "beklenen": {
+    "onayGerekir": false,
+    "satirlar": [
+     {
+      "satir": 4,
+      "neden": "dolduruldu"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "\"Örnek alma pompası\" örnek satır sanılıp atlanır: tam listede sessizce hurdaya ayrılmasın",
+   "metin": "Ad;Yer\nÖrnek alma pompası;A\nVinç;B\n",
+   "beklenen": {
+    "onayGerekir": false,
+    "satirlar": [
+     {
+      "satir": 2,
+      "neden": "ornek"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "çoğu kısa: onay",
+   "metin": "No;Tür;Yer\nZZ-1;yazıcı\n",
+   "beklenen": {
+    "onayGerekir": true,
+    "satirlar": [
+     {
+      "satir": 2,
+      "neden": "dolduruldu"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "satır yutmuş olabilen tırnak",
+   "metin": "no;ad;il\n1;\"A;I\n2;B\";J\n3;C;K\n",
+   "beklenen": {
+    "onayGerekir": false,
+    "satirlar": [
+     {
+      "satir": 2,
+      "neden": "satir-yutmus"
+     }
+    ]
+   }
+  }
  ]
 }

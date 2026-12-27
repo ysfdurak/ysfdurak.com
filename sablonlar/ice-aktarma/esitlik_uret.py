@@ -122,6 +122,9 @@ def _vaka(r, no):
             elif z < 0.13:
                 satirlar[i] = ''
                 kusur.append('bos-satir')
+        if r.random() < 0.15:    # boş son hücrelerin ayracı yazılmamış (2.0.0: doldurulur)
+            satirlar = [x if i < veri_bas else x.rstrip(ayrac) for i, x in enumerate(satirlar)]
+            kusur.append('son-ayrac-yok')
         if r.random() < 0.08 and len(satirlar) > 2:   # satırların çoğu fazla alanlı
             for i in range(veri_bas, len(satirlar)):
                 if r.random() < 0.7:
@@ -156,6 +159,9 @@ def _vaka(r, no):
         secenekler['ayrac'] = ayrac
     if r.random() < 0.15:
         secenekler['alanlar'] = {'siparis': ['Sipariş No'], 'tutar': ['Tutar', 'Toplam'], 'sehir': ['Şehir', 'İl']}
+    z = r.random()
+    if z < 0.1 and not saglam:
+        secenekler['baslikVar'] = z < 0.03
     v = {'no': no, 'tur': etiket + sorted(set(kusur)), 'kodlama': kodlama, 'ayrac': ayrac, 'secenekler': secenekler}
     v.update(_kodla(r, metin, kodlama))
     if saglam:

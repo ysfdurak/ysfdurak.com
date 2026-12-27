@@ -17,8 +17,10 @@ def kos(P, vakalar):
         girdi = bytes.fromhex(v['hex']) if 'hex' in v else v['metin']
         metin = _dene(P, lambda: {'metin': girdi, 'kodlama': 'metin'} if isinstance(girdi, str) else P.metin_coz(girdi))
         c = {'no': v['no'], 'kodlama': metin.get('kodlama', metin)}
-        s = v.get('secenekler') or {}
+        s = {{'baslikVar': 'baslik_var'}.get(k, k): x for k, x in (v.get('secenekler') or {}).items()}
         c['tablo'] = _dene(P, lambda: P.tablo_oku(girdi, **s))
+        if hasattr(P, 'yazma_engeli') and 'hata' not in c['tablo'] and 'cokme' not in c['tablo']:
+            c['engel'] = P.yazma_engeli(c['tablo'])
         if isinstance(metin.get('metin'), str):
             def ayir():
                 satirlar, a = P.satirlara_ayir(metin['metin'])
@@ -27,6 +29,6 @@ def kos(P, vakalar):
             if hasattr(P, 'ayrac_sec'):
                 c['sec'] = _dene(P, lambda: P.ayrac_sec(metin['metin']))
             if hasattr(P, 'uyari_metni') and 'uyarilar' in c['tablo']:
-                c['metinler'] = [P.uyari_metni(u) for u in c['tablo']['uyarilar']]
+                c['metinler'] = [x for u in c['tablo']['uyarilar'] for x in (P.uyari_metni(u), P.uyari_metni(u, 'en'))]
         cikti.append(c)
     return cikti

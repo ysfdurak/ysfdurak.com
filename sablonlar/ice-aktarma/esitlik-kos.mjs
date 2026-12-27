@@ -11,11 +11,16 @@ const sonuc = vakalar.map(v => {
   const girdi = 'hex' in v ? bayt(v.hex) : v.metin;
   const metin = dene(() => (typeof girdi === 'string' ? { metin: girdi, kodlama: 'metin' } : P.metinCoz(girdi)));
   const c = { no: v.no, kodlama: metin.kodlama ?? metin };
-  c.tablo = dene(() => { const { baslikSatiri, ...t } = P.tabloOku(girdi, v.secenekler); return { ...t, baslik_satiri: baslikSatiri }; });
+  c.tablo = dene(() => {
+    const { baslikSatiri: baslik_satiri, baslikHucreleri: baslik_hucreleri, onayGerekir: onay_gerekir, ...t } = P.tabloOku(girdi, v.secenekler);
+    c.engel = P.yazmaEngeli ? P.yazmaEngeli({ ...t, onayGerekir: onay_gerekir }) : null;
+    if (c.engel) { const { onayGerekir, ...e } = c.engel; c.engel = { ...e, onay_gerekir: onayGerekir }; }
+    return { ...t, baslik_satiri, baslik_hucreleri, onay_gerekir };
+  });
   if (typeof metin.metin === 'string') {
     c.ayir = dene(() => P.satirlaraAyir(metin.metin));
     if (P.ayracSec) c.sec = dene(() => P.ayracSec(metin.metin));
-    if (P.uyariMetni && c.tablo.uyarilar) c.metinler = c.tablo.uyarilar.map(P.uyariMetni);
+    if (P.uyariMetni && c.tablo.uyarilar) c.metinler = c.tablo.uyarilar.flatMap(u => [P.uyariMetni(u), P.uyariMetni(u, 'en')]);
   }
   return c;
 });

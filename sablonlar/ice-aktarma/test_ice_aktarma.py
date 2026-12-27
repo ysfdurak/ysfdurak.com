@@ -2,6 +2,7 @@
 sonucu verir. Vakadaki adlar JS yazımıyla; burada snake_case'e çevrilir (baslikSatiri → baslik_satiri)."""
 import json
 import os
+import random
 import re
 import shutil
 import subprocess
@@ -122,18 +123,17 @@ class IceAktarma(unittest.TestCase):
                         P.alan_sayisi_denetle(v['satirlar'], v['baslik'])
                     self.assertEqual((h.exception.kod, h.exception.ayrinti), (v['hata'], v['ayrinti']))
                 else:
-                    self.assertEqual(P.alan_sayisi_denetle(v['satirlar'], v['baslik']), v['beklenen'])
+                    self.assertEqual(P.alan_sayisi_denetle(v['satirlar'], v['baslik']), secenek(v['beklenen']))
 
     def test_k4(self):
         """K4: fazla alan, eksik alan ve kapanmayan tırnak; uyarı var ve okunan + atlanan = veri satırı."""
         def ad(a):
             return next(v for v in V['tablo'] if v['ad'].startswith(a))
-        for a, neden in (('K4 fazla alan', 'alan-fazla'), ('K4 eksik alan', 'alan-eksik')):
-            t = P.tablo_oku(ad(a)['metin'])
-            self.assertEqual(len([u for u in t['uyarilar'] if u['kod'] == 'alan-sayisi']), 1, a)
-            self.assertTrue(P.uyari_metni(t['uyarilar'][0]).endswith('ilk örnek: satır 3. Bu satırlar alınmadı: toplamlar eksik olabilir.'))
-            self.assertEqual(t['atlananlar'][0]['neden'], neden)
-            self.assertTrue(all(len(r['hucreler']) == 4 and r['hucreler'][3] != '' for r in t['satirlar']), 'sütun kaymadı')
+        fazla, eksik = (P.tablo_oku(ad(a)['metin']) for a in ('K4 fazla alan', 'K4 eksik alan'))
+        self.assertEqual(([u['kod'] for u in fazla['uyarilar']], fazla['atlananlar'][0]['neden']), (['alan-sayisi'], 'alan-fazla'))
+        self.assertTrue(P.uyari_metni(fazla['uyarilar'][0]).endswith('ilk örnek: satır 3. Bu satırlar alınmadı: toplamlar eksik olabilir.'))
+        self.assertTrue(all(len(r['hucreler']) == 4 and r['hucreler'][3] != '' for r in fazla['satirlar']), 'sütun kaymadı')
+        self.assertEqual(([u['kod'] for u in eksik['uyarilar']], eksik['doldurulanlar']), (['alan-dolduruldu'], [3]))
         with self.assertRaises(P.IceAktarmaHatasi) as h:
             P.tablo_oku(ad('K4 kapanmayan')['metin'])
         self.assertEqual((h.exception.kod, h.exception.ayrinti['dosyaSatiri']), ('kapanmayan-tirnak', 4))
@@ -152,8 +152,49 @@ class IceAktarma(unittest.TestCase):
             self.assertEqual(P.veri_satiri_mi(h), b, h)
         for hx, b in V['suphe']:
             self.assertEqual(P.kodlama_suphesi(bytes.fromhex(hx)), b, hx)
-        for u, m in V['uyariMetni']:
-            self.assertEqual(P.uyari_metni(u), m)
+        for u, m, *dil in V['uyariMetni']:
+            self.assertEqual(P.uyari_metni(u, *dil), m)
+
+    def test_yazma_engeli(self):
+        """Listede olmayanı pasife alan akış atlanan, doldurulan ya da onay bekleyen dosyayla yazmaz (denetim 3-02)."""
+        for v in V['engel']:
+            self.assertEqual(P.yazma_engeli(P.tablo_oku(v['metin'])), secenek(v['beklenen']) or None, v['ad'])
+        self.assertEqual(P.kod_metni('alan-eksik'), P.HATA_METINLERI['alan-eksik'])
+        self.assertEqual(list(P.HATA_METINLERI), list(P.HATA_METINLERI_EN))
+
+    def test_sonda_eksik_alan(self):
+        """Denetim 3-01: boş son hücrelerin ayracı yazılmamış 120 dosyada sağlam satır kaybı 0; ortadan alanı düşen satırların
+        en az %80'i atlanır (kalanı türü aynı sütuna kayar: Tutar yerine Miktar) ve içeri giren kaymış satırın hepsi doldurulanlar'dadır. Hakem: üreticinin hücreleri."""
+        r = random.Random(27)
+        adres = ['Atatürk Cad. No:5, Kat 2, Kadıköy', 'Merkez Mah. 12/4', 'Fevzi Çakmak Sk. No 7, Bornova', 'Çınarlı']
+        bas = ['Sipariş No', 'Müşteri', 'Adres', 'Tarih', 'Tutar', 'Miktar', 'Açıklama', 'Onay']
+        kayan = giren = 0
+        for n in range(120):
+            tam = []
+            for i in range(60):
+                bos = [x if r.random() < 0.4 else '' for x in ('acil', 'evet')]
+                tam.append([f'SP{i:05d}', r.choice(['Ayşe Işık', 'Ali Er']), r.choice(adres), f'{r.randint(1, 28):02d}.12.2026',
+                            f'{r.randint(1, 99999)},{r.randint(10, 99)}', str(r.randint(1, 900)), *bos])
+            yazilan, bozuk = [], set()
+            for i, s in enumerate(tam):
+                s = list(s)
+                if n % 2 and r.random() < 0.1:
+                    del s[r.randrange(1, 5)]
+                    bozuk.add(i + 2)
+                while s[-1] == '':
+                    s.pop()
+                yazilan.append(s)
+            t = P.tablo_oku(P.csv_yaz([bas] + yazilan))
+            okunan = {x['satir']: x['hucreler'] for x in t['satirlar']}
+            self.assertEqual(t['ayrac'], ';')
+            for i, s in enumerate(tam):
+                if i + 2 not in bozuk:
+                    self.assertEqual(okunan.get(i + 2), s, (n, i))
+            kayan += len(bozuk)
+            giren += len(bozuk & set(okunan))
+            self.assertLessEqual(bozuk & set(okunan), set(t['doldurulanlar']))
+        self.assertGreater(kayan, 200)
+        self.assertLess(giren, kayan * 0.2)
 
     def test_cok_satirli_gidis_donus(self):
         """Uygulamanın yazdığı dosya geri okunur: çok satırlı, ayraçlı, tırnaklı hücreler (is-uygulamalari-2-2-01)."""
