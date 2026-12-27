@@ -1,0 +1,12 @@
+<!-- bolum: Ürün ve iş mantığı -->
+### Dönem raporu, liste süzgeci ve MCP tarihleri günü UTC'den kesti: ay başında kayıt önceki aya yazıldı
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-27 · ciddiyet=yuksek · bulan=claude · uygulanir=hepsi
+**Nerede:** ivme-oneri-kaizen, `lib/report-builder.ts`, `lib/liste.ts`, `lib/veri/arsiv.ts`, `lib/mcp-tools.ts`, `app/rewards-page.tsx`, `lib/workflow.ts`, `lib/i18n.ts`
+**Ne oldu:** Türkiye saatiyle 1 Ocak 2027 00:30'da girilen öneri ve onaylanan kazanç raporda "Ara 2026" satırına ve 2026 yılına yazıldı (üç tarih esasında da). 100.000 önerilik veride 2.887 kaydın ayı yanlıştı. Liste tarih süzgeci ve MCP tarihleri her gün 00:00-03:00 arasındaki kaydı önceki güne yazdı.
+**Kök neden:** Kayıttaki an metni (`2026-12-31T21:30:00.000Z`) gün için doğrudan kesiliyordu (`slice(0, 10)`, `slice(0, 7)`, SQL'de `substr(tarih,1,10)`); bu UTC günüdür. Depoda `trGunu` vardı ve bildirim, kazanç kontrolü, kampanya onu kullanıyordu; rapor ve liste sonradan yazılırken metin kesmek kısa yol oldu.
+**Nasıl yakalandı:** Zor veri turu (27 Aralık 2026): ay sınırına sıklaştırılmış 100.000 öneri, pandas ile Türkiye saatine göre bağımsız gruplama; denetçi yarım saat aralı 19 öneriyle doğruladı (beklenen Aralık 6, Ocak 13; araç 12 ve 7).
+**Düzeltme:** ivme-oneri-kaizen #135: an metnini Türkiye gününe çeviren tek sarmalayıcı (`lib/model.ts` › `trGunuIso`, içeride `ortak-zaman.mjs` › `trGunu`); rapor (`dayOf`), liste süzgeci, arşiv SQL'i (`date(tarih,'+3 hours')`), MCP `oneri_detayi` ve `kazanc_ozeti`, ödül listesi, yeni öneri numarasındaki yıl ve ekrandaki gün (`gunYaz`) ona bağlandı.
+**Kural:** K1: gün, ay ve dönem sınırı Türkiye saatiyledir; kayıttaki an metni gün için doğrudan kesilmez, depodaki tek yardımcıdan geçer.
+**Koruma:** ivme-oneri-kaizen `tests/tr-gunu.test.ts` (CI: scripts/test.sh; UTC 21:30 ay ve yıl sonu → sonraki ay, 20:30 → aynı ay; kaynakta an metnini doğrudan kesen satır kalmadığını da denetler) ve `tests/buyuk-veri.integration.cjs` (SQL süzgeci ile `listeSuz` satır satır). ortak: yok: `tara.py` için kalıp (`created.slice(0, 10)` türü an metni kesimi) önerilir, bu PR'da eklenmedi.
+**Türdeş:** Depoda `toISOString`, `getUTC`, `slice(0, 4|7|10)`, `substr(`, `date(`, `getFullYear`, `toLocaleDateString` tarandı; 12 yer düzeltildi, kalanlar sınıflandırılıp PR tablosuna yazıldı (kayan pencere, takvim doğrulaması, zaten `trGunu` kullananlar). `anYaz` (saatli gösterim) karar bekliyor.
+**Anahtar:** UTC, Türkiye saati, ay sınırı, yıl sonu, dönem raporu, slice(0, 10), trGunu, K1, tarih süzgeci, MCP
