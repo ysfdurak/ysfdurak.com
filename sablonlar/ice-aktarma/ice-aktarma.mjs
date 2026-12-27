@@ -686,6 +686,10 @@ export function veriSatiriMi(hucreler) {
 /* ------------------------------------------------------------------ (c) Sayılar */
 
 const PARA = /^(₺|TL|TRY|\$|€|USD|EUR)|(₺|TL|TRY|\$|€|USD|EUR)$/gi;
+// Eksi yazımları (K3 eki): −250 (U+2212) ve bitişik –250 düz eksi olur; tire yalnız başta ya da sondaysa eksidir ("10-20" değil).
+// Boş yerine tek başına yazılan tire ("-", "₺ -"; muhasebe biçiminde sıfır ya da boş) boş sayılır.
+const TEK_TIRE = /^(?:₺|TL|TRY|\$|€|USD|EUR)?\s*[-\u2010-\u2015\u2212]\s*(?:₺|TL|TRY|\$|€|USD|EUR)?$/i;
+const eksiDuzle = s => s.replace(/^(\(?\s*(?:₺|TL|TRY|\$|€|USD|EUR)?\s*)(?:[\u2010\u2011\u2212\ufe63\uff0d]|[\u2012\u2013](?=\S))/i, '$1-').replace(/(\S)(\s*)(?:[\u2010\u2011\u2212\ufe63\uff0d]|(?<!\s)[\u2012\u2013])$/, '$1$2-');
 const sayiDegeri = (t, eksi) => { const n = Number(t); if (!Number.isFinite(n)) return null; const d = eksi ? -n : n; return d === 0 ? 0 : d; };
 
 /**
@@ -694,7 +698,8 @@ const sayiDegeri = (t, eksi) => { const n = Number(t); if (!Number.isFinite(n)) 
  * ("1.234.567", "1.234,5", "1,5", "0,500"); tek ayraç ve ardından tam 3 rakam iki türlü okunabilir ("1.500", "1,500"):
  * ayraç dilin binlik ayracıysa binlik okunur (tr "1.500" = 1500, en "1,500" = 1500), değilse ya da dil bilinmiyorsa
  * 'belirsiz' döner, adaylar: [ondalık okuma, binlik okuma]. Tahmin edilmez; proje kullanıcıya sorar ya da satırı reddeder.
- * ₺/TL/$/€ atılır; "%15" ve "15%" 15 döner, yuzde: true. "(1.234)" eksidir. inf, NaN, 1e400 geçersizdir.
+ * ₺/TL/$/€ atılır; "%15" ve "15%" 15 döner, yuzde: true. "(1.234)", "(-1.234)", "1.234-" ve
+ * "−1.234" (U+2212) eksidir; "10-20", "250-A" ve "-5-" sayı değildir. inf, NaN, 1e400 geçersizdir.
  */
 export function sayiCoz(v, dil = null) {
   if (typeof v === 'boolean') return { deger: null, durum: 'gecersiz' };
@@ -702,12 +707,14 @@ export function sayiCoz(v, dil = null) {
   if (v == null) return { deger: null, durum: 'bos' };
   let s = kirp(String(v));
   if (!s) return { deger: null, durum: 'bos' };
+  if (TEK_TIRE.test(s)) return { deger: null, durum: 'bos' };
   const gecersiz = { deger: null, durum: 'gecersiz' };
   let eksi = false, yuzde = false;
   if (s.length > 2 && s[0] === '(' && s[s.length - 1] === ')') { eksi = true; s = s.slice(1, -1); }
-  s = s.replace(/[ \u00a0\u2009\u202f]/g, '').replace(PARA, '');
+  s = eksiDuzle(s).replace(/[ \u00a0\u2009\u202f]/g, '').replace(PARA, '');
   if (s.startsWith('%')) { yuzde = true; s = s.slice(1); } else if (s.endsWith('%')) { yuzde = true; s = s.slice(0, -1); }
-  if (s[0] === '-' || s[0] === '+') { if (s[0] === '-') { if (eksi) return gecersiz; eksi = true; } s = s.slice(1); }
+  if (s[0] === '-' || s[0] === '+') { if (s[0] === '-') eksi = true; s = s.slice(1); }
+  else if (!eksi && s.endsWith('-')) { eksi = true; s = s.slice(0, -1); }
   s = s.replace(PARA, '');
   const ek = yuzde ? { yuzde: true } : {};
   const sonuc = t => { const d = sayiDegeri(t, eksi); return d === null ? gecersiz : { deger: d, durum: 'sayi', ...ek }; };

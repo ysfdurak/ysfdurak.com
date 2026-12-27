@@ -133,7 +133,9 @@ benzeyen kod sayfaları tanınmaz. BOM'suz UTF-16 `metin-degil` hatası verir.
 - Türkçe Excel'in CSV'ye yazdığı 1,125 (bir virgül yüz yirmi beş) tek başına `belirsiz`tir. Sütunun bütün değerleri
   `sutunuCoz(degerler, dil)` ile okunursa aynı sütundaki tek okunuşlu hücre ("2,5") virgülün ondalık olduğunu gösterir ve
   hücre `{deger: 1.125, durum: 'sayi', sutundan: true}` döner. Kanıt yoksa ya da çelişiyorsa belirsiz kalır.
-- `₺`, `TL`, `$`, `€` atılır; `%15` 15 döner ve `yuzde: true`; `(1.234)` eksidir; `inf`, `NaN`, `1e400` geçersizdir.
+- `₺`, `TL`, `$`, `€` atılır; `%15` 15 döner ve `yuzde: true`; `(1.234)`, `(-1.234)`, `1.234-`,
+  `−1.234` (U+2212) ve sayıya bitişik `–1.234` eksidir, `10-20`, `250-A`, `-5-` geçersizdir (K3 eki);
+  boş yerine yazılan tek tire (`-`, `₺ -`) `bos` döner; `inf`, `NaN`, `1e400` geçersizdir.
 
 ## Sürüm notları
 

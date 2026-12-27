@@ -854,6 +854,16 @@ def _sayi_degeri(t, eksi):
     return 0 if d == 0 else d
 
 
+# Boş yerine tek başına yazılan tire ("-", "₺ -"; muhasebe biçiminde sıfır ya da boş) boş sayılır.
+TEK_TIRE = re.compile(r'(?:₺|TL|TRY|\$|€|USD|EUR)?\s*[-\u2010-\u2015\u2212]\s*(?:₺|TL|TRY|\$|€|USD|EUR)?', re.I)
+
+
+def _eksi_duzle(s):
+    """Eksi yazımları (K3 eki): −250 (U+2212) ve bitişik –250 düz eksi olur; tire yalnız başta ya da sondaysa eksidir."""
+    s = re.sub(r'(?i)^(\(?\s*(?:₺|TL|TRY|\$|€|USD|EUR)?\s*)(?:[\u2010\u2011\u2212\ufe63\uff0d]|[\u2012\u2013](?=\S))', r'\1-', s)
+    return re.sub(r'(\S)(\s*)(?:[\u2010\u2011\u2212\ufe63\uff0d]|(?<!\s)[\u2012\u2013])\Z', r'\1\2-', s)
+
+
 def sayi_coz(v, dil=None):
     """Metinden sayı, nasıl okunduğuyla: {'deger', 'durum', 'adaylar'?, 'yuzde'?}. Kural ice-aktarma.mjs sayiCoz ile aynı:
     tek okumaya izin veren yazım okunur; tek ayraç + 3 rakam, ayraç dilin binlik ayracı değilse 'belirsiz' döner."""
@@ -867,20 +877,21 @@ def sayi_coz(v, dil=None):
     s = _kirp(str(v))
     if not s:
         return {'deger': None, 'durum': 'bos'}
+    if TEK_TIRE.fullmatch(s):
+        return {'deger': None, 'durum': 'bos'}
     eksi = yuzde = False
     if len(s) > 2 and s[0] == '(' and s[-1] == ')':
         eksi, s = True, s[1:-1]
-    s = PARA.sub('', re.sub('[ \u00a0\u2009\u202f]', '', s))
+    s = PARA.sub('', re.sub('[ \u00a0\u2009\u202f]', '', _eksi_duzle(s)))
     if s.startswith('%'):
         yuzde, s = True, s[1:]
     elif s.endswith('%'):
         yuzde, s = True, s[:-1]
     if s[:1] in ('-', '+'):
-        if s[0] == '-':
-            if eksi:
-                return gecersiz
-            eksi = True
+        eksi = eksi or s[0] == '-'
         s = s[1:]
+    elif not eksi and s.endswith('-'):
+        eksi, s = True, s[:-1]
     s = PARA.sub('', s)
     ek = {'yuzde': True} if yuzde else {}
 
