@@ -138,7 +138,8 @@ test('saat dilimi: yaz saati, gün sınırı, gidiş dönüş', () => {
     }
   }
   S.saatDilimiKur('');
-  assert.ok(Number.isNaN(S.kurulumAni('bozuk')));
+  assert.ok(Number.isNaN(S.kurulumAni('bozuk')) && Number.isNaN(S.gunSonu('bozuk')));
+  assert.equal(S.gunSonu('2027-11-07'), Date.parse('2027-11-07T23:59:59.999+03:00'), 'dilim değişince önbellek de değişir');
 });
 test('saat dilimi: tür dosyası güncel', () => {
   assert.deepEqual([...oku('./saat-dilimi.d.mts').matchAll(/^export (?:const|function) (\w+)/gm)].map(m => m[1]).sort(), Object.keys(S).sort());
