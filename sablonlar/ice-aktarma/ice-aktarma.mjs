@@ -373,7 +373,7 @@ export function alanSayisiDenetle(satirlar, baslikIndeksi = 0, ayrac = null) {
   if (ayrac !== null) {
     const atla = new Set(atlananlar.map(a => a.satir - 1));
     for (const [i] of veri) if (!atla.has(i) && satirlar[i].some(h => COK_SATIR.test(h)) &&
-      satirYuttuMu(satirlar[i], G, ayrac, tur(), ilkSutun ??= ilkSutunIzi(satirlar, veri))) yutan.push(i + 1);
+      satirYuttuMu(satirlar[i], G, ayrac, tur(), ilkSutun ??= ilkSutunBilgi(satirlar, veri))) yutan.push(i + 1);
   }
   const uyarilar = [], kisa = eksik + doldurulanlar.length, onayGerekir = kisa * 2 > veri.length;
   if (fazla * 2 > veri.length) throw new IceAktarmaHatasi('baslik-uyusmuyor', { beklenen: G, bulunan: enSik(atlananlar.filter(x => x.neden === 'alan-fazla').map(x => x.alan)), sayi: fazla, veri: veri.length, yon: 'fazla' });
@@ -405,7 +405,7 @@ const COK_SATIR = /[\r\n]/, SATIR_SONU = /\r\n|\r|\n/;
 // Hücrenin yazım kalıbı: harf dizileri A, rakam dizileri 9 ("ZZ-14" → "A-9")
 const kalip = s => s.replace(/[0-9]+/g, '9').replace(/[^\x00-@\[-\x60{-\x7f\u00a0]+/g, 'A');
 // İlk sütunun değerleri ve (rakam taşıyan, en çok 1.000 satırlık örneğin en az %80'inde aynıysa) yazım kalıbı
-function ilkSutunIzi(satirlar, veri) {
+function ilkSutunBilgi(satirlar, veri) {
   const degerler = new Set(), say = new Map(); let n = 0, en = null, enCok = 0;
   for (const [i] of veri) degerler.add(kirp(satirlar[i][0]));
   for (const [i] of ornekle(veri)) { const h = kirp(satirlar[i][0]); if (h !== '' && !COK_SATIR.test(h)) { n++; const k = kalip(h); say.set(k, (say.get(k) || 0) + 1); } }
