@@ -96,12 +96,12 @@ fiziksel satır), `baslik-uyusmuyor` (`{beklenen, bulunan, sayi, veri, yon}`). A
 |---|---|---|
 | `alan-dolduruldu` | Sonunda alan eksik satırlar boş hücreyle dolduruldu | `sayi`, `ilk`, `beklenen`, `veri` |
 | `onay-gerekir` | Satırların yarısından çoğu başlıktan kısa: boş son sütunlar mı yazılmamış, ortadan sütun mu düşmüş, dosyadan anlaşılmaz (`onayGerekir: true`) | `sayi`, `beklenen`, `veri` |
-| `alan-sayisi` | Fazla alanlı ya da ortadan alanı düşmüş satırlar atlandı; toplamlar eksik olabilir | `sayi`, `fazla`, `eksik`, `ilk` (Excel satırı), `beklenen`, `veri` |
+| `alan-sayisi` | Fazla alanlı ya da ortadan alanı düşmüş satırlar atlandı; toplamlar eksik olabilir | `sayi`, `fazla`, `eksik`, `ilk` (Excel satırı), `beklenen`, `veri`, `yutulan` (varsa) |
 | `ayrac-belirsiz` | İkinci bir ayraç da dosyayı tutarlı bölüyor; kullanıcı ayracı elle seçebilmeli (`ayrac` seçeneği) | `ayrac`, `diger`, `adaylar` |
 | `baslik-yok-gibi` | İlk dolu satırın bütün hücreleri sayı ya da tarih: başlık yapılmadı, sütunlar numaralandı (`baslikSatiri: 0`). Başlık gerçekten oysa `baslikSatiri` seçeneğiyle verilir | `satir` |
 | `kodlama-supheli` | Dosya Windows-1254 diye okundu ama başka kod sayfası izi var; harfler bozuk olabilir | `neden` |
 | `ters-bolu-kacis` | Ters bölüyle yazılmış ayraç hücre içi sayıldı | `sayi` |
-| `cok-satirli-hucre` | Çok satırlı hücrenin içindeki satır tablonun satırına benziyor (sütun türleri ve ilk sütunun yazımı): yanlış yerdeki tırnak çifti satır yutmuş olabilir. Satır alınır | `sayi`, `ilk`, `satirlar` |
+| `cok-satirli-hucre` | Çok satırlı hücrenin içindeki satır tablonun satırına benziyor (sütun türleri ve ilk sütunun yazımı): yanlış yerdeki tırnak çifti satır yutmuş olabilir. Satır alınır | `sayi`, `ilk`, `satirlar`, `yutulan`, `yutulanlar` |
 | `kayma-supheli` | Satırda ötekilerden fazla ayraç var ama fazlası boş hücreye denk geliyor, ya da son sütunu yer yer boş tabloda hücreler bir sağa kaymış görünüyor. Satır alınır | `sayi`, `ilk`, `beklenen`, `veri`, `satirlar` |
 
 Kural (K4): sütun kaydırılmaz. Fazla alanlı satır **alınmaz**, `atlananlar`'da hücreleriyle döner. Kısa satır **atılmaz**: boş son
@@ -134,6 +134,18 @@ benzeyen kod sayfaları tanınmaz. BOM'suz UTF-16 `metin-degil` hatası verir.
 - `₺`, `TL`, `$`, `€` atılır; `%15` 15 döner ve `yuzde: true`; `(1.234)` eksidir; `inf`, `NaN`, `1e400` geçersizdir.
 
 ## Sürüm notları
+
+### 2.2.0 (27 Aralık 2026): kaç satırın eksik olduğu söylenir
+
+Eski/yeni sürüm yarışının ve altıncı turun (6-03) bıraktığı eksikler. Dönüşe yalnız alan eklendi, silinen ve adı değişen yok.
+
+- **Yutulan satır sayısı:** tırnağın hücre içinde bıraktığı dosya satırları sayılır: atlanan satırda ve `alan-sayisi`, `cok-satirli-hucre`
+  uyarılarında `yutulan`, `ozet.yutulan` (yalnız varsa). Eksik satır = `atlanan` + `yutulan`. Uyarı "1 satır" derken 12 satır eksikti.
+- **Satır sonunda açılan tırnak:** `…;"` ile biten iki satır arasındaki satırlar sessizce yutuluyordu: denetim kırpılmamış hücreye bakar.
+  `alanSayisiDenetle`'ye kırpılmış satır veren çağıran dördüncü bağımsız değişkende (`ham`) kırpılmamışını da verir; `satirlariOku` çıktısını
+  doğrudan veren için bir şey değişmez.
+- **Ayraç uyarısı:** öteki ayraç seçilen tablonun tam başlığında hiç geçmiyorsa (adresteki virgüller) `ayrac-belirsiz` çıkmaz.
+- **Başlık:** dar tablonun üstündeki bilgi satırı (`Şirket;1000`, `Dönem;01.11.2026;30.11.2026`) başlık sanılmaz; kanıt altındaki sütunun türüdür.
 
 ### 2.1.0 (27 Aralık 2026): yıkıcı işlemin güvenliği okuyucuya bağlanmaz
 

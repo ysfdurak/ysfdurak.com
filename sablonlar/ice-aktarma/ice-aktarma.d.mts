@@ -3,25 +3,25 @@ export type Dil = 'tr' | 'en' | null;
 export type HataKodu = 'bos' | 'xlsx' | 'xls' | 'metin-degil' | 'kodlama' | 'bayt-siniri' | 'satir-siniri' | 'baslik-yok' | 'kapanmayan-tirnak' | 'baslik-uyusmuyor';
 export interface SayiSonucu { deger: number | null; durum: 'sayi' | 'bos' | 'gecersiz' | 'belirsiz'; adaylar?: [number, number]; yuzde?: boolean; sutundan?: boolean }
 export interface Satir { satir: number; hucreler: string[]; kayit?: Record<string, string> }
-export interface Atlanan { satir: number; neden: 'bos-satir' | 'ornek' | 'uzun-hucre' | 'alan-fazla' | 'alan-eksik'; sutun?: string; alan?: number; beklenen?: number; hucreler?: string[] }
+export interface Atlanan { satir: number; neden: 'bos-satir' | 'ornek' | 'uzun-hucre' | 'alan-fazla' | 'alan-eksik'; sutun?: string; alan?: number; beklenen?: number; hucreler?: string[]; yutulan?: number }
 export interface YazmaEngeli { onayGerekir: boolean; satirlar: { satir: number; neden: Atlanan['neden'] | 'dolduruldu' | 'satir-yutmus' | 'kayma-supheli' }[] }
 export interface Kapanacaklar { kapanacak: string[]; sayi: number; mevcut: number; oran: number; bosAnahtarlar: number[]; onayGerekir: boolean; kapat: string[] }
 export interface AyracAdayi { ayrac: string; genislik: number; uyan: number; govde: number; ust: number; alt: number }
 export interface AyracSecimi { ayrac: string; kesin: boolean; diger?: string; ust: number; alt: number; adaylar: AyracAdayi[]; tekSutun?: boolean }
 export type Uyari =
   | { kod: 'ayrac-belirsiz'; ayrac: string; diger: string; adaylar: AyracAdayi[] }
-  | { kod: 'alan-sayisi'; sayi: number; fazla: number; eksik: number; ilk: number; beklenen: number; veri: number }
+  | { kod: 'alan-sayisi'; sayi: number; fazla: number; eksik: number; ilk: number; beklenen: number; veri: number; yutulan?: number }
   | { kod: 'alan-dolduruldu'; sayi: number; ilk: number; beklenen: number; veri: number }
   | { kod: 'onay-gerekir'; sayi: number; beklenen: number; veri: number }
   | { kod: 'baslik-yok-gibi'; satir: number }
   | { kod: 'kodlama-supheli'; neden: 'tanimsiz-bayt' | 'baska-kod-sayfasi' }
   | { kod: 'ters-bolu-kacis'; sayi: number }
   | { kod: 'kayma-supheli'; sayi: number; ilk: number; beklenen: number; veri: number; satirlar: number[] }
-  | { kod: 'cok-satirli-hucre'; sayi: number; ilk: number; satirlar: number[] };
+  | { kod: 'cok-satirli-hucre'; sayi: number; ilk: number; satirlar: number[]; yutulan: number; yutulanlar: number[] };
 export interface AlanDenetimi { genislik: number; atlananlar: Atlanan[]; doldurulanlar: number[]; onayGerekir: boolean; uyarilar: Uyari[] }
 export interface Tablo {
   basliklar: string[]; anahtarlar: string[]; satirlar: Satir[]; atlananlar: Atlanan[]; doldurulanlar: number[]; onayGerekir: boolean; uyarilar: Uyari[];
-  ozet: { veri: number; okunan: number; atlanan: number; doldurulan: number }; kodlama: string; ayrac: string; baslikSatiri: number; baslikHucreleri: string[];
+  ozet: { veri: number; okunan: number; atlanan: number; doldurulan: number; yutulan?: number }; kodlama: string; ayrac: string; baslikSatiri: number; baslikHucreleri: string[];
   eslesme?: Record<string, number>; eksik?: string[]; eslenmeyenler?: string[];
 }
 export interface Secenekler {
@@ -43,7 +43,7 @@ export function kodlamaSuphesi(baytlar: Uint8Array | ArrayBuffer): 'tanimsiz-bay
 export function ayracSec(metin: string): AyracSecimi;
 export function ayracBul(metin: string): string;
 export function satirlariOku(metin: string, secenekler?: { ayrac?: string | null }): { satirlar: string[][]; ayrac: string; uyarilar: Uyari[] };
-export function alanSayisiDenetle(satirlar: string[][], baslikIndeksi?: number, ayrac?: string | null): AlanDenetimi;
+export function alanSayisiDenetle(satirlar: string[][], baslikIndeksi?: number, ayrac?: string | null, ham?: string[][]): AlanDenetimi;
 export function yazmaEngeli(t: { atlananlar?: Atlanan[]; doldurulanlar?: number[]; onayGerekir?: boolean; uyarilar?: Uyari[] }): YazmaEngeli | null;
 export function kapanacaklar(mevcutAnahtarlar: Iterable<unknown>, gelenAnahtarlar: Iterable<unknown>, secenekler?: { satirlar?: number[] | null; onaylanan?: Iterable<unknown> | null }): Kapanacaklar;
 export function kapanacakMetni(k: Kapanacaklar, dil?: 'tr' | 'en'): string;

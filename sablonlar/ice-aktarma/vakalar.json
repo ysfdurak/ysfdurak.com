@@ -1956,6 +1956,10 @@
       "ilk": 2,
       "satirlar": [
        2
+      ],
+      "yutulan": 1,
+      "yutulanlar": [
+       1
       ]
      }
     ],
@@ -1963,7 +1967,8 @@
      "veri": 2,
      "okunan": 2,
      "atlanan": 0,
-     "doldurulan": 0
+     "doldurulan": 0,
+     "yutulan": 1
     }
    }
   },
@@ -2339,7 +2344,8 @@
       "hucreler": [
        "1",
        "A;I\n2;B;J"
-      ]
+      ],
+      "yutulan": 1
      }
     ],
     "doldurulanlar": []
@@ -2418,8 +2424,147 @@
        "1",
        "34.545,81\r\n2",
        "70.667,28"
+      ],
+      "yutulan": 1
+     }
+    ]
+   }
+  },
+  {
+   "ad": "6-03: satır sonunda açılan tırnak sonraki satırı sessizce yutmaz",
+   "metin": "Tarih;Makine;Arıza;Not\r\n01.12.2026;M-1;yağlandı;\r\n02.12.2026;M-2;yağlandı;\r\n03.12.2026;M-3;yağlandı;\r\n04.12.2026;M-4;yağlandı;\"\r\n05.12.2026;M-5;yağlandı;\"\r\n06.12.2026;M-6;yağlandı;\r\n07.12.2026;M-7;yağlandı;\r\n08.12.2026;M-8;yağlandı;\r\n",
+   "beklenen": {
+    "uyarilar": [
+     {
+      "kod": "cok-satirli-hucre",
+      "sayi": 1,
+      "ilk": 5,
+      "satirlar": [
+       5
+      ],
+      "yutulan": 1,
+      "yutulanlar": [
+       1
       ]
      }
+    ],
+    "ozet": {
+     "veri": 7,
+     "okunan": 7,
+     "atlanan": 0,
+     "doldurulan": 0,
+     "yutulan": 1
+    }
+   }
+  },
+  {
+   "ad": "yarış 1003: tırnağın yuttuğu bütün satırlar sayılır (2. satırda açılıyor, 5. satırdaki tırnaklı ad kapatıyor)",
+   "metin": "Tarih;No;Ad;Adet\r\n01.12.2026;\"A1;Ali;1\r\n02.12.2026;A2;Can;2\r\n03.12.2026;A3;Eda;3\r\n04.12.2026;A4;\"Deniz \"\"Mavi\"\" Ltd\";4\r\n05.12.2026;A5;Ece;5\r\n06.12.2026;A6;Nil;6\r\n",
+   "beklenen": {
+    "ozet": {
+     "veri": 3,
+     "okunan": 2,
+     "atlanan": 1,
+     "doldurulan": 0,
+     "yutulan": 3
+    }
+   }
+  },
+  {
+   "ad": "adresinde her satırda iki virgül olan sağlam dosya ayraç uyarısı vermez",
+   "metin": "No;Ad;Adres;Tutar\r\n1;Müşteri 1;Lale Sk. No: 1, Kat 2, Kadıköy;15,50\r\n2;Müşteri 2;Lale Sk. No: 2, Kat 2, Kadıköy;25,50\r\n3;Müşteri 3;Lale Sk. No: 3, Kat 2, Kadıköy;35,50\r\n4;Müşteri 4;Lale Sk. No: 4, Kat 2, Kadıköy;45,50\r\n5;Müşteri 5;Lale Sk. No: 5, Kat 2, Kadıköy;55,50\r\n6;Müşteri 6;Lale Sk. No: 6, Kat 2, Kadıköy;65,50\r\n7;Müşteri 7;Lale Sk. No: 7, Kat 2, Kadıköy;75,50\r\nHazırlayan, planlama, depo\r\n",
+   "beklenen": {
+    "ayrac": ";",
+    "basliklar": [
+     "No",
+     "Ad",
+     "Adres",
+     "Tutar"
+    ]
+   }
+  },
+  {
+   "ad": "tırnak içindeki gerçek çok satırlı ad, fazla alanlı satırda yutulan sayılmaz",
+   "metin": "No;Ad;Not\r\n1;Ali;x\r\n2;\"Can\r\nikinci ad\";y;fazla\r\n3;Eda;z\r\n4;Ece;t\r\n",
+   "beklenen": {
+    "atlananlar": [
+     {
+      "satir": 3,
+      "neden": "alan-fazla",
+      "alan": 4,
+      "beklenen": 3,
+      "hucreler": [
+       "2",
+       "Can\r\nikinci ad",
+       "y",
+       "fazla"
+      ]
+     }
+    ],
+    "ozet": {
+     "veri": 4,
+     "okunan": 3,
+     "atlanan": 1,
+     "doldurulan": 0
+    }
+   }
+  },
+  {
+   "ad": "dar tablonun üstündeki bilgi satırları başlık sanılmaz",
+   "metin": "Stok Listesi\r\nŞirket;1000\r\nTarih;27.12.2026\r\n\r\nKod;Ad;Adet\r\nK1;Ürün 1;3\r\nK2;Ürün 2;6\r\nK3;Ürün 3;9\r\nK4;Ürün 4;12\r\nK5;Ürün 5;15\r\nK6;Ürün 6;18\r\n",
+   "beklenen": {
+    "baslikSatiri": 5,
+    "basliklar": [
+     "Kod",
+     "Ad",
+     "Adet"
+    ],
+    "ozet": {
+     "veri": 6,
+     "okunan": 6,
+     "atlanan": 0,
+     "doldurulan": 0
+    }
+   }
+  },
+  {
+   "ad": "son başlığı boş tabloda başlık yerinde kalır",
+   "metin": "Kod;Ad;\r\nK1;Ürün 1;3\r\nK2;Ürün 2;6\r\nK3;Ürün 3;9\r\nK4;Ürün 4;12\r\nK5;Ürün 5;15\r\nK6;Ürün 6;18\r\n",
+   "beklenen": {
+    "baslikSatiri": 1,
+    "basliklar": [
+     "Kod",
+     "Ad",
+     "Sütun C"
+    ],
+    "ozet": {
+     "veri": 6,
+     "okunan": 6,
+     "atlanan": 0,
+     "doldurulan": 0
+    }
+   }
+  },
+  {
+   "ad": "yıl başlığı bilgi satırı sanılmaz",
+   "metin": "Ürün;2024;2025\r\nKalem;kapalı;kapalı\r\nDefter;5;7\r\nSilgi;6;8\r\n",
+   "beklenen": {
+    "baslikSatiri": 1,
+    "basliklar": [
+     "Ürün",
+     "2024",
+     "2025"
+    ]
+   }
+  },
+  {
+   "ad": "iki sütunlu tablonun üstündeki dönem satırı başlık sanılmaz",
+   "metin": "Dönem;01.11.2026;30.11.2026\r\nŞirket;1000\r\nTutar;Depo\r\n15,50;GBZ\r\n16,25;AVC\r\n17,75;GBZ\r\n",
+   "beklenen": {
+    "baslikSatiri": 3,
+    "basliklar": [
+     "Tutar",
+     "Depo"
     ]
    }
   }
@@ -2590,6 +2735,33 @@
     "kesin": true,
     "tekSutun": true,
     "adaylar": []
+   }
+  ],
+  [
+   "No;Ad;Adres;Tutar\r\n1;Müşteri 1;Lale Sk. No: 1, Kat 2, Kadıköy;15,50\r\n2;Müşteri 2;Lale Sk. No: 2, Kat 2, Kadıköy;25,50\r\n3;Müşteri 3;Lale Sk. No: 3, Kat 2, Kadıköy;35,50\r\n4;Müşteri 4;Lale Sk. No: 4, Kat 2, Kadıköy;45,50\r\n5;Müşteri 5;Lale Sk. No: 5, Kat 2, Kadıköy;55,50\r\n6;Müşteri 6;Lale Sk. No: 6, Kat 2, Kadıköy;65,50\r\n7;Müşteri 7;Lale Sk. No: 7, Kat 2, Kadıköy;75,50\r\nHazırlayan, planlama, depo\r\n",
+   {
+    "ayrac": ";",
+    "kesin": true,
+    "ust": 0,
+    "alt": 1,
+    "adaylar": [
+     {
+      "ayrac": ";",
+      "genislik": 4,
+      "uyan": 8,
+      "govde": 8,
+      "ust": 0,
+      "alt": 1
+     },
+     {
+      "ayrac": ",",
+      "genislik": 4,
+      "uyan": 7,
+      "govde": 7,
+      "ust": 1,
+      "alt": 1
+     }
+    ]
    }
   ]
  ],
