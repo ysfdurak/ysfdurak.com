@@ -2,6 +2,7 @@
 //   1. Yayın iş akışı (kurulum kiti, kurum paketi, sürüm paketi, MCP kaydı) yalnız elle mi çalışıyor?
 //   2. server.json olan depoda MCP kaydı server.json değişince kendiliğinden gidiyor mu?
 //   3. Proje dokümanı (docs/PROJE.md) var mı, adı standart mı, koddan geride mi? Hâkimiyet kitapçığı dokümanın gerisinde mi?
+//   5. Yayın ve paket: ana dal canlıda mı, sonuç düzeltmesi pakette mi (araclar/portfoy/canli.py yazar, CANLI_RAPOR; en çok 10 satır)
 //   4. Sitedeki durum bilgisi (Yenilikler, Rota notundaki sürüm, test günü) depoların gerisinde mi?
 // Kurallar: scripts/portfoy-otomasyon-kural.mjs. Bulgu olursa "otomasyon-denetimi" etiketli tek issue açılır ya da gövdesi
 // güncellenir (yeni bulgu gelince yorumla haber verir); bulgu kalmayınca kapanır.
@@ -83,10 +84,18 @@ for (const depo of DEPOLAR) {
   } catch (e) { console.log(`! ${depo}: ${e.message}`); bakilamayan.push(depo); }
 }
 
-const SIRA = { 'yayın': 0, MCP: 1, site: 2, 'doküman': 3, 'kitapçık': 4 };
+// Rapor beklenip yazılmadıysa denetim çökmüştür: "sorun yok" sayılmaz.
+let canli = null;
+if (process.env.CANLI_RAPOR) {
+  try { canli = JSON.parse(readFileSync(process.env.CANLI_RAPOR, 'utf8')); }
+  catch { canli = { ozet: 'canlı: denetim koşmadı', satirlar: [{ depo: 'canlı sürüm denetimi', not: 'rapor yazılamadı; iş günlüğüne bakılmalı' }] }; }
+  for (const s of canli.satirlar) bulgular.push({ depo: s.depo, tur: 'canlı', not: s.not });
+}
+
+const SIRA = { 'canlı': -1, 'yayın': 0, MCP: 1, site: 2, 'doküman': 3, 'kitapçık': 4 };
 bulgular.sort((a, b) => SIRA[a.tur] - SIRA[b.tur] || a.depo.localeCompare(b.depo));
 const say = (t) => bulgular.filter((b) => b.tur === t).length;
-const ozet = `${DEPOLAR.length} depo: yayın ${say('yayın')}, MCP ${say('MCP')}, site ${say('site')}, doküman ${say('doküman')}, kitapçık ${say('kitapçık')}` + (bakilamayan.length ? `; bakılamayan: ${bakilamayan.join(', ')}` : '');
+const ozet = `${DEPOLAR.length} depo: yayın ${say('yayın')}, MCP ${say('MCP')}, site ${say('site')}, doküman ${say('doküman')}, kitapçık ${say('kitapçık')}` + (bakilamayan.length ? `; bakılamayan: ${bakilamayan.join(', ')}` : '') + (canli ? `; ${canli.ozet}` : '');
 console.log(ozet);
 for (const b of bulgular) console.log(`- [${b.tur}] ${b.depo}: ${b.not}`);
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Portföy otomasyon denetimi\n\n${ozet}\n\n${bulgular.map((b) => `- **${b.tur}** ${b.depo}: ${b.not}`).join('\n')}\n`);
@@ -103,6 +112,7 @@ const satir = (b) => `- [ ] **${b.depo}** (${b.tur}): ${b.not}`;
 const govde = [
   '<!-- portfoy-otomasyon -->',
   `Her gün \`portfoy-otomasyon.yml\` günceller; bulgu kalmayınca kendiliğinden kapanır. ${ozet}.`,
+  ...(canli?.satirlar.length ? ['', '### Yayın ve paket', ...bulgular.filter((b) => b.tur === 'canlı').map(satir)] : []),
   '', '### Elle kalmış yayın ve kayıt işleri', ...(bulgular.filter((b) => ['yayın', 'MCP'].includes(b.tur)).map(satir)), '',
   '### Sitede eskiyen durum bilgisi ("durumları güncelle")', ...(bulgular.filter((b) => b.tur === 'site').map(satir)), '',
   '### Proje dokümanı ve Hâkimiyet kitapçığı (her projenin kör testinde kapanır)', ...(bulgular.filter((b) => ['doküman', 'kitapçık'].includes(b.tur)).map(satir)),
