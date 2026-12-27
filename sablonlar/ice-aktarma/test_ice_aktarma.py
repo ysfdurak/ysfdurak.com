@@ -50,6 +50,14 @@ class IceAktarma(unittest.TestCase):
                 self.assertEqual({k: type(x) for k, x in r.items() if k != 'deger'}, {k: type(x) for k, x in beklenen.items() if k != 'deger'})
                 self.assertEqual(P.sayi_oku(v, dil), beklenen['deger'] if beklenen['durum'] == 'sayi' else None)
 
+    def test_iade_raporu(self):
+        """300 satır, on eksi yazımı; toplamlar pandas ile, metne çevrilmeden önceki doğru tutarlardan (K3 eki)."""
+        rapor = json.load(open(os.path.join(BURASI, 'iade-raporu.json'), encoding='utf-8'))
+        d = [P.sayi_oku(s[2], 'tr') for s in rapor['satirlar']]
+        self.assertNotIn(None, d)
+        self.assertEqual(round(sum(d), 2), rapor['toplam'])
+        self.assertEqual(round(sum(x for x in d if x < 0), 2), rapor['iade'])
+
     def test_sutunu_coz(self):
         for d, dil, beklenen in V['sutun']:
             self.assertEqual(P.sutunu_coz(d, dil), beklenen, d)

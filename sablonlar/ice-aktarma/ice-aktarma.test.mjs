@@ -17,6 +17,12 @@ test('metinCoz: kodlama sırası ve metin olmayan dosya (a)', () => {
   }
 });
 
+test('iade raporu: 300 satır, on eksi yazımı; toplam ve iade toplamı pandas ile aynı (K3 eki)', () => {
+  const I = JSON.parse(readFileSync(new URL('./iade-raporu.json', import.meta.url), 'utf8'));
+  const d = I.satirlar.map(s => P.sayiOku(s[2], 'tr')), top = a => Math.round(a.reduce((x, y) => x + y, 0) * 100) / 100;
+  assert.equal(d.filter(x => x === null).length, 0); assert.equal(top(d), I.toplam); assert.equal(top(d.filter(x => x < 0)), I.iade);
+});
+
 test('sayiCoz: dilin yazımı, belirsiz tahmin edilmez (c)', () => {
   for (const [v, dil, beklenen] of V.sayi) {
     assert.deepEqual(P.sayiCoz(v, dil), beklenen, `${JSON.stringify(v)} ${dil}`);
