@@ -233,7 +233,7 @@ class Rapor(unittest.TestCase):
                 self.assertEqual(canli.main(), kod)
 
     def test_altin_soru_yalniz_canli_guncelken_sorulur(self):
-        ayar = {"sinir_dk": SINIR, "projeler": {"p": {**P, "altin": {}}}}
+        ayar = {"sinir_dk": SINIR, "projeler": {"p": {**P, "altin": {"klasor": "x"}}}}
         for veri, beklenen in ((YENI, "canlı soru yanlış"), (ESKI, "canlı geride")):
             with mock.patch.object(canli, "sorular", return_value=([("kirmizi", "canlı soru yanlış: g1")], 5)):
                 r = canli.topla(ayar, [], github(), lambda _, v=veri: (200, v), SIMDI)
