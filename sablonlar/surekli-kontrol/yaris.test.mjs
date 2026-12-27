@@ -6,7 +6,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { denetle, sinifla, yarisi, eskiKayitlar, setFarki, gerekceFarki, alanSayisi, duzenekFarki, alanAdi, ozet } from "./yaris.mjs";
+import { denetle, sinifla, yarisi, eskiKayitlar, setFarki, gerekceFarki, alanSayisi, duzenekFarki, alanAdi, ozet, hakemFarki, beklenenAzalan, bosBeklenen } from "./yaris.mjs";
 
 const soru = (id, kume = "gundelik") => ({ id, kume, konu: "k", girdi: 1, beklenen: { genel: { a: 10, b: 2 } } });
 const cevap = (a, b = 2, uyari = false) => ({ gorunum: { hesap: { genel: { a, b } } }, uyari });
@@ -130,6 +130,38 @@ for (const dil of ["mjs", "py"]) test(`uçtan uca, uyarlayici.${dil}: aynı kod 
   assert.equal(degisen.kod, 0, degisen.metin);
   assert.match(degisen.metin, new RegExp(`DEĞİŞEN DOSYA: uyarlayici\\.${dil}, eski-kayit/v1\\.json`));
   for (const k of [ana, pr, bozuk, cokuk]) rmSync(k, { recursive: true });
+});
+test("hesap boş ya da az alan döndürürse kırmızı; yeni alan serbest", () => {
+  const a = soru("s1"), dar = { ...a, beklenen: { genel: { a: 10 } } }, genis = { ...a, beklenen: { genel: { a: 10, b: 2, c: 1 } } };
+  assert.deepEqual(beklenenAzalan([a], [dar]), { b: 1 });
+  assert.deepEqual(beklenenAzalan([a], [{ ...dar, girdi: 9 }]), { b: 1 }, "girdisi de değişse kimlikten bulunur");
+  assert.deepEqual(beklenenAzalan([a], [genis]), {});
+  assert.equal(duzenekFarki({ azalan: { b: 1 } }).kirmizi.length, 1);
+  assert.equal(duzenekFarki({ azalan: { b: 1 }, bilinen: { alan: [{ ad: "b", neden: "ekrandan kalktı" }] } }).kirmizi.length, 0);
+  assert.deepEqual(bosBeklenen([a, { ...a, id: "s2", beklenen: { genel: {} } }]), ["s2"]);
+});
+test("hakem yumuşatılırsa kırmızı; gerekçe alan adıyla yazılır; ana dalın tanımadığı soru ve alan sayılmaz", () => {
+  const s = [soru("s1"), soru("s2")], sert = { s1: cevap(9), s2: { hata: "çöktü: iz" } }, kor = { s1: cevap(10), s2: cevap(9) }, f = hakemFarki(s, sert, kor);
+  assert.deepEqual(f, { fark: { a: ["s1"] }, kosmayan: 1 });
+  assert.equal(duzenekFarki({ hakem: f }).kirmizi.length, 1);
+  const g = duzenekFarki({ hakem: f, bilinen: { hakem: [{ ad: "a", neden: "satır bölme" }] } });
+  assert.ok(!g.kirmizi.length && /HAKEM YUMUŞADI/.test(g.buyuk.join()));
+  assert.deepEqual(hakemFarki(s, sert, sert).fark, {});
+});
+test("uçtan uca: hatayı gizleyen hakem değişikliği yeşil geçmez, dosyanın adı yazılır", () => {
+  const ana = kur(DOGRU), pr = kur(BOZUK), u = "tests/altin/uyarlayici.mjs", yargi = "export const yargi = (x, veri) => x;\n";
+  for (const k of [ana, pr]) {
+    writeFileSync(join(k, "tests/altin/hesap.mjs"), yargi);
+    const m = readFileSync(join(k, u), "utf8");
+    writeFileSync(join(k, u), 'import { yargi } from "./hesap.mjs";\n' + m.replace(/toplam: ([^}]+)\}/, (_, x) => `toplam: yargi(${x.trim()}, s?.veri ?? 0) }`));
+  }
+  assert.equal(calistir(pr, ana, "mjs").kod, 1, "hakem aynıyken hata görünür");
+  writeFileSync(join(pr, "tests/altin/hesap.mjs"), "export const yargi = (x) => (x === 2 ? 3 : x);\n"); // hatayı örten hakem
+  const r = calistir(pr, ana, "mjs");
+  assert.match(r.metin, /DEĞİŞEN DOSYA: hesap\.mjs/);
+  assert.equal(r.kod, 1, r.metin);
+  assert.match(r.metin, /ana daldaki hakem yeni kodda 1 soruda "toplam" yanlış diyor/);
+  for (const k of [ana, pr]) rmSync(k, { recursive: true });
 });
 test("esitle.sh yarışı kopyalar, iş akışını bir kez kurar", () => {
   const k = mkdtempSync(join(tmpdir(), "sk-")), sh = fileURLToPath(new URL("esitle.sh", import.meta.url));

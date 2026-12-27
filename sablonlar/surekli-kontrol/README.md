@@ -39,6 +39,12 @@ Hepsi soru klasöründe durur (`ALTIN`, ör. `tests/altin`). Çalışan örnek: 
 **Kümeler:** `gundelik` (en az 120, sahada her gün olan), `zor` (en az 80), `bozuk` (en az 20), `defterden` (hata defterindeki her sonuç hatasına en az
 bir soru, kimliğiyle). `gundelik` adı sabittir: o kümede gerileme gerekçeyle geçilemez.
 
+**Önce iki envanter (`BENI-OKU.md`):** *kural envanteri*, çekirdeğin her kuralı ve dalı için onu tetikleyen soru ile yanından geçen komşu soru; *çıktı envanteri*,
+kullanıcının gördüğü her alan, MCP ve komut satırının her parametresi. Sonunda *mutasyon taraması*: çekirdeğin koşulları tek tek bozulur, yakalanmayan her
+anlamlı bozma için soru yazılır, oran belgeye yazılır. Üreteç dünyayı uygulama gibi görmesin: sütun adı kaynaktakinden, düzey adı sütundan farklı da olmalı.
+
+**Hakem çıktının yazılışına değil anlamına bakar:** betik ve kod çıktısı ayrıştırılıp karşılaştırılır; boşluk, satır bölme, sıra ve yorum fark sayılmaz.
+
 **Kaçmasın diye:** her sınırın altı, üstü ve tam kendisi ayrı sorudur. Dışa aktarılan dosyanın her sütunu iki dilde okunur. Kaydedip açınca aynı
 sayılar yeniden sorulur.
 
@@ -104,15 +110,19 @@ Başka dildeki uygulamayı `uyarlayici.mjs` alt süreçle çağırabilir.
 - Eski kayıt sayısı ya da karşılaştırılan alan sayısı ana dala göre azaldı.
 - Sürümlerden biri koşamadı.
 
+- Bir sorunun beklenen değeri boş ya da ortak soruların beklenen alanları azaldı (`bilinen.json` → `alan`: `{"ad": "katki", "neden": "…"}` yazılmadıysa).
+- **Hakem yumuşadı:** soru klasöründeki bir kod dosyası değişince ana daldaki düzenek de yeni kodu yargılar. Onun yanlış dediğine PR'daki hakem demiyorsa kırmızı.
+  Hakemin kendisi hatalıysa `bilinen.json` → `hakem`: `{"ad": "silinmeyen", "neden": "liste alt alta yazılınca okunamıyordu"}`; birleşince satır silinir.
+
 İki sürümün de yanlış yaptığı soru kırmızı değildir, "bilinen açık" diye listelenir. Düzelince listeden düşülmesi istenir.
 
 **Kontrolü gevşeten değişiklik gizlenmez.** Özetin ilk satırı ana dala göre değişenleri büyük yazar: silinen, girdisi, beklenen değeri ya da kümesi değişen
-soru; yeni gerekçe; karşılaştırma payı; değişen uyarlayıcı, eski kayıt ya da yarış dosyası; eski kayıt ve alan sayısı. Projeye ilk kurulduğu PR'da ana dalda
+soru; yeni gerekçe; karşılaştırma payı; soru klasöründe değişen, eklenen ya da silinen her kod dosyası (hesap, üreteç, hakem, uyarlayıcı, yarış) ve eski kayıt; eski kayıt ve alan sayısı. Projeye ilk kurulduğu PR'da ana dalda
 soru dosyası olmadığı için karşılaştırma yapılamaz ve özet bunu söyler.
 
 ## Kurulum bitti denmeden
 
-1. Hata defterinden seçilen en az 12 gerçek hata tek tek geri konur; en az 11'i kırmızı olmalı. Hataları soruları yazmayan biri seçer.
+1. Hata defterinden seçilen en az 12 gerçek hata tek tek geri konur; en az 11'i kırmızı olmalı. Hataları soruları yazmayan biri seçer; kuranın kendi listesi kanıt değildir.
 2. En az 10 zararsız değişiklik (ad, yorum, sıra, metin) yeşil kalmalı.
 3. Beklenenlerin 30'u üçüncü bir yolla denetlenir; yanlış beklenen 0 olmalı.
 4. İki koşu aynı sonucu vermeli, PR'a eklenen süre 3 dakikayı geçmemeli.
