@@ -28,6 +28,7 @@ iş kuralı, ileti metinleri) projede kalır.
 | Ham satırlar | `satirlariOku(metin, {ayrac})`, `satirlaraAyir(metin)` | `{satirlar, ayrac, uyarilar}`; kapanmayan tırnakta `kapanmayan-tirnak` hatası. Ters bölüyle kaçırılmış ayraç (`Tanzania\, United…`) satır genişliğini düzeltiyorsa tanınır ve `ters-bolu-kacis` uyarısı çıkar. Başlığı kendi kuralıyla bulan proje (Kıyas, Otopano, ShiftFlow) bunu kullanır. `satirlaraAyir` eski dönüşüyle (`{satirlar, ayrac}`, Python'da ikili) ve sessiz haliyle durur; yeni kod `satirlariOku` çağırır |
 | Alan sayısı (K4) | `alanSayisiDenetle(satirlar, baslikIndeksi, ayrac)` | `{genislik, atlananlar: [{satir, neden, alan, beklenen, hucreler}], doldurulanlar: [satir], onayGerekir, uyarilar}`. Fazla alanlı satır atlanır (yarıdan çoğu fazlaysa `baslik-uyusmuyor` hatası); sonda eksik alan boş hücre sayılır; hücreleri sütun türüne uymayan kısa satır (alan ortadan düşmüş) atlanır; kısa satırlar yarıdan çoksa `onayGerekir`. `baslikIndeksi` -1: başlık yok |
 | Tam liste yazma | `yazmaEngeli(t)` | Listede olmayanı pasife alan, hurdaya ayıran, silen akış yazmadan önce çağırır. `null` değilse yazma durur: `{onayGerekir, satirlar: [{satir, neden}]}` |
+| Listede olmayanı kapatma | `kapanacaklar(mevcutAnahtarlar, gelenAnahtarlar, {satirlar, onaylanan})`, `kapanacakMetni(k, dil)` | Okuyucudan bağımsız ikinci kapı: `{kapanacak, sayi, mevcut, oran, bosAnahtarlar, onayGerekir, kapat}`. Yazmadan önce hesaplanır ve gösterilir; yalnız `kapat` kapatılır. Aşağıda |
 | Cümleler | `uyariMetni(u, dil)`, `kodMetni(kod, dil)` | Uyarı ve neden kodlarının Türkçe (`'tr'`) ve İngilizce (`'en'`) cümlesi, kipsiz: kullanıcıya kod gösterilmez, kopyada metin değiştirilmez |
 | Başlıksız | `veriSatiriMi(hucreler)` | Dolu hücrelerinin hepsi sayı ya da tarih olan satır başlık olamaz |
 | CSV | `csvAyristir(metin, ayrac)` | RFC 4180; tırnak yalnız hücre başında açılır (`12" boru` düz metin) |
@@ -56,6 +57,28 @@ Seçenekler: `ayrac`, `alanlar`, `baslikSatiri` (Excel satır no), `enCokSatir` 
 `enUzunHucre` (32 767), `ornekDenetimi` (açık), `bosBaslik` (`'Sütun {harf}'`),
 `baslikVar` (`false`: ilk dolu satırdan başlayarak her satır veridir; `true`: sayı satırı da başlıktır; verilmezse paket karar verir). Sınır aşılınca kesip almaz, hata verir.
 
+### Tam liste akışı: iki kapı
+
+Dosyayı "listenin tamamı" sayan akış (listede olmayanı pasife alan, hurdaya ayıran, silen) iki kapıdan geçer. Birincisi ikincisinin yerine geçmez:
+
+1. **`yazmaEngeli(t)`** okuyucunun gördüğü sorunda yazmayı durdurur. `null` olması dosyanın tam olduğunu GÖSTERMEZ: tırnak içinde yutulan satır
+   geçerli CSV'dir, sağlam bir dosyanın kendisi de eksik satırla gelmiş olabilir.
+2. **`kapanacaklar(...)`** dosya ne kadar sağlam okunursa okunsun çalışır. Kapanacak kayıtlar yazmadan önce tek tek gösterilir, onaylanmadan hiçbiri kapanmaz.
+
+```js
+const engel = yazmaEngeli(t); if (engel) throw …;                       // hiçbir şey yazılmaz
+const k = kapanacaklar(aktifKodlar, t.satirlar.map(s => kodYap(s.kayit.kod)),   // HER satır: uygulamanın reddettikleri de
+  { satirlar: t.satirlar.map(s => s.satir), onaylanan: istek.kapatOnay });
+yaz(eklenenVeDegisen);                                                  // onayı beklemez
+k.kapat.forEach(kapat);                                                 // onaysız istekte boştur
+return { …, kapanacak: { ...k, metin: kapanacakMetni(k, dil) } };       // MCP ve toplu komut da bu listeyi döndürür
+```
+
+- Kapanacak yoksa `onayGerekir` false: gereksiz soru sorulmaz.
+- Onay "evet" değil, kullanıcının GÖRDÜĞÜ anahtarların listesidir: arada eklenen kayıt onaysız kapanmaz, listede olan kayıt onaylansa da kapanmaz.
+- Anahtarı boş satır varsa `kapat` hep boştur, onay da yetmez: o satırın hangi kayda ait olduğu bilinmez. Satır numarası `bosAnahtarlar`'da.
+- Uygulamanın reddettiği satırın (geçersiz miktar, çelişki) anahtarı da `gelenAnahtarlar`'a girer; yoksa kaydı "listede yok" sayılırdı.
+
 ### Hatalar ve nedenler
 
 `IceAktarmaHatasi` (`kod`, `ayrinti`): `bos`, `xlsx`, `xls`, `metin-degil`, `kodlama`, `bayt-siniri` ve `satir-siniri`
@@ -78,7 +101,8 @@ fiziksel satır), `baslik-uyusmuyor` (`{beklenen, bulunan, sayi, veri, yon}`). A
 | `baslik-yok-gibi` | İlk dolu satırın bütün hücreleri sayı ya da tarih: başlık yapılmadı, sütunlar numaralandı (`baslikSatiri: 0`). Başlık gerçekten oysa `baslikSatiri` seçeneğiyle verilir | `satir` |
 | `kodlama-supheli` | Dosya Windows-1254 diye okundu ama başka kod sayfası izi var; harfler bozuk olabilir | `neden` |
 | `ters-bolu-kacis` | Ters bölüyle yazılmış ayraç hücre içi sayıldı | `sayi` |
-| `cok-satirli-hucre` | Çok satırlı bir hücrede bir satır dolusu ayraç var: yanlış yerdeki tırnak çifti satır yutmuş olabilir | `sayi`, `ilk` |
+| `cok-satirli-hucre` | Çok satırlı hücrenin içindeki satır tablonun satırına benziyor (sütun türleri ve ilk sütunun yazımı): yanlış yerdeki tırnak çifti satır yutmuş olabilir. Satır alınır | `sayi`, `ilk`, `satirlar` |
+| `kayma-supheli` | Satırda ötekilerden fazla ayraç var ama fazlası boş hücreye denk geliyor, ya da son sütunu yer yer boş tabloda hücreler bir sağa kaymış görünüyor. Satır alınır | `sayi`, `ilk`, `beklenen`, `veri`, `satirlar` |
 
 Kural (K4): sütun kaydırılmaz. Fazla alanlı satır **alınmaz**, `atlananlar`'da hücreleriyle döner. Kısa satır **atılmaz**: boş son
 hücresinin ayracını yazmayan dosya sağlamdır; doldurulur ve sayılır. Yalnız hücreleri sütunların baskın türüne (sayı, tarih, saat)
@@ -89,6 +113,9 @@ sonuna kadar kapanmayan tırnak hatadır.
 dosyada (`K0000;Parça 0;IZM;1`) o satır yine başlık olur; bu yüzden `baslikHucreleri` gösterilir ve `baslikVar: false` sunulur.
 Ortadan alanı düşen satır türü aynı bir sütuna kayıyorsa (iki metin sütunu) fark edilmez, doldurulanlar arasında sayılır: ölçümde kaymış
 satırların %8'i, sağlam satırlar da kısaysa %28'i. İlk sütunu metin olan tabloda dip not ("Rapor sonu") da kısa satırdır: doldurulup alınır.
+Tırnağın yuttuğu satır her zaman anlaşılamaz: tek tırnak çifti konmuş 1.000 dosyanın 983'ünde söylenir; kaçan, ilk sütunu ad ya da tür olan
+küçük tablolardır. Gerçek çok satırlı not taşıyan 1.000 dosyanın 12'sinde yanlış alarm çıkar. Fazla alanlı satır, son hücresi yazılmamış ve kaydığı
+sütun aynı türdeyse söylenmez (bozuk satırların %12'si). Bu yüzden kapatma `kapanacaklar` onayına bağlıdır.
 Üst satırı başlık kadar geniş rapor adı (`Rapor;;x`) başlık sanılabilir. Kodlama kuşkusu sezgiseldir: Orta Avrupa (1250) gibi 1254'e çok
 benzeyen kod sayfaları tanınmaz. BOM'suz UTF-16 `metin-degil` hatası verir.
 
@@ -107,6 +134,16 @@ benzeyen kod sayfaları tanınmaz. BOM'suz UTF-16 `metin-degil` hatası verir.
 - `₺`, `TL`, `$`, `€` atılır; `%15` 15 döner ve `yuzde: true`; `(1.234)` eksidir; `inf`, `NaN`, `1e400` geçersizdir.
 
 ## Sürüm notları
+
+### 2.1.0 (27 Aralık 2026): yıkıcı işlemin güvenliği okuyucuya bağlanmaz
+
+İkinci denetim (ortak-sablon-4-01…05) `yazmaEngeli` dolu olmadığı hâlde kayıt kapandığını gösterdi; 2.0.0 hiçbir projeye dağıtılmadı.
+
+- **`kapanacaklar`, `kapanacakMetni`:** listede olmayanı kapatan akış için okuyucudan bağımsız ikinci kapı (yukarıda).
+- **Yutulan satır (4-01):** denetim `alanSayisiDenetle`'dedir (`satirlariOku` yolunda da çalışır), bir ve iki sütunlu tabloda ve kısa satırda da tanır,
+  sütun türüne ve ilk sütunun yazımına bakar; gerçek notlarda yanlış alarm %21,9'dan %1,2'ye indi. `yazmaEngeli` satırların hepsini listeler.
+- **Fazla alan, boş son hücre (4-02):** `kayma-supheli` uyarısı ve `yazmaEngeli` nedeni.
+- **Ayraç (4-05):** tek bozuk satır, sondaki hücreleri boş küçük tabloyu virgülle böldürmüyor (600 dosyada 28 → 0).
 
 ### 2.0.0 (27 Aralık 2026): sonda eksik alan satırı düşürmez
 

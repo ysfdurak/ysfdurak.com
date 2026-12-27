@@ -1,5 +1,5 @@
 {
- "_aciklama": "ice-aktarma.mjs ve ice_aktarma.py aynı vakalarla sınanır. 'hex': dosya baytları, 'metin': yapıştırılan metin. Seçenek ve sonuç adları JS yazımıyla (Python testi snake_case'e çevirir). 1.2.0 ve 2.0.0 vakalarının beklenen değerleri elle yazıldı (okuyan kodun çıktısından alınmadı); kaynağı 27 Aralık 2026 zor veri turunun yeniden üretim dosyaları ve bağımsız denetimin (ortak-sablon-3) girdileri.",
+ "_aciklama": "ice-aktarma.mjs ve ice_aktarma.py aynı vakalarla sınanır. 'hex': dosya baytları, 'metin': yapıştırılan metin. Seçenek ve sonuç adları JS yazımıyla (Python testi snake_case'e çevirir). 1.2.0, 2.0.0 ve 2.1.0 vakalarının beklenen değerleri elle yazıldı (okuyan kodun çıktısından alınmadı); kaynağı 27 Aralık 2026 zor veri turunun yeniden üretim dosyaları ve bağımsız denetimin (ortak-sablon-3 ve 4) girdileri.",
  "metin": [
   {
    "ad": "cp1254 Ayşe Işık",
@@ -1953,7 +1953,10 @@
      {
       "kod": "cok-satirli-hucre",
       "sayi": 1,
-      "ilk": 2
+      "ilk": 2,
+      "satirlar": [
+       2
+      ]
      }
     ],
     "ozet": {
@@ -2361,6 +2364,64 @@
      "doldurulan": 0
     }
    }
+  },
+  {
+   "ad": "4-05: tek bozuk satır virgülü ayraç yapmaz (sondaki boş hücreler, ondalık virgül)",
+   "metin": "No;Tutar;Birim Fiyat;Not\r\n0;4.082,84;21,87;acil\r\n1;3.037,02;47,55;\r\n2;64.258,13;16,81;\r\n3;45.915,36;27,98;\r\n4;25.144,59;ek;3,47;acil",
+   "beklenen": {
+    "ayrac": ";",
+    "basliklar": [
+     "No",
+     "Tutar",
+     "Birim Fiyat",
+     "Not"
+    ],
+    "atlananlar": [
+     {
+      "satir": 6,
+      "neden": "alan-fazla",
+      "alan": 5,
+      "beklenen": 4,
+      "hucreler": [
+       "4",
+       "25.144,59",
+       "ek",
+       "3,47",
+       "acil"
+      ]
+     }
+    ],
+    "ozet": {
+     "veri": 5,
+     "okunan": 4,
+     "atlanan": 1,
+     "doldurulan": 0
+    }
+   }
+  },
+  {
+   "ad": "4-05: tırnağın yuttuğu satır iki sütunlu tutar tablosunu virgülle böldürmez",
+   "metin": "Kod;Tutar\r\n1;\"34.545,81\r\n2\";70.667,28\r\n3;17.720,50\r\n4;54.856,02\r\n5;6.798,82\r\n",
+   "beklenen": {
+    "ayrac": ";",
+    "basliklar": [
+     "Kod",
+     "Tutar"
+    ],
+    "atlananlar": [
+     {
+      "satir": 2,
+      "neden": "alan-fazla",
+      "alan": 3,
+      "beklenen": 2,
+      "hucreler": [
+       "1",
+       "34.545,81\r\n2",
+       "70.667,28"
+      ]
+     }
+    ]
+   }
   }
  ],
  "ayir": [
@@ -2562,7 +2623,7 @@
    }
   },
   {
-   "ad": "fazla alan atlanır, sonda eksik alan doldurulur; sondaki boş hücre ve boş satır sayılmaz",
+   "ad": "fazla alan atlanır, sonda eksik alan doldurulur, boş satır sayılmaz; ötekilerden uzun ama fazlası boş satır alınır ve söylenir (4-02)",
    "satirlar": [
     [
      "rapor"
@@ -2640,6 +2701,16 @@
       "ilk": 5,
       "beklenen": 3,
       "veri": 5
+     },
+     {
+      "kod": "kayma-supheli",
+      "sayi": 1,
+      "ilk": 6,
+      "beklenen": 3,
+      "veri": 5,
+      "satirlar": [
+       6
+      ]
      }
     ]
    }
@@ -3308,6 +3379,20 @@
    },
    "2 row(s) were not imported because their number of fields does not match the header (header: 4 fields; too many in 1, missing in 1); first one: row 7. Totals may be incomplete.",
    "en"
+  ],
+  [
+   {
+    "kod": "kayma-supheli",
+    "sayi": 2,
+    "ilk": 3,
+    "beklenen": 4,
+    "veri": 9,
+    "satirlar": [
+     3,
+     5
+    ]
+   },
+   "2 satırda fazladan bir alan olabilir, sütunları kaymış olabilir (başlıkta 4 alan; ilk örnek: satır 3). Bu satırlar önizlemede kontrol edilmeli."
   ]
  ],
  "engel": [
@@ -3402,6 +3487,380 @@
      }
     ]
    }
+  },
+  {
+   "ad": "4-01 nabiz: iki sütunlu tabloda tırnak sonraki maddeyi yutmuş",
+   "metin": "Tip;Madde\r\nforklift;Fren tutuyor\r\nforklift;\"Korna çalışıyor\r\nforklift;Çatal sağlam\"\r\nforklift;Lastik sağlam\r\nforklift;Işık yanıyor",
+   "beklenen": {
+    "onayGerekir": false,
+    "satirlar": [
+     {
+      "satir": 3,
+      "neden": "satir-yutmus"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "4-01 emanet: iki sütun, kod kalıbı",
+   "metin": "no;model\r\nZZ-1;A\r\nZZ-2;\"B\r\nZZ-3;C\"\r\nZZ-4;D",
+   "beklenen": {
+    "onayGerekir": false,
+    "satirlar": [
+     {
+      "satir": 3,
+      "neden": "satir-yutmus"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "4-01 emanet: tek sütun",
+   "metin": "no\r\nZZ-1\r\n\"ZZ-2\r\nZZ-3\"\r\nZZ-4",
+   "beklenen": {
+    "onayGerekir": false,
+    "satirlar": [
+     {
+      "satir": 3,
+      "neden": "satir-yutmus"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "4-01 emanet: yutulan satır kısa",
+   "metin": "no;tür;model;yer\r\nZZ-1;yazıcı;A;x\r\nZZ-2;yazıcı;B;\"y\r\nZZ-3;yazıcı\"\r\nZZ-4;yazıcı;D;t",
+   "beklenen": {
+    "onayGerekir": false,
+    "satirlar": [
+     {
+      "satir": 3,
+      "neden": "satir-yutmus"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "4-01 warehouse-decision-lab: beş sütun",
+   "metin": "palet_id;adres;sku;miktar;agirlik_kg\r\nP1;A-01;S1;10;1,5\r\nP2;\"A-02;S2;20;2,5\r\nP3;A-03\";S3;30;3,5\r\nP4;A-04;S4;40;4,5",
+   "beklenen": {
+    "onayGerekir": false,
+    "satirlar": [
+     {
+      "satir": 3,
+      "neden": "satir-yutmus"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "4-01 termin: kodları harf olan iş listesinde yutulan iş (iki satır da tam genişlikte)",
+   "metin": "kod;ad;iyimser;olasi;kotumser;onculler;sorumlu\r\nA;Kazı;1;2;3;;Ali\r\nB;\"Kalıp;2;3;4;A;Ece\r\nC;Boya\";2;3;5;B;Can\r\nD;Sıva;1;2;4;C;Su",
+   "beklenen": {
+    "onayGerekir": false,
+    "satirlar": [
+     {
+      "satir": 3,
+      "neden": "satir-yutmus"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "iki ayrı yutma: iki satır da listede",
+   "metin": "no;model\nZZ-1;\"A\nZZ-2;B\"\nZZ-3;C\nZZ-4;\"D\nZZ-5;E\"\nZZ-6;F\n",
+   "beklenen": {
+    "onayGerekir": false,
+    "satirlar": [
+     {
+      "satir": 2,
+      "neden": "satir-yutmus"
+     },
+     {
+      "satir": 4,
+      "neden": "satir-yutmus"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "gerçek çok satırlı açıklama engel değil: ayraçlı madde listesi, kod anan satır",
+   "metin": "No;Arıza;Yapılan\nYZ-01;Bant durdu;\"rulman değişti; test edildi\n2. kez arandı; dönülecek\"\nYZ-02;\"Fren zayıf\nbkz.\nYZ-01\";balata\nYZ-03;Işık;\"YZ-02 ile aynı\nampul\"\n",
+   "beklenen": null
+  },
+  {
+   "ad": "4-02 şablon: fazla alan, son hücre boş",
+   "metin": "no;model;yer;seri\r\nYZ-01;A;x;1\r\nYZ-02;B;ek;y;\r\nYZ-04;D;w;3",
+   "beklenen": {
+    "onayGerekir": false,
+    "satirlar": [
+     {
+      "satir": 3,
+      "neden": "kayma-supheli"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "4-02 emanet: fazla alan numaradan önce",
+   "metin": "tür;no;model;yer\r\nyazıcı;ZZ-1;Zebra;\r\nyazıcı;etiket;ZZ-6;Zebra;",
+   "beklenen": {
+    "onayGerekir": false,
+    "satirlar": [
+     {
+      "satir": 3,
+      "neden": "kayma-supheli"
+     }
+    ]
+   }
+  },
+  {
+   "ad": "4-02: her satırın sonunda ayraç olan dosya engel değil",
+   "metin": "no;model;yer\nZZ-1;A;x;\nZZ-2;B;;\nZZ-3;C;z;\n",
+   "beklenen": null
+  },
+  {
+   "ad": "4-02: kısa yazılmış dosyada tam genişlikte görünen kaymış satır (Tutar sütununda metin, Miktar sütununda tutar)",
+   "metin": "No;Ad;Tutar;Miktar;Not\nS1;Vana;10,5;1;acil\nS2;Boru;ek;11,5;2\nS3;Boru;12,5;3;acil\nS4;Vana;13,5;4;acil\nS5;Vana;14,5;5\nS6;Vana;15,5;6;acil\nS7;Vana;16,5;7;acil\n",
+   "beklenen": {
+    "onayGerekir": false,
+    "satirlar": [
+     {
+      "satir": 3,
+      "neden": "kayma-supheli"
+     },
+     {
+      "satir": 6,
+      "neden": "dolduruldu"
+     }
+    ]
+   }
+  }
+ ],
+ "kapanacak": [
+  {
+   "ad": "tam liste: soru yok",
+   "mevcut": [
+    "ZZ-1",
+    "ZZ-2",
+    "ZZ-3",
+    "ZZ-4"
+   ],
+   "gelen": [
+    "ZZ-4",
+    "ZZ-3",
+    "ZZ-2",
+    "ZZ-1",
+    "ZZ-9"
+   ],
+   "secenekler": {},
+   "beklenen": {
+    "kapanacak": [],
+    "sayi": 0,
+    "mevcut": 4,
+    "oran": 0.0,
+    "bosAnahtarlar": [],
+    "onayGerekir": false,
+    "kapat": []
+   },
+   "tr": "",
+   "en": ""
+  },
+  {
+   "ad": "sağlam ama eksik liste: hepsi gösterilir, onaysız kapat boş",
+   "mevcut": [
+    "ZZ-1",
+    "ZZ-2",
+    "ZZ-3",
+    "ZZ-4"
+   ],
+   "gelen": [
+    "ZZ-1"
+   ],
+   "secenekler": {},
+   "beklenen": {
+    "kapanacak": [
+     "ZZ-2",
+     "ZZ-3",
+     "ZZ-4"
+    ],
+    "sayi": 3,
+    "mevcut": 4,
+    "oran": 0.75,
+    "bosAnahtarlar": [],
+    "onayGerekir": true,
+    "kapat": []
+   },
+   "tr": "Mevcut 4 kaydın 3 tanesi (%75) listede yok ve kapanacak. Liste kontrol edilip onaylanmadan hiçbiri kapatılmaz.",
+   "en": "3 of 4 current record(s) (75%) are not in the list and will be closed. None of them is closed until the list is checked and confirmed."
+  },
+  {
+   "ad": "onaylanan gösterilenle aynı: kapanır",
+   "mevcut": [
+    "ZZ-1",
+    "ZZ-2",
+    "ZZ-3",
+    "ZZ-4"
+   ],
+   "gelen": [
+    "ZZ-1"
+   ],
+   "secenekler": {
+    "onaylanan": [
+     "ZZ-2",
+     "ZZ-3",
+     "ZZ-4"
+    ]
+   },
+   "beklenen": {
+    "kapanacak": [
+     "ZZ-2",
+     "ZZ-3",
+     "ZZ-4"
+    ],
+    "sayi": 3,
+    "mevcut": 4,
+    "oran": 0.75,
+    "bosAnahtarlar": [],
+    "onayGerekir": false,
+    "kapat": [
+     "ZZ-2",
+     "ZZ-3",
+     "ZZ-4"
+    ]
+   },
+   "tr": "",
+   "en": ""
+  },
+  {
+   "ad": "onaydan sonra eklenen kayıt onaysız kapanmaz; listede olan onaylansa da kapanmaz",
+   "mevcut": [
+    "ZZ-1",
+    "ZZ-2",
+    "ZZ-3",
+    "ZZ-4",
+    "ZZ-5"
+   ],
+   "gelen": [
+    "ZZ-1"
+   ],
+   "secenekler": {
+    "onaylanan": [
+     "ZZ-1",
+     "ZZ-2",
+     "ZZ-3",
+     "ZZ-4"
+    ]
+   },
+   "beklenen": {
+    "kapanacak": [
+     "ZZ-2",
+     "ZZ-3",
+     "ZZ-4",
+     "ZZ-5"
+    ],
+    "sayi": 4,
+    "mevcut": 5,
+    "oran": 0.8,
+    "bosAnahtarlar": [],
+    "onayGerekir": true,
+    "kapat": [
+     "ZZ-2",
+     "ZZ-3",
+     "ZZ-4"
+    ]
+   },
+   "tr": null,
+   "en": null
+  },
+  {
+   "ad": "4-03: anahtarı boş satır varsa onayla da kapanmaz, satır numarası söylenir",
+   "mevcut": [
+    "ZZ-1",
+    "ZZ-2",
+    "ZZ-3",
+    "ZZ-4"
+   ],
+   "gelen": [
+    "ZZ-1",
+    "ZZ-2",
+    "ZZ-3",
+    " "
+   ],
+   "secenekler": {
+    "satirlar": [
+     2,
+     3,
+     5,
+     7
+    ],
+    "onaylanan": [
+     "ZZ-4"
+    ]
+   },
+   "beklenen": {
+    "kapanacak": [
+     "ZZ-4"
+    ],
+    "sayi": 1,
+    "mevcut": 4,
+    "oran": 0.25,
+    "bosAnahtarlar": [
+     7
+    ],
+    "onayGerekir": true,
+    "kapat": []
+   },
+   "tr": "Mevcut 1 kayıt listede yok, ama dosyada 1 satırın anahtarı boş (ilk örnek: satır 7); hangi kayda ait oldukları bilinmiyor. Hiçbir kayıt kapatılmadı; dosya düzeltilmeli.",
+   "en": "1 current record(s) are not in the list, but 1 row(s) in the file have no key (first one: row 7), so it is not known which record they belong to. Nothing was closed; the file must be corrected."
+  },
+  {
+   "ad": "boş dosya ve boş kayıt: bölme hatası yok, yinelenen ve boş mevcut anahtar bir kez",
+   "mevcut": [
+    " A ",
+    "A",
+    null,
+    "",
+    7
+   ],
+   "gelen": [],
+   "secenekler": {},
+   "beklenen": {
+    "kapanacak": [
+     "A",
+     "7"
+    ],
+    "sayi": 2,
+    "mevcut": 2,
+    "oran": 1.0,
+    "bosAnahtarlar": [],
+    "onayGerekir": true,
+    "kapat": []
+   },
+   "tr": null,
+   "en": null
+  },
+  {
+   "ad": "kayıt yok",
+   "mevcut": [],
+   "gelen": [
+    "ZZ-1",
+    null
+   ],
+   "secenekler": {},
+   "beklenen": {
+    "kapanacak": [],
+    "sayi": 0,
+    "mevcut": 0,
+    "oran": 0,
+    "bosAnahtarlar": [
+     2
+    ],
+    "onayGerekir": false,
+    "kapat": []
+   },
+   "tr": "",
+   "en": ""
   }
  ]
 }

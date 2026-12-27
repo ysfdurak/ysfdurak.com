@@ -15,6 +15,8 @@
 # 2.0.0 (27 Aralık 2026, denetim sonrası): (o) sonda eksik alan boş hücreyle doldurulur ve sayılır (doldurulanlar), türü uymayan
 #   satır atlanır, çoğu kısaysa onay_gerekir  (p) tam liste yazan çağıran yazma_engeli(t) None değilse yazmaz
 #   (q) başlık yapılan satır baslik_hucreleri'nde döner; baslik_var=False: ilk satır veridir
+# 2.1.0 (27 Aralık 2026, ikinci denetim sonrası): (r) listede olmayanı kapatan akış okuyucuya güvenmez: kapanacaklar() önce gösterilir,
+#   onaysız hiçbiri kapanmaz  (s) tırnağın yuttuğu dar ve kısa satır, boş hücreye denk gelen fazla ayraç söylenir
 import csv
 import io
 import itertools
@@ -23,7 +25,7 @@ import re
 import unicodedata
 from decimal import Decimal
 
-SURUM = '2.0.0'
+SURUM = '2.1.0'
 SINIRLAR = {'bayt': 50 * 1024 * 1024, 'satir': 100000, 'hucre': 32767}
 
 # Metinler kipsizdir (okuyana seslenmez): her projede aynen gösterilebilir, kopyada elle değişiklik gerekmez.
@@ -47,6 +49,7 @@ HATA_METINLERI = {
     # yalnız yazmaEngeli
     'dolduruldu': 'Satırın sonunda alan eksikti; boş hücreyle dolduruldu.',
     'satir-yutmus': 'Hücre birden çok satıra yayılıyor; yanlış yerdeki bir tırnak sonraki satırları yutmuş olabilir.',
+    'kayma-supheli': 'Satırda fazladan bir alan olabilir (fazla ayraç ya da sütunun türüne uymayan hücre); sütunlar kaymış olabilir.',
 }
 HATA_METINLERI_EN = {
     'bos': 'The file is empty: there are no rows to read.',
@@ -66,6 +69,7 @@ HATA_METINLERI_EN = {
     'alan-eksik': 'A field seems to be missing from the middle of the row (cells do not fit the column types); it was not imported so that columns do not shift.',
     'dolduruldu': 'Fields were missing at the end of the row; they were filled with empty cells.',
     'satir-yutmus': 'A cell spans several lines; a misplaced quotation mark may have swallowed the following rows.',
+    'kayma-supheli': 'The row may contain an extra field (an extra delimiter, or a cell that does not fit the column type); the columns may have shifted.',
 }
 
 
@@ -242,8 +246,9 @@ def _ayrac_olc(metin, a):
     if not dolu:
         return None
     gen = [_son_dolu(r) for r in dolu]
-    # Seyrek tablo ("İptal,,"): ayraç sayısı her satırda aynıysa o esastır
-    if len(dolu[0]) > 1 and all(len(r) == len(dolu[0]) for r in dolu) and any(g != gen[0] for g in gen):
+    # Seyrek tablo ("İptal,,"): ayraç sayısı her satırda aynıysa o esastır (en çok beşte biri, küçük tabloda bir satır ayrılabilir)
+    ayri = sum(1 for r in dolu if len(r) != len(dolu[0]))
+    if len(dolu[0]) > 1 and any(g != gen[0] for g in gen) and (not ayri or (len(dolu) > 3 and ayri <= max(1, len(dolu) // 5))):
         gen = [len(r) for r in dolu]
     else:
         gen = _baslik_genisligi(dolu, gen, a)
@@ -302,6 +307,8 @@ def ayrac_sec(metin):
             if o['uyan'] * 2 <= o['govde']:
                 return False
             h = [x for r in o['dolu'][o['ust'] + 1:len(o['dolu']) - o['alt']] for x in r if ',' in x]
+            # Tırnağın yuttuğu satır parçalarıyla sayılır (açıklaması ice-aktarma.mjs'te)
+            h = [y for x in h for p in _SATIR_SONU.split(x) for y in (p.split(o['ayrac']) if p != x else [x]) if ',' in y]
             return len(h) > 0 and all(sayi_coz(x)['durum'] != 'gecersiz' for x in h)
         if (once and once['tam']) or any(o is not virgul and ondalik(o) for o in olcum):
             olcum = [o for o in olcum if o is not virgul]
@@ -393,6 +400,68 @@ def _en_sik(sayilar):
     return max(say, key=lambda x: (say[x], x)) if say else 0
 
 
+_RAKAMSIZ = re.compile(r'[^0-9+\-.,%(₺$€]')
+_COK_SATIR = re.compile('[\r\n]')
+
+
+def _saga_kaymis(r, turler, kisa_var):
+    """Tam genişlikteki satıra araya bir alan girmiş mi (kural ve gerekçe ice-aktarma.mjs sagaKaymis)."""
+    if not any(s and s[0] != 'metin' and _RAKAMSIZ.match(_kirp(h)) for h, s in zip(r, turler)):
+        return False
+    g = len(turler)
+    t = [_hucre_turu(h) for h in r[:g]]
+    aykiri = [j for j in range(g) if t[j] and turler[j] and turler[j][0] != t[j]]
+    if not aykiri or (len(aykiri) < 2 and not kisa_var):
+        return False
+    for k in range(g):
+        y = t[:k] + t[k + 1:]
+        if all(not x or not s or s[0] == x for x, s in zip(y, turler)) \
+                and any(j < len(y) and y[j] and y[j] != 'metin' for j in aykiri):
+            return True
+    return False
+
+
+def _kalip(s):
+    # Yazım kalıbı: harf dizileri A, rakam dizileri 9 ("ZZ-14" → "A-9")
+    return re.sub('[^\x00-@\\[-\x60{-\x7f\u00a0]+', 'A', re.sub('[0-9]+', '9', s))
+
+
+def _ilk_sutun_izi(satirlar, veri):
+    degerler, say, n = {_kirp(satirlar[v[0]][0]) for v in veri}, {}, 0
+    for i, _, _ in _ornekle(veri):
+        h = _kirp(satirlar[i][0])
+        if h != '' and not _COK_SATIR.search(h):
+            n += 1
+            k = _kalip(h)
+            say[k] = say.get(k, 0) + 1
+    en = max(say, key=say.get) if say else ''
+    return degerler, en if n >= 2 and say[en] * 5 >= n * 4 and '9' in en else None
+
+
+def _satir_yuttu_mu(r, genislik, ayrac, turler, iz):
+    """Çok satırlı hücre sonraki tablo satırını yutmuş mu (kural ve gerekçe ice-aktarma.mjs satirYuttuMu)."""
+    degerler, kalip = iz
+    for j, h in enumerate(r):
+        if not _COK_SATIR.search(h):
+            continue
+        parca = _SATIR_SONU.split(h)
+        tam_ilk = j + len(parca[0].split(ayrac)) >= genislik   # tırnağın açıldığı satır kendi başına tam mı
+        for n, p in enumerate(parca):
+            if not n or _bos_mu(p):
+                continue
+            oz = p.split(ayrac)
+            hucre = oz + r[j + 1:] if n == len(parca) - 1 else oz
+            if genislik > 1 and len(hucre) < 2:
+                continue
+            ilk = _kirp(hucre[0])
+            uyan = tam_ilk and len(hucre) == genislik
+            sayili = uyan and any(s and s[0] != 'metin' and _hucre_turu(x) == s[0] for x, s in zip(hucre, turler))
+            kanit = (tam_ilk and genislik >= 3 and len(oz) == genislik) or (uyan and j < genislik - 1 and (genislik >= 3 or sayili)) or (ilk != '' and ((uyan and ilk in degerler) or ((tam_ilk or len(oz) > 1) and _kalip(ilk) == kalip)))
+            if kanit and not any(s and (t := _hucre_turu(x)) and s[0] != t for x, s in zip(hucre[:genislik], turler)):
+                return True
+    return False
+
+
 def _satir_yutmus(r, genislik, ayrac):
     # Çok satırlı hücredeki ayraçlar eksik alanları karşılıyor: tırnak sonraki satırı yutmuş
     return ayrac is not None and any(_COK_SATIR.search(h) and len(r) + len(h.split(ayrac)) - 1 >= genislik for h in r)
@@ -415,7 +484,13 @@ def alan_sayisi_denetle(satirlar, baslik_indeksi=0, ayrac=None):
             if sum(1 for v in veri if v[2] >= g) * 2 > len(veri) and any(g <= v[1] <= h_son for v in veri):
                 genislik = g
                 break
-    atlananlar, doldurulanlar, fazla, eksik, turler = [], [], 0, 0, None
+    atlananlar, doldurulanlar, kayma, yutan, fazla, eksik, turler, iz = [], [], [], [], 0, 0, None, None
+    # Olağan uzunluk: başlık kadar; satırların çoğu daha uzunsa (her satırın sonunda ayraç) o uzunluk
+    olagan = max(genislik, h_son)
+    uzun = [v[2] for v in veri if v[2] > olagan]
+    if len(uzun) * 2 > len(veri):
+        olagan = _en_sik(uzun)
+    son_bos, kisa_var = any(v[1] < genislik for v in veri), any(v[2] < genislik for v in veri)
     for i, w, n in veri:
         if w > genislik:
             fazla += 1
@@ -428,6 +503,23 @@ def alan_sayisi_denetle(satirlar, baslik_indeksi=0, ayrac=None):
                 atlananlar.append({'satir': i + 1, 'neden': 'alan-eksik', 'alan': n, 'beklenen': genislik, 'hucreler': satirlar[i]})
             else:
                 doldurulanlar.append(i + 1)
+        elif n > olagan:
+            kayma.append(i + 1)
+        elif son_bos and w == genislik:
+            if turler is None:
+                turler = _sutun_turleri(satirlar, veri, genislik)
+            if _saga_kaymis(satirlar[i], turler, kisa_var):
+                kayma.append(i + 1)
+    if ayrac is not None:
+        atla = {a['satir'] - 1 for a in atlananlar}
+        for i, _, _ in veri:
+            if i in atla or not any('\n' in h or '\r' in h for h in satirlar[i]):
+                continue
+            if turler is None:
+                turler = _sutun_turleri(satirlar, veri, genislik)
+            iz = iz or _ilk_sutun_izi(satirlar, veri)
+            if _satir_yuttu_mu(satirlar[i], genislik, ayrac, turler, iz):
+                yutan.append(i + 1)
     uyarilar, kisa = [], eksik + len(doldurulanlar)
     onay = kisa * 2 > len(veri)
     ek = {'beklenen': genislik, 'veri': len(veri)}
@@ -440,6 +532,10 @@ def alan_sayisi_denetle(satirlar, baslik_indeksi=0, ayrac=None):
         uyarilar.append({'kod': 'alan-dolduruldu', 'sayi': len(doldurulanlar), 'ilk': doldurulanlar[0], **ek})
     if onay:
         uyarilar.append({'kod': 'onay-gerekir', 'sayi': kisa, **ek})
+    if kayma:
+        uyarilar.append({'kod': 'kayma-supheli', 'sayi': len(kayma), 'ilk': kayma[0], **ek, 'satirlar': kayma})
+    if yutan:
+        uyarilar.append({'kod': 'cok-satirli-hucre', 'sayi': len(yutan), 'ilk': yutan[0], 'satirlar': yutan})
     return {'genislik': genislik, 'atlananlar': atlananlar, 'doldurulanlar': doldurulanlar, 'onay_gerekir': onay, 'uyarilar': uyarilar}
 
 
@@ -459,12 +555,15 @@ def _hucre_turu(h):
     return 'sayi' if sayi_coz(s)['durum'] != 'gecersiz' else 'metin'
 
 
+def _ornekle(v):
+    return v if len(v) <= 1000 else [v[k * len(v) // 1000] for k in range(1000)]
+
+
 def _sutun_turleri(satirlar, veri, genislik):
     """Sütunların baskın türü: [(tur, saf)] ya da None (kural ice-aktarma.mjs sutunTurleri)."""
     def say(v):
-        v = v if len(v) <= 1000 else [v[k * len(v) // 1000] for k in range(1000)]
         t = [{} for _ in range(genislik)]
-        for i, _, _ in v:
+        for i, _, _ in _ornekle(v):
             for sutun, h in zip(t, satirlar[i]):
                 x = _hucre_turu(h)
                 if x:
@@ -815,11 +914,18 @@ def uyari_metni(u, dil='tr'):
                 if en else
                 f"{u['sayi']} yerde ters bölüyle yazılmış ayraç hücrenin içinde sayıldı.")
     if kod == 'cok-satirli-hucre':
-        return (f"{u['sayi']} cell(s) span several lines and contain delimiters (first one: row {u['ilk']}); a misplaced "
-                "quotation mark may have swallowed rows. The number of rows must be compared with the source."
+        return (f"In {u['sayi']} row(s) a cell spans several lines that look like table rows (first one: row {u['ilk']}); a "
+                "misplaced quotation mark may have swallowed rows. The number of rows must be compared with the source."
                 if en else
-                f"{u['sayi']} hücre birden çok satıra yayılıyor ve içinde ayraç var (ilk örnek: satır {u['ilk']}); yanlış "
-                "yerdeki bir tırnak satırları yutmuş olabilir, satır sayısı kaynakla karşılaştırılmalı.")
+                f"{u['sayi']} satırda bir hücre birden çok satıra yayılıyor ve içindekiler tablo satırına benziyor (ilk örnek: "
+                f"satır {u['ilk']}); yanlış yerdeki bir tırnak satırları yutmuş olabilir, satır sayısı kaynakla "
+                "karşılaştırılmalı.")
+    if kod == 'kayma-supheli':
+        return (f"{u['sayi']} row(s) may contain an extra field, so their columns may have shifted (header: {u['beklenen']} "
+                f"fields; first one: row {u['ilk']}). These rows must be checked in the preview."
+                if en else
+                f"{u['sayi']} satırda fazladan bir alan olabilir, sütunları kaymış olabilir (başlıkta {u['beklenen']} alan; ilk "
+                f"örnek: satır {u['ilk']}). Bu satırlar önizlemede kontrol edilmeli.")
     return kod
 
 
@@ -828,13 +934,55 @@ def yazma_engeli(t):
     değilse yazma durur: {'onay_gerekir', 'satirlar': [{'satir', 'neden'}]} (ice-aktarma.mjs yazmaEngeli; cümlesi kod_metni)."""
     satirlar = [{'satir': a['satir'], 'neden': a['neden']} for a in t.get('atlananlar') or [] if a['neden'] != 'bos-satir']
     satirlar += [{'satir': n, 'neden': 'dolduruldu'} for n in t.get('doldurulanlar') or []]
-    satirlar += [{'satir': u['ilk'], 'neden': 'satir-yutmus'} for u in t.get('uyarilar') or [] if u['kod'] == 'cok-satirli-hucre']
+    for kod, neden in (('cok-satirli-hucre', 'satir-yutmus'), ('kayma-supheli', 'kayma-supheli')):
+        satirlar += [{'satir': n, 'neden': neden} for u in t.get('uyarilar') or [] if u['kod'] == kod for n in u['satirlar']]
     satirlar.sort(key=lambda x: x['satir'])
     onay = bool(t.get('onay_gerekir'))
     return {'onay_gerekir': onay, 'satirlar': satirlar} if satirlar or onay else None
 
 
-_COK_SATIR = re.compile('[\r\n]')
+def kapanacaklar(mevcut_anahtarlar, gelen_anahtarlar, satirlar=None, onaylanan=None):
+    """Listede olmadığı için kapanacak (silinecek, pasife alınacak, hurdaya ayrılacak) kayıtlar: yazmadan ÖNCE hesaplanır ve
+    gösterilir; yalnız dönüşteki 'kapat' kapatılır. gelen_anahtarlar: dosyadaki HER veri satırının anahtarı, uygulamanın
+    reddettikleri dahil. satirlar: aynı sırada Excel satır numaraları. onaylanan: kullanıcının gördüğü ve onayladığı anahtarlar.
+    → {'kapanacak', 'sayi', 'mevcut', 'oran', 'bos_anahtarlar', 'onay_gerekir', 'kapat'}. Kapanacak yoksa onay istenmez; anahtarı
+    boş satır varsa 'kapat' hep boştur (kural ve gerekçe ice-aktarma.mjs kapanacaklar)."""
+    def yaz(a):
+        return _kirp('' if a is None else str(a))
+    gelen, bos = set(), []
+    for i, a in enumerate(gelen_anahtarlar):
+        k = yaz(a)
+        if k == '':
+            bos.append(satirlar[i] if satirlar else i + 1)
+        else:
+            gelen.add(k)
+    mevcut = list(dict.fromkeys(k for k in map(yaz, mevcut_anahtarlar) if k != ''))
+    kapanacak = [k for k in mevcut if k not in gelen]
+    onay = set(map(yaz, onaylanan or []))
+    kapat = [] if bos else [k for k in kapanacak if k in onay]
+    return {'kapanacak': kapanacak, 'sayi': len(kapanacak), 'mevcut': len(mevcut), 'oran': len(kapanacak) / len(mevcut) if mevcut else 0,
+            'bos_anahtarlar': bos, 'onay_gerekir': len(kapat) < len(kapanacak), 'kapat': kapat}
+
+
+def kapanacak_metni(k, dil='tr'):
+    """kapanacaklar sonucunun cümlesi ('': söylenecek bir şey yok). Anahtar listesini çağıran, sayının yanında tam gösterir."""
+    if not k['sayi']:
+        return ''
+    en, sayi, mevcut, b = dil == 'en', k['sayi'], k['mevcut'], k['bos_anahtarlar']
+    y = '<1' if k['oran'] * 100 < 1 else str(math.floor(k['oran'] * 100))
+    if b:
+        return (f'{sayi} current record(s) are not in the list, but {len(b)} row(s) in the file have no key (first one: row {b[0]}), '
+                'so it is not known which record they belong to. Nothing was closed; the file must be corrected.'
+                if en else
+                f'Mevcut {sayi} kayıt listede yok, ama dosyada {len(b)} satırın anahtarı boş (ilk örnek: satır {b[0]}); hangi kayda '
+                'ait oldukları bilinmiyor. Hiçbir kayıt kapatılmadı; dosya düzeltilmeli.')
+    if not k['onay_gerekir']:
+        return ''
+    return (f'{sayi} of {mevcut} current record(s) ({y}%) are not in the list and will be closed. None of them is closed until '
+            'the list is checked and confirmed.'
+            if en else
+            f'Mevcut {mevcut} kaydın {sayi} tanesi (%{y}) listede yok ve kapanacak. Liste kontrol edilip onaylanmadan hiçbiri '
+            'kapatılmaz.')
 
 
 def tablo_oku(girdi, ayrac=None, alanlar=None, baslik_satiri=None, en_cok_satir=SINIRLAR['satir'],
@@ -909,8 +1057,9 @@ def tablo_oku(girdi, ayrac=None, alanlar=None, baslik_satiri=None, en_cok_satir=
         sonuc.update(esle)
     if basliksiz and baslik_var is not False:
         uyarilar.append({'kod': 'baslik-yok-gibi', 'satir': bi + 1})
-    uyarilar.extend({**u, 'ilk': u['ilk'] + kaydir} if 'ilk' in u else u for u in denetim['uyarilar'])
-    cok_satirli, cok_ilk = 0, 0
+    for u in denetim['uyarilar']:
+        u = {**u, 'ilk': u['ilk'] + kaydir} if 'ilk' in u else u
+        uyarilar.append({**u, 'satirlar': [n + kaydir for n in u['satirlar']]} if 'satirlar' in u else u)
     for j, r in enumerate(govde):
         satir = ilk_veri + 1 + j
         hucreler = [r[i] if i < len(r) else '' for i in range(genislik)]
@@ -928,17 +1077,14 @@ def tablo_oku(girdi, ayrac=None, alanlar=None, baslik_satiri=None, en_cok_satir=
         if ornek_denetimi and ornek_satir_mi(hucreler):
             sonuc['atlananlar'].append({'satir': satir, 'neden': 'ornek'})
             continue
-        if genislik >= 3:   # çok satırlı hücrede bir satır dolusu ayraç: yanlış yerdeki tırnak çifti satır yutmuş olabilir
-            for h in hucreler:
-                if _COK_SATIR.search(h) and len(h.split(ayrac)) >= genislik:
-                    cok_satirli += 1
-                    cok_ilk = cok_ilk or satir
         if satir in kisa:
             sonuc['doldurulanlar'].append(satir)
         kayit = {a: hucreler[i] for a, i in esle['eslesme'].items()} if esle else None
         sonuc['satirlar'].append({'satir': satir, 'hucreler': hucreler, 'kayit': kayit} if esle else {'satir': satir, 'hucreler': hucreler})
-    if cok_satirli:
-        uyarilar.append({'kod': 'cok-satirli-hucre', 'sayi': cok_satirli, 'ilk': cok_ilk})
+    if any('satirlar' in u for u in uyarilar):   # başka nedenle atlanan satır yalnız o nedenle sayılır
+        atlanan = {a['satir'] for a in sonuc['atlananlar']}
+        yeni = [{**u, 'satirlar': [n for n in u['satirlar'] if n not in atlanan]} if 'satirlar' in u else u for u in uyarilar]
+        uyarilar = [{**u, 'sayi': len(u['satirlar']), 'ilk': u['satirlar'][0]} if 'satirlar' in u else u for u in yeni if u.get('satirlar', 1)]
     dolan = sonuc['doldurulanlar']   # başka nedenle atlanan (örnek satır, uzun hücre) dolduruldu sayılmaz
     sonuc['uyarilar'] = [{**u, 'sayi': len(dolan), 'ilk': dolan[0]} if u['kod'] == 'alan-dolduruldu' else u
                          for u in uyarilar if u['kod'] != 'alan-dolduruldu' or dolan]

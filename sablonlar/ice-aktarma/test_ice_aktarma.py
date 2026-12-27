@@ -162,6 +162,35 @@ class IceAktarma(unittest.TestCase):
         self.assertEqual(P.kod_metni('alan-eksik'), P.HATA_METINLERI['alan-eksik'])
         self.assertEqual(list(P.HATA_METINLERI), list(P.HATA_METINLERI_EN))
 
+    def test_kapanacaklar(self):
+        """Listede olmayan kayıt gösterilir, onaysız ve boş anahtarla kapanmaz; dosyanın sağlamlığına bakılmaz (denetim 4)."""
+        for v in V['kapanacak']:
+            k = P.kapanacaklar(v['mevcut'], v['gelen'], **secenek(v['secenekler']))
+            self.assertEqual(k, secenek(v['beklenen']), v['ad'])
+            if v['tr'] is not None:
+                self.assertEqual([P.kapanacak_metni(k), P.kapanacak_metni(k, 'en')], [v['tr'], v['en']], v['ad'])
+        self.assertIn('300 kaydın 1 tanesi (%<1)', P.kapanacak_metni(P.kapanacaklar(range(1, 301), range(1, 300))))
+
+    def test_cok_satirli_not_yanlis_alarm(self):
+        """Gerçek çok satırlı notlar (ayraçlı, madde listeli, kod anan) en çok %2 dosyada uyarı verir; tek tırnak çiftinin sonraki
+        satırı yuttuğu, ilk sütunu kod olan dosyaların hepsi yazma_engeli'nde durur. Hakem: üreticinin kendisi."""
+        r, alarm = random.Random(4101), 0
+        n1 = ['Bant durdu', 'Motor ısındı', 'Rulman sesi var', 'Müşteri arandı']
+        n2 = ['rulman değişti; test edildi', '2. kez arandı; dönülecek', '1) kapağı aç; 2) temizle', 'YZ-07 ile aynı', '- kayış', 'bkz. YZ-12; aynı model']
+        for _ in range(200):
+            bas = ['No', 'Müşteri', 'Tutar', 'Not'][:r.choice([2, 3, 4])]
+            bas[-1] = 'Not'
+            tam = [[f'YZ-{i:02d}', r.choice(['Ali Er', 'Ece Su']), f'{r.randint(1, 999)},5'][:len(bas) - 1]
+                   + ['\n'.join([r.choice(n1)] + r.sample(n2, r.randint(0, 3)))] for i in range(1, r.choice([6, 21, 61]))]
+            t = P.tablo_oku(P.csv_yaz([bas] + tam))
+            self.assertEqual([x['hucreler'] for x in t['satirlar']], tam)
+            alarm += P.yazma_engeli(t) is not None
+            duz = [';'.join([*s[:-1], s[-1].split('\n')[0]]) for s in tam]
+            i = r.randrange(len(duz) - 1)
+            duz[i], duz[i + 1] = duz[i].rsplit(';', 1)[0] + ';"' + duz[i].rsplit(';', 1)[1], duz[i + 1] + '"'
+            self.assertIsNotNone(P.yazma_engeli(P.tablo_oku('\r\n'.join([';'.join(bas)] + duz))), duz[i:i + 2])
+        self.assertLessEqual(alarm, 4)
+
     def test_sonda_eksik_alan(self):
         """Denetim 3-01: boş son hücrelerin ayracı yazılmamış 120 dosyada sağlam satır kaybı 0; ortadan alanı düşen satırların
         en az %80'i atlanır (kalanı türü aynı sütuna kayar: Tutar yerine Miktar) ve içeri giren kaymış satırın hepsi doldurulanlar'dadır. Hakem: üreticinin hücreleri."""

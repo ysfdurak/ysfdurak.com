@@ -4,7 +4,8 @@ export type HataKodu = 'bos' | 'xlsx' | 'xls' | 'metin-degil' | 'kodlama' | 'bay
 export interface SayiSonucu { deger: number | null; durum: 'sayi' | 'bos' | 'gecersiz' | 'belirsiz'; adaylar?: [number, number]; yuzde?: boolean; sutundan?: boolean }
 export interface Satir { satir: number; hucreler: string[]; kayit?: Record<string, string> }
 export interface Atlanan { satir: number; neden: 'bos-satir' | 'ornek' | 'uzun-hucre' | 'alan-fazla' | 'alan-eksik'; sutun?: string; alan?: number; beklenen?: number; hucreler?: string[] }
-export interface YazmaEngeli { onayGerekir: boolean; satirlar: { satir: number; neden: Atlanan['neden'] | 'dolduruldu' | 'satir-yutmus' }[] }
+export interface YazmaEngeli { onayGerekir: boolean; satirlar: { satir: number; neden: Atlanan['neden'] | 'dolduruldu' | 'satir-yutmus' | 'kayma-supheli' }[] }
+export interface Kapanacaklar { kapanacak: string[]; sayi: number; mevcut: number; oran: number; bosAnahtarlar: number[]; onayGerekir: boolean; kapat: string[] }
 export interface AyracAdayi { ayrac: string; genislik: number; uyan: number; govde: number; ust: number; alt: number }
 export interface AyracSecimi { ayrac: string; kesin: boolean; diger?: string; ust: number; alt: number; adaylar: AyracAdayi[]; tekSutun?: boolean }
 export type Uyari =
@@ -15,7 +16,8 @@ export type Uyari =
   | { kod: 'baslik-yok-gibi'; satir: number }
   | { kod: 'kodlama-supheli'; neden: 'tanimsiz-bayt' | 'baska-kod-sayfasi' }
   | { kod: 'ters-bolu-kacis'; sayi: number }
-  | { kod: 'cok-satirli-hucre'; sayi: number; ilk: number };
+  | { kod: 'kayma-supheli'; sayi: number; ilk: number; beklenen: number; veri: number; satirlar: number[] }
+  | { kod: 'cok-satirli-hucre'; sayi: number; ilk: number; satirlar: number[] };
 export interface AlanDenetimi { genislik: number; atlananlar: Atlanan[]; doldurulanlar: number[]; onayGerekir: boolean; uyarilar: Uyari[] }
 export interface Tablo {
   basliklar: string[]; anahtarlar: string[]; satirlar: Satir[]; atlananlar: Atlanan[]; doldurulanlar: number[]; onayGerekir: boolean; uyarilar: Uyari[];
@@ -43,6 +45,8 @@ export function ayracBul(metin: string): string;
 export function satirlariOku(metin: string, secenekler?: { ayrac?: string | null }): { satirlar: string[][]; ayrac: string; uyarilar: Uyari[] };
 export function alanSayisiDenetle(satirlar: string[][], baslikIndeksi?: number, ayrac?: string | null): AlanDenetimi;
 export function yazmaEngeli(t: { atlananlar?: Atlanan[]; doldurulanlar?: number[]; onayGerekir?: boolean; uyarilar?: Uyari[] }): YazmaEngeli | null;
+export function kapanacaklar(mevcutAnahtarlar: Iterable<unknown>, gelenAnahtarlar: Iterable<unknown>, secenekler?: { satirlar?: number[] | null; onaylanan?: Iterable<unknown> | null }): Kapanacaklar;
+export function kapanacakMetni(k: Kapanacaklar, dil?: 'tr' | 'en'): string;
 export function veriSatiriMi(hucreler: unknown[]): boolean;
 export function uyariMetni(uyari: Uyari, dil?: 'tr' | 'en'): string;
 export function satirlaraAyir(metin: string, ayrac?: string | null): { satirlar: string[][]; ayrac: string };

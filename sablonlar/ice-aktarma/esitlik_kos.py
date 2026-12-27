@@ -17,7 +17,7 @@ def kos(P, vakalar):
         girdi = bytes.fromhex(v['hex']) if 'hex' in v else v['metin']
         metin = _dene(P, lambda: {'metin': girdi, 'kodlama': 'metin'} if isinstance(girdi, str) else P.metin_coz(girdi))
         c = {'no': v['no'], 'kodlama': metin.get('kodlama', metin)}
-        s = {{'baslikVar': 'baslik_var'}.get(k, k): x for k, x in (v.get('secenekler') or {}).items()}
+        s = {{'baslikVar': 'baslik_var', 'baslikSatiri': 'baslik_satiri'}.get(k, k): x for k, x in (v.get('secenekler') or {}).items()}
         c['tablo'] = _dene(P, lambda: P.tablo_oku(girdi, **s))
         if hasattr(P, 'yazma_engeli') and 'hata' not in c['tablo'] and 'cokme' not in c['tablo']:
             c['engel'] = P.yazma_engeli(c['tablo'])

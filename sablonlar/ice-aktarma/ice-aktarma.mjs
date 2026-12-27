@@ -24,8 +24,13 @@
 //       uymuyorsa alan ortadan düşmüştür: atlanır. Satırların çoğu kısaysa dosya okunur ama `onayGerekir` true döner.
 //   (p) Tam liste yazan (listede olmayanı pasife alan, hurdaya ayıran, silen) çağıran `yazmaEngeli(t)` null değilse YAZMAZ.
 //   (q) Başlık yapılan satırın içeriği döner (`baslikHucreleri`); `baslikVar: false` ile ilk satır veri sayılır.
+// 2.1.0 (27 Aralık 2026, ikinci denetim sonrası):
+//   (r) Dosyanın sağlam olduğunu okuyucu kesin bilemez (tırnak içinde yutulan satır geçerli CSV'dir; sağlam dosyanın kendisi eksik
+//       olabilir). Listede olmayanı kapatan, silen, hurdaya ayıran akışın güvenliği okuyucuya bağlanmaz: `kapanacaklar` önce hesaplanır,
+//       gösterilir, kullanıcı onaylamadan hiçbiri kapanmaz. (p) ilk kapıdır, (r) her zaman çalışan ikincisi.
+//   (s) Tırnağın yuttuğu satır tablonun satırına benziyorsa (dar ve kısa satırda da) söylenir; fazla ayracı boş hücreye denk gelen satır da.
 
-export const SURUM = '2.0.0';
+export const SURUM = '2.1.0';
 export const SINIRLAR = { bayt: 50 * 1024 * 1024, satir: 100000, hucre: 32767 };   // hücre: Excel'in hücre sınırı
 
 // Metinler kipsizdir (okuyana seslenmez): her projede aynen gösterilebilir, kopyada elle değişiklik gerekmez.
@@ -48,7 +53,8 @@ export const HATA_METINLERI = {
   'alan-eksik': 'Satırda ortadan bir alan eksik görünüyor (hücreler sütunların türüne uymuyor); sütunlar kaymasın diye alınmadı.',
   // yalnız yazmaEngeli
   'dolduruldu': 'Satırın sonunda alan eksikti; boş hücreyle dolduruldu.',
-  'satir-yutmus': 'Hücre birden çok satıra yayılıyor; yanlış yerdeki bir tırnak sonraki satırları yutmuş olabilir.'
+  'satir-yutmus': 'Hücre birden çok satıra yayılıyor; yanlış yerdeki bir tırnak sonraki satırları yutmuş olabilir.',
+  'kayma-supheli': 'Satırda fazladan bir alan olabilir (fazla ayraç ya da sütunun türüne uymayan hücre); sütunlar kaymış olabilir.'
 };
 export const HATA_METINLERI_EN = {
   'bos': 'The file is empty: there are no rows to read.',
@@ -67,7 +73,8 @@ export const HATA_METINLERI_EN = {
   'alan-fazla': 'The row has more fields than the header; it was not imported so that columns do not shift.',
   'alan-eksik': 'A field seems to be missing from the middle of the row (cells do not fit the column types); it was not imported so that columns do not shift.',
   'dolduruldu': 'Fields were missing at the end of the row; they were filled with empty cells.',
-  'satir-yutmus': 'A cell spans several lines; a misplaced quotation mark may have swallowed the following rows.'
+  'satir-yutmus': 'A cell spans several lines; a misplaced quotation mark may have swallowed the following rows.',
+  'kayma-supheli': 'The row may contain an extra field (an extra delimiter, or a cell that does not fit the column type); the columns may have shifted.'
 };
 /** Hata kodunun ya da satır nedeninin cümlesi (kullanıcıya kod değil bu gösterilir). dil: 'tr' | 'en'. */
 export function kodMetni(kod, dil = 'tr') { return (dil === 'en' ? HATA_METINLERI_EN : HATA_METINLERI)[kod] || kod; }
@@ -221,7 +228,9 @@ function ayracOlc(metin, a) {
   if (!dolu.length) return null;
   let gen = dolu.map(sonDolu);
   // Seyrek tablo ("İptal,,"): sondaki boş hücreler sayılmayınca genişlik dağılır; ayraç sayısı her satırda aynıysa o esastır
-  if (dolu[0].length > 1 && dolu.every(r => r.length === dolu[0].length) && gen.some(g => g !== gen[0])) gen = dolu.map(r => r.length);
+  // (tek tük bozuk satır bunu değiştirmez: en çok beşte biri, küçük tabloda bir satır ayrılabilir)
+  const boy0 = dolu[0].length, ayri = dolu.filter(r => r.length !== boy0).length;
+  if (boy0 > 1 && gen.some(g => g !== gen[0]) && (!ayri || (dolu.length > 3 && ayri <= Math.max(1, Math.floor(dolu.length / 5))))) gen = dolu.map(r => r.length);
   else gen = baslikGenisligi(dolu, gen, a);
   const say = new Map(); gen.forEach(g => say.set(g, (say.get(g) || 0) + 1));
   let mod = 0, modSay = 0;
@@ -251,7 +260,9 @@ export function ayracSec(metin) {
     let once = null; for (const o of olcum) if ((o.ayrac === ';' || o.ayrac === '\t') && (!once || ayracIyi(o, once))) once = o;
     const ondalik = o => {
       if (o.uyan * 2 <= o.govde) return false;
-      const h = o.dolu.slice(o.ust + 1, o.dolu.length - o.alt).flat().filter(x => x.includes(','));
+      // Tırnağın yuttuğu satır ("34.545,81\n2") parçalarıyla sayılır: tek hatalı tırnak virgülü ayraç yapmasın
+      const h = o.dolu.slice(o.ust + 1, o.dolu.length - o.alt).flat()
+        .flatMap(x => (COK_SATIR.test(x) ? x.split(SATIR_SONU).flatMap(p => p.split(o.ayrac)) : x)).filter(x => x.includes(','));
       return h.length > 0 && h.every(x => sayiCoz(x).durum !== 'gecersiz');
     };
     if ((once && once.tam) || olcum.some(o => o !== virgul && ondalik(o))) olcum = olcum.filter(o => o !== virgul);
@@ -324,7 +335,8 @@ export function satirlariOku(metin, secenekler = {}) {
  * Alan sayısı denetimi (ortak kural K4). satirlar: ham satırlar; baslikIndeksi: başlığın 0 tabanlı indeksi (üstündeki
  * satırlara bakılmaz); -1: başlık yok, bütün satırlar veri (genişlik en sık alan sayısıdır).
  * → {genislik, atlananlar: [{satir, neden: 'alan-fazla' | 'alan-eksik', alan, beklenen, hucreler}], doldurulanlar: [satir],
- *    onayGerekir, uyarilar}; satir 1 tabanlı. uyarilar: 'alan-sayisi' (atlanan), 'alan-dolduruldu', 'onay-gerekir'.
+ *    onayGerekir, uyarilar}; satir 1 tabanlı. uyarilar: 'alan-sayisi' (atlanan), 'alan-dolduruldu', 'onay-gerekir',
+ *    'kayma-supheli', 'cok-satirli-hucre' (yalnız ayrac verilirse; son ikisi `satirlar` listesiyle).
  * - Beklenen genişlik başlığın son dolu hücresine kadardır. Başlığın sonunda boş hücre varsa ("Ad;Soyad;"), veri satırlarının
  *   yarısından çoğunda da o alan varsa ve en az birinde doluysa adsız sütun sayılır (tabloOku "Sütun C" der).
  * - Fazla: son dolu hücresi beklenenin ötesinde → atlanır. Sondaki boş hücreler ("Ali;Kaya;;") sayılmaz. Veri satırlarının
@@ -333,6 +345,9 @@ export function satirlariOku(metin, secenekler = {}) {
  *   sonuna boş hücre koyar. Hücreleri sütunların türüne uymuyorsa (kaymisMi) alan ortadan düşmüştür → 'alan-eksik' ile atlanır.
  *   ayrac verilirse, eksik alanları içindeki ayraçlar kadar olan çok satırlı hücre de (tırnak sonraki satırı yutmuş) atlanma nedenidir.
  *   Metin sütunları arasındaki kayma türden anlaşılamaz: doldurulan satır her zaman sayılır ve söylenir.
+ * - Fazla ayraç boş hücreye denk geldiyse (son dolu hücre sınırın içinde ama satır ötekilerden uzun) ya da son sütunu yer yer boş
+ *   tabloda tam genişlikteki satırın hücreleri bir alan sağa kaymış görünüyorsa satır alınır ama 'kayma-supheli' ile söylenir.
+ * - Çok satırlı hücrenin içindeki satır tablonun satırına benziyorsa (satirYuttuMu) 'cok-satirli-hucre' ile söylenir.
  * - Kısa satırlar yarıdan çoksa onayGerekir: aynı alan bütün satırlarda ortadan düşmüş de olabilir, dosyadan anlaşılamaz.
  *   Çağıran önizleme gösterip kullanıcının onayını almadan kaydetmez.
  */
@@ -342,23 +357,87 @@ export function alanSayisiDenetle(satirlar, baslikIndeksi = 0, ayrac = null) {
   let G = B;
   if (baslikIndeksi < 0) G = Math.min(enSik(veri.map(v => v[2])), veri.reduce((m, v) => Math.max(m, v[1]), 0));
   else for (let g = H; g > B; g--) if (veri.filter(v => v[2] >= g).length * 2 > veri.length && veri.some(v => v[1] >= g && v[1] <= H)) { G = g; break; }
-  const atlananlar = [], doldurulanlar = []; let fazla = 0, eksik = 0, turler = null;
+  const atlananlar = [], doldurulanlar = [], kayma = [], yutan = []; let fazla = 0, eksik = 0, turler = null, ilkSutun = null;
+  const tur = () => (turler ??= sutunTurleri(satirlar, veri, G));
+  // Satır "olağan" uzunluğu: başlık kadar; satırların çoğu daha uzunsa (her satırın sonunda ayraç) o uzunluk
+  const uzun = veri.filter(v => v[2] > Math.max(G, H)), olagan = uzun.length * 2 > veri.length ? enSik(uzun.map(v => v[2])) : Math.max(G, H);
+  // Son sütun yer yer boş ve bazı satırlar kısa yazılmışsa fazla alanlı satır tam genişlikte görünebilir (boş son hücre kırpılmış)
+  const sonBos = veri.some(v => v[1] < G), kisaVar = veri.some(v => v[2] < G);
   for (const [i, w, n] of veri) {
     if (w > G) { fazla++; atlananlar.push({ satir: i + 1, neden: 'alan-fazla', alan: w, beklenen: G, hucreler: satirlar[i] }); }
     else if (n < G) {
-      turler ??= sutunTurleri(satirlar, veri, G);
-      if (satirYutmus(satirlar[i], G, ayrac) || kaymisMi(satirlar[i], turler, G)) { eksik++; atlananlar.push({ satir: i + 1, neden: 'alan-eksik', alan: n, beklenen: G, hucreler: satirlar[i] }); }
+      if (satirYutmus(satirlar[i], G, ayrac) || kaymisMi(satirlar[i], tur(), G)) { eksik++; atlananlar.push({ satir: i + 1, neden: 'alan-eksik', alan: n, beklenen: G, hucreler: satirlar[i] }); }
       else doldurulanlar.push(i + 1);
-    }
+    } else if (n > olagan || (sonBos && w === G && sagaKaymis(satirlar[i], tur(), kisaVar))) kayma.push(i + 1);
+  }
+  if (ayrac !== null) {
+    const atla = new Set(atlananlar.map(a => a.satir - 1));
+    for (const [i] of veri) if (!atla.has(i) && satirlar[i].some(h => COK_SATIR.test(h)) &&
+      satirYuttuMu(satirlar[i], G, ayrac, tur(), ilkSutun ??= ilkSutunIzi(satirlar, veri))) yutan.push(i + 1);
   }
   const uyarilar = [], kisa = eksik + doldurulanlar.length, onayGerekir = kisa * 2 > veri.length;
   if (fazla * 2 > veri.length) throw new IceAktarmaHatasi('baslik-uyusmuyor', { beklenen: G, bulunan: enSik(atlananlar.filter(x => x.neden === 'alan-fazla').map(x => x.alan)), sayi: fazla, veri: veri.length, yon: 'fazla' });
   if (atlananlar.length) uyarilar.push({ kod: 'alan-sayisi', sayi: atlananlar.length, fazla, eksik, ilk: atlananlar[0].satir, beklenen: G, veri: veri.length });
   if (doldurulanlar.length) uyarilar.push({ kod: 'alan-dolduruldu', sayi: doldurulanlar.length, ilk: doldurulanlar[0], beklenen: G, veri: veri.length });
   if (onayGerekir) uyarilar.push({ kod: 'onay-gerekir', sayi: kisa, beklenen: G, veri: veri.length });
+  if (kayma.length) uyarilar.push({ kod: 'kayma-supheli', sayi: kayma.length, ilk: kayma[0], beklenen: G, veri: veri.length, satirlar: kayma });
+  if (yutan.length) uyarilar.push({ kod: 'cok-satirli-hucre', sayi: yutan.length, ilk: yutan[0], satirlar: yutan });
   return { genislik: G, atlananlar, doldurulanlar, onayGerekir, uyarilar };
 }
-const satirYutmus = (r, G, ayrac) => ayrac !== null && r.some(h => /[\r\n]/.test(h) && r.length + h.split(ayrac).length - 1 >= G);
+// Tam genişlikteki satıra araya bir alan girmiş mi: baskın türü metin olmayan sütuna başka tür düşmüşse ve bir hücre çıkarılıp sonrası sola
+// kaydırılınca bütün aykırılıklar gidiyor, en az biri de sayı, tarih ya da saat hücresiyle doluyorsa. Tek aykırılık ("İPTAL" yazan
+// tutar) yalnız dosyada kısa satır da varsa yeter: boş son hücreler kırpılıyor demektir. İlk elemede yalnız ilk harfe bakılır (hız).
+const RAKAMSIZ = /^[^0-9+\-.,%(₺$€]/;
+function sagaKaymis(r, turler, kisaVar) {
+  let supheli = false;
+  for (let j = 0; j < turler.length; j++) if (turler[j] && turler[j].tur !== 'metin' && RAKAMSIZ.test(kirp(r[j]))) { supheli = true; break; }
+  if (!supheli) return false;
+  const G = turler.length, t = r.slice(0, G).map(hucreTuru), aykiri = [];
+  for (let j = 0; j < G; j++) if (t[j] && turler[j] && turler[j].tur !== t[j]) aykiri.push(j);
+  if (!aykiri.length || (aykiri.length < 2 && !kisaVar)) return false;
+  for (let k = 0; k < G; k++) {
+    const y = t.slice(0, k).concat(t.slice(k + 1));
+    if (y.every((x, j) => !x || !turler[j] || turler[j].tur === x) && aykiri.some(j => y[j] && y[j] !== 'metin')) return true;
+  }
+  return false;
+}
+const COK_SATIR = /[\r\n]/, SATIR_SONU = /\r\n|\r|\n/;
+// Hücrenin yazım kalıbı: harf dizileri A, rakam dizileri 9 ("ZZ-14" → "A-9")
+const kalip = s => s.replace(/[0-9]+/g, '9').replace(/[^\x00-@\[-\x60{-\x7f\u00a0]+/g, 'A');
+// İlk sütunun değerleri ve (rakam taşıyan, en çok 1.000 satırlık örneğin en az %80'inde aynıysa) yazım kalıbı
+function ilkSutunIzi(satirlar, veri) {
+  const degerler = new Set(), say = new Map(); let n = 0, en = null, enCok = 0;
+  for (const [i] of veri) degerler.add(kirp(satirlar[i][0]));
+  for (const [i] of ornekle(veri)) { const h = kirp(satirlar[i][0]); if (h !== '' && !COK_SATIR.test(h)) { n++; const k = kalip(h); say.set(k, (say.get(k) || 0) + 1); } }
+  for (const [k, s] of say) if (s > enCok) { en = k; enCok = s; }
+  return { degerler, kalip: n >= 2 && enCok * 5 >= n * 4 && en.includes('9') ? en : null };
+}
+/**
+ * Çok satırlı hücre sonraki tablo satırını yutmuş mu. Hücre tırnaksız yazılmış gibi yeniden satırlara bölünür; ikinci ve sonraki
+ * satırlardan biri tablonun satırına benziyorsa evet. Benzemek: hücreleri sütun türlerine uyar ve şu kanıtlardan biri vardır:
+ * - ilk hücresi ilk sütunun kalıbındadır ("ZZ-3"; satır kısa da olabilir) ve ya tırnağın açıldığı satır tam genişliktedir ya da bu
+ *   satırın kendi ayracı vardır ("bkz.\nZZ-3" notu yutulmuş satır değildir),
+ * - tırnağın açıldığı satır da bu satır da tam genişliktedir (ortadaki sütunun gerçek çok satırlı notunda ilk satır hep kısadır) ve bu
+ *   satır ya kendi ayraçlarıyla tamdır (en az üç sütun) ya da ilk hücresi ilk sütunda geçen bir değerdir ("forklift") ya da hücre son
+ *   sütunda değildir (iki sütunlu tabloda ayrıca sayı, tarih ya da saat sütunu tutmalı).
+ * Metin sütunlarında kanıt yoksa söylenmez ("Ali;Şoför" listesinde "Veli;Depocu"): bu yüzden kapanacaklar ayrıca onaylanır.
+ */
+function satirYuttuMu(r, G, ayrac, turler, iz) {
+  return r.some((h, j) => {
+    if (!COK_SATIR.test(h)) return false;
+    const parca = h.split(SATIR_SONU), tamIlk = j + parca[0].split(ayrac).length >= G;   // tırnağın açıldığı satır kendi başına tam mı
+    return parca.some((p, n) => {
+      if (!n || bosMu(p)) return false;
+      const oz = p.split(ayrac), hucre = n === parca.length - 1 ? oz.concat(r.slice(j + 1)) : oz;
+      if (G > 1 && hucre.length < 2) return false;
+      const ilk = kirp(hucre[0]);
+      const uyan = tamIlk && hucre.length === G, sayili = () => hucre.some((x, k) => turler[k] && turler[k].tur !== 'metin' && hucreTuru(x) === turler[k].tur);
+      const kanit = (tamIlk && G >= 3 && oz.length === G) || (uyan && j < G - 1 && (G >= 3 || sayili())) || (ilk !== '' && ((uyan && iz.degerler.has(ilk)) || ((tamIlk || oz.length > 1) && kalip(ilk) === iz.kalip)));
+      return kanit && !hucre.slice(0, G).some((x, k) => { const t = hucreTuru(x); return t && turler[k] && turler[k].tur !== t; });
+    });
+  });
+}
+const satirYutmus = (r, G, ayrac) => ayrac !== null && r.some(h => COK_SATIR.test(h) && r.length + h.split(ayrac).length - 1 >= G);
 // En sık sayı (eşitlikte büyük olan; boş listede 0)
 function enSik(sayilar) {
   const say = new Map(); let en = 0, enCok = 0;
@@ -377,11 +456,11 @@ function hucreTuru(h) {
  * Sütunların baskın türü: [{tur, saf}] ya da null (karışık, az örnek). En çok 1.000 satırdan (eşit aralıkla) bakılır. Önce tam
  * genişlikli satırlar (en az 5 dolu hücre ya da hepsi aynı türde 3), yetmezse bütün satırlar (en az 3). Baskın: %80; saf: %95.
  */
+const ornekle = v => (v.length <= 1000 ? v : Array.from({ length: 1000 }, (_, k) => v[Math.floor(k * v.length / 1000)]));
 function sutunTurleri(satirlar, veri, G) {
-  const ornek = v => (v.length <= 1000 ? v : Array.from({ length: 1000 }, (_, k) => v[Math.floor(k * v.length / 1000)]));
   const say = v => {
     const T = Array.from({ length: G }, () => ({ n: 0 }));
-    for (const [i] of ornek(v)) for (let j = 0; j < G && j < satirlar[i].length; j++) { const t = hucreTuru(satirlar[i][j]); if (t) { T[j].n++; T[j][t] = (T[j][t] || 0) + 1; } }
+    for (const [i] of ornekle(v)) for (let j = 0; j < G && j < satirlar[i].length; j++) { const t = hucreTuru(satirlar[i][j]); if (t) { T[j].n++; T[j][t] = (T[j][t] || 0) + 1; } }
     return T;
   };
   const baskin = (s, tamMi) => { if (s.n >= 3) for (const t of ['sayi', 'tarih', 'saat', 'metin']) if ((s[t] || 0) * 5 >= s.n * 4 && (!tamMi || s.n >= 5 || s[t] === s.n)) return { tur: t, saf: s[t] * 20 >= s.n * 19 }; return null; };
@@ -611,8 +690,10 @@ export function uyariMetni(u, dil = 'tr') {
       : 'Dosyanın karakter kodlaması tanınmadı (UTF-8, UTF-16 ya da Windows-1254 gibi durmuyor); harfler bozuk görünebilir. Bozuksa dosya UTF-8 olarak kaydedilip yeniden yüklenmeli.';
     case 'ters-bolu-kacis': return en ? `A delimiter written with a backslash was read as part of the cell in ${u.sayi} place(s).`
       : `${u.sayi} yerde ters bölüyle yazılmış ayraç hücrenin içinde sayıldı.`;
-    case 'cok-satirli-hucre': return en ? `${u.sayi} cell(s) span several lines and contain delimiters (first one: row ${u.ilk}); a misplaced quotation mark may have swallowed rows. The number of rows must be compared with the source.`
-      : `${u.sayi} hücre birden çok satıra yayılıyor ve içinde ayraç var (ilk örnek: satır ${u.ilk}); yanlış yerdeki bir tırnak satırları yutmuş olabilir, satır sayısı kaynakla karşılaştırılmalı.`;
+    case 'cok-satirli-hucre': return en ? `In ${u.sayi} row(s) a cell spans several lines that look like table rows (first one: row ${u.ilk}); a misplaced quotation mark may have swallowed rows. The number of rows must be compared with the source.`
+      : `${u.sayi} satırda bir hücre birden çok satıra yayılıyor ve içindekiler tablo satırına benziyor (ilk örnek: satır ${u.ilk}); yanlış yerdeki bir tırnak satırları yutmuş olabilir, satır sayısı kaynakla karşılaştırılmalı.`;
+    case 'kayma-supheli': return en ? `${u.sayi} row(s) may contain an extra field, so their columns may have shifted (header: ${u.beklenen} fields; first one: row ${u.ilk}). These rows must be checked in the preview.`
+      : `${u.sayi} satırda fazladan bir alan olabilir, sütunları kaymış olabilir (başlıkta ${u.beklenen} alan; ilk örnek: satır ${u.ilk}). Bu satırlar önizlemede kontrol edilmeli.`;
     default: return u.kod;
   }
 }
@@ -620,16 +701,52 @@ export function uyariMetni(u, dil = 'tr') {
 /**
  * Tam liste yazan akış (listede olmayanı pasife alan, hurdaya ayıran, silen ya da listeyi tümüyle değiştiren) yazmadan ÖNCE çağırır.
  * null: yazılabilir. Değilse yazma durur ve kullanıcıya gösterilir: {onayGerekir, satirlar: [{satir, neden}]}, satır sırasıyla.
- * neden: atlanan satırın nedeni (boş satır hariç), 'dolduruldu' ya da 'satir-yutmus'; cümlesi kodMetni(neden, dil).
+ * neden: atlanan satırın nedeni (boş satır hariç), 'dolduruldu', 'satir-yutmus' ya da 'kayma-supheli'; cümlesi kodMetni(neden, dil).
+ * null dönmesi dosyanın TAM olduğunu göstermez: listede olmayanı kapatmadan önce ayrıca kapanacaklar() ve kullanıcı onayı gerekir.
  * t: tabloOku sonucu ya da {atlananlar, doldurulanlar, onayGerekir, uyarilar} (alanSayisiDenetle ile okuyan proje).
  */
 export function yazmaEngeli(t) {
   const satirlar = [
     ...(t.atlananlar || []).filter(a => a.neden !== 'bos-satir').map(a => ({ satir: a.satir, neden: a.neden })),
     ...(t.doldurulanlar || []).map(satir => ({ satir, neden: 'dolduruldu' })),
-    ...(t.uyarilar || []).filter(u => u.kod === 'cok-satirli-hucre').map(u => ({ satir: u.ilk, neden: 'satir-yutmus' }))
+    ...(t.uyarilar || []).filter(u => u.kod === 'cok-satirli-hucre').flatMap(u => u.satirlar.map(satir => ({ satir, neden: 'satir-yutmus' }))),
+    ...(t.uyarilar || []).filter(u => u.kod === 'kayma-supheli').flatMap(u => u.satirlar.map(satir => ({ satir, neden: 'kayma-supheli' })))
   ].sort((a, b) => a.satir - b.satir);
   return satirlar.length || t.onayGerekir ? { onayGerekir: !!t.onayGerekir, satirlar } : null;
+}
+
+/**
+ * Listede olmadığı için kapanacak (silinecek, pasife alınacak, hurdaya ayrılacak) kayıtlar: yazmadan ÖNCE hesaplanır ve gösterilir.
+ * Okuyucudan bağımsızdır: dosya sağlam olsa da liste eksik gelmiş olabilir. Yalnız dönüşteki `kapat` kapatılır; eklenen ve değişen
+ * kayıtların yazılması bunu beklemez.
+ * mevcutAnahtarlar: şu an açık (aktif) kayıtların anahtarları. gelenAnahtarlar: dosyadaki HER veri satırının anahtarı, uygulamanın
+ * reddettikleri (geçersiz miktar, çelişki) dahil: reddedilen satırın kaydı "listede yok" sayılmaz. İkisi de uygulamanın biçimine
+ * getirilmiş olmalı (yz 7 → YZ-07); burada yalnız kenar boşluğu kırpılır.
+ * secenekler: satirlar (gelenAnahtarlar'la aynı sırada Excel satır numaraları; verilmezse 1'den sayılır), onaylanan (kullanıcının
+ *   gördüğü ve onayladığı anahtarlar; onay gösterilen listeye verilir, "hepsi" diye verilmez: arada değişen kayıt onaysız kapanmaz).
+ * → {kapanacak: [anahtar], sayi, mevcut, oran (sayi / mevcut), bosAnahtarlar: [satir], onayGerekir, kapat: [anahtar]}.
+ *   Kapanacak yoksa onayGerekir false: soru sorulmaz. Anahtarı boş satır varsa hangi kayda ait olduğu bilinmez: kapat hep boştur,
+ *   onay da yetmez, satır gösterilir ve dosya düzeltilir.
+ */
+export function kapanacaklar(mevcutAnahtarlar, gelenAnahtarlar, secenekler = {}) {
+  const { satirlar = null, onaylanan = null } = secenekler, yaz = a => kirp(String(a ?? ''));
+  const gelen = new Set(), bosAnahtarlar = [];
+  [...gelenAnahtarlar].forEach((a, i) => { const k = yaz(a); if (k === '') bosAnahtarlar.push(satirlar ? satirlar[i] : i + 1); else gelen.add(k); });
+  const mevcut = [...new Set([...mevcutAnahtarlar].map(yaz).filter(a => a !== ''))], kapanacak = mevcut.filter(a => !gelen.has(a));
+  const onay = new Set([...(onaylanan || [])].map(yaz)), kapat = bosAnahtarlar.length ? [] : kapanacak.filter(a => onay.has(a));
+  return { kapanacak, sayi: kapanacak.length, mevcut: mevcut.length, oran: mevcut.length ? kapanacak.length / mevcut.length : 0,
+    bosAnahtarlar, onayGerekir: kapat.length < kapanacak.length, kapat };
+}
+
+/** kapanacaklar sonucunun cümlesi ('' : söylenecek bir şey yok). Anahtar listesini çağıran, sayının yanında tam gösterir. */
+export function kapanacakMetni(k, dil = 'tr') {
+  if (!k.sayi) return '';
+  const en = dil === 'en', y = k.oran * 100 < 1 ? '<1' : String(Math.floor(k.oran * 100)), b = k.bosAnahtarlar;
+  if (b.length) return en ? `${k.sayi} current record(s) are not in the list, but ${b.length} row(s) in the file have no key (first one: row ${b[0]}), so it is not known which record they belong to. Nothing was closed; the file must be corrected.`
+    : `Mevcut ${k.sayi} kayıt listede yok, ama dosyada ${b.length} satırın anahtarı boş (ilk örnek: satır ${b[0]}); hangi kayda ait oldukları bilinmiyor. Hiçbir kayıt kapatılmadı; dosya düzeltilmeli.`;
+  if (!k.onayGerekir) return '';
+  return en ? `${k.sayi} of ${k.mevcut} current record(s) (${y}%) are not in the list and will be closed. None of them is closed until the list is checked and confirmed.`
+    : `Mevcut ${k.mevcut} kaydın ${k.sayi} tanesi (%${y}) listede yok ve kapanacak. Liste kontrol edilip onaylanmadan hiçbiri kapatılmaz.`;
 }
 
 /**
@@ -692,8 +809,7 @@ export function tabloOku(girdi, secenekler = {}) {
   let esle = null;
   if (alanlar) { esle = basliklariEsle(basliklar, alanlar); Object.assign(sonuc, esle); }
   if (basliksiz && secenekler.baslikVar !== false) uyarilar.push({ kod: 'baslik-yok-gibi', satir: bi + 1 });
-  for (const u of denetim.uyarilar) uyarilar.push('ilk' in u ? { ...u, ilk: u.ilk + kaydir } : u);
-  let cokSatirli = 0, cokIlk = 0;
+  for (const u of denetim.uyarilar) uyarilar.push('ilk' in u ? { ...u, ilk: u.ilk + kaydir, ...(u.satirlar ? { satirlar: u.satirlar.map(n => n + kaydir) } : {}) } : u);
   govde.forEach((r, j) => {
     const satir = ilkVeri + 1 + j, hucreler = Array.from({ length: genislik }, (_, i) => r[i] ?? '');
     if (r.every(h => h === '')) return sonuc.atlananlar.push({ satir, neden: 'bos-satir' });
@@ -702,14 +818,19 @@ export function tabloOku(girdi, secenekler = {}) {
     const uzun = hucreler.findIndex(h => h.length > enUzunHucre && kodNoktasi(h) > enUzunHucre);
     if (uzun >= 0) return sonuc.atlananlar.push({ satir, neden: 'uzun-hucre', sutun: basliklar[uzun] });
     if (ornekDenetimi && ornekSatirMi(hucreler)) return sonuc.atlananlar.push({ satir, neden: 'ornek' });
-    // Çok satırlı hücrede bir satır dolusu ayraç: yanlış yerdeki tırnak çifti satır yutmuş olabilir (alan sayısı tutsa da)
-    if (genislik >= 3) for (const h of hucreler) if (/[\r\n]/.test(h) && h.split(ayrac).length >= genislik) { if (!cokSatirli++) cokIlk = satir; }
     if (kisa.has(satir)) sonuc.doldurulanlar.push(satir);
     const kayit = esle ? Object.fromEntries(Object.entries(esle.eslesme).map(([a, i]) => [a, hucreler[i]])) : null;
     sonuc.satirlar.push(kayit ? { satir, hucreler, kayit } : { satir, hucreler });
   });
-  if (cokSatirli) uyarilar.push({ kod: 'cok-satirli-hucre', sayi: cokSatirli, ilk: cokIlk });
-  // Doldurulan satır başka nedenle atlandıysa (örnek satır, uzun hücre) dolduruldu sayılmaz
+  // Doldurulan ya da kuşkulu satır başka nedenle atlandıysa (örnek satır, uzun hücre) yalnız o nedenle sayılır
+  if (uyarilar.some(u => u.satirlar)) {
+    const atlanan = new Set(sonuc.atlananlar.map(a => a.satir));
+    for (let i = uyarilar.length - 1; i >= 0; i--) {
+      if (!uyarilar[i].satirlar) continue;
+      const k = uyarilar[i].satirlar.filter(n => !atlanan.has(n));
+      if (k.length) uyarilar[i] = { ...uyarilar[i], sayi: k.length, ilk: k[0], satirlar: k }; else uyarilar.splice(i, 1);
+    }
+  }
   sonuc.uyarilar = uyarilar.filter(u => u.kod !== 'alan-dolduruldu' || sonuc.doldurulanlar.length)
     .map(u => (u.kod === 'alan-dolduruldu' ? { ...u, sayi: sonuc.doldurulanlar.length, ilk: sonuc.doldurulanlar[0] } : u));
   sonuc.ozet = { veri: govde.length, okunan: sonuc.satirlar.length, atlanan: sonuc.atlananlar.length, doldurulan: sonuc.doldurulanlar.length };

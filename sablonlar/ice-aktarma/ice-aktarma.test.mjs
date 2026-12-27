@@ -124,10 +124,19 @@ test('yazmaEngeli: listede olmayanı pasife alan akış atlanan, doldurulan ya d
   for (const v of V.engel) assert.deepEqual(P.yazmaEngeli(P.tabloOku(v.metin)), v.beklenen, v.ad);
 });
 
+test('kapanacaklar: listede olmayan kayıt gösterilir, onaysız ve boş anahtarla kapanmaz (r)', () => {
+  for (const v of V.kapanacak) {
+    const k = P.kapanacaklar(v.mevcut, v.gelen, v.secenekler);
+    assert.deepEqual(k, v.beklenen, v.ad);
+    if (v.tr !== null) assert.deepEqual([P.kapanacakMetni(k), P.kapanacakMetni(k, 'en')], [v.tr, v.en], v.ad);
+  }
+  assert.match(P.kapanacakMetni(P.kapanacaklar(Array.from({ length: 300 }, (_, i) => i + 1), Array.from({ length: 299 }, (_, i) => i + 1))), /300 kaydın 1 tanesi \(%<1\)/);
+});
+
 test('metinler kipsiz ve iki dilde: her kodun cümlesi var, "siz" ya da "sen" demez', () => {
   assert.deepEqual(Object.keys(P.HATA_METINLERI), Object.keys(P.HATA_METINLERI_EN));
   const uyari = kod => ({ kod, ayrac: ';', diger: ',', sayi: 2, fazla: 1, eksik: 1, ilk: 3, beklenen: 4, veri: 9, satir: 1 });
-  const kodlar = ['ayrac-belirsiz', 'alan-sayisi', 'alan-dolduruldu', 'onay-gerekir', 'baslik-yok-gibi', 'kodlama-supheli', 'ters-bolu-kacis', 'cok-satirli-hucre'];
+  const kodlar = ['ayrac-belirsiz', 'alan-sayisi', 'alan-dolduruldu', 'onay-gerekir', 'baslik-yok-gibi', 'kodlama-supheli', 'ters-bolu-kacis', 'cok-satirli-hucre', 'kayma-supheli'];
   for (const dil of ['tr', 'en']) for (const k of kodlar) assert.ok(P.uyariMetni(uyari(k), dil).length > 40 && !P.uyariMetni(uyari(k), dil).includes('undefined'), k);
   const tr = [...Object.values(P.HATA_METINLERI), ...kodlar.map(k => P.uyariMetni(uyari(k)))].join(' ');
   assert.doesNotMatch(tr, /(?<!\p{L})(yükleyin|yükle|bölün|böl|silin|sil|seçin|seç|değiştirin|karşılaştırın)(?!\p{L})|\p{L}n[ıiuü]z(la|le|i|ı)?(?!\p{L})/u);
