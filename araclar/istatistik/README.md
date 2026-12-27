@@ -66,3 +66,7 @@ python3 -m unittest araclar/istatistik/test_arsiv.py
 **Yeni organik indirmeler (26 Aralık 2026):** Raporun "Son kayıttan beri organik sayılan indirmeler" tablosu, organik
 sayısı artan depoları ve o arada inen dosyaları adıyla yazar. Deneme için indirilen dosya `kendi-indirmeler.json`'a
 eklenince tablodan düşer. Kullanıcıya bağlantı verilip indirtilen dosya da bizim indirmemizdir.
+
+**Depolar arası tarama (27 Aralık 2026):** İki arşiv kaydı arasında aynı tür paket (`web.zip`, `kaynak.zip`,
+`kurulum-kiti.zip`) en az beş ayrı depoda birden fazladan indiyse her depoda ortak olan adet toplu sayılır, fazlası
+organik kalır (`portfoy_taramasi`). Arşivin ilk kaydından (19 Aralık 2026) önceki indirmelere uygulanmaz.
