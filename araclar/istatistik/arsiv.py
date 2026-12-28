@@ -342,7 +342,67 @@ def tek_dosya_taramasi(gecmis):
     return toplu
 
 
-def toplu_release(rel, elle_dosya, gecmis=None):
+PORTFOY_TARAMA_EN_AZ = 5  # iki kayıt arasında aynı tür dosya en az beş ayrı depoda fazladan indiyse tarama
+
+
+def dosya_turu(dosya):
+    """"kesit-sql-2026.12.22-web.zip" → "web.zip": sürüm paketlerinin son parçası; tanınmayan dosyada None."""
+    for tur in ("web.zip", "kaynak.zip", "kurulum-kiti.zip"):
+        if dosya.endswith("-" + tur):
+            return tur
+    return None
+
+
+def etiket_toplu(dosyalar):
+    """Bir sürümün {dosya: adet} sayılarında her dosyada ortak olan (toplu) adet."""
+    ns = list(dosyalar.values())
+    if len(ns) < 2:
+        return 0
+    inen = [n for n in ns if n > 0]
+    # Hiç inmemiş bir dosya (büyük imaj, örnek Caddyfile) örüntüyü bozmasın: SHA256SUMS dahil en az üç dosya
+    # indiyse inenlerin en küçüğü toplu sayılır (Aday Atölyesi v0.25.0: altı dosyanın beşi 1, biri 0; 22 Aralık 2026).
+    if min(ns) == 0 and len(inen) >= 3 and any(d.upper().startswith("SHA256SUMS") and n for d, n in dosyalar.items()):
+        return min(inen)
+    return min(ns)
+
+
+def portfoy_taramasi(arsiv, elle):
+    """Depolar arası iz: {depo: {"<etiket>/<dosya>": toplu adet}}.
+    Bir kullanıcı bir iki ürünü indirir. İki arşiv kaydı arasında aynı tür dosya (web.zip gibi) en az beş ayrı depoda
+    birden fazladan inmişse bu bütün depoları dolaşan bir iştir (22 Aralık 2026: on depoda aynı gün birer web.zip).
+    Paketlerdeki toplu_paket_gunleri'nin Release karşılığı. İlk kayıttan öncesi karşılaştırılamaz, dokunulmaz."""
+    biz = {}
+    for (tur, hedef, _), n in elle.items():
+        if tur == "release":
+            biz[hedef] = biz.get(hedef, 0) + n
+    gunler = sorted(arsiv.get("anlik", {}))
+    sonuc = {}
+    for g0, g1 in zip(gunler, gunler[1:]):
+        turler = {}
+        for depo, a in arsiv["anlik"][g1].items():
+            eski = arsiv["anlik"][g0].get(depo)
+            if eski is None:  # depo o gün ilk kez görüldü: artış değil, birikmiş sayı
+                continue
+            once, etiketler = eski.get("release") or {}, {}
+            for anahtar, n in (a.get("release") or {}).items():
+                etiket, _, dosya = anahtar.partition("/")
+                artis = max(0, n - once.get(anahtar, 0) - biz.get(f"{depo}/{anahtar}", 0))
+                etiketler.setdefault(etiket, {})[dosya] = artis
+            for etiket, ds in etiketler.items():
+                ortak = etiket_toplu(ds)
+                for dosya, n in ds.items():
+                    if n > ortak and dosya_turu(dosya):
+                        turler.setdefault(dosya_turu(dosya), []).append((depo, f"{etiket}/{dosya}", n - ortak))
+        for izler in turler.values():
+            if len({depo for depo, _, _ in izler}) >= PORTFOY_TARAMA_EN_AZ:
+                adet = min(n for _, _, n in izler)
+                for depo, anahtar, _ in izler:
+                    x = sonuc.setdefault(depo, {})
+                    x[anahtar] = x.get(anahtar, 0) + adet
+    return sonuc
+
+
+def toplu_release(rel, elle_dosya, gecmis=None, portfoy=None):
     """Release dosyaları {"<etiket>/<dosya>": sayı} → (bizden, toplu, organik).
     Bir sürümün bütün dosyalarının (SHA256SUMS dahil) birer kez indirilmesi bir doğrulama işinin ya da tarayıcı
     botun izidir: kullanıcı işine yarayan tek dosyayı indirir. Etiket başına en küçük sayı her dosyada toplu
@@ -354,20 +414,18 @@ def toplu_release(rel, elle_dosya, gecmis=None):
         e = min(n, elle_dosya.get(anahtar, 0))
         biz += e
         etiket, _, dosya = anahtar.partition("/")
-        etiketler.setdefault(etiket, []).append((dosya, n - e))
+        etiketler.setdefault(etiket, {})[dosya] = n - e
     toplu = 0
     tarama = tek_dosya_taramasi(gecmis or [])
     for etiket, dosyalar in etiketler.items():
-        ns = [n for _, n in dosyalar]
-        if len(ns) < 2:
-            toplu += min(ns[0], tarama.get(f"{etiket}/{dosyalar[0][0]}", 0))  # bizden düşülenden fazlası sayılmaz
+        if len(dosyalar) < 2:
+            (dosya, n), = dosyalar.items()
+            toplu += min(n, tarama.get(f"{etiket}/{dosya}", 0))  # bizden düşülenden fazlası sayılmaz
             continue
-        # Hiç inmemiş bir dosya (büyük imaj, örnek Caddyfile) örüntüyü bozmasın: SHA256SUMS dahil en az üç dosya
-        # indiyse inenlerin en küçüğü toplu sayılır (Aday Atölyesi v0.25.0: altı dosyanın beşi 1, biri 0; 22 Aralık 2026).
-        inen = [(d, n) for d, n in dosyalar if n > 0]
-        if min(ns) == 0 and len(inen) >= 3 and any(d.upper().startswith("SHA256SUMS") for d, _ in inen):
-            ns = [n for _, n in inen]
-        toplu += min(ns) * len(ns)
+        ortak = etiket_toplu(dosyalar)
+        for dosya, n in dosyalar.items():
+            alt = min(n, ortak)
+            toplu += alt + min(n - alt, (portfoy or {}).get(f"{etiket}/{dosya}", 0))
     toplam = sum(rel.values())
     return biz, toplu, max(0, toplam - biz - toplu)
 
@@ -393,6 +451,7 @@ def organik(arsiv, kendi):
             gunler[t] = {"toplam": n, "biz": bizler[(ad, t)], "toplu": tp, "organik": k - tp}
         paketler[ad] = gunler
     depolar = {}
+    portfoy = portfoy_taramasi(arsiv, elle)
     son_anlik = arsiv["anlik"][max(arsiv["anlik"])] if arsiv.get("anlik") else {}
     for ad, d in arsiv.get("depolar", {}).items():
         klon = {}
@@ -410,7 +469,7 @@ def organik(arsiv, kendi):
                 anahtar = hedef.split("/", 1)[1]
                 elle_dosya[anahtar] = elle_dosya.get(anahtar, 0) + n
         gecmis = [(arsiv["anlik"][t].get(ad) or {}).get("release") or {} for t in sorted(arsiv.get("anlik", {}))]
-        rel_biz, rel_toplu, rel_org = toplu_release(rel, elle_dosya, gecmis)
+        rel_biz, rel_toplu, rel_org = toplu_release(rel, elle_dosya, gecmis, portfoy.get(ad))
         dis = [y for y in (son_anlik.get(ad) or {}).get("yonlendiren") or [] if not github_mi(y["referrer"])]
         depolar[ad] = {"klon": klon, "ziyaret": d.get("ziyaret", {}),
                        "release": {"toplam": sum(rel.values()), "biz": rel_biz, "toplu": rel_toplu,
