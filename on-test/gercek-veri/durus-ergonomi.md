@@ -15,3 +15,8 @@
 - LiFFT: Gallagher ve ark. 2017 makalesindeki iki örnekte birikimli hasar aynı (0,0042 ve 0,0112). Risk yüzdesi farklı: makaledeki program ekranında %25,4 ve %35,3, Duruş'ta %32,7 ve %42,8. Resmî web aracının örneği (30 lb, 16 inç, 760 kaldırma) %40, Duruş %40,6; bu yüzden hata sayılmadı, makaledeki ekranın eski sürüm olduğu varsayılıyor.
 - RULA tablosu: Agostinelli ve ark. 2024 (Scientific Reports) açık verisindeki 50 duruşta uzman toplam puanlarının hepsi, ek puanlar verildiğinde Duruş'un C tablosundan çıkabiliyor; REBA'da 46'sı. Ek puanlar ve açılar veride olmadığı için bu bir tutarlılık denemesidir, puan doğrulaması değildir.
 - Otomatik nokta: Girvan ve ark. 2026 makalesinin Şekil 3(a) karesi (113×199 piksel, yüz kapatılmış) çözüldü. Gövde 9°, şekilde çizilen noktalardan yaklaşık 10°. Kulak noktası kapatılmış yüz yüzünden kaydı. Tek kare; doğruluk ölçüsü sayılmaz.
+**Yöntemler asıl kaynaklarla (28 Aralık 2026):**
+- **Hata:** HAL eylem sınırı yanlıştı (ACGIH 2018; Yung ve ark. 2019 aynı denklem). Düzeltme #102.
+- **Tutanlar:** OWAS'ta yayımlanan 21 kodun eylem sınıfı; DUET'in iki örneği (%26,5 aynı; makalede %60,5, bizde %60); RSI denklemleri; QEC, ROSA, KIM kaldırma ve KIM itme-çekme tabloları (resmî formlarla göz ile karşılaştırma); Liberty Mutual itme, çekme ve taşıma katsayıları.
+- **Sınanmadı:** OCRA (bizdeki klasik sürüm; 2011'de toparlanma çarpan oldu), gürültü, titreşim, WBGT, aydınlatma.
+- **Açık soru:** boyun açısı omuz-kulak çizgisinden okunuyor. Bir çalışma bu çizginin düşeyle 12°'ye kadar açısını normal sayıyor; RULA'nın 10° sınırında dik duran kişi bir puan fazla alabilir. Ölçülmeden değiştirilmedi.
