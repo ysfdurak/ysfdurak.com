@@ -26,7 +26,7 @@
 - Zhang ve ark. 2024 (QCES, CC BY): RULA 7 = 7; REBA onlarda 9, bizde 8. Fark 7° geriye eğik gövdenin puanında (onlarda 3, REBA formunda 2).
 - Öteki makalelerin fotoğrafları kareye ait değer vermediği için doğrulama sayılmadı.
 **Açısı bilinen karelerle (28 Aralık 2026, taslak sürüm 2.0.23):** gerçek veri değil, üretilmiş veri. Rocketbox insan modelleri bilinen açıda çizildi. Kural 432 karede yazıldı, başka 3 kişinin 216 karesinde sınandı.
-- 20°'den büyük hata, eski → yeni: gövde %17 → %10, boyun %23 → %17, dirsek %32 → %25, bilek %11 → %6, diz %16 → %11, üst kol %26 → %26.
-- Programın kendisinde 38 karede (yayındaki 2.0.22 → taslak): gövde %26 → %8, boyun %35 → %18, diz %26 → %5.
+- 20°'den büyük hata, eski → yeni: gövde %17 → %10, boyun %23 → %17, dirsek %32 → %25, bilek %11 → %6, diz %16 → %14, üst kol %26 → %26.
+- Programın kendisinde 38 karede (yayındaki 2.0.22 → taslak): gövde %26 → %5, boyun %35 → %16, diz %26 → %11.
 - Büyük model, ortalama alma ve videoda komşu kare ortancası denendi; belirgin yarar vermediği için alınmadı.
 - **Açık kalan:** gerçek fotoğrafta, bilinen açıyla küçük bir kontrol.
