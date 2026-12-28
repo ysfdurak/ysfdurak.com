@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "Fishbone diagram and 5 Whys: root cause analysis with an example"
 description: "Root cause analysis step by step: collect causes on a fishbone (Ishikawa) diagram, check them against evidence and dig deeper with 5 Whys. Online tool and free worksheet."
-updated: "2026-12-17"
+updated: "2026-12-26"
 topic: "Fishbone & 5 Whys"
 group: "quality"
 alt: "/tr/rehber/5-neden-balik-kilcigi/"
@@ -121,7 +121,7 @@ Afterwards, look at **the same measure** again. For the machine that is the numb
 
 A countermeasure that never becomes a task is forgotten. Give each one an **owner** and a **date**.
 
-**Related methods:** To put numbers on a suspected cause, measure it: [time study](/en/guides/time-study/) for step times, [work sampling](/en/guides/work-sampling/) for how often waiting or searching happens.
+**Related methods:** To put numbers on a suspected cause, measure it: [time study](/en/guides/time-study/) for step times, [work sampling](/en/guides/work-sampling/) for how often waiting or searching happens. Once the root cause is verified, carry the permanent fix and its verification through with [8D](/en/guides/8d-problem-solving/).
 
 ## Common mistakes
 

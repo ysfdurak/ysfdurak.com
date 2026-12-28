@@ -6600,10 +6600,10 @@
       "id": "km-yapay-zeka-11",
       "tur": "yaz",
       "soru": "Gömme (embedding) ve benzerlik: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Metni anlamını taşıyan sayı dizisine çevirir; anlamca yakın metinler yakın sayılar olur. \"Yazıcı basmıyor\" ile \"printer çıktı vermiyor\" kelimeleri ortak olmasa da benzer bulunur. Senin projelerinde: İvme benzer öneriyi kelime eşleştirmeyle buluyor (ilk 5 harf kök, eş anlamlılar, Jaccard); `lib/similarity.ts` arkasına şirket içi model eklenebilecek şekilde hazırlandı, model hata verirse kelime eşleştirmeye dönüyor.",
+      "cevap": "Metni anlamını taşıyan sayı dizisine çevirir; anlamca yakın metinler yakın sayılar olur. \"Yazıcı basmıyor\" ile \"printer çıktı vermiyor\" kelimeleri ortak olmasa da benzer bulunur. Senin projelerinde: İvme benzer öneriyi kelime eşleştirmeyle buluyor (çekim eki ayırma, eş anlamlılar, TF-IDF ağırlığı); `lib/similarity.ts` arkasına şirket içi model eklenebilecek şekilde hazırlandı, model hata verirse kelime eşleştirmeye dönüyor.",
       "ozet": {
         "konu": "Gömme (embedding) ve benzerlik",
-        "arka": "**Nerede:** Arama ve benzer kayıt bulma\n\n**Ne işe yarar:** Metni anlamını taşıyan sayı dizisine çevirir; anlamca yakın metinler yakın sayılar olur. \"Yazıcı basmıyor\" ile \"printer çıktı vermiyor\" kelimeleri ortak olmasa da benzer bulunur.\n\n**Alternatifler:** Kelime eşleştirme (Jaccard, TF-IDF): model gerektirmez, açıklanabilir, Türkçe ek sorunu kök almayla hafifletilir.\n\n**Senin projelerinde:** İvme benzer öneriyi kelime eşleştirmeyle buluyor (ilk 5 harf kök, eş anlamlılar, Jaccard); `lib/similarity.ts` arkasına şirket içi model eklenebilecek şekilde hazırlandı, model hata verirse kelime eşleştirmeye dönüyor.",
+        "arka": "**Nerede:** Arama ve benzer kayıt bulma\n\n**Ne işe yarar:** Metni anlamını taşıyan sayı dizisine çevirir; anlamca yakın metinler yakın sayılar olur. \"Yazıcı basmıyor\" ile \"printer çıktı vermiyor\" kelimeleri ortak olmasa da benzer bulunur.\n\n**Alternatifler:** Kelime eşleştirme (Jaccard, TF-IDF): model gerektirmez, açıklanabilir, Türkçe ek sorunu kök almayla hafifletilir.\n\n**Senin projelerinde:** İvme benzer öneriyi kelime eşleştirmeyle buluyor (çekim eki ayırma, eş anlamlılar, TF-IDF ağırlığı); `lib/similarity.ts` arkasına şirket içi model eklenebilecek şekilde hazırlandı, model hata verirse kelime eşleştirmeye dönüyor.",
         "nerede": "Arama ve benzer kayıt bulma",
         "ne": "Metni anlamını taşıyan sayı dizisine çevirir; anlamca yakın metinler yakın sayılar olur. \"Yazıcı basmıyor\" ile \"printer çıktı vermiyor\" kelimeleri ortak olmasa da benzer bulunur.",
         "olay": "",
@@ -6615,7 +6615,7 @@
         "zaman": "",
         "nasil": "",
         "alternatif": "Kelime eşleştirme (Jaccard, TF-IDF): model gerektirmez, açıklanabilir, Türkçe ek sorunu kök almayla hafifletilir.",
-        "proje": "İvme benzer öneriyi kelime eşleştirmeyle buluyor (ilk 5 harf kök, eş anlamlılar, Jaccard); `lib/similarity.ts` arkasına şirket içi model eklenebilecek şekilde hazırlandı, model hata verirse kelime eşleştirmeye dönüyor.",
+        "proje": "İvme benzer öneriyi kelime eşleştirmeyle buluyor (çekim eki ayırma, eş anlamlılar, TF-IDF ağırlığı); `lib/similarity.ts` arkasına şirket içi model eklenebilecek şekilde hazırlandı, model hata verirse kelime eşleştirmeye dönüyor.",
         "dikkat": ""
       },
       "unite": "yapay-zeka",

@@ -1,0 +1,12 @@
+<!-- bolum: Güvenlik ve gizlilik -->
+### Aynı soyadlı biri hemen önde yazılınca gizlenen kişinin soyadı açıkta kaldı ve uyarı çıkmadı
+**Etiket:** proje=sirdas · tarih=2026-12-27 · ciddiyet=yuksek · bulan=claude · uygulanir=statik
+**Nerede:** sirdas, `src/core.js` (makeFinder › find, walk)
+**Ne oldu:** Ad sütunu etiketliyken `Demir, Ayşe Demir` hücresi `[AD_1] Demir` çıktı: gizli kişinin soyadı açıkta, açık kalan 0, bakılacak 0 (yeşil yazı). Test edenin verisinde 5 geçişin 4'ünde soyadı açıktı. Virgül, satır sonu, sekme ve boşlukla; sütun etiketlemede ve anahtardaki bilinen değerle serbest metinde.
+**Kök neden:** Bulucu çakışan kesin eşleşmelerden soldakini seçiyordu. "Soyad, Ad" ters sıra kuralı `Demir, Ayşe` parçasını kesin eşleşme sayıp önce alıyor, asıl `Ayşe Demir` çakıştığı için düşüyordu. Son kontrol de aynı bulucuyla yapıldığı için kalan soyadını görmüyordu: gizlenen adın tek sözcüğü hiç aranmıyordu.
+**Nasıl yakalandı:** Zor veri turu (27 Aralık 2026): virgülle sıralanmış aile adları taşıyan Not sütunuyla; çıktı gözle okunup gizli adın 5 tam geçişi elle sayıldı. Denetçi 13 ayraç denemesiyle doğruladı.
+**Düzeltme:** sirdas #70: değerin kendi yazılışı, onunla çakışan ters sıra eşleşmesinden önce gelir. Son güvence eklendi: gizlenen adın tek başına açıkta kalan her sözcüğü (büyük harf, I/İ, ek almış hâl dahil) "adın bir parçası" diye sayısıyla ve hücresiyle bildirilir, kendiliğinden gizlenmez.
+**Kural:** Maskeleme aracında son kontrol, maskelemeyi yapan eşleştiricinin kör noktasını paylaşmamalı: gizlenen değerin anlamlı parçaları çıktıda ayrıca aranır ve kalan sessiz geçilmez; doğrulama konum bazlı rastgele testle yapılır (sayım tutsa da yanlış yer maskelenmiş olabilir).
+**Koruma:** sirdas `test/acikta-parca.test.js` (CI'da `npm test` ile koşar; tohumlu rastgele 200 örnek, tam koşu `SIRDAS_FUZZ=2000`). ortak: yok: kural Sırdaş'ın eşleştiricisine özgü, başka projede maskeleme yok.
+**Türdeş:** Dört yüzey (tarayıcı, PWA, Excel eklentisi, MCP) tek `src/core.js` kullanıyor, kopya yok. Aynı bulucuyu kullanan `maskText` (elle eklenen ifade), `maskTexts` (Word/PowerPoint) ve `maskStruct` (JSON/CSV) aynı düzeltmeyi aldı; ilk ikisi testte. Otomatik tespit yolunda hata yoktu. Ayrı gözlem: büyük harfle yazılmış gizli ad geri açınca anahtardaki yazılışla dönüyor (sızıntı değil, PR'da karar sorusu).
+**Anahtar:** sırdaş, soyadı, ters sıra, virgül, açıkta kalan, ad parçası, son kontrol, rastgele test, fuzz, sızıntı

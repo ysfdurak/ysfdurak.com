@@ -60,9 +60,9 @@ ivme/rapor-olusturucu.webp | Rapor oluşturucu: kazanç ve puan raporları, Exce
 
 ### Benzer öneri ve puanlama
 **Nerede:** `lib/similar.ts`, `lib/rewards.ts`
-**Ne işe yarar:** Benzer öneri: küçük harf → dolgu kelimeleri at → ilk 5 harfle kök → eş anlamlılar → Jaccard, başlık 2 kat ağırlıklı. Ödül: puandan ve kazançtan kurala göre önerilir, İK onaylar; ödül kaydı kuralın o anki kopyasını saklar, sonradan yeniden hesaplanabilir. Paylar tam kuruşa yuvarlanır, toplam onaylanan tutara eşit.
+**Ne işe yarar:** Benzer öneri: küçük harf → dolgu kelimeleri at → çekim eklerini ayır → eş anlamlılar → az geçen kelimeye çok ağırlık (TF-IDF), başlık daha ağır. Ödül: puandan ve kazançtan kurala göre önerilir, İK onaylar; ödül kaydı kuralın o anki kopyasını saklar, sonradan yeniden hesaplanabilir. Paylar tam kuruşa yuvarlanır, toplam onaylanan tutara eşit.
 **Alternatifler:** Gömme (embedding) modeli: öneri içeriği dış servise gider, kurala aykırı; `lib/similarity.ts` şirket içi model eklenebilecek şekilde hazır.
-**Anahtar:** ilk 5 harf kök, Jaccard, kural kopyası, kuruş paylaştırma
+**Anahtar:** ek ayırma, TF-IDF, kural kopyası, kuruş paylaştırma
 
 ## Mimari ve teknoloji
 
@@ -84,6 +84,13 @@ ivme/rapor-olusturucu.webp | Rapor oluşturucu: kazanç ve puan raporları, Exce
 **Senin projelerinde:** İlk sürümde bütün veri tek satırda tek JSON'du ve ≈800 öneride doluyordu. 2.0.0'da (10 Aralık 2026) bölündü. 1000 kişilik testte çakışma 2.192'den 0'a indi.
 **Alternatifler:** Tek JSON: pilotu hızlı kurdurdu, ama her kayıtta bütün veri okunup yazılıyordu.
 **Anahtar:** satır başına öneri, tek JSON'dan geçiş, çakışma 0
+
+### Büyük veri: dar tablo, kelime dizini, sayfa sayfa eski kayıt
+**Nerede:** `lib/veri/arsiv.ts`, `lib/veri/benzer-dizin.ts`, `app/use-arsiv.tsx`; tablolar: `ws_liste`, `ws_kisi`, `ws_kelime`
+**Ne işe yarar:** Süzme ve sayım, öneri başına ~3 KB metni okumadan dar bir tablodan cevaplanır. Tabloyu uygulama değil, veritabanı tetikleyicileri doldurur; unutulan yazma yolu olmaz. Benzer öneri, kitabın arkasındaki dizin gibi önceden yazılmış kelime listesinden bulunur. Açılışta açık işler ve en yeni 1.000 kapanmış öneri gelir, eskiler istendikçe iner; toplamlar özet sorgusundan geldiği için baştan doğrudur.
+**Senin projelerinde:** 100.000 öneride müdürün ekranı 8,6 sn'den 0,5 sn'ye, yöneticininki 22 sn'den 0,9 sn'ye, benzer öneri araması 16 sn'den 0,06 sn'ye indi (27 Aralık 2026, yerel deneme).
+**Alternatifler:** PostgreSQL'e geçmek: yapı aynı kalsaydı bütün metni okumak orada da yavaş olurdu. Hesaplanan sütun: denendi, SQLite onu dizinden okuyamadığı için sayım yine metne gidiyordu.
+**Anahtar:** ws_liste, tetikleyici, kelime dizini, sayfa sayfa yükleme, 100.000 öneri
 
 ### Kimlik ve oturum
 **Ne işe yarar:** Kullanıcı adı ve parola; parola PBKDF2 (Web Crypto, 100.000 tur) ile özetleniyor. Oturum çerezi HttpOnly + Secure + SameSite=Strict, belirteç veritabanında özetle. Demoda rol seçerek şifresiz giriş.

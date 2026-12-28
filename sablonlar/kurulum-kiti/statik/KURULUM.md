@@ -26,6 +26,8 @@ sha256sum -c SHA256SUMS.txt --ignore-missing
 | **Apache** | Klasörü `DocumentRoot` altına kopyalayın; güvenlik başlıklarını `nginx-ornek.conf`'taki `add_header` satırlarından `Header always set` biçimine çevirin. |
 | **Yalnız deneme** | Klasörde `python -m http.server 8000` → `http://localhost:8000` (kalıcı kullanım için değil). |
 
+<!-- KOŞULLU PARAGRAF: yalnız uygulamada sw.js ve .webmanifest varsa kalır. Yoksa bu paragrafı ve İngilizce özetteki
+     "needed for install-to-phone and offline use" ifadesini çıkar; statik_paket.py olmayan özelliği vaat eden belgeyle paket çıkarmaz. -->
 **HTTPS gerekir:** uygulama telefona kurulabilir (PWA) ve çevrimdışı çalışır; tarayıcılar bunu yalnız HTTPS'te
 (ya da `localhost`'ta) açar. Kurumun iç sertifikası yeterlidir.
 

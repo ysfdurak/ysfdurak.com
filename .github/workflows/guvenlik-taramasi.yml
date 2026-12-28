@@ -67,6 +67,8 @@ jobs:
           python3 araclar/portfoy/kapsam.py --depolar ../depolar $( [ -s hesap.txt ] && echo --hesap hesap.txt ) > kapsam.md
           k=$?
           # Sitede yazan sayılar içerikle aynı mı (Kesit ders/alıştırma sayıları vb.)
+          # GitHub profil sayfası kural taramasına girmez, yalnız yazdığı sayılar denetlenir (26 Aralık 2026: 38 kural yazıyordu, 41'di)
+          [ -d ../depolar/ysfdurak ] || git clone -q --depth 1 https://github.com/ysfdurak/ysfdurak.git ../depolar/ysfdurak
           python3 araclar/portfoy/sayilar.py --depolar ../depolar >> kapsam.md; s=$?
           [ "$s" != 0 ] && k=1
           # Ölçüm panelindeki Kesit ders adları uygulamalarla aynı mı (yeni ders eklendiyse)
@@ -75,6 +77,8 @@ jobs:
           # Dal gönderiminde koşmaz: istekler deponun saatlik ortak hakkından gider, CodeQL'i düşürüyordu (23 Aralık 2026)
           u=0; [ "$GITHUB_EVENT_NAME" = push ] || { python3 araclar/portfoy/sure.py >> kapsam.md; u=$?; }
           [ "$u" != 0 ] && k=1
+          # Ana dal ilerlerken yayımlanan paket bir haftadan uzun geride kalmasın (26 Aralık 2026, Kesit paketleri)
+          [ "$GITHUB_EVENT_NAME" = push ] || python3 araclar/portfoy/kit_geride.py >> kapsam.md || k=1
           { echo; cat kapsam.md; } >> rapor.md
           cat kapsam.md >> "$GITHUB_STEP_SUMMARY"
           # Kapsam eksiği issue'yu açık tutar (tarama temiz olsa bile).

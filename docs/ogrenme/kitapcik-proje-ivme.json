@@ -460,12 +460,12 @@
       "id": "pi-projeler-ivme-09",
       "tur": "yaz",
       "soru": "Benzer öneri ve puanlama: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Benzer öneri: küçük harf → dolgu kelimeleri at → ilk 5 harfle kök → eş anlamlılar → Jaccard, başlık 2 kat ağırlıklı. Ödül: puandan ve kazançtan kurala göre önerilir, İK onaylar; ödül kaydı kuralın o anki kopyasını saklar, sonradan yeniden hesaplanabilir. Paylar tam kuruşa yuvarlanır, toplam onaylanan tutara eşit.",
+      "cevap": "Benzer öneri: küçük harf → dolgu kelimeleri at → çekim eklerini ayır → eş anlamlılar → az geçen kelimeye çok ağırlık (TF-IDF), başlık daha ağır. Ödül: puandan ve kazançtan kurala göre önerilir, İK onaylar; ödül kaydı kuralın o anki kopyasını saklar, sonradan yeniden hesaplanabilir. Paylar tam kuruşa yuvarlanır, toplam onaylanan tutara eşit.",
       "ozet": {
         "konu": "Benzer öneri ve puanlama",
-        "arka": "**Nerede:** `lib/similar.ts`, `lib/rewards.ts`\n\n**Ne işe yarar:** Benzer öneri: küçük harf → dolgu kelimeleri at → ilk 5 harfle kök → eş anlamlılar → Jaccard, başlık 2 kat ağırlıklı. Ödül: puandan ve kazançtan kurala göre önerilir, İK onaylar; ödül kaydı kuralın o anki kopyasını saklar, sonradan yeniden hesaplanabilir. Paylar tam kuruşa yuvarlanır, toplam onaylanan tutara eşit.\n\n**Alternatifler:** Gömme (embedding) modeli: öneri içeriği dış servise gider, kurala aykırı; `lib/similarity.ts` şirket içi model eklenebilecek şekilde hazır.",
+        "arka": "**Nerede:** `lib/similar.ts`, `lib/rewards.ts`\n\n**Ne işe yarar:** Benzer öneri: küçük harf → dolgu kelimeleri at → çekim eklerini ayır → eş anlamlılar → az geçen kelimeye çok ağırlık (TF-IDF), başlık daha ağır. Ödül: puandan ve kazançtan kurala göre önerilir, İK onaylar; ödül kaydı kuralın o anki kopyasını saklar, sonradan yeniden hesaplanabilir. Paylar tam kuruşa yuvarlanır, toplam onaylanan tutara eşit.\n\n**Alternatifler:** Gömme (embedding) modeli: öneri içeriği dış servise gider, kurala aykırı; `lib/similarity.ts` şirket içi model eklenebilecek şekilde hazır.",
         "nerede": "`lib/similar.ts`, `lib/rewards.ts`",
-        "ne": "Benzer öneri: küçük harf → dolgu kelimeleri at → ilk 5 harfle kök → eş anlamlılar → Jaccard, başlık 2 kat ağırlıklı. Ödül: puandan ve kazançtan kurala göre önerilir, İK onaylar; ödül kaydı kuralın o anki kopyasını saklar, sonradan yeniden hesaplanabilir. Paylar tam kuruşa yuvarlanır, toplam onaylanan tutara eşit.",
+        "ne": "Benzer öneri: küçük harf → dolgu kelimeleri at → çekim eklerini ayır → eş anlamlılar → az geçen kelimeye çok ağırlık (TF-IDF), başlık daha ağır. Ödül: puandan ve kazançtan kurala göre önerilir, İK onaylar; ödül kaydı kuralın o anki kopyasını saklar, sonradan yeniden hesaplanabilir. Paylar tam kuruşa yuvarlanır, toplam onaylanan tutara eşit.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -481,8 +481,8 @@
       "unite": "projeler-ivme",
       "bolum": "Çalışma mantığı",
       "anahtar": [
-        "ilk 5 harf kök",
-        "Jaccard",
+        "ek ayırma",
+        "TF-IDF",
         "kural kopyası",
         "kuruş paylaştırma"
       ],
@@ -506,8 +506,8 @@
       "unite": "projeler-ivme",
       "bolum": "Çalışma mantığı",
       "anahtar": [
-        "ilk 5 harf kök",
-        "Jaccard",
+        "ek ayırma",
+        "TF-IDF",
         "kural kopyası",
         "kuruş paylaştırma"
       ],
@@ -725,6 +725,75 @@
     {
       "id": "pi-projeler-ivme-13",
       "tur": "yaz",
+      "soru": "Büyük veri: dar tablo, kelime dizini, sayfa sayfa eski kayıt: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Süzme ve sayım, öneri başına ~3 KB metni okumadan dar bir tablodan cevaplanır. Tabloyu uygulama değil, veritabanı tetikleyicileri doldurur; unutulan yazma yolu olmaz. Benzer öneri, kitabın arkasındaki dizin gibi önceden yazılmış kelime listesinden bulunur. Açılışta açık işler ve en yeni 1.000 kapanmış öneri gelir, eskiler istendikçe iner; toplamlar özet sorgusundan geldiği için baştan doğrudur. Senin projelerinde: 100.000 öneride müdürün ekranı 8,6 sn'den 0,5 sn'ye, yöneticininki 22 sn'den 0,9 sn'ye, benzer öneri araması 16 sn'den 0,06 sn'ye indi (27 Aralık 2026, yerel deneme).",
+      "ozet": {
+        "konu": "Büyük veri: dar tablo, kelime dizini, sayfa sayfa eski kayıt",
+        "arka": "**Nerede:** `lib/veri/arsiv.ts`, `lib/veri/benzer-dizin.ts`, `app/use-arsiv.tsx`; tablolar: `ws_liste`, `ws_kisi`, `ws_kelime`\n\n**Ne işe yarar:** Süzme ve sayım, öneri başına ~3 KB metni okumadan dar bir tablodan cevaplanır. Tabloyu uygulama değil, veritabanı tetikleyicileri doldurur; unutulan yazma yolu olmaz. Benzer öneri, kitabın arkasındaki dizin gibi önceden yazılmış kelime listesinden bulunur. Açılışta açık işler ve en yeni 1.000 kapanmış öneri gelir, eskiler istendikçe iner; toplamlar özet sorgusundan geldiği için baştan doğrudur.\n\n**Alternatifler:** PostgreSQL'e geçmek: yapı aynı kalsaydı bütün metni okumak orada da yavaş olurdu. Hesaplanan sütun: denendi, SQLite onu dizinden okuyamadığı için sayım yine metne gidiyordu.\n\n**Senin projelerinde:** 100.000 öneride müdürün ekranı 8,6 sn'den 0,5 sn'ye, yöneticininki 22 sn'den 0,9 sn'ye, benzer öneri araması 16 sn'den 0,06 sn'ye indi (27 Aralık 2026, yerel deneme).",
+        "nerede": "`lib/veri/arsiv.ts`, `lib/veri/benzer-dizin.ts`, `app/use-arsiv.tsx`; tablolar: `ws_liste`, `ws_kisi`, `ws_kelime`",
+        "ne": "Süzme ve sayım, öneri başına ~3 KB metni okumadan dar bir tablodan cevaplanır. Tabloyu uygulama değil, veritabanı tetikleyicileri doldurur; unutulan yazma yolu olmaz. Benzer öneri, kitabın arkasındaki dizin gibi önceden yazılmış kelime listesinden bulunur. Açılışta açık işler ve en yeni 1.000 kapanmış öneri gelir, eskiler istendikçe iner; toplamlar özet sorgusundan geldiği için baştan doğrudur.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "PostgreSQL'e geçmek: yapı aynı kalsaydı bütün metni okumak orada da yavaş olurdu. Hesaplanan sütun: denendi, SQLite onu dizinden okuyamadığı için sayım yine metne gidiyordu.",
+        "proje": "100.000 öneride müdürün ekranı 8,6 sn'den 0,5 sn'ye, yöneticininki 22 sn'den 0,9 sn'ye, benzer öneri araması 16 sn'den 0,06 sn'ye indi (27 Aralık 2026, yerel deneme).",
+        "dikkat": ""
+      },
+      "unite": "projeler-ivme",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "ws_liste",
+        "tetikleyici",
+        "kelime dizini",
+        "sayfa sayfa yükleme",
+        "100.000 öneri"
+      ],
+      "ipuclari": [
+        "`lib/veri/arsiv.ts`, `lib/veri/benzer-dizin.ts`, `app/use-arsiv.tsx`; tablolar: `ws_liste`, `ws_kisi`, `ws_kelime`",
+        "İvme proje dosyası › Mimari ve teknoloji",
+        "Süzme ve sayım, öneri başına ~3 KB…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ivme.md",
+          "alinti": "### Büyük veri: dar tablo, kelime dizini, sayfa sayfa eski kayıt"
+        }
+      ]
+    },
+    {
+      "id": "pi-projeler-ivme-13a",
+      "tur": "mulakatci",
+      "soru": "Büyük veri: dar tablo, kelime dizini, sayfa sayfa eski kayıt: başka hangi yollar var, neden bu?",
+      "cevap": "PostgreSQL'e geçmek: yapı aynı kalsaydı bütün metni okumak orada da yavaş olurdu. Hesaplanan sütun: denendi, SQLite onu dizinden okuyamadığı için sayım yine metne gidiyordu.",
+      "unite": "projeler-ivme",
+      "bolum": "Mimari ve teknoloji",
+      "anahtar": [
+        "ws_liste",
+        "tetikleyici",
+        "kelime dizini",
+        "sayfa sayfa yükleme",
+        "100.000 öneri"
+      ],
+      "ipuclari": [
+        "`lib/veri/arsiv.ts`, `lib/veri/benzer-dizin.ts`, `app/use-arsiv.tsx`; tablolar: `ws_liste`, `ws_kisi`, `ws_kelime`",
+        "İvme proje dosyası › Mimari ve teknoloji",
+        "Süzme ve sayım, öneri başına ~3 KB…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/ivme.md",
+          "alinti": "### Büyük veri: dar tablo, kelime dizini, sayfa sayfa eski kayıt"
+        }
+      ]
+    },
+    {
+      "id": "pi-projeler-ivme-14",
+      "tur": "yaz",
       "soru": "Kimlik ve oturum: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Kullanıcı adı ve parola; parola PBKDF2 (Web Crypto, 100.000 tur) ile özetleniyor. Oturum çerezi HttpOnly + Secure + SameSite=Strict, belirteç veritabanında özetle. Demoda rol seçerek şifresiz giriş.",
       "ozet": {
@@ -764,7 +833,7 @@
       ]
     },
     {
-      "id": "pi-projeler-ivme-13a",
+      "id": "pi-projeler-ivme-14a",
       "tur": "mulakatci",
       "soru": "Kimlik ve oturum: başka hangi yollar var, neden bu?",
       "cevap": "bcrypt/argon2 (Workers'ta yerel destek yok). Kurumda Entra ID ile tek oturum eklenebilir; 1.2.0'da kişiler Microsoft 365'ten aktarılabiliyor.",
@@ -788,7 +857,7 @@
       ]
     },
     {
-      "id": "pi-projeler-ivme-14",
+      "id": "pi-projeler-ivme-15",
       "tur": "yaz",
       "soru": "Bildirim: giden kutusu: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Bildirim önce giden kutusuna yazılır, sonra Microsoft Graph ya da web kancasıyla gönderilir; sağlayıcı çökse de kaybolmaz. Kişi \"anında\" ya da \"günlük özet\" seçer; gecikme e-postası günde bir.",
@@ -829,7 +898,7 @@
       ]
     },
     {
-      "id": "pi-projeler-ivme-15",
+      "id": "pi-projeler-ivme-16",
       "tur": "yaz",
       "soru": "Yapay zekâ: MCP, varsayılan kapalı: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Beş salt okuma aracı (bekleyen işler, öneri detayı, benzer öneriler, gecikenler, kazanç özeti). Kararlar web'de kalır. Öneri içeriği hiçbir dış yapay zekâya gitmez; MCP yalnız kurumun kendi yapay zekâsına bağlanır. Tek paket: ayarla açılır, kurumda varsayılan kapalı, BT kilidi `IVME_EDITION=surec`.",
@@ -871,7 +940,7 @@
       ]
     },
     {
-      "id": "pi-projeler-ivme-16",
+      "id": "pi-projeler-ivme-17",
       "tur": "yaz",
       "soru": "Mobil: PWA, mağaza yok: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Öneren çalışan telefondan web ile giriyor; `manifest.webmanifest` sayesinde ana ekrana eklenip tam ekran açılıyor. Fotoğraf yüklenirken küçültülüyor (11,8 MB → 407 KB).",
@@ -919,7 +988,7 @@
       ]
     },
     {
-      "id": "pi-projeler-ivme-16a",
+      "id": "pi-projeler-ivme-17a",
       "tur": "mulakatci",
       "soru": "Mobil: PWA, mağaza yok: başka hangi yollar var, neden bu?",
       "cevap": "Mağaza uygulaması: dağıtım, onay ve iki platform bakımı; öneri formu için gereksiz.",
@@ -944,7 +1013,7 @@
       ]
     },
     {
-      "id": "pi-projeler-ivme-17",
+      "id": "pi-projeler-ivme-18",
       "tur": "yaz",
       "soru": "Ölçülmüş sayılar: ne işe yarar, ne zaman kullanılır?",
       "cevap": "55 test grubu, öneri başına ≈2,4 KB, demo ziyaretçi alanı ≈161 KB, erişilebilirlikte 734 kontrast ihlali → 0, Docker imajı VPS'te 54 sn indirme ve 45 sn'de sağlıklı. 1000 kişi demoda aynı anda: sunucu hatası 0. 10.000 öneride bir yorum 0,3 saniye. Dikkat: 1000 kişi tek kurum alanındayken liste yenileme 16 saniyeye çıktı (hedef 1 saniye), yani geçmedi. Ölçümler yerelde, canlı sunucuda değil.",
@@ -985,7 +1054,7 @@
       ]
     },
     {
-      "id": "pi-projeler-ivme-18",
+      "id": "pi-projeler-ivme-19",
       "tur": "yaz",
       "soru": "Sınırlar ve sonraki adımlar: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Bin kişilik tek kurumda liste yavaş, sayfa dosyası büyük, içerik tarayıcıda çizildiği için arama motoru görünürlüğü zayıf, Cloudflare'in yurt dışında veri işlemesi kurumun KVKK kararı, KVKK şablonu hukukçu onayı bekliyor.",
@@ -1027,7 +1096,7 @@
       ]
     },
     {
-      "id": "pi-projeler-ivme-18s",
+      "id": "pi-projeler-ivme-19s",
       "tur": "senaryo",
       "soru": "Bir holding İvme'yi 20.000 çalışanla kullanmak istiyor. Ne değişir?",
       "cevap": "Veri zaten öneri başına satırda. Ekler nesne depolamaya (R2/S3) taşınır, kimlik Entra ID ile tek oturum, kurum sunucusunda PostgreSQL, yük testi 1000+ eş zamanlı kullanıcıyla tekrarlanır, raporlar arka planda hazırlanır.",
@@ -1052,7 +1121,7 @@
       ]
     },
     {
-      "id": "pi-projeler-ivme-19",
+      "id": "pi-projeler-ivme-20",
       "tur": "yaz",
       "soru": "Gerçek veriyle sınama: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Eski sistemlerin dökümünde tarih saatle gelir (\"14.02.2023 13:45\"); önceden her satır reddediliyordu, artık saat atılıp gün okunuyor. Belirsiz gün/ay İngilizcede tahmin edilmez. Dikkat: Demodaki öneriler yayımlanmış ölçülerden hızlı ilerliyor: karar 8 gün (yayın ortancası 60), uygulama 32 gün (90). Mülakatta sorulursa bunu sen söyle.",

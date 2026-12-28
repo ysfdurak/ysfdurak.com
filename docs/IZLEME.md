@@ -140,3 +140,21 @@ Cloudflare'de çalışan uygulamalar (Zaman Etüdü, Duruş, İvme, Aday, İngil
 1. Siteyi derler (`npm run build`). Derleme hatası varsa iş kırmızı olur.
 2. `scripts/baglanti-kontrolu.mjs`: derlenen sayfalardaki her iç bağlantı (`/tr/...`, görseller, `#bölüm`) bir dosyaya, `_redirects` kuralına ya da sayfadaki bir id'ye karşılık gelmeli.
 3. `scripts/saglik-kontrolu.mjs --liste`: canlı adresi olan her projede `isaret` var mı.
+
+## Ana dalda kırmızı işler (sabah taraması, 26 Aralık 2026)
+
+`node scripts/ana-dal-kirmizi.mjs` bütün portföy depolarının ana dalında (Kesit'te `kaynak` da) her iş akışının son koşusuna bakar ve kırmızı olanları listeler. Sabah görevi her gün çalıştırır; hiçbir şey yazmaz, issue açmaz.
+
+- "Zamanlanmış iş izleme" ancak üst üste üç kırmızıda issue açar. Bu tarama tek gecelik kırmızıyı da ertesi sabah gösterir.
+- "sonraki koşu yeşil": son 24 saatte kırmızı var ama ardından yeşil koşu gelmiş. Yeşil koşu asıl işi atlayan yedek olabilir; kırmızı koşuya bak.
+- "OKUNAMADI" satırındaki depolar temiz sayılmaz.
+
+## Yayın ve paket (günlük, 27 Aralık 2026)
+
+`python3 araclar/portfoy/canli.py` her gün portföy otomasyon denetiminin içinde koşar. Sonuç aynı issue'da en çok 10 satırdır; sorun yoksa özet cümlesinde kalır.
+
+- **Yayın:** ana daldaki son yeşil sürümün birkaç betik dosyası canlıdakiyle karşılaştırılır. Sayfa açılmaz, ziyaret sayılmaz. Yayından önce derlenen projede Cloudflare derlemesinin sonucuna bakılır. Pusula, Destek Merkezi, Termin, Nabız Analiz, Otopano ve WDL henüz karşılaştırılamıyor (nedenleri `araclar/portfoy/canli.json`).
+- **Kesit SQL, Python, Power BI:** `kaynak`ta birleşip bir gündür `main`e gelmeyen site değişikliği yazılır.
+- **Altın sorular:** ana dalında altın sorusu olan projede canlı çekirdek her gün başka 5 soruyla sınanır (bugün yalnız Zaman Etüdü tanımlı; soruları ana dala girince başlar).
+- **Paket:** sitede olup son Release'te olmayan sonuç düzeltmeleri (`kit_geride.py`). Hata defterinde yazılı ya da başlığından anlaşılan "sonuç düzeltmesi"dir; ötekiler "belirsiz" satırındadır.
+- **Kırmızı** yalnız iki durumda: canlı sürüm geride ve sınır aşıldı (statik 60, sunucu 120 dakika) ya da canlı soru yanlış. Siteye ulaşılamaması kırmızı değildir, satır olarak yazılır.

@@ -81,6 +81,16 @@ class Duzeltme(unittest.TestCase):
             ayk = denetle(metin, DEPOLAR, lambda a: [depo(d)], lambda *a, _d=durum: _d)[0]
             self.assertEqual(bool(ayk), kirmizi, durum)
 
+    def test_siradaki_surumde_bekleyen_duzeltmenin_korumasi_kirmizi_degil(self):
+        # 26 Aralık 2026: düzeltme Sıradaki sürüm PR'ındayken koruyan test de oradadır; "ana dalda yok" defter PR'ını durdurdu
+        metin = kayit('Sırada bekleyen', 'zimmet', '`tests/kip.test.js`', 'zimmet#80 ile.')
+        bos = {'.github/workflows/t.yml': 'run: node --test'}
+        self.assertEqual(denetle(metin, DEPOLAR, lambda a: [depo(bos)], lambda *a: 'sirada')[0], [])
+        # Aynı kayıt, PR birleşmiş ama test ana dalda yoksa kırmızı; düzeltme başka depodaysa da (koruyan depo sırada değil) kırmızı
+        self.assertIn('ana dalda yok', denetle(metin, DEPOLAR, lambda a: [depo(bos)], lambda *a: 'birlesti')[0][0][1])
+        baska = kayit('Başka depo sırada', 'zimmet', '`tests/kip.test.js`', 'emanet#102 ile.')
+        self.assertIn('ana dalda yok', denetle(baska, DEPOLAR, lambda a: [depo(bos)], lambda *a: 'sirada')[0][0][1])
+
     def test_pr_durumlari_tek_sorguda(self):
         # 23 Aralık 2026: PR başına ayrı istek deponun saatlik API sınırını doldurup CodeQL'i düşürdü
         sorgular, o = [], {}

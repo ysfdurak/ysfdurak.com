@@ -15,7 +15,7 @@ Not: dosya listesi `git ls-files`'tan gelir; yeni depoda dosyalar en az `git add
 bu durumda sonuç "temiz" sayılmaz ve açık issue kapatılmaz).
 İstisnalar: araclar/guvenlik/istisnalar.json (her istisna gerekçesiyle).
 """
-import datetime, json, os, re, subprocess, sys, urllib.request
+import datetime, json, os, re, subprocess, sys, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import eski_karar  # noqa: E402  (aynı klasör)
 from collections import Counter
@@ -35,8 +35,11 @@ AY_ADLI = re.compile(r"month: ?['\"]short['\"]|xlDate\(|d mmm yyyy|d MMM yyyy|'J
 try:
     INGILIZCE = {k for k, v in json.load(open(os.path.join(KOK, 'araclar/portfoy/envanter.json'), encoding='utf-8'))['depolar'].items()
                  if (v.get('ingilizce') or {}).get('durum') == 'var'} - {'ysfdurak.com'}
+    # Başka ülkede kurulabilecek çok kullanıcılı ürünler: İngilizcesi var, kuruma hazır, sunucusu var (kural: sabit-saat-dilimi).
+    SAAT_AYARLI = {k for k, v in json.load(open(os.path.join(KOK, 'araclar/portfoy/envanter.json'), encoding='utf-8'))['depolar'].items()
+                   if k in INGILIZCE and (v.get('kurum') or {}).get('durum') == 'hazir' and {'vps', 'worker'} & set(v.get('tur') or [])}
 except (OSError, KeyError, ValueError):
-    INGILIZCE = set()
+    INGILIZCE, SAAT_AYARLI = set(), set()
 
 
 def kopya_ozu(t):
@@ -513,6 +516,39 @@ def eksik_ortak_betikler(metin):
     return out
 
 
+SISTEM_YAZI = {'segoe ui', 'segoe ui emoji', 'segoe ui symbol', 'helvetica neue', 'helvetica', 'arial', 'times new roman', 'times',
+               'courier new', 'courier', 'consolas', 'menlo', 'monaco', 'sf mono', 'sfmono-regular', 'sf pro text', 'sf pro display',
+               'apple color emoji', 'noto color emoji', 'georgia', 'roboto', 'ubuntu', 'cantarell', 'noto sans', 'liberation sans',
+               'liberation mono', 'dejavu sans', 'dejavu sans mono', 'cascadia code', 'cascadia mono', 'lucida console', 'ubuntu mono',
+               'verdana', 'tahoma', 'trebuchet ms', 'calibri', 'cambria', 'oxygen', 'fira sans', 'droid sans', 'open sans',
+               'android emoji', 'emojione color', 'twemoji mozilla', 'blinkmacsystemfont', '-apple-system'}
+
+
+def yuklenmeyen_yazi_tipleri(metin, ek=None):
+    """CSS/HTML'de adıyla çağrılıp hiçbir @font-face kuralında ya da Google Fonts bağlantısında geçmeyen yazı tipleri: [(dosya, ad)].
+    ek: taranmayan klasörlerdeki (vendor/, lib/) CSS; yazı tipi tanımı çoğu zaman oradadır, yalnız tanım için okunur."""
+    tanimli = set()
+    for s in list(metin.values()) + list((ek or {}).values()):
+        for blok in re.findall(r'@font-face\s*\{([^}]*)\}', s):
+            for m in re.finditer(r"font-family\s*:\s*['\"]?([^;'\"}]+)", blok):
+                tanimli.add(m.group(1).strip().lower())
+        for m in re.finditer(r'fonts\.googleapis\.com/css2?\?([^"\'\s>]+)', s):
+            for aile in re.findall(r'family=([^&:;]+)', m.group(1)):
+                tanimli.add(urllib.parse.unquote_plus(aile).strip().lower())
+    sonuc, gorulen = [], set()
+    for f, s in metin.items():
+        if not f.endswith(('.css', '.html', '.astro', '.svelte', '.vue')) or re.search(r'(^|/)(tests?|testler|docs|sablonlar|node_modules|dist)/', f):
+            continue
+        for m in re.finditer(r'(?<![-\w])font(?:-family)?\s*:([^;{}]*)', s):
+            for ad in re.findall(r"['\"]([A-Za-z][\w -]{1,40})['\"]", m.group(1)):
+                k = ad.strip().lower()
+                if k in tanimli or k in SISTEM_YAZI or k in gorulen:
+                    continue
+                gorulen.add(k)
+                sonuc.append((f, ad.strip()))
+    return sonuc
+
+
 def tara(d, audit=False):
     depo = os.path.basename(os.path.abspath(d))
     F = dosyalar(d)
@@ -563,6 +599,12 @@ def tara(d, audit=False):
     hareketli = [f for f, s in css.items() if re.search(r'@keyframes|animation\s*:|scroll-behavior\s*:\s*smooth', s)]
     if hareketli and not any('prefers-reduced-motion' in s for s in metin.values()):
         b('düşük', 'azaltilmis-hareket', 'Animasyon var ama prefers-reduced-motion yok (hareket hassasiyeti olan kullanıcı)', hareketli[0])
+    # Adı yazılan yazı tipi siteyle gelmeli (28 Aralık 2026, Kıvılcım: 'DM Sans' yalnız adla çağrılıyordu, @font-face yoktu;
+    # yalnız cihazında yüklü olan görüyordu, öteki herkes yedek yazıyı; geniş yedek yazıda satırlar taşıp ana ekran kayıyordu).
+    # Sistem yazı tipleri ve Google Fonts bağlantısıyla gelenler sayılmaz. Bilerek ezilen ad istisnalar.json'da "yer": "<ad>".
+    yazi_ek = {f: oku(os.path.join(d, f)) for f in F if f.endswith('.css') and f.startswith(ATLA)}
+    for f, ad in yuklenmeyen_yazi_tipleri(metin, yazi_ek):
+        b('düşük', 'yazi-tipi-yuklenmiyor', f"'{ad}' yazı tipi adıyla çağrılıyor ama @font-face ile gelmiyor: yalnız cihazında yüklü olan görür; dosyayı siteye ekle ya da adı kaldır", f'{f} ({ad})')
     gizleme = [f for f, s in metin.items() if f.endswith(('.html', '.js', '.jsx', '.ts', '.tsx', '.astro', '.svelte', '.vue'))
                and re.search(r'<[a-zA-Z][^<>]*\shidden(\s|>|=\{)|\.hidden\s*=|(set|toggle)Attribute\(\s*[\'"]hidden', s)]
     if gizleme and any(re.search(r'\bdisplay\s*:\s*(flex|grid|block|inline-flex)', s) for s in css.values()) and \
@@ -826,6 +868,19 @@ def tara(d, audit=False):
         n = len(re.findall(r'new Date\(\)\s*\.toISOString\(\)\s*\.(?:slice|substring)\(\s*0\s*,\s*10\s*\)', yorum_satirsiz(oku(os.path.join(d, f)), f)))
         if n:
             b('düşük', 'utc-gun', f'"Bugün" UTC günüyle alınıyor ({n} yer); gece 00.00-03.00 arasında bir gün geride kalır: ortak-cati/zaman.mjs trGunu() ya da yerelGun()', f)
+
+    # --- Sabit Türkiye saati (27 Aralık 2026): İngilizcesi olan ve kuruma sunulan çok kullanıcılı ürün başka ülkede kurulabilir.
+    # Orada gün, gecikme ve rapor kurumun saatine göre kesilmeli: sablonlar/ortak-cati/saat-dilimi.mjs.
+    if depo in SAAT_AYARLI:
+        SABIT = r"timeZone\s*:\s*['\"]Europe/Istanbul|T\d\d:\d\d(?::\d\d(?:\.\d+)?)?\+03:00['\"`]|\+\s*3 ?\* ?(?:3_?600_?000|3600e3|36e5)|'\+3 hours'"
+        SABIT_PY = r"timedelta\(hours=3\)|ZoneInfo\(['\"]Europe/Istanbul"
+        for f in [f for f in F if f.endswith(BETIK + ('.py',)) and not f.startswith(tuple(a for a in ATLA if a != 'lib/') + URUN_DISI)   # kendi kodunu lib/'de tutanlar
+                  and not re.search(r'(^|/)(tests?|node_modules|dist|vendor)/|\.test\.|\.min\.', f)]:
+            if re.search(r'(^|/)(ortak-zaman|saat-dilimi)\.m?js$', f):
+                continue
+            n = len(re.findall(SABIT_PY if f.endswith('.py') else SABIT, yorum_satirsiz(oku(os.path.join(d, f)), f)))
+            if n:
+                b('orta', 'sabit-saat-dilimi', f'Türkiye saati kodda sabit ({n} yer); yurt dışındaki kurumda gün ve gecikme yanlış olur: ortak-cati/saat-dilimi.mjs', f)
 
     # --- Sayı alanı tekerlekte değişmesin (ortak çatı paket 2): hata defterinde yedi projede tekrarlandı; ekran testi olmayan
     # depoda kimse yakalamıyordu. Sayı alanı olan arayüzde sayiAlaniKoru() ya da eşdeğeri aranır.

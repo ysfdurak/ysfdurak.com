@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ortak çatı parçasını projeye kopyalar/günceller. Parça: arayuz, zaman, metin, mcp-kapisi, rol-yetki
+# Ortak çatı parçasını projeye kopyalar/günceller. Parça: arayuz, zaman, saat-dilimi, metin, mcp-kapisi, rol-yetki
 #   bash sablonlar/ortak-cati/esitle.sh zaman ../kalkan src/cekirdek/ortak-zaman.js
 #   bash sablonlar/ortak-cati/esitle.sh metin ../emanet emanet/ortak_metin.py
 #   bash sablonlar/ortak-cati/esitle.sh arayuz ../otopano html/src/ortak-arayuz.js --klasik    # modülsüz sayfa: OrtakArayuz

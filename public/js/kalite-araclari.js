@@ -16,7 +16,7 @@
     (kids || []).forEach(function (c) { if (c != null) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
     return n;
   }
-  var EN = /^en/i.test(document.documentElement.lang || ''), D = function (t, e) { return EN ? e : t; };   // İngilizcesi olan araç: 5neden
+  var EN = /^en/i.test(document.documentElement.lang || ''), D = function (t, e) { return EN ? e : t; };   // İngilizcesi olan araçlar: 5neden, 8d
   function oku(anahtar) { try { return JSON.parse(localStorage.getItem(anahtar) || 'null'); } catch (e) { return null; } }
   function yaz(anahtar, v) { try { localStorage.setItem(anahtar, JSON.stringify(v)); } catch (e) { /* gizli mod: sessizce geç */ } }
   function csvIndir(ad, satirlar) {
@@ -182,13 +182,25 @@
     ['D7', 'Tekrarı önleme', 'Talimat, şartname, eğitim, FMEA güncellemesi; diğer alanlar.', 'Diğer iki depoda koli kontrolü; ambalaj değişikliği kalite onayına bağlandı; paketleme FMEA\'sına "uygun olmayan koli" satırı.'],
     ['D8', 'Kapanış ve takdir', 'Sonuç kiminle paylaşıldı, rapor nerede?', 'Sonuç ekip ve müdürle paylaşıldı, ekip aylık toplantıda anıldı, rapor kalite klasöründe.']
   ];
+  var ADIMLAR_EN = [
+    ['D0', 'Prepare and contain the emergency', 'Does this need an 8D? If there is an immediate danger, the first action.', 'Complaint count and product group are known, the cause is not: an 8D is opened.'],
+    ['D1', 'Team', '4 to 6 people including someone who does the job, plus an owner.', 'Packing shift supervisor, two packers, one person from customer service, the carrier\'s site contact; owner: warehouse manager.'],
+    ['D2', 'Problem description', 'What, where, when, how much? Where is it NOT seen?', 'Damaged-delivery complaints on glass and ceramics: 11 a week since 1 October (3 before). 80% from orders packed on shift B; no rise in textiles or books.'],
+    ['D3', 'Interim containment', 'The quick action that protects the customer until the root cause is found, and its effect.', 'Glass and ceramics packed at a separate bench in a double box with extra filling; shake check before dispatch. Complaints the following week: 4.'],
+    ['D4', 'Root cause', 'Why did it occur? Why was it not detected? Verified with data.', 'Occurrence: shift B switched to a new box supplier; drop test broke 6 of 10 (old box: 1). Escape: the packing instruction names no box type, and packaging is not checked at goods-in.'],
+    ['D5', 'Choose the permanent fix', 'A fix for each root cause; was it tried on a small scale?', 'Old box specification for fragile products; box type by product group written into the instruction; packaging specification check at goods-in.'],
+    ['D6', 'Implement and verify', 'The result on the same measure as D2. When was containment removed?', 'Four weeks at an average of 2 complaints a week. Double boxing removed, watched for one more week, no rise.'],
+    ['D7', 'Prevent recurrence', 'Instruction, specification, training and FMEA updates; other areas.', 'Box check at the other two warehouses; packaging changes now need quality approval; an "unsuitable box" row added to the packing FMEA.'],
+    ['D8', 'Close and recognise the team', 'Who was the result shared with, and where is the report?', 'Result shared with the team and the manager, team named at the monthly meeting, report filed in the quality folder.']
+  ];
+  if (EN) ADIMLAR = ADIMLAR_EN;
   function sekizDAraci(kok) {
-    var ANAHTAR = 'ka-8d-v1';
+    var ANAHTAR = D('ka-8d-v1', 'ka-8d-en-v1');   // iki dilin taslağı karışmasın
     var veri = oku(ANAHTAR) || {};
-    var govde = kabuk(kok, '8D formu', 'Kendi sorununla adımları doldur; eksik ya da riskli adımları form uyarır.');
-    var baslik = el('input', { type: 'text', maxlength: '120', placeholder: 'ör. Cam ve seramikte hasarlı koli şikâyeti' });
+    var govde = kabuk(kok, D('8D formu', '8D worksheet'), D('Kendi sorununla adımları doldur; eksik ya da riskli adımları form uyarır.', 'Fill in the steps for your own problem; the worksheet flags steps that are missing or risky.'));
+    var baslik = el('input', { type: 'text', maxlength: '120', placeholder: D('ör. Cam ve seramikte hasarlı koli şikâyeti', 'e.g. Damaged-parcel complaints on glass and ceramics') });
     baslik.value = veri.baslik || '';
-    govde.appendChild(alan('8D konusu', baslik));
+    govde.appendChild(alan(D('8D konusu', '8D subject'), baslik));
     var durum = el('div', { class: 'ka-sonuc', 'aria-live': 'polite' });
     var kutular = {};
     var liste = el('ol', { class: 'ka-8d' });
@@ -201,18 +213,18 @@
     baslik.addEventListener('input', kaydet);
     govde.appendChild(durum); govde.appendChild(liste);
     govde.appendChild(el('div', { class: 'ka-dugmeler' }, [
-      dugme('Örneği doldur', function () { if (!ornekOnayi(baslik.value.trim() || ADIMLAR.some(function (a) { return dolu(a[0]); }))) return; baslik.value = 'Cam ve seramikte hasarlı koli şikâyeti'; ADIMLAR.forEach(function (a) { kutular[a[0]].value = a[3]; }); kaydet(); }),
-      dugme('Excel\'e indir (CSV)', function () { csvIndir('8d.csv', csvSatirlari()); }, true), dugme('Yazdır', function () { yazdir(kok, ozet()); }),
-      dugme('Formu temizle', function () { if (window.confirm('Form temizlensin mi?')) { baslik.value = ''; ADIMLAR.forEach(function (a) { kutular[a[0]].value = ''; }); kaydet(); } })
+      dugme(D('Örneği doldur', 'Fill in the example'), function () { if (!ornekOnayi(baslik.value.trim() || ADIMLAR.some(function (a) { return dolu(a[0]); }))) return; baslik.value = D('Cam ve seramikte hasarlı koli şikâyeti', 'Damaged-parcel complaints on glass and ceramics'); ADIMLAR.forEach(function (a) { kutular[a[0]].value = a[3]; }); kaydet(); }),
+      dugme(D('Excel\'e indir (CSV)', 'Download for Excel (CSV)'), function () { csvIndir('8d.csv', csvSatirlari()); }, true), dugme(D('Yazdır', 'Print'), function () { yazdir(kok, ozet()); }),
+      dugme(D('Formu temizle', 'Clear the worksheet'), function () { if (window.confirm(D('Form temizlensin mi?', 'Clear the worksheet?'))) { baslik.value = ''; ADIMLAR.forEach(function (a) { kutular[a[0]].value = ''; }); kaydet(); } })
     ]));
     function dolu(k) { return kutular[k].value.trim().length > 0; }
     function uyarilar() {
       var u = [];
-      if ((dolu('D4') || dolu('D5')) && !dolu('D3')) u.push('D3 boş: kök neden aranırken müşteri neyle korunuyor?');
-      if (dolu('D4') && !/yakalan|kontrol|fark ed/i.test(kutular.D4.value)) u.push('D4\'te "neden yakalanmadı?" sorusu cevapsız görünüyor.');
-      if (dolu('D4') && /insan hatası|dikkatsiz|ihmal/i.test(kutular.D4.value)) u.push('D4 "insan hatası"nda kalmış: sistem bu hataya neden izin verdi?');
-      if ((dolu('D7') || dolu('D8')) && !dolu('D6')) u.push('D6 boş: etkisi ölçülmeden 8D kapanmaz.');
-      if (dolu('D6') && !/\d/.test(kutular.D6.value)) u.push('D6\'da sayı yok: D2\'deki ölçüyle karşılaştırın.');
+      if ((dolu('D4') || dolu('D5')) && !dolu('D3')) u.push(D('D3 boş: kök neden aranırken müşteri neyle korunuyor?', 'D3 is empty: what protects the customer while the root cause is being found?'));
+      if (dolu('D4') && !(EN ? /escape|detect|caught|check|inspect|notic/i : /yakalan|kontrol|fark ed/i).test(kutular.D4.value)) u.push(D('D4\'te "neden yakalanmadı?" sorusu cevapsız görünüyor.', 'D4 does not seem to answer "why was it not detected?"'));
+      if (dolu('D4') && (EN ? /human error|operator error|careless|negligen/i : /insan hatası|dikkatsiz|ihmal/i).test(kutular.D4.value)) u.push(D('D4 "insan hatası"nda kalmış: sistem bu hataya neden izin verdi?', 'D4 stops at "human error": why did the system allow that error?'));
+      if ((dolu('D7') || dolu('D8')) && !dolu('D6')) u.push(D('D6 boş: etkisi ölçülmeden 8D kapanmaz.', 'D6 is empty: an 8D does not close until the effect has been measured.'));
+      if (dolu('D6') && !/\d/.test(kutular.D6.value)) u.push(D('D6\'da sayı yok: D2\'deki ölçüyle karşılaştırın.', 'D6 has no number: compare against the measure in D2.'));
       return u;
     }
     function kaydet() {
@@ -220,13 +232,13 @@
     }
     function ciz() {
       var n = ADIMLAR.filter(function (a) { return dolu(a[0]); }).length, u = uyarilar();
-      durum.replaceChildren(el('span', { class: 'ka-rpn', text: n + ' / 9 adım dolu' }));
+      durum.replaceChildren(el('span', { class: 'ka-rpn', text: n + D(' / 9 adım dolu', ' / 9 steps filled in') }));
       if (u.length) u.forEach(function (m) { durum.appendChild(el('span', { class: 'ka-rozet orta', text: m })); });
-      else if (n === 9) durum.appendChild(el('span', { class: 'ka-rozet dusuk', text: 'Bütün adımlar dolu.' }));
+      else if (n === 9) durum.appendChild(el('span', { class: 'ka-rozet dusuk', text: D('Bütün adımlar dolu.', 'All steps are filled in.') }));
     }
-    function csvSatirlari() { return [['Adım', 'Başlık', 'İçerik'], ['', '8D konusu', baslik.value]].concat(ADIMLAR.map(function (a) { return [a[0], a[1], kutular[a[0]].value]; })); }
+    function csvSatirlari() { return [D(['Adım', 'Başlık', 'İçerik'], ['Step', 'Heading', 'Content']), ['', D('8D konusu', '8D subject'), baslik.value]].concat(ADIMLAR.map(function (a) { return [a[0], a[1], kutular[a[0]].value]; })); }
     function ozet() {
-      var d = el('div', null, [el('h2', { text: '8D raporu: ' + (baslik.value || 'konu girilmedi') }), kunye()]);
+      var d = el('div', null, [el('h2', { text: D('8D raporu: ', '8D report: ') + (baslik.value || D('konu girilmedi', 'no subject entered')) }), kunye()]);
       ADIMLAR.forEach(function (a) { d.appendChild(el('h3', { text: a[0] + ' · ' + a[1] })); d.appendChild(el('p', { text: kutular[a[0]].value || '–' })); });
       return d;
     }

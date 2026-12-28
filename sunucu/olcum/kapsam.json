@@ -41,6 +41,7 @@
     "pusula-is-takip": "Kendi sunucu tarafı ölçümü (server/analytics.js); ortak panele iç ağdan okunur (projeler.json → pusula.dis, /ic/istatistik.json)",
     "unite-atolyesi": "Gizli depo; uygulama kişisel claude.ai artifact'i (kitap içeriği AÖF telifinde, herkese açık demo yok). Ölçülecek ziyaretçi yok.",
     "istatistik": "Gizli arşiv deposu; arayüzü ve ziyaretçisi yok",
+    "yapilacaklar": "Gizli liste deposu (açık işler listesi); arayüzü ve ziyaretçisi yok",
     "ysfdurak": "GitHub profil README'si; uygulama yok, ziyaret GitHub istatistiğinde"
   }
 }
