@@ -11,6 +11,7 @@
 #                                               o dalla koşmuş yeşil bir ortak yük testi görmeden birleştirmez (yuk_kapisi).
 #   "Kural sıkılaştı, eski sorunlar bir gecede kırmızı" → birlestir, ortak gece kuralının dosyasını değiştiren PR'ı o dalla
 #                                               bütün hedeflerde koşmuş yeşil taban koşusu görmeden birleştirmez (taban_kapisi).
+#   "Zincirin altı önce birleşti, yarım sürüm paketlendi" → birlestir, dalına açık başka PR varken durur.
 #
 # Kullanım (depo klasörünün içinden):
 #   bash araclar/claude/pr.sh ac <baslik> <aciklama-dosyasi> [taban=main]   # geçerli dal için PR açar, numarayı yazar (TASLAK=1: taslak)
@@ -216,6 +217,10 @@ case $KOMUT in
       EKSIK=$(grep -vxF -f <(echo "$YESIL") <<<"$BEKLENEN" || true)
       [[ -z $EKSIK ]] || { echo "Birleştirilmedi, bu commit'te henüz yeşil bitmeyen iş akışı:" $EKSIK "(hiç başlamıyorsa PR'da çakışma olabilir)" >&2; exit 1; }
     fi
+    # 28 Aralık 2026: kiyas #57, #56'nın dalına açıktı; #57 beklerken #56 birleşti ve yarım hâl 0.7.0 diye paketlenmeye başladı.
+    DAL=$(gh api "repos/$(depo)/pulls/$NO" --jq '.head.ref // empty')
+    USTTE=$([[ -z $DAL ]] || gh api "repos/$(depo)/pulls?state=open&base=$DAL" --jq '[.[] | "#\(.number)"] | join(", ")')
+    [[ -z $USTTE || -n ${ZINCIR_GEREKCE:-} ]] || { echo "Durdu: bu dala açık PR var: $USTTE. Önce onu birleştir. Bilerek atlamak için: ZINCIR_GEREKCE=\"neden\"" >&2; exit 1; }
     yuk_kapisi "$NO" "$SHA" || exit 1
     taban_kapisi "$NO" "$SHA" || exit 1
     # sha: denetimden sonra dala yeni commit geldiyse GitHub birleştirmeyi reddeder.

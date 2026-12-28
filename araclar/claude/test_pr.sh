@@ -64,7 +64,8 @@ gh() {
   [[ " $* " == *" PUT "* ]] && { touch "$T/birlesti"; return; }
   while (($#)); do a=$1; shift; case $a in --jq) suz=$1; shift ;; repos/*) yol=$a ;; esac; done
   case $yol in
-    */pulls/*) jq -nc --arg s "$SHA" --arg k "${KAPALI_PR:-}" '{head:{sha:$s}} + (if $k == "" then {} else {merged:true,state:"closed",title:$k} end)' ;;
+    */pulls\?*) echo "${USTTEKI:-[]}" ;;
+    */pulls/*) jq -nc --arg s "$SHA" --arg k "${KAPALI_PR:-}" '{head:{sha:$s,ref:"dal"}} + (if $k == "" then {} else {merged:true,state:"closed",title:$k} end)' ;;
     */check-runs*) echo "$KONTROL" ;;
     */actions/runs*) echo "$KOSU" ;;
   esac | jq -r "$suz"
@@ -82,6 +83,8 @@ KONTROL=$YESIL; KOSU='{"workflow_runs":[]}'
 git -C "$T/ac" checkout -q main; SHA=$(git -C "$T/ac" rev-parse HEAD)
 dene "iş akışı olmayan depo, kontroller yeşil" birlesti
 export KAPALI_PR="eski iş"; dene "PR zaten birleşmiş (yanlış depo klasörü)" durdu; unset KAPALI_PR
+export USTTEKI='[{"number":57}]'; dene "dala açık başka PR var (zincir)" durdu
+export ZINCIR_GEREKCE=deneme; dene "zincir, gerekçe yazılı" birlesti; unset USTTEKI ZINCIR_GEREKCE
 git -C "$T/ac" checkout -qb testli; mkdir -p "$T/ac/.github/workflows"; W=.github/workflows
 printf 'name: T\non:\n  pull_request:\n  push:\n    branches: [main]\n    paths: ["a/**"]\njobs: {}\n' > "$T/ac/$W/test.yml"
 printf 'name: D\non: [push, pull_request]\njobs: {}\n' > "$T/ac/$W/durum.yml"
