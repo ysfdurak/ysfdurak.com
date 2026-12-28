@@ -7,3 +7,4 @@
 **Açık kalan:** demo forklifti gerçeğe göre daha az bozuluyor.
 **İngilizce ve masaüstü (22 Aralık 2026):** İngilizce CSV ve tarih biçimi düzeltildi (#62); pano ve tanımlar gezildi.
 **Büyük veri (23 Aralık 2026):** 43.290 arıza: en yavaş ekran 0,5 saniye. Hata yok.
+**İki yoldan hesap (29 Aralık 2026):** yalnız arıza varken kullanılabilirlik = MTBF / (MTBF + MTTR); üç dizide tuttu. Hata çıkmadı.
