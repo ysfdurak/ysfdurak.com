@@ -20,3 +20,8 @@
 - **Tutanlar:** OWAS'ta yayımlanan 21 kodun eylem sınıfı; DUET'in iki örneği (%26,5 aynı; makalede %60,5, bizde %60); RSI denklemleri; QEC, ROSA, KIM kaldırma ve KIM itme-çekme tabloları (resmî formlarla göz ile karşılaştırma); Liberty Mutual itme, çekme ve taşıma katsayıları.
 - **Sınanmadı:** OCRA (bizdeki klasik sürüm; 2011'de toparlanma çarpan oldu), gürültü, titreşim, WBGT, aydınlatma.
 - **Açık soru:** boyun açısı omuz-kulak çizgisinden okunuyor. Bir çalışma bu çizginin düşeyle 12°'ye kadar açısını normal sayıyor; RULA'nın 10° sınırında dik duran kişi bir puan fazla alabilir. Ölçülmeden değiştirilmedi.
+**Makale fotoğraflarıyla (28 Aralık 2026, taslak sürüm 2.0.23):**
+- Kocaeli OWAS çalışması (Fığlalı ve ark. 2026, CC BY): açık verideki 252 kodun eylem sınıfı aynı. Altı görüntüde otomatik kod 1'inde tam, eylem sınıfı 5'inde aynı; D2'nin yan karesinde 3. sınıf duruş 1. sınıf çıktı. Dönme ve tek bacak kendiliğinden okunmuyor.
+- Pratiwi ve Romadhoni 2025 (CC BY): makaledeki açılarla üç duruşta RULA 6, 5, 6; hepsi aynı. Üstü çizili fotoğraflarda otomatik nokta başarısız.
+- Zhang ve ark. 2024 (QCES, CC BY): RULA 7 = 7; REBA onlarda 9, bizde 8. Fark 7° geriye eğik gövdenin puanında (onlarda 3, REBA formunda 2).
+- Öteki makalelerin fotoğrafları kareye ait değer vermediği için doğrulama sayılmadı.
