@@ -1,0 +1,12 @@
+<!-- bolum: Ürün ve iş mantığı -->
+### Tek hücre başvurusundaki metin sayı toplama işlevlerinde sayı gibi sayıldı
+**Etiket:** proje=kesit-excel · tarih=2026-12-27 · ciddiyet=yuksek · bulan=claude · uygulanir=statik
+**Nerede:** kesit-excel, `docs/motor/islevler.js` (`sayilar`, `COUNT`, `nakitler`)
+**Ne oldu:** A1'de metin olarak saklanan "7" varken `=TOPLA(A1;1)` 1 yerine 8, `=ORTALAMA(A1;1)` 1 yerine 4, `=MAK(A1;1)` 1 yerine 7, `=ÇARPIM(A1;2)` 2 yerine 14, `=BAĞ_DEĞ_SAY(A1)` 0 yerine 1 verdi. Aralıkta (`A1:A9`) doğruydu. Ders 3.1 "TOPLA metni hata vermeden atlar" diye öğretiyor; hücreyi tek tek seçen öğrenci dersin tersini gördü. Başvurudaki "elma" gibi metin de atlanacakken #DEĞER! veriyordu.
+**Kök neden:** `sayilar()` bağımsız değişkenin başvuru olup olmadığına değil, çözülen değerin dizi olup olmadığına bakıyordu. Tek hücre başvurusu (ve `A1:A1`) skaler çözüldüğü için "doğrudan yazılmış değer" kuralına düşüyor, metin sayıya çevriliyordu. Aynı kalıp `COUNT` ve `nakitler` (NBD ailesi) içinde ayrı yazılmıştı.
+**Nasıl yakalandı:** Zor veri turu (27 Aralık 2026): tek hücresi metin "7" olan kenar kitabıyla; aynı formüller LibreOffice 24.2.7.2'de hesaplatıldı ve Microsoft'un SUM/COUNT belgesindeki kuralla karşılaştırıldı.
+**Düzeltme:** kesit-excel #49: bağımsız değişken başvuruysa (tek hücre dahil) yalnız sayılar alınır, metin ve mantıksal değer yok sayılır; doğrudan yazılan değer ve hesaplanmış değer eskisi gibi çevrilir. 385 görev çözümü önce/sonra hesaplandı: 33.041 cevap hücresi, 0 fark.
+**Kural:** Bir işlevin "aralıkta şöyle, doğrudan yazılınca böyle" kuralı varsa ayrım değerin biçimine (dizi mi, tek değer mi) göre değil, bağımsız değişkenin türüne (başvuru mu, değer mi) göre yapılır; tek hücreli başvuru her kuralın testinde ayrı satırdır.
+**Koruma:** kesit-excel `tests/zor-veri-27-aralik.test.mjs` (`npm test`, CI `test` işi) ve `tests/vakalar.json` içindeki 16 LibreOffice + 3 elle vaka (`python3 tools/lo_karsilastir.py`, CI `libreoffice` işi). ortak: yok: kural bu deponun formül motoruna özgü.
+**Türdeş:** `sayilar()` kullanan bütün işlevler (MİN, ORTANCA, BÜYÜK, STDSAPMA, VAR, YÜZDEBİRLİK, ALTTOPLAM vb.) aynı düzeltmeyi aldı; `COUNT` ve `nakitler` ayrıca düzeltildi. `mantiklar()` (VE, YADA) aynı ailedendir ve kesit-06 olarak ayrı bulgudur, bu PR'da dokunulmadı. TOPLA.ÇARPIM ve BAĞ_DEĞ_DOLU_SAY doğruydu.
+**Anahtar:** TOPLA, metin sayı, başvuru, tek hücre, BAĞ_DEĞ_SAY, ORTALAMA, sayilar, LibreOffice

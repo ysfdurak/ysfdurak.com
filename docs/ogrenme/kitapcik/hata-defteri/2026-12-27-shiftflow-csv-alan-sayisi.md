@@ -8,5 +8,5 @@
 **Düzeltme:** ShiftFlow #73: fazla alanlı satır alınmıyor, eksik alanlı satırın sonu boş alınıyor; ikisi de satır sayısı ve ilk örnek satır numarasıyla uyarılıyor ("176 satırın alan sayısı başlıkla tutmuyor; ilk örnek: satır 4 … okunan 654, atlanan 176"); kapanmayan tırnak satır numarasıyla hata veriyor.
 **Kural:** K4: bozuk dosya sessizce okunmaz; alan sayısı başlıkla tutmayan satır kaydırılmaz, sayısı ve ilk satır numarasıyla bildirilir, okunan + atlanan = dosyadaki veri satırı.
 **Koruma:** ShiftFlow `tests/test_zor_veri_27_ara.py` (CI: `windows.yml`, `python -m pytest`). ortak: yok: denetim her projenin kendi okuma katmanında; şablondaki `tablo_oku` (ysfdurak.com `sablonlar/ice-aktarma`) aynı doldurmayı hâlâ sessizce yapıyor, orada ayrıca ele alınmalı.
-**Türdeş:** Excel okuma yolunda sorun yok (ızgara dikdörtgen). Yapıştırılan metin aynı işlevden geçtiği için birlikte düzeldi. Otopano'da aynı hata: otopano #34 (excel-araclari-02).
+**Türdeş:** Excel okuma yolunda sorun yok (ızgara dikdörtgen). Yapıştırılan metin aynı işlevden geçtiği için birlikte düzeldi. Otopano'da aynı hata: otopano #35 (excel-araclari-02).
 **Anahtar:** CSV, alan sayısı, sütun kayması, tırnaksız virgül, Sütun 15, kapanmamış tırnak, K4, Northwind

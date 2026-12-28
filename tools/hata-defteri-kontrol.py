@@ -46,8 +46,12 @@ def denetle(metin, gecerli_proje=None):
     gecerli_proje = set(gecerli_proje if gecerli_proje is not None else projeler())
     if re.search(r'^(<<<<<<<|>>>>>>>) ', metin, re.M):   # 22 Aralık 2026: çakışma işareti dala kadar gitti, denetim yeşildi
         hatalar.append('birleştirme çakışması işareti kalmış (<<<<<<< ya da >>>>>>>)')
+    gorulen = set()
     for parca in re.split(r'\n### ', metin)[1:]:
         baslik = parca.split('\n', 1)[0].strip()
+        if baslik in gorulen:   # 28 Aralık 2026: aynı olay iki dosyada kaldı, soru kimlikleri çakıştı
+            hatalar.append(f'{baslik}: aynı başlık iki kayıtta; biri silinir ya da birleştirilir')
+        gorulen.add(baslik)
         hatalar.extend(denetle_etiket(baslik, parca, gecerli_proje))
         koruma = re.search(r'^\*\*Koruma:\*\*(.*)$', parca, re.M)
         tarih = TARIH.search(parca.split('\n', 2)[1] if '\n' in parca else '')
