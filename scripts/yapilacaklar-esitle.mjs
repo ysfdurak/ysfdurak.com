@@ -10,7 +10,7 @@
 //   GH_CLI=1 LISTE_DOSYASI=../yapilacaklar/YAPILACAKLAR.md ISSUE_AC=false node scripts/yapilacaklar-esitle.mjs
 import { readFileSync, appendFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { bitenleriCikar, prBlogu, blokYerlestir, raporMetni, bekleyenKapanir } from './yapilacaklar-kural.mjs';
+import { bitenleriCikar, prBlogu, blokYerlestir, raporMetni, bekleyenKapanir, erisimBolumu, yeniErisimsiz } from './yapilacaklar-kural.mjs';
 
 const SAHIP = 'ysfdurak';
 const LISTE_DEPO = process.env.YAPILACAKLAR_DEPO || `${SAHIP}/yapilacaklar`;
@@ -152,15 +152,20 @@ if (YAZ && process.env.ISSUE_AC !== 'false') {
   await yaz(`/repos/${REPO}/labels`, 'POST', { name: ETIKET, color: 'd93f0b', description: `${esik} günü geçen açık PR` });
   const acik = ((await yaz(`/repos/${REPO}/issues?state=open&labels=${ETIKET}&per_page=5`, 'GET')) || [])[0];
   const govde = `<!-- bekleyen-pr -->\n${esik} günü geçen ${liste.length} açık PR var. Birleştir ya da kapat; liste her eşitlemede yenilenir.\n\n${liste.map(satir).join('\n')}\n`;
-  if (acik && bekleyenKapanir(liste.length, acik.body, bakilamayanDepo, SAHIP)) {
+  const govdeTam = govde + erisimBolumu(bakilamayanDepo);
+  const isVar = liste.length + bakilamayanDepo.length;
+  if (acik && !bakilamayanDepo.length && bekleyenKapanir(liste.length, acik.body, bakilamayanDepo, SAHIP)) {
     await yaz(`/repos/${REPO}/issues/${acik.number}/comments`, 'POST', { body: '🟢 Bekleyen PR kalmadı.' });
     await yaz(`/repos/${REPO}/issues/${acik.number}`, 'PATCH', { state: 'closed', state_reason: 'completed' });
-  } else if (liste.length && !acik) {
-    await yaz(`/repos/${REPO}/issues`, 'POST', { title: `⏳ ${esik} günü geçen açık PR'lar`, labels: [ETIKET], body: govde });
-  } else if (liste.length) {
+  } else if (isVar && !acik) {
+    await yaz(`/repos/${REPO}/issues`, 'POST', { title: `⏳ ${esik} günü geçen açık PR'lar`, labels: [ETIKET], body: govdeTam });
+  } else if (isVar) {
     const yeni = liste.filter((p) => !(acik.body || '').includes(p.url));
-    await yaz(`/repos/${REPO}/issues/${acik.number}`, 'PATCH', { body: govde });
+    const yeniDepo = yeniErisimsiz(bakilamayanDepo, acik.body);
+    await yaz(`/repos/${REPO}/issues/${acik.number}`, 'PATCH', { body: govdeTam });
     if (yeni.length) await yaz(`/repos/${REPO}/issues/${acik.number}/comments`, 'POST', { body: `Bekleyenlere eklenen:\n${yeni.map(satir).join('\n')}` });
+    if (yeniDepo.length) await yaz(`/repos/${REPO}/issues/${acik.number}/comments`, 'POST', { body: `Okunamayan depo (jeton erişimi yok; PR'ları uyarı vermez): ${yeniDepo.map((d) => `\`${d}\``).join(', ')}` });
   }
-  console.log(`Bekleyen PR (${esik}+ gün): ${liste.length}`);
+  console.log(`Bekleyen PR (${esik}+ gün): ${liste.length}; bakılamayan depo: ${bakilamayanDepo.length}`);
+  if (bakilamayanDepo.length) console.log(`::warning::${bakilamayanDepo.length} depoya bakılamadı (jeton erişimi); bekleyen PR issue'sunda listelendi.`);
 }

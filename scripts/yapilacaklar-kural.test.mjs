@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import { existsSync, readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { isaretOku, maddeler, bitenleriCikar, prBlogu, blokYerlestir, isAdi, raporMetni, bekleyenKapanir, BLOK_BASI, BLOK_SONU } from './yapilacaklar-kural.mjs';
+import { isaretOku, maddeler, bitenleriCikar, prBlogu, blokYerlestir, isAdi, raporMetni, bekleyenKapanir, erisimBolumu, yeniErisimsiz, BLOK_BASI, BLOK_SONU } from './yapilacaklar-kural.mjs';
 
 test('işaretler okunur, bozuk işaret hata olarak döner', () => {
   assert.deepEqual(isaretOku('- x <!-- oto: pr ysfdurak/kalkan#46 -->'), { tur: 'pr', sahip: 'ysfdurak', depo: 'kalkan', no: 46 });
@@ -92,3 +92,17 @@ test('bekleyen PR issue\'su: bekleyen kalmayınca kapanır; yalnız issue\'da PR
   assert.equal(bekleyenKapanir(0, govde, []), true);
   assert.equal(bekleyenKapanir(0, '- [butce-ek #2](https://github.com/ysfdurak/butce-ek/pull/2)', ['butce']), true, 'ad öneki eşleşme sayılmaz');
 });
+
+// 28 Aralık 2026: jeton bir gizli depoyu okuyamıyordu; 4-5 günlük iki PR uyarı vermedi, durum yalnız günlükteydi.
+test('bakılamayan depo bekleyen PR issue\'sunda bölüm olur; yeni okunamayan depo ayrıca bildirilir', () => {
+  assert.equal(erisimBolumu([]), '');
+  const b = erisimBolumu(['depo-a', 'depo-b']);
+  assert.match(b, /Bakılamayan depolar \(2\)/);
+  assert.match(b, /- `depo-a`/);
+  assert.deepEqual(yeniErisimsiz(['depo-a', 'depo-b'], 'x\n- `depo-b`\n'), ['depo-a']);
+  assert.deepEqual(yeniErisimsiz(['depo-b'], b), []);
+  const betik = readFileSync(new URL('../scripts/yapilacaklar-esitle.mjs', import.meta.url), 'utf8');
+  assert.match(betik, /isVar && !acik/, 'yalnız okunamayan depo varken de issue açılmalı');
+  assert.match(betik, /!bakilamayanDepo\.length && bekleyenKapanir/, 'okunamayan depo varken issue kapanmamalı');
+});
+
