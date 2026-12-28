@@ -420,6 +420,34 @@ class PortfoyTaramasi(unittest.TestCase):
             self.assertIn(h, hedefler)
 
 
+class ZiyaretTurleri(unittest.TestCase):
+    """28 Aralık 2026: site deposunun 56 ziyareti dış ilgi sanıldı; açılan sayfalar PR, dal ve issue'ydu."""
+
+    def test_sayfa_turu(self):
+        for yol, tur in (("/y/kiyas", "ana"), ("/y/kiyas/", "ana"), ("/y/kiyas/pull/3", "is"), ("/y/kiyas/branches/all", "is"),
+                         ("/y/kiyas/actions/workflows/a.yml", "is"), ("/y/kiyas/releases/new", "is"),
+                         ("/y/kiyas/releases/tag/v1", "surum"), ("/y/kiyas/releases", "surum"),
+                         ("/y/kiyas/tree/main/docs", "diger"), ("/y/pulls", "ana")):
+            self.assertEqual(arsiv.sayfa_turu(yol), tur, yol)
+
+    def test_rapor_site_deposunu_dis_ilgiye_katmaz(self):
+        s = lambda yol, n: {"yol": yol, "tekil": n, "sayi": n}
+        a = {"surum": 1, "paketler": {}, "paket_denetimi": {}, "depolar": {},
+             "anlik": {"2026-12-27": {
+                 "kiyas": {"sayfalar": [s("/y/kiyas", 3), s("/y/kiyas/pull/1", 2)],
+                           "yonlendiren": [{"referrer": "Google", "count": 4, "uniques": 1}]},
+                 "ysfdurak.com": {"sayfalar": [s("/y/ysfdurak.com", 9)], "yonlendiren": []},
+                 "sessiz": {}}}}
+        r = arsiv.rapor(a, {}, "2026-12-27")
+        self.assertIn("| kiyas | 3 | 0 | 0 | 2 | 1 |", r)
+        self.assertIn("| **Toplam** | **3** | **0** | **0** | **2** | **1** |", r)
+        self.assertNotIn("| ysfdurak.com |", r)
+        self.assertNotIn("| sessiz |", r)
+
+    def test_kayit_yoksa_bos(self):
+        self.assertEqual(arsiv.ziyaret_turleri({"anlik": {}}), [])
+
+
 class ZiyaretKesinligi(unittest.TestCase):
     """25 Aralık 2026: 23–24 Aralık her depoda 0 ziyaret göründü; GitHub veriyi henüz vermemişti."""
 
