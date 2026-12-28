@@ -52,7 +52,12 @@ for (const depo of DEPOLAR) {
     const liste = await gh(`/repos/${SAHIP}/${depo}/pulls?state=open&per_page=100`);
     if (!liste) { bakilamayanDepo.push(depo); continue; }
     for (const p of liste) prler.push({ depo, no: p.number, baslik: p.title, url: p.html_url, acildi: p.created_at, yazar: p.user?.login || '', taslak: !!p.draft, dal: p.head?.ref || '', sha: p.head?.sha || '' });
-  } catch (e) { console.log(`! ${depo}: ${e.message}`); bakilamayanDepo.push(depo); }
+  } catch (e) {
+    // Gizli deponun adı ve adresi açık deponun iş günlüğüne yazılmaz (28 Aralık 2026: 403 satırı üç gizli depo adını herkese açık
+    // günlükte gösteriyordu); adlar gizli depodaki bekleyen PR issue'sunda.
+    console.log(GIZLI.includes(depo) ? `! gizli bir depo okunamadı (${(e.message.match(/API (\d{3})/) || [])[1] || 'hata'})` : `! ${depo}: ${e.message}`);
+    bakilamayanDepo.push(depo);
+  }
 }
 
 // 1b. Her PR'ın test durumu (grup satırında "7 yeşil, 1 kırmızı" görünsün; toplu onay buna bakarak verilir).

@@ -106,3 +106,9 @@ test('bakılamayan depo bekleyen PR issue\'sunda bölüm olur; yeni okunamayan d
   assert.match(betik, /!bakilamayanDepo\.length && bekleyenKapanir/, 'okunamayan depo varken issue kapanmamalı');
 });
 
+test('gizli deponun adı açık iş günlüğüne yazılmaz', () => {
+  const betik = readFileSync(new URL('../scripts/yapilacaklar-esitle.mjs', import.meta.url), 'utf8');
+  assert.ok(!/console\.log\(`! \$\{depo\}: \$\{e\.message\}`\); bakilamayanDepo/.test(betik), 'hata satırı depo adını koşulsuz yazıyor');
+  assert.match(betik, /GIZLI\.includes\(depo\) \? `! gizli bir depo okunamadı/);
+});
+
