@@ -370,6 +370,84 @@ class YeniOrganik(unittest.TestCase):
             self.assertIn(h, hedefler)
 
 
+class PortfoyTaramasi(unittest.TestCase):
+    """22 Aralık 2026: on depoda aynı gün birer web.zip fazladan indi, on ayrı kullanıcı sanıldı."""
+
+    def _arsiv(self, depo_sayisi, fazla=1):
+        once = {"v1/x-1-web.zip": 1, "v1/x-1-kaynak.zip": 1, "v1/SHA256SUMS.txt": 1}
+        sonra = dict(once, **{"v2/x-2-web.zip": 1 + fazla, "v2/x-2-kaynak.zip": 1, "v2/SHA256SUMS.txt": 1})
+        adlar = [f"d{i}" for i in range(depo_sayisi)]
+        return {"surum": 1, "paketler": {}, "paket_denetimi": {},
+                "depolar": {a: {"ziyaret": {}, "klon": {}} for a in adlar},
+                "anlik": {"2026-12-21": {a: {"release": dict(once)} for a in adlar},
+                          "2026-12-22": {a: {"release": dict(sonra)} for a in adlar}}}
+
+    def _organik(self, a, kendi=None):
+        return [d["release"]["organik"] for d in arsiv.organik(a, kendi or {})["depolar"].values()]
+
+    def test_bes_depoda_ayni_tur_dosya_toplu_sayilir(self):
+        self.assertEqual(self._organik(self._arsiv(5)), [0] * 5)
+
+    def test_dort_depoda_organik_kalir(self):
+        self.assertEqual(self._organik(self._arsiv(4)), [1] * 4)
+
+    def test_ortak_olandan_fazlasi_organik_kalir(self):
+        a = self._arsiv(5)
+        a["anlik"]["2026-12-22"]["d0"]["release"]["v2/x-2-web.zip"] += 2
+        self.assertEqual(self._organik(a), [2, 0, 0, 0, 0])
+
+    def test_bizden_dusulen_ikinci_kez_dusulmez(self):
+        kendi = {"kayitlar": [{"tarih": "2026-12-22", "tur": "release", "hedef": "d0/v2/x-2-web.zip", "adet": 1,
+                               "neden": "deneme"}]}
+        r = arsiv.organik(self._arsiv(6), kendi)["depolar"]["d0"]["release"]
+        self.assertEqual((r["biz"], r["toplu"], r["organik"], r["toplam"]), (1, 6, 0, 7))
+
+    def test_ilk_kez_gorulen_depo_ve_ilk_kayit_karsilastirilmaz(self):
+        a = self._arsiv(5)
+        a["anlik"]["2026-12-21"] = {}
+        self.assertEqual(self._organik(a), [1] * 5)
+
+    def test_kasim_aralik_denemeleri_kayitta(self):
+        # 27 Aralık 2026'da sohbet kayıtlarından çıkarıldı; silinirse bizim indirmelerimiz yeniden kullanıcı sayılır
+        with open(os.path.join(KLASOR, "kendi-indirmeler.json"), encoding="utf-8") as f:
+            hedefler = {k["hedef"] for k in json.load(f)["kayitlar"]}
+        for h in ("ivme-oneri-kaizen/v1.0.2/ivme-1.0.2-kurulum-kiti.zip", "zimmet/v0.3.2/zimmet-0.3.2-kurulum-kiti.zip",
+                  "kalkan/v0.3.2/kalkan-0.3.2-kaynak.zip", "emanet/v2026.12.17/emanet-2026.12.17-kurulum-kiti.zip",
+                  "video-zaman-etudu/v2.2.3/VideoZamanEtudu_Windows_x64.zip",
+                  "durus-ergonomi/v2.0.12/Durus-2.0.12-kurulum.exe",
+                  "destek-merkezi/v1.9.0/destek-merkezi-1.9.0-windows-x64.zip",
+                  "sorgu-haritasi/v0.7.3/sorgu-haritasi-0.7.3.vsix"):
+            self.assertIn(h, hedefler)
+
+
+class ZiyaretTurleri(unittest.TestCase):
+    """28 Aralık 2026: site deposunun 56 ziyareti dış ilgi sanıldı; açılan sayfalar PR, dal ve issue'ydu."""
+
+    def test_sayfa_turu(self):
+        for yol, tur in (("/y/kiyas", "ana"), ("/y/kiyas/", "ana"), ("/y/kiyas/pull/3", "is"), ("/y/kiyas/branches/all", "is"),
+                         ("/y/kiyas/actions/workflows/a.yml", "is"), ("/y/kiyas/releases/new", "is"),
+                         ("/y/kiyas/releases/tag/v1", "surum"), ("/y/kiyas/releases", "surum"),
+                         ("/y/kiyas/tree/main/docs", "diger"), ("/y/pulls", "ana")):
+            self.assertEqual(arsiv.sayfa_turu(yol), tur, yol)
+
+    def test_rapor_site_deposunu_dis_ilgiye_katmaz(self):
+        s = lambda yol, n: {"yol": yol, "tekil": n, "sayi": n}
+        a = {"surum": 1, "paketler": {}, "paket_denetimi": {}, "depolar": {},
+             "anlik": {"2026-12-27": {
+                 "kiyas": {"sayfalar": [s("/y/kiyas", 3), s("/y/kiyas/pull/1", 2)],
+                           "yonlendiren": [{"referrer": "Google", "count": 4, "uniques": 1}]},
+                 "ysfdurak.com": {"sayfalar": [s("/y/ysfdurak.com", 9)], "yonlendiren": []},
+                 "sessiz": {}}}}
+        r = arsiv.rapor(a, {}, "2026-12-27")
+        self.assertIn("| kiyas | 3 | 0 | 0 | 2 | 1 |", r)
+        self.assertIn("| **Toplam** | **3** | **0** | **0** | **2** | **1** |", r)
+        self.assertNotIn("| ysfdurak.com |", r)
+        self.assertNotIn("| sessiz |", r)
+
+    def test_kayit_yoksa_bos(self):
+        self.assertEqual(arsiv.ziyaret_turleri({"anlik": {}}), [])
+
+
 class ZiyaretKesinligi(unittest.TestCase):
     """25 Aralık 2026: 23–24 Aralık her depoda 0 ziyaret göründü; GitHub veriyi henüz vermemişti."""
 
