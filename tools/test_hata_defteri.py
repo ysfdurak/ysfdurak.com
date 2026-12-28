@@ -140,6 +140,12 @@ class AyriDosyalar(unittest.TestCase):
         self.koy('2026-12-23-iki.md', '<!-- bolum: Arayüz -->\n### ' + kayit() + '\n### ' + kayit())
         self.assertEqual(len(self.hatalar()), 3)
 
+    def test_ayni_baslik_iki_dosyada_reddedilir(self):
+        for ad in ('bir', 'iki'):
+            self.koy(f'2026-12-23-{ad}.md', '<!-- bolum: Arayüz -->\n### ' + kayit(baslik='Aynı olay'))
+        h = [x for x in kontrol.denetle(etiket.defter_metni(self.g.name)) if 'aynı başlık' in x]
+        self.assertEqual(len(h), 1)
+
     def test_arsive_yeni_kayit_girmez(self):
         self.assertEqual(kontrol.arsive_yeni('# D\n\n### ' + kayit()), [])
         self.assertEqual(len(kontrol.arsive_yeni('# D\n\n### ' + kayit(IYI.replace('2026-12-18', '2027-01-02')))), 1)
