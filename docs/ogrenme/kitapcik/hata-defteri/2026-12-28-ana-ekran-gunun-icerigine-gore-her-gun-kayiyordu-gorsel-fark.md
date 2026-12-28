@@ -1,6 +1,6 @@
 <!-- bolum: Arayüz -->
 ### Ana ekran günün içeriğine göre her gün kayıyordu; görsel fark testi bunu yayın değişmeden değişim sandı (Kıvılcım)
-**Etiket:** proje=kivilcim-zihin-oyunlari,ysfdurak.com · tarih=2026-12-28 · ciddiyet=dusuk · bulan=gorsel-fark · uygulanir=hepsi
+**Etiket:** proje=kivilcim-zihin-oyunlari,ysfdurak.com · tarih=2026-12-28 · ciddiyet=dusuk · bulan=canli-izleme · uygulanir=hepsi
 **Nerede:** kivilcim-zihin-oyunlari `style.css` (`.dailyCard p`, `.mixReason`), `content.js` (`renderHome`). ysfdurak.com `araclar/gorsel/gorsel.py`, `maske.json`.
 **Ne oldu:** Gece görsel fark testi 26 ve 27 Aralık'ta "kivilcim (masaüstü): yayın değişmeden ilk ekran %2.25 değişti" dedi. Her gün değişen alanlar (`.weekly`, `.dailyCard`, `.cardGrid`) zaten maskeliydi. Fark görüntüsü oturumdan indirilemedi; yerelde aynı tarihlerle çekilen ekran aynıydı. 28 Aralık'ta fark %0.
 **Kök neden:** Maske öğeyi gizler (`visibility:hidden`) ama yerini korur. Günün karışımındaki oyun adları ve gerekçe satırı kimi gün bir satır fazla tutunca kart 22 px uzuyor, ortalanan başlık bloğu ve altındaki "Buradan başlayabilirsin" bölümü kayıyordu; maskesiz öğeler yer değiştirdi. Yerelde görünmemesinin nedeni yazı tipi: sayfa `'DM Sans'`'ı yüklemiyor (`@font-face` yok), yalnız yüklü cihazda kullanıyor. Bu oturumun makinesinde DM Sans yüklüydü, adlar hep iki satıra sığdı. GitHub makinesinde ve çoğu ziyaretçide yedek yazı daha geniş: 1280 px'te 120 günün 12'sinde, 768 px'te 86'sında kart uzuyor. 25→26 Aralık uzun ada geçiş, 26→27 geri dönüş, 27→28 değişim yok.
