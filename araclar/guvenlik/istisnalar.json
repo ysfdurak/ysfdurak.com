@@ -91,6 +91,11 @@
   ],
   "kivilcim-zihin-oyunlari": [
     {
+      "kural": "yazi-tipi-yuklenmiyor",
+      "yer": "\\(Manrope\\)$",
+      "neden": "style.css'teki 'Manrope' başlıklarda bilerek system-ui ile eziliyor (h1,h2,h3,… {font-family:system-ui,sans-serif!important}); ana ekran, kütüphane, ilerleme, favoriler ve oyun ekranında Manrope'la çizilen öğe yok (28 Aralık 2026 ölçümü). DM Sans siteyle gelir (fonts/)."
+    },
+    {
       "kural": "oznitelik-kacis",
       "yer": "^app\\.js$",
       "neden": "g.id sabit oyun kataloğundan (GAMES); yedek içe aktarma (readBackup) kimlikleri katalogla eşleştirir, sayıları aralıkta tutar, etiketi esc() ile basar."

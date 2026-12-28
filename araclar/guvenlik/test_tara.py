@@ -574,6 +574,20 @@ class KararKurallari(unittest.TestCase):
         self.assertIn('azaltilmis-hareket', self.k({'a.css': '.x{animation: don 1s}'}))
         self.assertNotIn('azaltilmis-hareket', self.k({'a.css': '.x{animation: don 1s}@media (prefers-reduced-motion: reduce){.x{animation:none}}'}))
 
+    def test_yazi_tipi_yuklenmiyor(self):
+        # Kıvılcım, 28 Aralık 2026: 'DM Sans' adla çağrılıyordu, @font-face yoktu
+        self.assertIn('yazi-tipi-yuklenmiyor', self.k({'style.css': "body{font-family:'DM Sans',system-ui,sans-serif}"}))
+        self.assertIn('yazi-tipi-yuklenmiyor', self.k({'style.css': "h2{font:500 26px 'Manrope',system-ui}"}))
+        yuklu = "@font-face{font-family:'DM Sans';src:url(fonts/dm.woff2) format('woff2')}body{font-family:'DM Sans',system-ui}"
+        self.assertNotIn('yazi-tipi-yuklenmiyor', self.k({'style.css': yuklu}))
+        self.assertNotIn('yazi-tipi-yuklenmiyor', self.k({'style.css': "body{font-family:'Segoe UI',Roboto,'Helvetica Neue',Arial}"}))
+        google = '<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap" rel="stylesheet"><style>body{font-family:"DM Sans"}</style>'
+        self.assertNotIn('yazi-tipi-yuklenmiyor', self.k({'index.html': google}))
+        self.assertNotIn('yazi-tipi-yuklenmiyor', self.k({'tests/a.css': "body{font-family:'DM Sans'}"}))
+        # Tanım taranmayan klasörde (vendor/, lib/) olabilir: Duruş lib/fonts/fonts.css, İngilizce Atölyesi vendor/fonts.css
+        self.assertNotIn('yazi-tipi-yuklenmiyor', self.k({'lib/fonts/fonts.css': "@font-face{font-family:'IBM Plex Sans';src:url(p.woff2)}",
+                                                          'index.html': "<style>body{font-family:'IBM Plex Sans',sans-serif}</style>"}))
+
     def test_hidden_ezme(self):
         d = {'a.css': '.kutu{display:flex}', 'index.html': '<div class="kutu" hidden></div>'}
         self.assertIn('hidden-ezme', self.k(d))
