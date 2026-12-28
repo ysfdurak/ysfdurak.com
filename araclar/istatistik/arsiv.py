@@ -535,6 +535,38 @@ def ziyaret_gunleri(arsiv, bugun, adet=ZIYARET_GUN):
     return satirlar
 
 
+SAHIP_DEPOLARI = {"ysfdurak.com", "ysfdurak", "ysfdurak.github.io"}  # site ve profil: ziyaretçisi biziz, dış ilgi sayılmaz
+IS_SAYFASI = {"pull", "pulls", "issues", "actions", "branches", "settings", "commit", "commits", "compare", "tags",
+              "security", "network", "graphs", "edit", "new", "projects", "pulse", "deployments"}
+
+
+def sayfa_turu(yol):
+    """Depo sayfasının türü: "is" (PR, issue, dal, iş akışı: depoda çalışan açar), "surum", "ana" ya da "diger"."""
+    parca = [x for x in yol.split("/") if x][2:]
+    if not parca:
+        return "ana"
+    if parca[0] in IS_SAYFASI or parca[:2] in (["releases", "new"], ["releases", "edit"]):
+        return "is"
+    return "surum" if parca[0] == "releases" else "diger"
+
+
+def ziyaret_turleri(arsiv):
+    """Son kayıttaki sayfa ziyareti türe göre: [(depo, {"ana": tekil, "surum":, "diger":, "is":}, google_tekil)].
+    GitHub kimin baktığını vermez; tür, sahibin iş gezintisini kabaca ayırır (28 Aralık 2026). Depo başına yalnız en çok
+    açılan 10 sayfa gelir; tekil sayılar sayfa başınadır, iki sayfa açan iki kez sayılır."""
+    if not arsiv.get("anlik"):
+        return []
+    satirlar = []
+    for ad, a in sorted(arsiv["anlik"][max(arsiv["anlik"])].items()):
+        t = dict.fromkeys(("ana", "surum", "diger", "is"), 0)
+        for x in a.get("sayfalar") or []:
+            t[sayfa_turu(x["yol"])] += x["tekil"]
+        google = sum(y.get("uniques", 0) for y in a.get("yonlendiren") or [] if y["referrer"].lower() == "google")
+        if any(t.values()) or google:
+            satirlar.append((ad, t, google))
+    return satirlar
+
+
 def rapor(arsiv, kendi, bugun, pencere=30):
     o = organik(arsiv, kendi)
     bas = (dt.date.fromisoformat(bugun) - dt.timedelta(days=pencere - 1)).isoformat()
@@ -544,9 +576,10 @@ def rapor(arsiv, kendi, bugun, pencere=30):
                 "Organik = toplam − bizim ürettiğimiz (CI işleri, Workers Builds, ghcr denetimi, elle yazılan kayıtlar) − toplu.",
                 "Toplu = kaynağı belli olmayan ama kullanıcıya benzemeyen indirme: aynı gün paketlerin yarısından "
                 "çoğunun birden çekilmesi, bir sürümün bütün dosyalarının (SHA256SUMS dahil) birer kez indirilmesi, tek dosyalı "
-                "sürümlerde iki kayıt arasında en az üç ayrı sürümün birden indirilmesi.",
-                "Ziyarette sahibi ayırmak mümkün değil; organik ziyaretin en güvenilir işareti GitHub dışından gelen "
-                "yönlendirmedir (son sütun).", "",
+                "sürümlerde iki kayıt arasında en az üç ayrı sürümün birden indirilmesi, aynı tür paketin en az beş depoda "
+                "birden fazladan indirilmesi.",
+                "Ziyarette kimin baktığı bilinmez; iş sayfaları ayrı gösterilir (\"Ziyaretin türü\"). Organik ziyaretin en güvenilir "
+                "işareti GitHub dışından gelen yönlendirmedir (son sütun).", "",
                 "## Paketler (ghcr, günlük döküm sayfadan)", "", "| Paket | Toplam | Bizden | Toplu | Organik |",
                 "|---|---:|---:|---:|---:|"]
     for ad, g in sorted(o["paketler"].items()):
@@ -591,6 +624,17 @@ def rapor(arsiv, kendi, bugun, pencere=30):
                  "| Gün | Tekil ziyaretçi | Görüntüleme | Durum |", "|---|---:|---:|---|"]
     satirlar += [f"| {g} | {'–' if tekil is None else tekil} | {'–' if sayi is None else sayi} | {durum} |"
                  for g, tekil, sayi, durum in ziyaret_gunleri(arsiv, bugun)]
+    turler = ziyaret_turleri(arsiv)
+    dis_ilgi = [x for x in turler if x[0] not in SAHIP_DEPOLARI]
+    satirlar += ["", "## Ziyaretin türü (son 14 gün)", "",
+                 "Sayfa başına tekil ziyaretçi. İş sayfaları (PR, issue, dal, iş akışı, yeni sürüm) bizim gezintimizdir. Dış ilgi "
+                 "varsa ana sayfada görünür, ama sahibin bakışı da içindedir: üst sınırdır. Google'dan gelen en güvenilir "
+                 "işarettir. GitHub depo başına yalnız en çok açılan 10 sayfayı verir.", "",
+                 "| Depo | Ana sayfa | Sürüm sayfası | Belge ve kod | İş sayfaları | Google'dan |", "|---|---:|---:|---:|---:|---:|"]
+    satirlar += [f"| {ad} | {t['ana']} | {t['surum']} | {t['diger']} | {t['is']} | {google} |" for ad, t, google in dis_ilgi]
+    satirlar.append("| **Toplam** | " + " | ".join(f"**{sum(t[k] for _, t, _ in dis_ilgi)}**" for k in ("ana", "surum", "diger", "is"))
+                    + f" | **{sum(g for _, _, g in dis_ilgi)}** |")
+    satirlar += ["", "Site ve profil depoları (" + ", ".join(sorted(SAHIP_DEPOLARI)) + ") tabloya ve toplama girmez."]
     satirlar += ["", "`+?`: bazı günlerin CI sayısı arşiv başlamadan önceye ait, o günler organiğe katılmadı.",
                  "Klon organiği bir üst sınırdır: Dependabot, Glama gibi dizinler ve Claude oturumlarının klonları "
                  "ayrılamaz.", ""]
