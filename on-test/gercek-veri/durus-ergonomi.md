@@ -26,7 +26,10 @@
 - Zhang ve ark. 2024 (QCES, CC BY): RULA 7 = 7; REBA onlarda 9, bizde 8. Fark 7° geriye eğik gövdenin puanında (onlarda 3, REBA formunda 2).
 - Öteki makalelerin fotoğrafları kareye ait değer vermediği için doğrulama sayılmadı.
 **Açısı bilinen karelerle (28 Aralık 2026, taslak sürüm 2.0.23):** gerçek veri değil, üretilmiş veri. Rocketbox insan modelleri bilinen açıda çizildi. Kural 432 karede yazıldı, başka 3 kişinin 216 karesinde sınandı.
-- 20°'den büyük hata, eski → yeni: gövde %17 → %10, boyun %23 → %17, dirsek %32 → %25, bilek %11 → %6, diz %16 → %14, üst kol %26 → %26.
+- 20°'den büyük hata, eski → yeni: gövde %17 → %12, boyun %23 → %17, dirsek %32 → %25, bilek %11 → %6, diz %16 → %14, üst kol %26 → %26.
 - Programın kendisinde 38 karede (yayındaki 2.0.22 → taslak): gövde %26 → %5, boyun %35 → %16, diz %26 → %11.
 - Büyük model, ortalama alma ve videoda komşu kare ortancası denendi; belirgin yarar vermediği için alınmadı.
-- **Açık kalan:** gerçek fotoğrafta, bilinen açıyla küçük bir kontrol.
+**Gerçek videoyla (29 Aralık 2026, taslak sürüm 2.0.23):** Stanford OpenCap'in açık sınama verisi; iki kişi, çömelme, kol kaldırma, yürüme; çok kameralı 3B hesapla karşılaştırma, 808 kare. Lisansı belirtilmediği için depoya konmadı.
+- Gövde ortalama hata, eski → yeni: yandan 3,7° → 3,2°, çaprazdan 4,0° → 5,8°, önden 12,0° → 7,0°. Üst kol (değişmedi): 5°, 10°, 20°. Diz: 6°, 8°, 13°.
+- Önden bakışta çizim, 30°'den çok bükülü 245 dizin 189'unu düz gösterdi; diz kuralı bu yüzden iki okumanın büyüğü.
+- **Sınanmadı:** boyun ve bilek (veride baş ve parmak yok), işyeri ortamı, işaretleyicili hareket yakalama. MOPED25 (25 işyeri görevi) en uygun veri, ama sayfasında indirme bağlantıları kalkmış. Fransız Lyon veri deposu 4 Ocak 2027'ye kadar bakımda.
