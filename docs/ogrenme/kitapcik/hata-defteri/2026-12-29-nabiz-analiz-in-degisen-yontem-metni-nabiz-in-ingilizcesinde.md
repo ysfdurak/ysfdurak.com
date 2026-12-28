@@ -7,6 +7,6 @@
 **Nasıl yakalandı:** Nabız'ın başka bir PR'ında üç servisli duman testi (`tests/tarayici`) kırmızı oldu.
 **Düzeltme:** nabiz: yeni cümle kataloğa eklendi, eski sürümün cümlesi de duruyor.
 **Kural:** Başka projenin çevirdiği metni değiştirmeden önce o projenin kataloğu güncellenir.
-**Koruma:** nabiz-analiz `tests/test_yontem_metni.py` (CI: `python -m pytest`): metin Nabız'dakinden ayrılırsa kırmızı ve ne yapılacağını yazar. ortak: yok: paylaşılan metin yalnız bu ikilide.
+**Koruma:** `nabiz-analiz/tests/test_yontem_metni.py` (CI: `python -m pytest`): metin Nabız'dakinden ayrılırsa kırmızı ve ne yapılacağını yazar. ortak: yok: paylaşılan metin yalnız bu ikilide.
 **Türdeş:** Nabız `i18n.json` içindeki öteki dış metinler (Arıza Defteri kataloğu) bu sürümde değişmedi; duman testinde yalnız bu cümle çıktı.
 **Anahtar:** Nabız, Nabız Analiz, i18n, harici_metin, yontem, İngilizce, Crow
