@@ -152,3 +152,17 @@ export function bekleyenKapanir(bekleyenSayisi, issueGovdesi, bakilamayanDepo = 
   if (bekleyenSayisi > 0) return false;
   return !bakilamayanDepo.some((d) => (issueGovdesi || '').includes(`github.com/${sahip}/${d}/pull/`));
 }
+
+// Bakılamayan depo da bekleyen iştir (28 Aralık 2026): eşitleme jetonu bir gizli depoyu okuyamıyordu (403), oradaki 4-5 günlük
+// iki PR hiç uyarı vermedi; durum yalnız iş günlüğünde "bakılamayan depo: 3" diye yazıyordu. Issue gövdesine bölüm olarak girer,
+// yeni bir depo okunamaz olunca yorum düşer. Düzeltme jetonun depo listesine eklemektir.
+export function erisimBolumu(bakilamayanDepo = []) {
+  if (!bakilamayanDepo.length) return '';
+  return `\n### Bakılamayan depolar (${bakilamayanDepo.length})\nEşitleme jetonu bu depoların PR'larını okuyamıyor; buradaki bekleyen PR'lar uyarı vermez. `
+    + `Jetonun (YAPILACAKLAR_JETON) depo erişimine ekle:\n${bakilamayanDepo.map((d) => `- \`${d}\``).join('\n')}\n`;
+}
+
+export function yeniErisimsiz(bakilamayanDepo = [], issueGovdesi = '') {
+  return bakilamayanDepo.filter((d) => !(issueGovdesi || '').includes(`- \`${d}\``));
+}
+

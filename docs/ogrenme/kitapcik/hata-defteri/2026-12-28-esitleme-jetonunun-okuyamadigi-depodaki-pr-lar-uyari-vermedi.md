@@ -1,0 +1,12 @@
+<!-- bolum: Claude'un çalışma ortamı -->
+### Eşitleme jetonunun okuyamadığı depodaki PR'lar günlerce bekledi, uyarı düşmedi
+**Etiket:** proje=ysfdurak.com · tarih=2026-12-28 · ciddiyet=orta · bulan=kullanici · uygulanir=hepsi
+**Nerede:** ysfdurak.com `scripts/yapilacaklar-esitle.mjs` (bekleyen PR issue'su), `scripts/yapilacaklar-kural.mjs`; iş akışı `yapilacaklar-esitle.yml`, jeton `YAPILACAKLAR_JETON`.
+**Ne oldu:** Kullanıcı "PR 3 günü aştı, neden uyarı düşmedi" diye sordu. Sorduğu PR (ysfdurak.com#710) 2 gün 4 saatlikti; eşik 3 gün, uyarı ertesi sabah düşecekti. Ama aynı taramada üç gizli depo hiç okunamıyordu (GitHub 403 "Resource not accessible by personal access token"). Birinde 4 ve 5 gündür açık, taslak olmayan iki PR vardı; 3 günü geçtikleri hâlde hiç uyarı vermediler.
+**Kök neden:** Jeton depo seçerek verilmiş; sonradan açılan depo listeye eklenmemiş. Eşitleme okuyamadığı depoyu yalnız iş günlüğüne "bakılamayan depo: 3" diye yazıyordu; bekleyen PR issue'su, e-posta ya da kırmızı iş yoktu (yalnız depoların yarısından çoğuna bakılamazsa kırmızı). 26 Aralık düzeltmesi okunamayan iki gizli depoyu "ilgisiz" saymış, kalıcı bir jeton açığı olarak görmemişti.
+**Nasıl yakalandı:** Kullanıcının sorusu üzerine eşitleme günlüğü okundu.
+**Düzeltme:** Okunamayan depo artık bekleyen PR issue'sunda "Bakılamayan depolar" bölümü olur: yalnız okunamayan depo varken de issue açılır, o varken kapanmaz, yeni okunamayan depo için yorum düşer (GitHub e-posta atar); iş günlüğünde `::warning::`. Jetona eksik depoların eklenmesi kullanıcının işi (depo adları gizli depodaki issue'da).
+**Kural:** İzleme işi bir kaynağa bakamıyorsa bu sessiz kalmaz, uyarının gittiği yere yazılır: bakılamayan yer "sorun yok" değil "bilinmiyor"dur. Jeton depo seçerek verildiyse yeni depo açılınca jetona da eklenir.
+**Koruma:** `scripts/yapilacaklar-kural.test.mjs` › "bakılamayan depo bekleyen PR issue'sunda bölüm olur" (node --test, site-kontrolu.yml): bölüm ve yeni depo yorumu, okunamayan depo varken issue'nun açılıp kapanmaması; eski betikte kırmızı. Ortak: yok: eşitleme tek depoda (ysfdurak.com) bütün depolar için koşar, projelerde aynı yapı yok.
+**Türdeş:** Depoları tek tek okuyan öbür izleme işleri: `scripts/portfoy-otomasyon.mjs` bakılamayan depoları issue gövdesine yazıyor ve o varken issue'yu kapatmıyor; `scripts/ana-dal-kirmizi.mjs` okunamayanları "(erişim yok)" diye raporda listeliyor. Sessiz kalan yalnız bekleyen PR uyarısıydı.
+**Anahtar:** bekleyen PR, eşitleme, jeton, fine-grained token, 403, bakılamayan depo, sessiz izleme, gizli depo
