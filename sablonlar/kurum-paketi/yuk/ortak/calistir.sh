@@ -159,7 +159,8 @@ for p in $ACIK; do
   komut=$(q 'print(d[sys.argv[1]].get("kurum_tohum",""))' "$p")
   [ -z "$komut" ] && continue
   kap=$ONEK$(q 'print(d[sys.argv[1]]["kap"])' "$p")
-  envs=$(q 'import shlex; p=d[sys.argv[1]]; e=dict(p.get("kayit_env",{})); e["YUK_KURUM_TOHUM"]="1"; print(" ".join("-e %s=%s" % (k, shlex.quote(v)) for k, v in e.items()))' "$p")
+  # kisi (ör. sicil=20001-21000) tohuma YUK_KISI olarak gider: oynatmanın dağıttığı her kişi kurum verisinde olsun (26 Aralık 2026)
+  envs=$(q 'import shlex; p=d[sys.argv[1]]; e=dict(p.get("kayit_env",{})); e["YUK_KURUM_TOHUM"]="1"; e.update({"YUK_KISI": p["kisi"]} if p.get("kisi") else {}); print(" ".join("-e %s=%s" % (k, shlex.quote(v)) for k, v in e.items()))' "$p")
   # Üretim imajı tools/ klasörünü içermez: tohum aracı depodan test kabına kopyalanır (yalnız test kabı).
   # tohum_dizin: kabın çalışma klasörü (varsayılan /app; İvme /uygulama); komut o klasörde çalışır.
   dizin=$(q 'print(d[sys.argv[1]].get("tohum_dizin","/app"))' "$p")
