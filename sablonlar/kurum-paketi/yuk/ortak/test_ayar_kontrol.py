@@ -214,6 +214,21 @@ class YukteHata(unittest.TestCase):
         self.assertEqual(self.isaretler(0, proje="emanet", hedef="emanet", kip="tek", **yavas), ["hatali-emanet.txt"])
         self.assertEqual(self.isaretler(0, proje="emanet-kurum", hedef="emanet-kurum", **yavas), ["hatali-emanet-kurum.txt"])
 
+    def test_alan_siniri_testte_buyuk_projenin_komsu_asiri_yuk_hatasi_not_olur(self):
+        """Zimmet demo komşu, 27 Aralık 2026: kiosk 130 ({"0"}), iade 72 ({"0": 21, "409": 51}), teslim 63 ({"0"}); aynı gece tek kip
+        12 ms 0 hata, kurum temiz. Canlıda DEMO_MAX 200 = bellekteki alan sayısı. Başka kod, sistematik hata, tek kip ve kurum
+        kaydı kırmızı kalır."""
+        asiri = {"GET /api/kiosk": {"n": 9000, "p50_ms": 1, "p95_ms": 2, "hata": {"0": 130}, "ret": 0},
+                 "POST /api/iade": {"n": 4000, "p50_ms": 1, "p95_ms": 2, "hata": {"0": 21, "409": 51}, "ret": 0}}
+        self.assertEqual(self.isaretler(0.001, proje="zimmet", hedef="zimmet", uclar=asiri), [])
+        self.assertEqual(self.isaretler(0.001, proje="zimmet", hedef="zimmet", uclar=asiri, kip="tek"), ["hatali-zimmet.txt"])
+        self.assertEqual(self.isaretler(0.001, proje="zimmet-kurum", hedef="zimmet-kurum", uclar=asiri), ["hatali-zimmet-kurum.txt"])
+        bes = {"POST /api/iade": {"n": 4000, "p50_ms": 1, "p95_ms": 2, "hata": {"500": 80}, "ret": 0}}
+        self.assertEqual(self.isaretler(0.001, proje="zimmet", hedef="zimmet", uclar=bes), ["hatali-zimmet.txt"], "5xx test ayarıyla açıklanmaz")
+        yari = {"GET /api/kiosk": {"n": 9000, "p50_ms": 1, "p95_ms": 2, "hata": {"0": 600}, "ret": 0}}
+        self.assertEqual(self.isaretler(0.001, proje="zimmet", hedef="zimmet", uclar=yari), ["hatali-zimmet.txt"], "sistematik hata kırmızı kalır")
+        self.assertEqual(self.isaretler(0.001, proje="termin", hedef="termin", uclar=asiri), ["hatali-termin.txt"], "alan sınırı farkı olmayan proje")
+
     def test_tek_kipte_disk_beklemesi_kirmizi(self):
         """Zimmet, 25 Aralık 2026: aynı kod bir koşuda p95 24 ms (io_full 6), ötekinde 700 ms (24). Kalkan tek kip 24 Aralık:
         io_full 28, p95 232 ms, iş yeşildi. Sağlıklı tek kip koşularında en çok 6-8."""
