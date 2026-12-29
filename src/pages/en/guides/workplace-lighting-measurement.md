@@ -33,9 +33,11 @@ tool:
 | Area / task | Ē (lx) | U₀ |
 | --- | --- | --- |
 | Corridor, passageway | 100 | 0.40 |
-| Warehouse, storage area (not continuously occupied) | 100 | 0.40 |
-| Warehouse: picking, packing, dispatch | 300 | 0.60 |
-| Loading ramp, loading and unloading | 150 | 0.40 |
+| Store room, stock room (not continuously occupied) | 100 | 0.40 |
+| Rack storage: aisle between racks, floor level | 150 | 0.50 |
+| Open goods storage, no racks | 200 | 0.40 |
+| Warehouse: picking, packing, dispatch | 300 | 0.50 |
+| Loading ramp, loading and unloading | 200 | 0.40 |
 | Rough assembly | 200 | 0.60 |
 | Medium-precision assembly, machine work | 300 | 0.60 |
 | Office: writing, reading, computer | 500 | 0.60 |
@@ -43,6 +45,8 @@ tool:
 | Very fine assembly, colour inspection | 1000 | 0.70 |
 
 </div>
+
+The warehouse rows follow the 2021 edition. The previous edition gave 150 lx for loading ramps and a uniformity of 0.60 for packing, so check which edition an older report used before comparing.
 
 If a stockroom has a continuously occupied workstation (a stock-count desk, say), 100 lx is not enough; the standard asks for more. EN 12464-1 also limits glare (UGR) and sets colour rendering (Ra). A lux meter does not measure these; they are checked when choosing luminaires.
 

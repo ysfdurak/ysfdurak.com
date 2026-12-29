@@ -26,3 +26,9 @@
 - Zhang ve ark. 2024 (QCES, CC BY): RULA 7 = 7; REBA onlarda 9, bizde 8. Fark 7° geriye eğik gövdenin puanında (onlarda 3, REBA formunda 2).
 - Öteki makalelerin fotoğrafları kareye ait değer vermediği için doğrulama sayılmadı.
 **Ortam ölçümleri ve OCRA (29 Aralık 2026):** gürültü (HSE L108), titreşim (AB rehberi, dört örnek), ısı (ISO 7243) ve OCRA puan tabloları 69 karşılaştırmada tuttu; CI'da. Isıya alışık olmayan, çok ağır işte denklem 21,6 °C, tablo 20 °C: hangisinin kullanılacağı karar bekliyor. OCRA'da tam bir vakanın puan dökümü bulunamadı.
+**Kalan yöntemler, ikinci tur (29 Aralık 2026, 2.0.25):**
+- NIOSH çok görevli: kılavuzun 7–10. örnekleri, bileşik indeks %3–6 yüksek (metrik yuvarlama, temkinli yönde). 10. örnek formda tek yük olduğu için ortalama yükle denendi.
+- Aydınlatma: depo değerleri eski baskıdandı; EN 12464-1:2021 değerleri üretici ve aydınlatma kaynaklarının tablolarından alındı, standardın kendisi okunmadı.
+- OCRA: toparlanma çarpanlı güncel hesap eklendi; çarpanlar iki kaynakta aynı, sonuç bir çözümlü örnekle aynı (12 puan × 1,33 = 16,0).
+- İki yönden fotoğraf: açısı bilinen karelerde REBA farkı değişmedi (1,14 → 1,12; sınamada 0,79 → 0,79), özellik yapılmadı.
+- Boyun: gerçek videoda dik duran bir kişide 14–17°, ötekinde 6° okundu; RULA sınırı 10°. İki kişiyle kural değiştirilmedi.

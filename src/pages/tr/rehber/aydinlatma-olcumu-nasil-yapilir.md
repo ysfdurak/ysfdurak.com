@@ -31,9 +31,11 @@ Tablodaki **Ē** bakım aydınlık düzeyidir: aydınlatma eskiyip kirlendiğind
 | Alan / iş | Ē (lx) | U₀ |
 | --- | --- | --- |
 | Koridor, geçiş alanı | 100 | 0,40 |
-| Depo, stok alanı (sürekli çalışılmayan) | 100 | 0,40 |
-| Depo: toplama, paketleme, sevkiyat | 300 | 0,60 |
-| Yükleme rampası, yükleme-boşaltma | 150 | 0,40 |
+| Depo odası, stok odası (sürekli çalışılmayan) | 100 | 0,40 |
+| Raflı depo: raf arası koridor, yerde | 150 | 0,50 |
+| Açık stok alanı, rafsız | 200 | 0,40 |
+| Depo: toplama, paketleme, sevkiyat | 300 | 0,50 |
+| Yükleme rampası, yükleme-boşaltma | 200 | 0,40 |
 | Kaba montaj | 200 | 0,60 |
 | Orta hassasiyetli montaj, makine başı | 300 | 0,60 |
 | Ofis: yazma, okuma, bilgisayar | 500 | 0,60 |
@@ -41,6 +43,8 @@ Tablodaki **Ē** bakım aydınlık düzeyidir: aydınlatma eskiyip kirlendiğind
 | Çok hassas montaj, renk kontrolü | 1000 | 0,70 |
 
 </div>
+
+Depo satırları standardın 2021 baskısındandır. Önceki baskı yükleme rampasına 150 lx, paketlemeye 0,60 düzgünlük veriyordu; eski bir raporla karşılaştırırken hangi baskının kullanıldığına bak.
 
 Depoda sürekli çalışılan bir istasyon varsa (ör. stok alanındaki sayım masası) 100 lx yetmez; standart bu durumda daha yüksek değer ister. Standart ayrıca kamaşma (UGR) ve renk sunumu (Ra) için de sınır verir. Bunlar lüksmetreyle ölçülmez, armatür seçiminde bakılır.
 
