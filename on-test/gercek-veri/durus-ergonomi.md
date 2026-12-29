@@ -25,3 +25,4 @@
 - Pratiwi ve Romadhoni 2025 (CC BY): makaledeki açılarla üç duruşta RULA 6, 5, 6; hepsi aynı. Üstü çizili fotoğraflarda otomatik nokta başarısız.
 - Zhang ve ark. 2024 (QCES, CC BY): RULA 7 = 7; REBA onlarda 9, bizde 8. Fark 7° geriye eğik gövdenin puanında (onlarda 3, REBA formunda 2).
 - Öteki makalelerin fotoğrafları kareye ait değer vermediği için doğrulama sayılmadı.
+**Ortam ölçümleri ve OCRA (29 Aralık 2026):** gürültü (HSE L108), titreşim (AB rehberi, dört örnek), ısı (ISO 7243) ve OCRA puan tabloları 69 karşılaştırmada tuttu; CI'da. Isıya alışık olmayan, çok ağır işte denklem 21,6 °C, tablo 20 °C: hangisinin kullanılacağı karar bekliyor. OCRA'da tam bir vakanın puan dökümü bulunamadı.
