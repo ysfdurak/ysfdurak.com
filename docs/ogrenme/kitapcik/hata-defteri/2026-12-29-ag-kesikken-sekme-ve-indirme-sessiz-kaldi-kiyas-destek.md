@@ -7,6 +7,6 @@
 **Nasıl yakalandı:** Kıyas'ın hoyrat testi (rastgele kullanım, "bağlantı gitti geldi" adımı). Test 27 Aralık'tan beri gecede kırmızıydı, kimse okumamıştı.
 **Düzeltme:** Üçü de nedeni ekranda söyler; bağlantı gelince aynı düğme çalışır.
 **Kural:** `import()` ile yüklenen her parça bir ağ isteğidir: hatası yakalanır ve kullanıcıya ne yapacağı söylenir.
-**Koruma:** kiyas `tests/arayuz_test.py` (ağ yokken Aylar ve Excel). ortak: hoyrat testinin rastgele bölümü ağı kesip açıyor.
+**Koruma:** kiyas `tests/arayuz_test.py` (ağ yokken Aylar ve Excel). ortak: `sablonlar/ekran-testleri/hoyrat.py` rastgele bölümü ağı kesip açar, yakalanmayan sayfa hatasını bulgu sayar.
 **Türdeş:** Bütün depolarda tarayıcıdaki `import()` çağrıları tarandı: Destek ve Emanet aynı hatadaydı, düzeltildi. Kesit Excel, Nabız, İngilizce Atölyesi, Pusula hatayı zaten yakalıyor; Arıza Defteri'nde parça dosya seçilince yakalayan blokta yükleniyor.
 **Anahtar:** import(), dinamik yükleme, çevrimdışı, sessiz düğme, hoyrat
