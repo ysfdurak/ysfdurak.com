@@ -693,7 +693,9 @@ def tara(d, audit=False):
     # kuralı ölçüm betiğini yol saydığı için yakalamamıştı. Kendi kurum içi yolu olan proje istisnalar.json'a gerekçe yazar.
     kurum_kiti = any(re.search(r'(^|/)kurulum/|(^|/)KURULUM\.md$', f) for f in F)
     olcum_yukleyen = [f for f, s in metin.items() if not _disari.search(f) and re.search(r'olcum\.ysfdurak\.com/olcum\.js|"/olcum\.js"', s)]
-    if arayuz and kurum_kiti and olcum_yukleyen and not any(re.search(r'(^|/)geri-bildirim\.js$', f) and not _disari.search(f) for f in F):
+    # Kesit SQL, Python, Power BI: düğme kurumda da var, adresi config.js'teki feedbackFormUrl'dir (29 Aralık 2026: yanlış alarmdı)
+    kendi_yolu = any('feedbackFormUrl' in s for f, s in metin.items() if not _disari.search(f))
+    if arayuz and kurum_kiti and olcum_yukleyen and not kendi_yolu and not any(re.search(r'(^|/)geri-bildirim\.js$', f) and not _disari.search(f) for f in F):
         b('düşük', 'kurum-geri-bildirim', 'Ortak ölçüm düğmesi yalnız resmî demoda; kurum kurulumunda "Geri bildirim ver" yolu yok: sablonlar/geri-bildirim kopyasını resmî demo dışında yükle', olcum_yukleyen[0])
 
     # Yüklenen CSV'nin kodlaması (18 Aralık 2026, İvme kör test ön kontrolü; ilk kez Termin/Sırdaş): Türkçe Excel'in CSV

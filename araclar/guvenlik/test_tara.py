@@ -628,6 +628,7 @@ class KararKurallari(unittest.TestCase):
         self.assertIn('kurum-geri-bildirim', self.k(d))
         self.assertNotIn('geri-bildirim-yolu', self.k(d))   # eski kural ölçüm betiğini yol sayıyordu: bu boşluk yakalanmıyordu
         self.assertNotIn('kurum-geri-bildirim', self.k({**d, 'web/geri-bildirim.js': '/* şablon */'}))
+        self.assertNotIn('kurum-geri-bildirim', self.k({**d, 'web/kesit.js': 'var u = KESIT_CONFIG.feedbackFormUrl;'}))   # projenin kendi kurum adresi
         self.assertIn('kurum-geri-bildirim', self.k({**d, 'node_modules/x/geri-bildirim.js': ''}))   # kütüphanedeki sayılmaz
         self.assertNotIn('kurum-geri-bildirim', self.k({k: v for k, v in d.items() if not k.startswith('kurulum/')}))   # kurum kiti yok
         ivme = {'app/page.tsx': 'x', 'app/olcum.ts': 's.src = ayar.url + "/olcum.js";', 'KURULUM.md': '# Kurulum'}
