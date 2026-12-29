@@ -1,6 +1,6 @@
 <!-- bolum: Claude'un çalışma ortamı -->
 ### Hız ölçümü ekranın gönderdiği isteği değil başka bir isteği ölçtü
-**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-30 · ciddiyet=orta · bulan=claude · uygulanir=proje
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-30 · ciddiyet=orta · bulan=claude · uygulanir=claude-ortami
 **Nerede:** ivme-oneri-kaizen · `tests/ekran/canli_hiz.py` (canlı deneme, ilk hâli)
 **Ne oldu:** Yayından önce "kullanıcı 1,88 saniye bekliyor" diye ölçüldü ve yayından sonra belirgin düşüş bekleneceği söylendi. Ölçüm, işlemden sonra bütün durumu istiyordu; gerçek ekran yalnız değişen kayıtları istiyor. Taban olduğundan yüksek çıktı. Yayından sonra da işlem isteğine `yenile` konmadığı için yeni yol hiç ölçülmedi.
 **Kök neden:** Ölçüm betiği ekranın koduna bakılmadan, uç noktanın adıyla yazıldı. Eski ve yeni sürüm ayrı koşularda karşılaştırıldı; koşular arasında aynı isteğin süresi 492 ile 925 ms arasında oynuyor.
