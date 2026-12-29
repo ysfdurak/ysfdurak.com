@@ -143,6 +143,14 @@ durus/sonuc.webp | Sonuç: puan ve hesap dökümü
 **Sayılar:** önden 474 kare, bütün noktalar düzeltilince üst kol hatası: eskiden 50°, şimdi 21°; hiç dokunulmazsa 24°
 **Anahtar:** derinlik korunur, düzeltme sonrası ölçülür, geçiş sınanır
 
+### Çekim bilgisi neden fotoğraftan önce veriliyor?
+**Nerede:** "Kareyi seç" ekranı, `.cekim`, `dizYok` · ayrıntı `docs/PROJE.md` ("Çekim bilgisi neden fotoğraftan önce?")
+**Ne işe yarar:** Uyarı fotoğraftan sonra gelirse kullanıcı sahadan ayrılmış olur, yeniden çekemez. Aynı duruşun yandan, önden ve önü kapalı üç resmi düğmelerin üstünde durur; doğru çekim yazı okumadan anlaşılır.
+**Dikkat:** Örnek resim programda da denenmelidir. "Önü kapalı" resmi okutulunca, görünmeyen dizin uyarısız düz sayıldığı ortaya çıktı.
+**Senaryo:** Kullanıcılar hep aynı hatalı girişi yapıyor, uyarı da var. Ne yaparsın? → Uyarının ne zaman çıktığına bakarım. Düzeltmenin artık mümkün olmadığı anda çıkıyorsa, bilgiyi girişten önceye taşırım.
+**Sayılar:** aynı duruşta üst kol yandan 39°, önden 11° okundu
+**Anahtar:** bilgi girişten önce, örnek resim, sessiz varsayılan
+
 ### En doğru yöntem neden yayımlanmadı?
 **Ne işe yarar:** Aynı duruşu iki yönden çekip noktaları elle koymak üst kol hatasını 4–7°'ye indiriyordu. Kod bitti, testleri geçti, yayımlanmadı: sahada kimse iki fotoğraf çekip iki karede nokta düzeltmez.
 **Dikkat:** Doğruluk tek başına değer değildir; kullanıcının yapacağı iş onun bedelidir. Bu soru kod yazılmadan sorulmalıydı.
