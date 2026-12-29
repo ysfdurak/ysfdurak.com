@@ -6,6 +6,7 @@ import signal
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -72,6 +73,14 @@ def kos(bozuk, duzen=None, sayfa=None, *ek):
 
 
 class HoyratTesti(unittest.TestCase):
+    def test_kapali_alan_beklenmez(self):
+        """29 Aralık 2026, Termin: fill() kapalı alanın açılmasını 4 sn bekliyordu; 13 kapalı alan her metinde 52 sn sürüyordu."""
+        sayfa = "<!doctype html><main><h1>Kapalı alanlı deneme sayfası</h1><input id=a>" + "<input disabled><input readonly value=1>" * 4 + "<p id=s></p></main><script>a.oninput = () => s.textContent = a.value.slice(0, 5)</script>"
+        bas = time.time()
+        kod, cikti = kos(False, None, sayfa, "--yalniz", "yazi")
+        self.assertEqual(kod, 0, cikti)
+        self.assertLess(time.time() - bas, 40, "kapalı alanlar bekleniyor")
+
     def test_bozuk_sayfada_hepsini_bulur(self):
         kod, c = kos(True)
         self.assertEqual(kod, 1, c)
