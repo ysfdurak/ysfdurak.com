@@ -52,7 +52,7 @@ Referans değer iş yükü arttıkça düşer. Isıya alışık olmayanlar (yeni
 | Ağır | Yoğun kol-gövde işi, ağır malzeme taşıma | 26,6 °C | 23,0 °C |
 | Çok ağır | Merdiven, maksimuma yakın tempo | 25,5 °C | 21,6 °C |
 
-Değerler standart iş kıyafeti içindir. Koruyucu tulum gibi kıyafetlerde düzeltme gerekir.
+Değerler standart iş kıyafeti içindir. Başka giyside ölçülen WBGT'ye ISO 7243'teki düzeltme eklenir ve toplam referansla karşılaştırılır: iki kat kumaş giysi +3 °C, polietilen kaplı dokumasız tulum +2 °C, başlıklı buhar geçirmez tulum +11 °C.
 
 ## Örnek: yazın yükleme rampası
 
