@@ -110,6 +110,9 @@ HATA_KUTUSU = r"""h => {
   for (let n = w.nextNode(); n; n = w.nextNode()) { const e = n.parentElement;
     if (js.test(n.nodeValue) && !e.closest('pre, code, script, style, textarea, template, noscript') && !atla(e) && gor(e)) yaz(e, n.nodeValue) }
   return out.map(x => x[1]) }"""
+# Öğenin yazısı. SVG öğesinde innerText yok: role=button taşıyan şema kutusunda (Ölçü Eleği) çek/seç denetimi "denetlenemedi"
+# yanlış alarmı veriyor, hoyrat testinin rastgele tıklaması da kutuyu sessizce atlıyordu (29 Aralık 2026).
+YAZI = "e => e.innerText ?? e.getAttribute('aria-label') ?? e.textContent ?? ''"
 TASMA = """h => {
   // Ekran okuyucuya ayrılmış (sr-only: clip ya da clip-path ile görünmez kırpılmış) öğe gözle görülmez, sayılmaz (19 Aralık 2026, Kesit Python)
   const kirpik = e => { const s = getComputedStyle(e); return /rect\\(0/.test(s.clip) || /inset\\(50%|circle\\(0/.test(s.clipPath) };
@@ -294,6 +297,37 @@ def dosya_metinleri(yol, ad):
             metin = html.unescape(re.sub(r"<[^>]+>", "\n", re.sub(r"(?s)<(script|style)\b.*?</\1>|<!--.*?-->", "", metin)))
         return [(f"satır {i}", x) for i, x in enumerate(metin.splitlines(), 1) if x.strip()]
     return []
+
+
+def dosya_secici(sayfa, eylem, sure=4000):
+    """Eylemi yapar, açılan dosya seçiciyi döndürür; `sure` ms içinde açılmazsa None (düğme seçici açmıyor). Yakalama kurulamazsa hata.
+
+    `with sayfa.expect_file_chooser(): tikla()` yarışa açıktır: Playwright yakalama isteğini yanıtını beklemeden yollar, yüklü makinede
+    tıklama ondan önce işlenir, düğme tıklanır ama olay gelmez (27 Aralık 2026: 80 denemede 23). Dinleyici önce kurulur, sayfaya
+    eklenmeyen bir deneme girdisiyle çalıştığı görülür, sonra eylem yapılır."""
+    gelen = []
+
+    def dinle(secici):
+        gelen.append(secici)
+    sayfa.on("filechooser", dinle)
+    try:
+        for _ in range(100):
+            sayfa.evaluate("() => { const i = document.createElement('input'); i.type = 'file'; i.click() }")
+            sayfa.wait_for_timeout(20)
+            if gelen:
+                break
+        else:
+            raise Error("dosya seçici yakalanamıyor (deneme girdisi olay üretmedi)")
+        sayfa.wait_for_timeout(50)   # deneme girdisinin geciken olayı eyleminki sanılmasın
+        gelen.clear()
+        eylem()
+        for _ in range(max(1, sure // 20)):
+            if gelen:
+                return gelen[0]
+            sayfa.wait_for_timeout(20)
+        return None
+    finally:
+        sayfa.remove_listener("filechooser", dinle)
 
 
 class Kosu:
@@ -574,18 +608,22 @@ class Kosu:
     def cek_sec(self, s):
         sorun = []
         for d in s.locator("button:visible, label:visible, [role=button]:visible").all():
+            yazi = ""
             try:
-                yazi = " ".join(d.inner_text(timeout=1000).split())
+                if not d.is_visible() or not d.is_enabled():   # önceki tıklama ekranı değiştirmiş olabilir
+                    continue
+                yazi = " ".join(d.evaluate(YAZI, timeout=1000).split())
                 cek, sec = re.search(CEK, yazi, re.I), re.search(SEC, yazi, re.I)
                 if len(yazi) > 60 or bool(cek) == bool(sec):
                     continue
-                with s.expect_file_chooser(timeout=1200) as f:
-                    d.click(timeout=1000)
-                kamera = f.value.element.get_attribute("capture") is not None
+                f = dosya_secici(s, lambda: d.click(timeout=3000))
+                if f is None:   # dosya alanı açmayan düğme (ör. kendi kamera ekranı): bu kuralın konusu değil
+                    continue
+                kamera = f.element.get_attribute("capture") is not None
                 if kamera != bool(cek):
                     sorun.append(f"\"{yazi}\" {'kamerayı' if kamera else 'dosya seçiciyi'} açıyor")
-            except Error:   # dosya alanı açmayan düğme (ör. kendi kamera ekranı): bu kuralın konusu değil
-                continue
+            except Error as e:   # sessizce geçilirse denetim yapılmamışken yeşil görünür
+                sorun.append(f"\"{yazi or 'düğme'}\" denetlenemedi: {str(e).splitlines()[0][:80]}")
         return sorun
 
     def bos(self, k):

@@ -84,6 +84,37 @@ DOKUNMA_JS = """() => [...document.querySelectorAll('button, a[href], select, in
   .filter(Boolean)"""
 
 
+def dosya_secici(sayfa, eylem, sure=4000):
+    """Eylemi yapar, açılan dosya seçiciyi döndürür; `sure` ms içinde açılmazsa None (düğme seçici açmıyor). Yakalama kurulamazsa hata.
+
+    `with sayfa.expect_file_chooser(): tikla()` yarışa açıktır: Playwright yakalama isteğini yanıtını beklemeden yollar, yüklü makinede
+    tıklama ondan önce işlenir, düğme tıklanır ama olay gelmez (27 Aralık 2026: 80 denemede 23). Dinleyici önce kurulur, sayfaya
+    eklenmeyen bir deneme girdisiyle çalıştığı görülür, sonra eylem yapılır."""
+    gelen = []
+
+    def dinle(secici):
+        gelen.append(secici)
+    sayfa.on("filechooser", dinle)
+    try:
+        for _ in range(100):
+            sayfa.evaluate("() => { const i = document.createElement('input'); i.type = 'file'; i.click() }")
+            sayfa.wait_for_timeout(20)
+            if gelen:
+                break
+        else:
+            raise PwError("dosya seçici yakalanamıyor (deneme girdisi olay üretmedi)")
+        sayfa.wait_for_timeout(50)   # deneme girdisinin geciken olayı eyleminki sanılmasın
+        gelen.clear()
+        eylem()
+        for _ in range(max(1, sure // 20)):
+            if gelen:
+                return gelen[0]
+            sayfa.wait_for_timeout(20)
+        return None
+    finally:
+        sayfa.remove_listener("filechooser", dinle)
+
+
 class Ajan:
     def __init__(self, a):
         self.a = a
@@ -435,9 +466,10 @@ class Ajan:
             return "dosya girdisi"
         el = sayfa.locator("button:visible, label:visible, [role=button]:visible, input[type=file]:visible").filter(has_text=self.TETIK).nth(i)
         ad = (el.inner_text(timeout=2000) or "").strip().split("\n")[0][:30]
-        with sayfa.expect_file_chooser(timeout=2000) as fc:
-            el.click(timeout=3000)
-        fc.value.set_files(str(yol))
+        secici = dosya_secici(sayfa, lambda: el.click(timeout=3000), 2000)
+        if secici is None:
+            return None
+        secici.set_files(str(yol))
         return ad
 
     def dosya(self, tarayici):
@@ -458,7 +490,10 @@ class Ajan:
                         once = sayfa.locator("body").inner_text(timeout=5000)
                         try:
                             tetik = self.dosya_ver(sayfa, tur, i, yol)
-                        except PwError:
+                        except PwError as e:   # sessiz kalırsa denenmemiş düğme denenmiş görünür
+                            self.bilgi(f"dosya: öğe denenemedi ({rol}/{ad}, {tur} {i + 1}): {str(e).splitlines()[0][:100]}")
+                            break
+                        if tetik is None:
                             break  # bu öğe dosya seçici açmıyor
                         t0 = time.time()
                         try:  # sayfa donduysa (sıkıştırma bombası, ana iş parçacığında dev dosya) bu çağrı yanıt vermez
