@@ -7,6 +7,6 @@
 **Nasıl yakalandı:** Claude birleştirmeden sonra sürüm notunu okuyunca.
 **Düzeltme:** Satırlar "Yayınlanmadı" altına taşındı.
 **Kural:** Ana dal taslak dala alınınca sürüm notu okunur; yayınlanmış sürümün bölümüne satır eklenmez.
-**Koruma:** ivme-oneri-kaizen `tools/surum-notu-kontrol.mjs` (`.github/workflows/durum.yml`, her PR; bozuk hâlde kırmızı, "Sıradaki sürüm" PR'ıyla ana dala girer). ortak: yok: sürüm notunun başlık biçimi projeden projeye değişiyor.
+**Koruma:** `ivme-oneri-kaizen/tools/surum-notu-kontrol.mjs` (durum iş akışı, her PR; bozuk hâlde kırmızı). ortak: yok: sürüm notunun başlık biçimi projeden projeye değişiyor.
 **Türdeş:** destek-merkezi ve pusula-is-takip de sürüm notu tutuyor; onlara denetim eklenmedi ve notları bu gözle okunmadı (açık iş). Öteki depolara bakılmadı.
 **Anahtar:** changelog, sürüm notu, merge, sıradaki sürüm, yayınlanmadı
