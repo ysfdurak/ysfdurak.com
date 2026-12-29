@@ -25,4 +25,19 @@
 - Pratiwi ve Romadhoni 2025 (CC BY): makaledeki açılarla üç duruşta RULA 6, 5, 6; hepsi aynı. Üstü çizili fotoğraflarda otomatik nokta başarısız.
 - Zhang ve ark. 2024 (QCES, CC BY): RULA 7 = 7; REBA onlarda 9, bizde 8. Fark 7° geriye eğik gövdenin puanında (onlarda 3, REBA formunda 2).
 - Öteki makalelerin fotoğrafları kareye ait değer vermediği için doğrulama sayılmadı.
-**Ortam ölçümleri ve OCRA (29 Aralık 2026):** gürültü (HSE L108), titreşim (AB rehberi, dört örnek), ısı (ISO 7243) ve OCRA puan tabloları 69 karşılaştırmada tuttu; CI'da. Isıya alışık olmayan, çok ağır işte denklem 21,6 °C, tablo 20 °C: hangisinin kullanılacağı karar bekliyor. OCRA'da tam bir vakanın puan dökümü bulunamadı.
+**Açısı bilinen karelerle (28 Aralık 2026, taslak sürüm 2.0.23):** gerçek veri değil, üretilmiş veri. Rocketbox insan modelleri bilinen açıda çizildi. Kural 432 karede yazıldı, başka 3 kişinin 216 karesinde sınandı.
+- 20°'den büyük hata, eski → yeni: gövde %17 → %16, boyun %23 → %17, dirsek %32 → %25, bilek %11 → %6, diz %16 → %14, üst kol %26 → %26.
+- Programın kendisinde 38 karede (yayındaki 2.0.22 → taslak): gövde %26 → %5, boyun %35 → %16, diz %26 → %11.
+- Büyük model, ortalama alma ve videoda komşu kare ortancası denendi; belirgin yarar vermediği için alınmadı.
+**Gerçek videoyla (29 Aralık 2026, 2.0.23):** Stanford OpenCap'in açık sınama verisi; iki kişi, çömelme, kol kaldırma, yürüme; çok kameralı 3B hesapla karşılaştırma, 805 kare. Lisansı belirtilmediği için depoya konmadı.
+- Gövde ortalama hata, eski → yeni: yandan 5,0° → 4,3°, çaprazdan 4,6° → 5,2°, önden 7,8° → 5,2°. Üst kol (değişmedi): 7°, 12°, 16°. Diz: 9°, 9°, 12°.
+- İlk hesapta referansın resimdeki kalça noktası kullanılmıştı; dik duran kişi 9° geriye yatık çıkınca anatomik kalça merkezine geçildi ve kural yeniden yazıldı.
+- Önden bakışta çizim, 30°'den çok bükülü 275 dizin 219'unu düz gösterdi; diz kuralı bu yüzden iki okumanın büyüğü.
+- **Sınanmadı:** boyun ve bilek (veride baş ve parmak yok), işyeri ortamı, işaretleyicili hareket yakalama. MOPED25 (25 işyeri görevi) en uygun veri, ama sayfasında indirme bağlantıları kalkmış. Fransız Lyon veri deposu 4 Ocak 2027'ye kadar bakımda.
+**Ortam ölçümleri ve OCRA (29 Aralık 2026):** gürültü (HSE L108), titreşim (AB rehberi, dört örnek), ısı (ISO 7243) ve OCRA puan tabloları 69 karşılaştırmada tuttu; CI'da. Isıya alışık olmayan, çok ağır işte denklem 21,6 °C, tablo 20 °C: 2.0.24'ten beri ikisinden düşük olanı kullanılıyor (kullanıcı kararı). OCRA'da tam bir vakanın puan dökümü bulunamadı.
+**Kalan yöntemler, ikinci tur (29 Aralık 2026, 2.0.25):**
+- NIOSH çok görevli: kılavuzun 7–10. örnekleri, bileşik indeks %3–6 yüksek (metrik yuvarlama, temkinli yönde). 10. örnek formda tek yük olduğu için ortalama yükle denendi.
+- Aydınlatma: depo değerleri eski baskıdandı; EN 12464-1:2021 değerleri üretici ve aydınlatma kaynaklarının tablolarından alındı, standardın kendisi okunmadı.
+- OCRA: toparlanma çarpanlı güncel hesap eklendi; çarpanlar iki kaynakta aynı, sonuç bir çözümlü örnekle aynı (12 puan × 1,33 = 16,0).
+- İki yönden fotoğraf: açısı bilinen karelerde REBA farkı değişmedi (1,14 → 1,12; sınamada 0,79 → 0,79), özellik yapılmadı.
+- Boyun: gerçek videoda dik duran bir kişide 14–17°, ötekinde 6° okundu; RULA sınırı 10°. İki kişiyle kural değiştirilmedi.

@@ -252,7 +252,7 @@ class YarimForm(unittest.TestCase):
         def noise(g, m): return [yuv(10 * math.log10(sum(g[f'T{i}'] / 8 * 10**(g[f'L{i}'] / 10) for i in range(8) if f'L{i}' in g)), 1)]
         def heat(g, m):
             W = .7*g['tnw'] + (.2*g['tg'] + .1*g['ta'] if m['env'] == [1] else .3*g['tg']); M = [115, 180, 300, 415, 520][m['M'][0]]; tab = {115: (33, 32), 180: (30, 29), 300: (28, 26), 415: (26, 23), 520: (25, 20)}[M]; return [W - (min(56.7 - 11.5*math.log10(M), tab[0]) if m['acc'] == [0] else min(59.9 - 14.1*math.log10(M), tab[1]))]
-        REF = [(100, .4), (100, .4), (300, .6), (150, .4), (200, .6), (300, .6), (500, .6), (750, .7), (1000, .7)]
+        REF = [(100, .4), (100, .4), (150, .5), (200, .4), (300, .5), (200, .4), (200, .6), (300, .6), (500, .6), (750, .7), (1000, .7)]
         def light(g, m):   # Duruş ve rehber hesaplayıcısıyla aynı kural: oran eşikleri, düşük U₀ en az 2. düzey
             L = [g[f'L{i}'] for i in range(12) if f'L{i}' in g]; e, u = REF[m['area'][0]]; o = round(sum(L) / len(L) / e, 6); return [o]
         tek, cok = (lambda n: [R.randrange(n)]), (lambda n, p=.25: [i for i in range(n) if R.random() < p])
@@ -261,7 +261,7 @@ class YarimForm(unittest.TestCase):
                  'niosh': lambda: ({'kg': R.randint(1, 40), 'H': R.randint(15, 66), 'V': R.randint(0, 180), 'D': R.randint(0, 178), 'A': R.randint(0, 140), 'F': R.choice([.2, .5, *range(1, 17)])}, {'cp': tek(3), 'dur': tek(3)}),
                  'noise': lambda: ({q + str(i): v for i in range(R.randint(1, 8)) for q, v in (('L', R.randint(60, 110)), ('T', R.randint(1, 16) / 4))}, {}),
                  'heat': lambda: ({'tnw': R.randint(150, 320) / 10, 'tg': R.randint(200, 500) / 10, 'ta': R.randint(200, 400) / 10}, {'env': tek(2), 'M': tek(5), 'acc': tek(2)}),
-                 'light': lambda: ({f'L{i}': R.randint(20, 1500) for i in R.sample(range(12), R.randint(1, 12))}, {'area': tek(9), 'gun': tek(2)})}
+                 'light': lambda: ({f'L{i}': R.randint(20, 1500) for i in R.sample(range(12), R.randint(1, 12))}, {'area': tek(11), 'gun': tek(2)})}
         for k, f in (('kim19', kim19), ('kimpp', kimpp), ('niosh', niosh), ('noise', noise), ('heat', heat), ('light', light)):
             wb = ac(EK[k][0]); ws = wb.worksheets[0]; H = HUCRE[EK[k][0]]; bek = {}
             for q in range(60):

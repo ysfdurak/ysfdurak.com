@@ -59,7 +59,7 @@ The reference value falls as the metabolic rate rises, and it is lower again for
 
 </div>
 
-These values assume ordinary work clothing. Coveralls and other protective clothing need a clothing adjustment.
+These values assume ordinary work clothing. For other clothing, add the ISO 7243 clothing adjustment to the measured WBGT and compare the total with the reference: +3 °C for double-layer woven clothing, +2 °C for non-woven polyolefin coveralls, +11 °C for vapour-barrier coveralls with a hood.
 
 In the United States, OSHA and NIOSH use the same WBGT measurement with their own limit tables (the NIOSH recommended alert and exposure limits and the ACGIH threshold limit values). The logic is the same: higher workload, lower limit; not acclimatised, lower again.
 
