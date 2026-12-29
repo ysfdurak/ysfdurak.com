@@ -53,7 +53,7 @@ jobs:
       - name: Playwright ve Pillow
         run: |
           pip install --quiet playwright pillow
-          python -m playwright install --with-deps chromium
+          python -m playwright install chromium
       # Bir önceki çekimler ve site başına durum. 7 gün kullanılmazsa silinir; o zaman ilk çekim yalnız taşma ve hata bakar.
       - name: Önceki çekimleri geri yükle
         uses: actions/cache/restore@v6

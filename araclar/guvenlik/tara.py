@@ -756,6 +756,10 @@ def tara(d, audit=False):
                 b('orta', 'actions-surum', f'Sürümsüz action: {u}', wf)
         if re.search(r'run:.*\$\{\{\s*github\.event\.(issue|pull_request|comment|review)[a-z_.]*\.(title|body|head_ref)', t):
             b('YÜKSEK', 'actions-enjeksiyon', 'Kullanıcı metni doğrudan run: içinde', wf)
+        # Hata defteri: "Test 20 dakika sürdü, 17'si yazı tipi indirmekti": GitHub makinesinde Chromium'un kitaplıkları kuruludur;
+        # --with-deps her koşuda Ubuntu yansısından 22 MB Uzak Doğu yazı tipi indirir ve yansı yavaşlayınca işi süre sınırına götürür.
+        if re.search(r'playwright install[^\n]*--with-deps(?![^\n]*(webkit|firefox))', t):
+            b('orta', 'actions-yazi-tipi', "playwright install --with-deps: her koşuda apt'tan yazı tipi iner (yansı yavaşlayınca 16 dk); 'playwright install chromium' yeter", wf)
         # Hata defteri: "Ölçüm sağlığı denetimi kendi boş çalıştırmalarıyla iptal edildi" — check_run/workflow_run her olayda
         # çalıştırma açar; iş akışı düzeyindeki concurrency grubu, işi `if` ile atlanacak bu çalıştırmaların bekleyen gerçek işi
         # iptal etmesine yol açar. Eşzamanlılık iş düzeyinde olmalı (`if` önce değerlendirilir).
