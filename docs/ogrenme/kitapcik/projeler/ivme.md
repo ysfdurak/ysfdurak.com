@@ -36,6 +36,13 @@ ivme/rapor-olusturucu.webp | Rapor oluşturucu: kazanç ve puan raporları, Exce
 **Ne işe yarar:** "Bölüm" kişinin departmanı değil önerinin gittiği iş alanı (Mal Kabul, Depolama) ve her bölümün tek sorumlusu var. Devir geri alınabilir. Vardiya alanı yok, yerine Lokasyon. Organizasyon müdürlük → direktörlük → genel müdürlük, üst seviyeler isteğe bağlı. Mağaza uygulaması yok, telefonda web yeterli.
 **Anahtar:** bölüm iş alanı, tek sorumlu, geri alınabilir devir, lokasyon
 
+### Kör testte aldığın kararlar
+**Nerede:** `docs/PROJE.md` → bölüm 5f; `lib/workflow.ts` → `correct`, `spread`, `gainEdit`
+**Ne işe yarar:** 29 Aralık 2026'da bütün rollerle denedin ve kuralları değiştirdin. Öneri tipini bölüm sorumlusu kabulde seçer. Yanlış bölüm doğrudan düzeltilir, yönlendirme hakkı harcanmaz. Müdür kazancı gerekçeyle değiştirir, girene haber gider. Parasal olmayan kazançta tutar sorulmaz. Anonim öneride departman da gizlidir.
+**Dikkat:** Puan tablosu, ödül ve organizasyon kendiliğinden kaydedilmez, "Uygula" ister: yarım tablo o sırada puanlanan öneriyi bozar. Öteki listeler alandan çıkınca kaydedilir. İkisi de geri alınır.
+**Senaryo:** Yeni bölüm açıldı, sorumlusu daha belli değil, bir öneri geldi. → Öneri havuzda bekler, yöneticinin ana sayfasında iş olarak görünür; sorumlu atanınca kendiliğinden ona geçer.
+**Anahtar:** öneri tipi, doğrudan düzeltme, müdür kazancı, havuz, Uygula
+
 ### Yanlış girdim, geri alabilir miyim?
 **Nerede:** Öneri ayrıntısı → Düzelt, Geri çek; `lib/model.ts` → `ownerCanChange`
 **Ne işe yarar:** Değerlendirme başlamadıysa öneren metni düzeltir ya da öneriyi geri çeker. Kayıt silinmez, "İptal edildi" olur; eski metin geçmişte kalır.
