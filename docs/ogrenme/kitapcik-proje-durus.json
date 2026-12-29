@@ -1152,6 +1152,72 @@
     {
       "id": "pd-projeler-durus-20",
       "tur": "yaz",
+      "soru": "Çekim bilgisi neden fotoğraftan önce veriliyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Uyarı fotoğraftan sonra gelirse kullanıcı sahadan ayrılmış olur, yeniden çekemez. Aynı duruşun yandan, önden ve önü kapalı üç resmi düğmelerin üstünde durur; doğru çekim yazı okumadan anlaşılır. Dikkat: Örnek resim programda da denenmelidir. \"Önü kapalı\" resmi okutulunca, görünmeyen dizin uyarısız düz sayıldığı ortaya çıktı.",
+      "ozet": {
+        "konu": "Çekim bilgisi neden fotoğraftan önce veriliyor?",
+        "arka": "**Nerede:** \"Kareyi seç\" ekranı, `.cekim`, `dizYok` · ayrıntı `docs/PROJE.md` (\"Çekim bilgisi neden fotoğraftan önce?\")\n\n**Ne işe yarar:** Uyarı fotoğraftan sonra gelirse kullanıcı sahadan ayrılmış olur, yeniden çekemez. Aynı duruşun yandan, önden ve önü kapalı üç resmi düğmelerin üstünde durur; doğru çekim yazı okumadan anlaşılır.\n\n**Dikkat:** Örnek resim programda da denenmelidir. \"Önü kapalı\" resmi okutulunca, görünmeyen dizin uyarısız düz sayıldığı ortaya çıktı.",
+        "nerede": "\"Kareyi seç\" ekranı, `.cekim`, `dizYok` · ayrıntı `docs/PROJE.md` (\"Çekim bilgisi neden fotoğraftan önce?\")",
+        "ne": "Uyarı fotoğraftan sonra gelirse kullanıcı sahadan ayrılmış olur, yeniden çekemez. Aynı duruşun yandan, önden ve önü kapalı üç resmi düğmelerin üstünde durur; doğru çekim yazı okumadan anlaşılır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Örnek resim programda da denenmelidir. \"Önü kapalı\" resmi okutulunca, görünmeyen dizin uyarısız düz sayıldığı ortaya çıktı.",
+        "sayilar": []
+      },
+      "unite": "projeler-durus",
+      "bolum": "Kalite",
+      "anahtar": [
+        "bilgi girişten önce",
+        "örnek resim",
+        "sessiz varsayılan"
+      ],
+      "ipuclari": [
+        "\"Kareyi seç\" ekranı, `.cekim`, `dizYok` · ayrıntı `docs/PROJE.md` (\"Çekim bilgisi neden fotoğraftan önce?\")",
+        "Duruş proje dosyası › Kalite",
+        "Uyarı fotoğraftan sonra gelirse…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Çekim bilgisi neden fotoğraftan önce veriliyor?"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-20s",
+      "tur": "senaryo",
+      "soru": "Kullanıcılar hep aynı hatalı girişi yapıyor, uyarı da var. Ne yaparsın?",
+      "cevap": "Uyarının ne zaman çıktığına bakarım. Düzeltmenin artık mümkün olmadığı anda çıkıyorsa, bilgiyi girişten önceye taşırım.",
+      "unite": "projeler-durus",
+      "bolum": "Kalite",
+      "anahtar": [
+        "bilgi girişten önce",
+        "örnek resim",
+        "sessiz varsayılan"
+      ],
+      "ipuclari": [
+        "\"Kareyi seç\" ekranı, `.cekim`, `dizYok` · ayrıntı `docs/PROJE.md` (\"Çekim bilgisi neden fotoğraftan önce?\")",
+        "Duruş proje dosyası › Kalite",
+        "Uyarı fotoğraftan sonra gelirse…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Çekim bilgisi neden fotoğraftan önce veriliyor?"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-21",
+      "tur": "yaz",
       "soru": "En doğru yöntem neden yayımlanmadı?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Aynı duruşu iki yönden çekip noktaları elle koymak üst kol hatasını 4–7°'ye indiriyordu. Kod bitti, testleri geçti, yayımlanmadı: sahada kimse iki fotoğraf çekip iki karede nokta düzeltmez. Dikkat: Doğruluk tek başına değer değildir; kullanıcının yapacağı iş onun bedelidir. Bu soru kod yazılmadan sorulmalıydı.",
       "ozet": {
@@ -1191,7 +1257,7 @@
       ]
     },
     {
-      "id": "pd-projeler-durus-20s",
+      "id": "pd-projeler-durus-21s",
       "tur": "senaryo",
       "soru": "Daha doğru ama üç kat uğraştıran bir özellik istendi.",
       "cevap": "Önce \"bunu her gün kim yapar?\" diye sorarım. Cevap yoksa aynı kazancı ek iş istemeden nereden bulacağıma bakarım.",

@@ -14,7 +14,43 @@ import unittest
 import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ekran_testleri import Kosu, dosya_sorunlari, kayma_ayari, sayilar, sync_playwright  # noqa: E402
+from ekran_testleri import Kosu, dosya_secici, dosya_sorunlari, kayma_ayari, sayilar, sync_playwright  # noqa: E402
+
+
+class GecKurulanSayfa:
+    """Playwright gibi: "filechooser" dinleyicisi eklenir eklenmez değil, birkaç çağrı sonra çalışmaya başlar."""
+    def __init__(self, kurulus):
+        self.kurulus, self.cagri, self.dinleyen = kurulus, 0, []
+
+    def on(self, _, f):
+        self.dinleyen.append(f)
+
+    def remove_listener(self, _, f):
+        self.dinleyen.remove(f)
+
+    def ac(self, secici):
+        if self.cagri >= self.kurulus:
+            for f in self.dinleyen:
+                f(secici)
+
+    def evaluate(self, _):
+        self.cagri += 1
+        self.ac("deneme")
+
+    def wait_for_timeout(self, _):
+        pass
+
+
+class Secici(unittest.TestCase):
+    def test_dosya_secici_yakalama_kurulmadan_tiklamaz(self):
+        """27 Aralık 2026 (ShiftFlow): expect_file_chooser yakalamanın kurulmasını beklemiyordu, yük altında 80 denemenin 23'ü düştü."""
+        for kurulus in (1, 5, 40):
+            s = GecKurulanSayfa(kurulus)
+            self.assertEqual(dosya_secici(s, lambda: s.ac("kullanıcının")), "kullanıcının")
+            self.assertEqual(s.dinleyen, [], "dinleyici kalırsa sonraki seçiciyi de yakalar")
+        self.assertIsNone(dosya_secici(GecKurulanSayfa(1), lambda: None, 40), "seçici açmayan düğme")
+        with self.assertRaises(Exception):
+            dosya_secici(GecKurulanSayfa(10**9), lambda: self.fail("yakalama yokken tıklandı"))
 
 
 class Sayilar(unittest.TestCase):

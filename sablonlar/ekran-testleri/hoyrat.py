@@ -30,7 +30,7 @@ import time
 from pathlib import Path
 from urllib.parse import urlparse
 
-from ekran_testleri import METIN, SIZINTI, TASMA, Error, Kosu, sync_playwright
+from ekran_testleri import METIN, SIZINTI, TASMA, YAZI, Error, Kosu, dosya_secici, sync_playwright
 
 BOLUMLER = ("yazi", "dosya", "seri", "sekme", "maymun")
 HTML = '"><img src=x onerror="window.__calisti=1"><b>kalin</b>'
@@ -221,8 +221,9 @@ class Hoyrat(Kosu):
                 if i >= s.locator(ALAN).count():   # aramaya yazınca liste kısaldı: silinen her alan 30 sn bekletiyordu (Kesit Python, 110 alan)
                     break
                 try:
-                    tur = a.evaluate("e => e.type || 'text'", timeout=1500)
-                    if tur in ("checkbox", "radio", "file", "range", "color", "button", "submit"):
+                    # Kapalı alana kullanıcı da yazamaz; fill() her birinde 4 sn bekliyordu (Termin: 13 alan × 7 metin × ekran, 22 dakika)
+                    tur = a.evaluate("e => e.disabled || e.readOnly || e.getAttribute('aria-disabled') === 'true' ? 'kapali' : e.type || 'text'", timeout=1500)
+                    if tur in ("kapali", "checkbox", "radio", "file", "range", "color", "button", "submit"):
                         continue
                     if tur in ("date", "datetime-local", "month", "time"):
                         if tur == "date":
@@ -270,9 +271,10 @@ class Hoyrat(Kosu):
         s.hareket = ad_d
         try:
             if "sec" in k:
-                with s.expect_file_chooser(timeout=4000) as f:
-                    s.locator(k["sec"]).first.click()
-                a, coklu = f.value.element, f.value.is_multiple()
+                f = dosya_secici(s, lambda: s.locator(k["sec"]).first.click())
+                if f is None:
+                    raise Error("düğmeye basıldı, dosya seçici açılmadı")
+                a, coklu = f.element, f.is_multiple()
             else:
                 a = s.locator("input[type=file]").nth(k["sira"]).element_handle()
                 coklu = a.evaluate("e => e.multiple")
@@ -411,7 +413,7 @@ class Hoyrat(Kosu):
                     if not n:
                         continue
                     d = h.nth(r.randrange(n))
-                    s.hareket = f"tohum {tohum}, adım {adim}: tıkla \"{' '.join(d.inner_text(timeout=800).split())[:25]}\""
+                    s.hareket = f"tohum {tohum}, adım {adim}: tıkla \"{' '.join(d.evaluate(YAZI, timeout=800).split())[:25]}\""
                     if self.haric and d.evaluate("(e, h) => !!e.closest(h)", self.haric):
                         continue
                     d.click(timeout=800, no_wait_after=True)

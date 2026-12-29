@@ -344,6 +344,21 @@ class OlayliEszamanlilik(unittest.TestCase):
         r = kurallar({self.WF: 'name: x\non:\n  push:\npermissions:\n  contents: read\nconcurrency:\n  group: x\njobs:\n  a:\n    runs-on: ubuntu-latest\n'})
         self.assertFalse([x for x in r if x[0] == 'actions-olay-esz'])
 
+class YaziTipiIndirme(unittest.TestCase):
+    """playwright install --with-deps chromium: 29 Aralık 2026'da dört işte 16-17 dakika yazı tipi indirme."""
+    WF = '.github/workflows/x.yml'
+
+    def kural(self, komut):
+        return [k for k, _ in kurallar({self.WF: f'name: x\non:\n  pull_request:\npermissions:\n  contents: read\njobs:\n  a:\n    runs-on: ubuntu-latest\n    steps:\n      - run: {komut}\n'})]
+
+    def test_chromium_icin_bulgu(self):
+        self.assertIn('actions-yazi-tipi', self.kural('python3 -m playwright install --with-deps chromium'))
+
+    def test_dogrusu_ve_webkit_temiz(self):
+        for k in ('python3 -m playwright install chromium', 'npx playwright install --with-deps webkit'):
+            self.assertNotIn('actions-yazi-tipi', self.kural(k))
+
+
 class CmdTurkce(unittest.TestCase):
     def test_turkce_yol_yakalanir(self):
         r = kurallar({'Baslat.cmd': '@echo off\r\ncd /d "D:\\İndirilenler\\uygulama"\r\n'})
@@ -604,6 +619,7 @@ class KararKurallari(unittest.TestCase):
     def test_gizlilik_baglantisi(self):
         d = {'index.html': '<script src="https://olcum.ysfdurak.com/o.js"></script>'}
         self.assertIn('gizlilik-baglantisi', self.k(d))
+        self.assertNotIn('gizlilik-baglantisi', self.k({'tools/build.js': "if (html.includes('olcum.ysfdurak.com')) throw new Error('x');"}))   # derleme denetimi ölçüm değildir
         d['index.html'] += '<a href="https://ysfdurak.com/tr/gizlilik/">Gizlilik</a>'
         self.assertNotIn('gizlilik-baglantisi', self.k(d))
 
@@ -627,6 +643,7 @@ class KararKurallari(unittest.TestCase):
         self.assertIn('kurum-geri-bildirim', self.k(d))
         self.assertNotIn('geri-bildirim-yolu', self.k(d))   # eski kural ölçüm betiğini yol sayıyordu: bu boşluk yakalanmıyordu
         self.assertNotIn('kurum-geri-bildirim', self.k({**d, 'web/geri-bildirim.js': '/* şablon */'}))
+        self.assertNotIn('kurum-geri-bildirim', self.k({**d, 'web/kesit.js': 'var u = KESIT_CONFIG.feedbackFormUrl;'}))   # projenin kendi kurum adresi
         self.assertIn('kurum-geri-bildirim', self.k({**d, 'node_modules/x/geri-bildirim.js': ''}))   # kütüphanedeki sayılmaz
         self.assertNotIn('kurum-geri-bildirim', self.k({k: v for k, v in d.items() if not k.startswith('kurulum/')}))   # kurum kiti yok
         ivme = {'app/page.tsx': 'x', 'app/olcum.ts': 's.src = ayar.url + "/olcum.js";', 'KURULUM.md': '# Kurulum'}
