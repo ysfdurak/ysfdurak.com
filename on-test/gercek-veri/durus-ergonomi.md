@@ -41,3 +41,8 @@
 - OCRA: toparlanma çarpanlı güncel hesap eklendi; çarpanlar iki kaynakta aynı, sonuç bir çözümlü örnekle aynı (12 puan × 1,33 = 16,0).
 - İki yönden fotoğraf: açısı bilinen karelerde REBA farkı değişmedi (1,14 → 1,12; sınamada 0,79 → 0,79), özellik yapılmadı.
 - Boyun: gerçek videoda dik duran bir kişide 14–17°, ötekinde 6° okundu; RULA sınırı 10°. İki kişiyle kural değiştirilmedi.
+**Şüpheli kalanlar için başka yöntem (29 Aralık 2026, taslak 2.0.26):** üretilmiş 30 kişiyle küçük ağ eğitildi, görülmemiş 9 kişide ve gerçek videoda sınandı.
+- Boyun 11,3° → 8,3°; gerçek videoda dik duranda 10° üstü okuma %81 → %14 (bir kişi), ötekinde %2 → %2. Eğik boynun gerçek videoda karşılaştırması yok.
+- Dönme yakalama %28 → %42, yana eğilme %26 → %47; yalnız üretilmiş karelerde ölçüldü, gerçek videoda dönen kişi yok.
+- Alınmadı: gövde (gerçekte 5,0° → 8–9°), üst kol, diz; kişinin dik karesini sıfır sayma (8,6° → 12,1°).
+- İşyeri verisi: açık ve indirilebilen, açısı ölçülmüş işyeri videosu bulunamadı; kullanıcının nokta düzeltmesinden hesaplanan fark eklendi.
