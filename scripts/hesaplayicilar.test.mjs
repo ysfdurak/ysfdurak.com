@@ -39,9 +39,10 @@ test('Fine-Kinney: örnekler ve sınıf sınırları', () => {
 
 test('WBGT: rampa örneği ve referans değerler', () => {
   const r = H.wbgt({ gunes: 0, tnw: 26, tg: 38, ta: 33, M: 415, alisik: 1 });
-  yakin(r.wbgt, 29.6, 0.001); yakin(r.ref, 26.6, 0.05); assert.equal(r.duzey, 4);
+  yakin(r.wbgt, 29.6, 0.001); yakin(r.ref, 26, 0.001); assert.equal(r.duzey, 4);
   yakin(H.wbgt({ gunes: 1, tnw: 26, tg: 38, ta: 33, M: 300, alisik: 0 }).wbgt, 29.1, 0.001);
   yakin(H.wbgt({ gunes: 0, tnw: 26, tg: 38, ta: 33, M: 300, alisik: 0 }).ref, 25.0, 0.05);
+  yakin(H.wbgt({ gunes: 0, tnw: 26, tg: 38, ta: 33, M: 520, alisik: 0 }).ref, 20, 0.001);   // denklem 21,6; tablo 20: düşük olan
 });
 
 test('Takt: 14 sn, 4 kişi; tam bölünen iş bir kişi fazla göstermez', () => {
@@ -111,7 +112,7 @@ test('Yuvarlama: ekrandaki sayı sınırın doğru tarafında görünür', () =>
   const li = (kg) => H.niosh({ kg, H: 40, V: 15, D: 60, A: 30, F: 4, sure: 1, kavrama: 1 });
   for (const [kg, s] of [[6.54, 1], [13.06, 2]]) { const r = li(kg); assert.ok(Number(r.li.toFixed(H.basamak(r.li, [1, 2, 3], 2))) > s, String(r.li)); }
   assert.equal(H.basamak(1.84, [1, 2, 3], 2), 2);
-  const w = H.wbgt({ gunes: 0, tnw: 24, tg: 32.7, ta: 0, M: 415, alisik: 1 }); assert.equal(w.duzey, 3);
+  const w = H.wbgt({ gunes: 0, tnw: 24, tg: 30.7, ta: 0, M: 415, alisik: 1 }); assert.equal(w.duzey, 3);
   assert.ok(Number(w.fark.toFixed(H.basamak(w.fark, [0, -2, 2], 1))) > 0);
   assert.equal(H.basamak(99.86, [100], 0), 1);
 });

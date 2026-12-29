@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "Isı stresi ve WBGT nasıl hesaplanır? Hesaplayıcı ve Excel formu"
 description: "WBGT ile ısı stresi değerlendirmesi: iç ve dış ortam formülleri, iş yüküne ve ısıya alışmaya göre referans değerler, yükleme rampası örneği ve önlemler."
-updated: "2026-12-16"
+updated: "2026-12-29"
 image: "/img/durus/og.jpg"
 alt: "/en/guides/wbgt-heat-stress/"
 tool:
@@ -42,15 +42,15 @@ Formülde en büyük ağırlığın yaş termometrede olduğuna dikkat edin: nem
 
 ## Referans değerler
 
-Referans değer iş yükü arttıkça düşer. Isıya alışık olmayanlar (yeni başlayanlar, izinden dönenler) için daha da düşüktür. Aşağıdaki değerler, ISO 7243 referans eğrilerinden her iş yükü sınıfı için tipik bir metabolik hızda hesaplandı.
+Referans değer iş yükü arttıkça düşer. Isıya alışık olmayanlar (yeni başlayanlar, izinden dönenler) için daha da düşüktür. ISO 7243 bu değeri hem bir denklemle hem bir tabloyla verir; ikisi arasında 1,6 °C'ye varan fark vardır. Aşağıda her iş yükü için ikisinden düşük, yani daha temkinli olanı yazıyor.
 
 | İş yükü | Örnek | Isıya alışık | Alışık değil |
 | --- | --- | --- | --- |
 | Dinlenme | Oturarak | 33,0 °C | 30,8 °C |
-| Hafif | Oturarak el işi, yavaş yürüme | 30,8 °C | 28,1 °C |
-| Orta | Sürekli kol-bacak işi, el arabası | 28,2 °C | 25,0 °C |
-| Ağır | Yoğun kol-gövde işi, ağır malzeme taşıma | 26,6 °C | 23,0 °C |
-| Çok ağır | Merdiven, maksimuma yakın tempo | 25,5 °C | 21,6 °C |
+| Hafif | Oturarak el işi, yavaş yürüme | 30,0 °C | 28,1 °C |
+| Orta | Sürekli kol-bacak işi, el arabası | 28,0 °C | 25,0 °C |
+| Ağır | Yoğun kol-gövde işi, ağır malzeme taşıma | 26,0 °C | 23,0 °C |
+| Çok ağır | Merdiven, maksimuma yakın tempo | 25,0 °C | 20,0 °C |
 
 Değerler standart iş kıyafeti içindir. Koruyucu tulum gibi kıyafetlerde düzeltme gerekir.
 
@@ -64,7 +64,7 @@ Temmuz öğleden sonra, kapalı rampada elle yükleme. Rampa kapıları güneşe
 
 > WBGT = 0,7 × 26 + 0,3 × 38 = **29,6 °C**
 >
-> Referans (ağır iş, alışık) = **26,6 °C** → **3 °C aşım**
+> Referans (ağır iş, alışık) = **26,0 °C** → **3,6 °C aşım**
 
 Referans değer belirgin biçimde aşıldı. Isıya alışık olmayan yeni bir çalışan için referans 23,0 °C olduğundan aşım 6,6 °C'ye çıkar.
 
@@ -74,13 +74,13 @@ Referans değer belirgin biçimde aşıldı. Isıya alışık olmayan yeni bir �
 
 > Yeni WBGT = 0,7 × 26 + 0,3 × 32 = **27,8 °C**
 >
-> Yeni referans (orta iş, alışık) = **28,2 °C** → referansın 0,4 °C altında
+> Yeni referans (orta iş, alışık) = **28,0 °C** → referansın 0,2 °C altında
 
 Sonuç referansa çok yakın. Su, gölgeli dinlenme alanı ve izleme yine gerekir. En sıcak saatlerde iş-dinlenme döngüsü planlanmalıdır.
 
 <figure class="rehber-gorsel dar">
-  <a href="/img/rehber/isi-stresi/durus-wbgt.webp" title="Büyük boyutta aç"><img src="/img/rehber/isi-stresi/durus-wbgt.webp" width="1143" height="532" alt="Duruş ısı stresi sonucu: WBGT 29,6 derece, ağır iş için referans 26,6; fark artı 3 derece, referans değer belirgin aşıldı" loading="lazy" decoding="async" /></a>
-  <figcaption>Bu rehberdeki örnek Duruş'un WBGT formunda: 29,6 °C, ağır iş referansı 26,6 °C. Referans değer 3 °C aşılıyor. Uygulama sonucun altında önlem önerir.</figcaption>
+  <a href="/img/rehber/isi-stresi/durus-wbgt.webp" title="Büyük boyutta aç"><img src="/img/rehber/isi-stresi/durus-wbgt.webp" width="1143" height="534" alt="Duruş ısı stresi sonucu: WBGT 29,6 derece, ağır iş için referans 26,0; fark artı 3,6 derece, referans değer belirgin aşıldı" loading="lazy" decoding="async" /></a>
+  <figcaption>Bu rehberdeki örnek Duruş'un WBGT formunda: 29,6 °C, ağır iş referansı 26,0 °C. Referans değer 3,6 °C aşılıyor. Uygulama sonucun altında önlem önerir.</figcaption>
 </figure>
 
 ## Önlem türleri

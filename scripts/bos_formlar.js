@@ -3,7 +3,7 @@
    Elle ya da Excel'de doldurulacak hücreler jeton taşır: §m işaret kutusu, §t ara skor, §r sonuç, §g serbest giriş, §A/§B/§C tablo hücresi. */
 window.bosForm=(k,acik)=>{
   const durus=['reba','rula','owas'].includes(k), kopya=x=>JSON.parse(JSON.stringify(x));
-  const kayit=(ov,adj)=>({type:'posture',task:acik,ov,adj:{...kopya(ADJ0),...adj},points:{},created:'2026-12-16T00:00:00Z'});
+  const kayit=(ov,adj)=>({type:'posture',task:acik,ov,adj:{...kopya(ADJ0),work:Object.keys(WORK).find(w=>WORK[w]===k),...adj},points:{},created:'2026-12-16T00:00:00Z'});
   const hep=v=>({shock:v,trunkTwist:v,trunkSide:v,neckTwist:v,neckSide:v,uaAbd:v,uaRaised:v,uaSupported:v,wristDev:v,actStatic:v,actRepeat:v,actRapid:v,laMidline:v,wristTwistEnd:v});
   let V;
   if(durus){
