@@ -13,3 +13,5 @@
 - **Sapma:** eş zamanlı iş makineden uzun sürünce (13.12, 13.16) çevrimi o iş belirler; program onu hiç katmıyordu, standart süre %4,7 ve %6,6 kısa çıkıyordu. #91 ile düzeldi: 2,408 ve 2,113 dk, kitapla aynı.
 - **Eksik:** makineye operatörünkinden farklı pay verilemiyor (13.9, 13.10; %3,1 ve %1,9 kısa).
 - General Electric çevrim tablosu kaynaklarla aynı.
+
+**2.9.0, gerçek Windows, internetsiz (29 Aralık 2026):** yalnız programın ağ çıkışı kapatıldı (bilgisayarın bağlantısı değil). "Güncellemeler" düğmesi iki dilde de "denetlenemedi" iletisini verdi, program çalışmaya devam etti.

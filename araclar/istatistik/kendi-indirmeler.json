@@ -386,6 +386,20 @@
       "hedef": "ivme-oneri-kaizen",
       "adet": 1,
       "neden": "Kullanıcının kendi sunucusunda 1.0.2 kurulum denemesi (docker compose imajı çekti). 28 Aralık 2026'da sohbet kaydından sonradan yazıldı."
+    },
+    {
+      "tarih": "2026-12-29",
+      "tur": "release",
+      "hedef": "ShiftFlow/v3.17.0/ShiftFlow-windows-v3.17.0.zip",
+      "adet": 1,
+      "neden": "Windows denemesi: iş akışının kopyası bu oturumdan indirilemedi (ağ izni yok), Release dosyası alındı."
+    },
+    {
+      "tarih": "2026-12-29",
+      "tur": "release",
+      "hedef": "video-zaman-etudu/v2.9.0/VideoZamanEtudu_Windows_x64.zip",
+      "adet": 1,
+      "neden": "Windows'ta internetsiz güncelleme denetimi denemesi."
     }
   ]
 }
