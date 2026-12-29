@@ -134,3 +134,17 @@ durus/sonuc.webp | Sonuç: puan ve hesap dökümü
 **Senaryo:** Mülakatçı "neden hatayı sıfıra indirmediniz?" diyor. → Tek fotoğrafta derinlik yok; aynı görüntüye uyan birden çok duruş var. Hatayı azaltırım, kalanı ekranda söylerim. Daha doğrusu için ikinci bir çekim yönü gerekir.
 **Sayılar:** 805 kare, eğitimde olmayan iki kişi: dirsek 8,3° → 5,8°, gövde 5,0° → 4,7°, diz 10,9° → 10,2°
 **Anahtar:** düzenli hata öğrenilir, öteki kameralardan doğru cevap, yarısı uygulanır, üst kol alınmadı
+
+### Kullanıcı düzeltince sonuç neden kötüleşti?
+**Nerede:** `w3Aci`, `postureCompute` · ayrıntı `docs/PROJE.md` ("Kullanıcı düzeltince açı neden bozuluyordu?")
+**Ne işe yarar:** Önden çekilmiş karede çizim derinliği göstermez: kameraya uzanan kol aşağı sarkıyor görünür. Kullanıcı noktayı taşıyınca program derinliği atıp çizime dönüyordu, yani düzelten kişi dokunmayandan kötü sonuç alıyordu. Şimdi noktanın yeri kullanıcıdan, derinliği modelden alınır.
+**Dikkat:** İki parçanın ayrı ayrı doğru olması yetmez. Otomatik okuma da çizim de sınanmıştı; ikisi arasındaki geçiş sınanmamıştı.
+**Senaryo:** Kullanıcının otomatik sonucu düzeltebildiği bir ekran yapıyorsun. Neyi ölçersin? → Üç durumu: hiç dokunulmamış, biraz düzeltilmiş, tamamı düzeltilmiş. Düzeltilmiş hâl daha kötüyse ekran kullanıcıyı cezalandırıyordur.
+**Sayılar:** önden 474 kare, bütün noktalar düzeltilince üst kol hatası: eskiden 50°, şimdi 21°; hiç dokunulmazsa 24°
+**Anahtar:** derinlik korunur, düzeltme sonrası ölçülür, geçiş sınanır
+
+### En doğru yöntem neden yayımlanmadı?
+**Ne işe yarar:** Aynı duruşu iki yönden çekip noktaları elle koymak üst kol hatasını 4–7°'ye indiriyordu. Kod bitti, testleri geçti, yayımlanmadı: sahada kimse iki fotoğraf çekip iki karede nokta düzeltmez.
+**Dikkat:** Doğruluk tek başına değer değildir; kullanıcının yapacağı iş onun bedelidir. Bu soru kod yazılmadan sorulmalıydı.
+**Senaryo:** Daha doğru ama üç kat uğraştıran bir özellik istendi. → Önce "bunu her gün kim yapar?" diye sorarım. Cevap yoksa aynı kazancı ek iş istemeden nereden bulacağıma bakarım.
+**Anahtar:** kullanıcının bedeli, sahada yapılabilirlik, önce sor sonra yaz
