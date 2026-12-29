@@ -15,7 +15,7 @@ Not: dosya listesi `git ls-files`'tan gelir; yeni depoda dosyalar en az `git add
 bu durumda sonuç "temiz" sayılmaz ve açık issue kapatılmaz).
 İstisnalar: araclar/guvenlik/istisnalar.json (her istisna gerekçesiyle).
 """
-import datetime, json, os, re, subprocess, sys, urllib.parse, urllib.request
+import datetime, json, os, re, subprocess, sys, time, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import eski_karar  # noqa: E402  (aynı klasör)
 from collections import Counter
@@ -52,6 +52,48 @@ def kopya_ozu(t):
             continue
         ozu.append(y)
     return ozu
+
+
+KOPYA_SURESI = 7  # gün
+ONCELIKLI = {'csv-formul', 'npm-audit', 'pip-audit', 'gizli-anahtar'}   # orta olsa da raporun başında
+
+
+def kopyalar(d, F, depo):
+    """Depodaki ortak şablon kopyaları: (dosya, şablonun adı, şablonun yolu). Kopya ilk beş satırında kaynağını yazar."""
+    for f in F:
+        if f.startswith(tuple(a for a in ATLA if a != 'lib/')) or not f.endswith(('.js', '.mjs', '.cjs', '.py')) or depo == 'ysfdurak.com':
+            continue
+        bas = '\n'.join(oku(os.path.join(d, f)).splitlines()[:5])
+        m = re.search(r'Kaynak:\s*ysfdurak\.com/((?:sablonlar|araclar/i18n)/[A-Za-z0-9_./-]*[A-Za-z0-9_])', bas)   # ortak çeviri kopyaları da
+        if not m:
+            continue
+        kaynak = os.path.join(KOK, m.group(1))
+        if os.path.isdir(kaynak):
+            kaynak = os.path.join(kaynak, os.path.basename(f))
+        if os.path.isfile(kaynak):
+            yield f, m.group(1), kaynak
+
+
+def _git(*a):
+    r = subprocess.run(['git', '-C', KOK, *a], capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else ''
+
+
+def kopya_gecikme(kaynak, kopya):
+    """Kopya kaç gündür eski: kopyayla aynı olan son şablon sürümünden SONRAKİ ilk değişiklikten bugüne. Şablon sık değişince
+    süre sıfırlanmasın diye son değişiklik günü kullanılmaz. Geçmiş yoksa (sığ klon) ya da kopya hiçbir sürüme uymuyorsa
+    (elle değiştirilmiş) None: süre söylenmez, bulgu yine kalır."""
+    if _git('rev-parse', '--is-shallow-repository').strip() != 'false':
+        return None
+    yol, ozu, sonraki = os.path.relpath(kaynak, KOK), kopya_ozu(kopya), None
+    for satir in _git('log', '-60', '--format=%H %ct', '--', yol).splitlines():
+        sha, zaman = satir.split()
+        if kopya_ozu(_git('show', f'{sha}:{yol}')) == ozu:
+            return None if sonraki is None else int((time.time() - sonraki) // 86400)
+        sonraki = int(zaman)
+    return None
+
+
 ISTISNA = json.load(open(os.path.join(BURASI, 'istisnalar.json'), encoding='utf-8'))
 SIRA = ['YÜKSEK', 'orta', 'düşük', 'bilgi']
 SECRET = re.compile(r'(sk-ant-api[0-9A-Za-z_-]{20,}|(?<![A-Za-z0-9+/=])AKIA[0-9A-Z]{16}(?![A-Za-z0-9+/=])|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|'
@@ -617,7 +659,7 @@ def tara(d, audit=False):
             if f.endswith('.py') and not re.search(r'(^|/)(tests?|testler)/|(^|/)test_[^/]*$|_test\.py$', f) and \
                     re.search(r'datetime\.(now|today)\(\s*\)|date\.today\(\s*\)', s):
                 b('düşük', 'saat-dilimi', 'Sunucuda saat dilimi belirtilmeden şimdiki zaman: konteyner UTC ise gün sınırı 3 saat kayar', f)
-    olculen = [f for f, s in metin.items() if 'olcum.ysfdurak' in yorum_satirsiz(s, f) and not f.endswith('.md') and not re.search(r'(^|/)(\.env|.*ornek.*\.json)|(^|/)(tests?|testler)/', f)]   # test izin listesindeki adres ölçüm sayılmaz
+    olculen = [f for f, s in metin.items() if 'olcum.ysfdurak' in yorum_satirsiz(s, f) and not f.endswith('.md') and not re.search(r'(^|/)(\.env|.*ornek.*\.json)|(^|/)(tests?|testler|tools|araclar)/', f)]   # test izin listesindeki ya da derleme denetimindeki adres ölçüm sayılmaz (WDL tools/build.js, 29 Aralık 2026)
     if olculen and not any(re.search(r'ysfdurak\.com/(tr/gizlilik|en/privacy|gizlilik)|href=\{?[^>]{0,120}(gizlilik|privacy)', s, re.I) for f, s in metin.items() if not f.endswith('.md')):
         b('düşük', 'gizlilik-baglantisi', 'Ölçüm betiği var ama arayüzde gizlilik bağlantısı yok (ysfdurak.com/tr/gizlilik/)', olculen[0])
 
@@ -651,7 +693,9 @@ def tara(d, audit=False):
     # kuralı ölçüm betiğini yol saydığı için yakalamamıştı. Kendi kurum içi yolu olan proje istisnalar.json'a gerekçe yazar.
     kurum_kiti = any(re.search(r'(^|/)kurulum/|(^|/)KURULUM\.md$', f) for f in F)
     olcum_yukleyen = [f for f, s in metin.items() if not _disari.search(f) and re.search(r'olcum\.ysfdurak\.com/olcum\.js|"/olcum\.js"', s)]
-    if arayuz and kurum_kiti and olcum_yukleyen and not any(re.search(r'(^|/)geri-bildirim\.js$', f) and not _disari.search(f) for f in F):
+    # Kesit SQL, Python, Power BI: düğme kurumda da var, adresi config.js'teki feedbackFormUrl'dir (29 Aralık 2026: yanlış alarmdı)
+    kendi_yolu = any('feedbackFormUrl' in s for f, s in metin.items() if not _disari.search(f))
+    if arayuz and kurum_kiti and olcum_yukleyen and not kendi_yolu and not any(re.search(r'(^|/)geri-bildirim\.js$', f) and not _disari.search(f) for f in F):
         b('düşük', 'kurum-geri-bildirim', 'Ortak ölçüm düğmesi yalnız resmî demoda; kurum kurulumunda "Geri bildirim ver" yolu yok: sablonlar/geri-bildirim kopyasını resmî demo dışında yükle', olcum_yukleyen[0])
 
     # Yüklenen CSV'nin kodlaması (18 Aralık 2026, İvme kör test ön kontrolü; ilk kez Termin/Sırdaş): Türkçe Excel'in CSV
@@ -843,20 +887,17 @@ def tara(d, audit=False):
     # --- Ortak şablon kopyaları: "Kaynak: ysfdurak.com/sablonlar/…" satırı olan dosya kaynağıyla aynı kalmalı. lib/ burada
     # atlanmaz: ATLA'daki lib/ dışarıdan gelen kütüphane içindir, oysa Destek ve İvme kendi kodunu lib/'de tutar ve ortak
     # paketler (ör. sablonlar/ice-aktarma) oraya kopyalanabilir (21 Aralık 2026).
-    for f in F:
-        if f.startswith(tuple(a for a in ATLA if a != 'lib/')) or not f.endswith(('.js', '.mjs', '.cjs', '.py')):
+    # Yayma tek komut: python3 araclar/portfoy/kopya_yay.py <depo> --yaz. Bir haftadan uzun eski kalan kopya 'kopya-gecikti' olur ve
+    # projenin sonraki PR'ını durdurur (pr_tara.py): CSV paketinin acil düzeltmesi 27 Aralık 2026'da şablonda çıktı, 8 projede kaldı.
+    for f, ad, kaynak in kopyalar(d, F, depo):
+        kopya = oku(os.path.join(d, f))
+        if istisna_mi(depo, 'kopya-sapma', f) or kopya_ozu(oku(kaynak)) == kopya_ozu(kopya):   # bilerek ayrılan kopya gecikmiş de sayılmaz
             continue
-        bas = '\n'.join(oku(os.path.join(d, f)).splitlines()[:5])
-        m = re.search(r'Kaynak:\s*ysfdurak\.com/((?:sablonlar|araclar/i18n)/[A-Za-z0-9_./-]*[A-Za-z0-9_])', bas)   # ortak çeviri kopyaları da
-        if not m or depo == 'ysfdurak.com':
-            continue
-        kaynak = os.path.join(KOK, m.group(1))
-        if os.path.isdir(kaynak):
-            kaynak = os.path.join(kaynak, os.path.basename(f))
-        if not os.path.isfile(kaynak):
-            continue
-        if kopya_ozu(oku(kaynak)) != kopya_ozu(oku(os.path.join(d, f))):
-            b('orta', 'kopya-sapma', f'Şablon kopyası kaynağından ayrılmış ({m.group(1)}); değişikliği önce şablonda yap, sonra kopyala', f)
+        gun, test = kopya_gecikme(kaynak, kopya), re.search(r'(^|/)(tests?|testler)/', f)
+        if gun is not None and gun > KOPYA_SURESI:
+            b('orta' if test else 'YÜKSEK', 'kopya-gecikti', f'{"Test" if test else "Ürün kodundaki"} şablon kopyası {gun} gündür eski ({ad}): python3 araclar/portfoy/kopya_yay.py <depo> --yaz', f)
+        else:
+            b('orta', 'kopya-sapma', f'Şablon kopyası kaynağından ayrılmış ({ad}); değişikliği önce şablonda yap, sonra kopyala', f)
 
     # --- "Bugün" UTC'den alınmasın (ortak çatı paket 3, 22 Aralık 2026): Türkiye'de 00.00-03.00 arasında bir gün geride kalır.
     # Sunucu ve ortak kayıt trGunu(), verisi cihazda kalan araç yerelGun() kullanır (sablonlar/ortak-cati/zaman.mjs).
@@ -1380,7 +1421,7 @@ def main():
     # bütün kurallar bilerek yazılmış güvensiz örneklerde boş alarm verir (Kesit Python, 23 Aralık 2026); iş akışları ise orada da koşar.
     yalniz, dal = secenek('yalniz'), secenek('dal')
     satir = ['# Portföy güvenlik taraması' + (f': {dal} dalları' if dal else ''), '', f'Kurallar ve gerekçeleri: `docs/GUVENLIK_TEMELI.md`. İstisnalar: `araclar/guvenlik/istisnalar.json`.', '']
-    taranan = []
+    taranan, oncelikli = [], []
     for d in args:
         depo, B = tara(d, audit)
         if yalniz:
@@ -1389,6 +1430,8 @@ def main():
             B += derleme(depo)
         taranan.append(depo)
         toplam.update(s for s, *_ in B)
+        oncelikli += [(depo, s, m, y) for s, k, m, y in B if s == 'YÜKSEK' or (s == 'orta' and k in ONCELIKLI)
+                      or (k == 'kopya-sapma' and not re.search(r'(^|/)(tests?|testler)/', y or ''))]
         if not B:
             satir.append(f'- **{depo}**: temiz' + (' (bağımlılık denetimi tamamlanamadı, aşağıya bak)' if any(e[0] == depo for e in EKSIK) else ''))
             continue
@@ -1400,6 +1443,8 @@ def main():
         for (s, m), n in sorted(grup.items(), key=lambda x: SIRA.index(x[0][0])):
             ys = [y for y in yerler[(s, m)] if y][:3]
             satir.append(f'  - [{s}] {m}' + (f' ×{n}' if n > 1 else '') + (f' — `{"`, `".join(ys)}`' if ys else ''))
+    if oncelikli:   # 21 Aralık 2026'dan sonra 50 satırlık listede ürün kodundaki bozukluk test kopyalarının arasında kayboldu
+        satir[3:3] = ['', '## Önce bunlar', ''] + [f'- **{d}** [{s}] {m}' + (f' — `{y}`' if y else '') for d, s, m, y in oncelikli] + ['', '## Bütün bulgular']
     eksik_depo = [x for x in beklenen if x not in taranan and x not in atlanan]
     satir += ['', '## Kapsam', '',
               f'- Beklenen: {len(beklenen)} depo' if beklenen else '- Beklenen: liste verilmedi',
