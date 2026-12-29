@@ -889,7 +889,7 @@ def tara(d, audit=False):
     # projenin sonraki PR'ını durdurur (pr_tara.py): CSV paketinin acil düzeltmesi 27 Aralık 2026'da şablonda çıktı, 8 projede kaldı.
     for f, ad, kaynak in kopyalar(d, F, depo):
         kopya = oku(os.path.join(d, f))
-        if kopya_ozu(oku(kaynak)) == kopya_ozu(kopya):
+        if istisna_mi(depo, 'kopya-sapma', f) or kopya_ozu(oku(kaynak)) == kopya_ozu(kopya):   # bilerek ayrılan kopya gecikmiş de sayılmaz
             continue
         gun, test = kopya_gecikme(kaynak, kopya), re.search(r'(^|/)(tests?|testler)/', f)
         if gun is not None and gun > KOPYA_SURESI:

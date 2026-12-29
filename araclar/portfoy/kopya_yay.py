@@ -30,7 +30,7 @@ def birlestir(kaynak, kopya):
 def eski_kopyalar(depo_klasoru, yalniz=''):
     d = os.path.abspath(depo_klasoru)
     for f, ad, kaynak in tara.kopyalar(d, tara.dosyalar(d), os.path.basename(d)):
-        if ad.startswith(yalniz) and tara.kopya_ozu(tara.oku(kaynak)) != tara.kopya_ozu(tara.oku(os.path.join(d, f))):
+        if ad.startswith(yalniz) and not tara.istisna_mi(os.path.basename(d), 'kopya-sapma', f) and tara.kopya_ozu(tara.oku(kaynak)) != tara.kopya_ozu(tara.oku(os.path.join(d, f))):
             yield os.path.join(d, f), ad, kaynak
 
 

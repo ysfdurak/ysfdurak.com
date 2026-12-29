@@ -1,6 +1,6 @@
 <!-- bolum: Güvenlik ve gizlilik -->
 ### Gelişim CSV'sinde formül koruması yoktu (Diyalog)
-**Etiket:** proje=diyalog-atolyesi · tarih=2026-12-29 · ciddiyet=dusuk · bulan=denetim · uygulanir=hepsi
+**Etiket:** proje=diyalog-atolyesi · tarih=2026-12-29 · ciddiyet=dusuk · bulan=guvenlik-taramasi · uygulanir=hepsi
 **Nerede:** diyalog-atolyesi · `web/app.js` `gelisimCsv`
 **Ne oldu:** İndirilen gelişim tablosunda = + - @ ile başlayan metin Excel'de formül olarak çalışabilirdi. Tabloya tarih, senaryo adı ve puan yazıldığı için etkisi düşüktü; senaryo kimliği tarayıcı deposundan geldiğinden dışarıdan değiştirilebilirdi.
 **Kök neden:** CSV üç satırlık yerel bir işlevle yazıldı, ortak paketin `csvHucre` kuralı bilinmeden. Haftalık tarama 28 Aralık'ta bulguyu yazdı, listede kayboldu.
