@@ -1082,6 +1082,137 @@
           "alinti": "### Otomatik açı nasıl daha doğru okunur hâle geldi?"
         }
       ]
+    },
+    {
+      "id": "pd-projeler-durus-19",
+      "tur": "yaz",
+      "soru": "Kullanıcı düzeltince sonuç neden kötüleşti?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Önden çekilmiş karede çizim derinliği göstermez: kameraya uzanan kol aşağı sarkıyor görünür. Kullanıcı noktayı taşıyınca program derinliği atıp çizime dönüyordu, yani düzelten kişi dokunmayandan kötü sonuç alıyordu. Şimdi noktanın yeri kullanıcıdan, derinliği modelden alınır. Dikkat: İki parçanın ayrı ayrı doğru olması yetmez. Otomatik okuma da çizim de sınanmıştı; ikisi arasındaki geçiş sınanmamıştı.",
+      "ozet": {
+        "konu": "Kullanıcı düzeltince sonuç neden kötüleşti?",
+        "arka": "**Nerede:** `w3Aci`, `postureCompute` · ayrıntı `docs/PROJE.md` (\"Kullanıcı düzeltince açı neden bozuluyordu?\")\n\n**Ne işe yarar:** Önden çekilmiş karede çizim derinliği göstermez: kameraya uzanan kol aşağı sarkıyor görünür. Kullanıcı noktayı taşıyınca program derinliği atıp çizime dönüyordu, yani düzelten kişi dokunmayandan kötü sonuç alıyordu. Şimdi noktanın yeri kullanıcıdan, derinliği modelden alınır.\n\n**Dikkat:** İki parçanın ayrı ayrı doğru olması yetmez. Otomatik okuma da çizim de sınanmıştı; ikisi arasındaki geçiş sınanmamıştı.",
+        "nerede": "`w3Aci`, `postureCompute` · ayrıntı `docs/PROJE.md` (\"Kullanıcı düzeltince açı neden bozuluyordu?\")",
+        "ne": "Önden çekilmiş karede çizim derinliği göstermez: kameraya uzanan kol aşağı sarkıyor görünür. Kullanıcı noktayı taşıyınca program derinliği atıp çizime dönüyordu, yani düzelten kişi dokunmayandan kötü sonuç alıyordu. Şimdi noktanın yeri kullanıcıdan, derinliği modelden alınır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "İki parçanın ayrı ayrı doğru olması yetmez. Otomatik okuma da çizim de sınanmıştı; ikisi arasındaki geçiş sınanmamıştı.",
+        "sayilar": []
+      },
+      "unite": "projeler-durus",
+      "bolum": "Kalite",
+      "anahtar": [
+        "derinlik korunur",
+        "düzeltme sonrası ölçülür",
+        "geçiş sınanır"
+      ],
+      "ipuclari": [
+        "`w3Aci`, `postureCompute` · ayrıntı `docs/PROJE.md` (\"Kullanıcı düzeltince açı neden bozuluyordu?\")",
+        "Duruş proje dosyası › Kalite",
+        "Önden çekilmiş karede çizim derinliği…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Kullanıcı düzeltince sonuç neden kötüleşti?"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-19s",
+      "tur": "senaryo",
+      "soru": "Kullanıcının otomatik sonucu düzeltebildiği bir ekran yapıyorsun. Neyi ölçersin?",
+      "cevap": "Üç durumu: hiç dokunulmamış, biraz düzeltilmiş, tamamı düzeltilmiş. Düzeltilmiş hâl daha kötüyse ekran kullanıcıyı cezalandırıyordur.",
+      "unite": "projeler-durus",
+      "bolum": "Kalite",
+      "anahtar": [
+        "derinlik korunur",
+        "düzeltme sonrası ölçülür",
+        "geçiş sınanır"
+      ],
+      "ipuclari": [
+        "`w3Aci`, `postureCompute` · ayrıntı `docs/PROJE.md` (\"Kullanıcı düzeltince açı neden bozuluyordu?\")",
+        "Duruş proje dosyası › Kalite",
+        "Önden çekilmiş karede çizim derinliği…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Kullanıcı düzeltince sonuç neden kötüleşti?"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-20",
+      "tur": "yaz",
+      "soru": "En doğru yöntem neden yayımlanmadı?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Aynı duruşu iki yönden çekip noktaları elle koymak üst kol hatasını 4–7°'ye indiriyordu. Kod bitti, testleri geçti, yayımlanmadı: sahada kimse iki fotoğraf çekip iki karede nokta düzeltmez. Dikkat: Doğruluk tek başına değer değildir; kullanıcının yapacağı iş onun bedelidir. Bu soru kod yazılmadan sorulmalıydı.",
+      "ozet": {
+        "konu": "En doğru yöntem neden yayımlanmadı?",
+        "arka": "**Ne işe yarar:** Aynı duruşu iki yönden çekip noktaları elle koymak üst kol hatasını 4–7°'ye indiriyordu. Kod bitti, testleri geçti, yayımlanmadı: sahada kimse iki fotoğraf çekip iki karede nokta düzeltmez.\n\n**Dikkat:** Doğruluk tek başına değer değildir; kullanıcının yapacağı iş onun bedelidir. Bu soru kod yazılmadan sorulmalıydı.",
+        "nerede": "",
+        "ne": "Aynı duruşu iki yönden çekip noktaları elle koymak üst kol hatasını 4–7°'ye indiriyordu. Kod bitti, testleri geçti, yayımlanmadı: sahada kimse iki fotoğraf çekip iki karede nokta düzeltmez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Doğruluk tek başına değer değildir; kullanıcının yapacağı iş onun bedelidir. Bu soru kod yazılmadan sorulmalıydı."
+      },
+      "unite": "projeler-durus",
+      "bolum": "Kalite",
+      "anahtar": [
+        "kullanıcının bedeli",
+        "sahada yapılabilirlik",
+        "önce sor sonra yaz"
+      ],
+      "ipuclari": [
+        "Duruş proje dosyası › Kalite",
+        "Duruş proje dosyası › Kalite",
+        "Aynı duruşu iki yönden çekip noktaları…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### En doğru yöntem neden yayımlanmadı?"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-20s",
+      "tur": "senaryo",
+      "soru": "Daha doğru ama üç kat uğraştıran bir özellik istendi.",
+      "cevap": "Önce \"bunu her gün kim yapar?\" diye sorarım. Cevap yoksa aynı kazancı ek iş istemeden nereden bulacağıma bakarım.",
+      "unite": "projeler-durus",
+      "bolum": "Kalite",
+      "anahtar": [
+        "kullanıcının bedeli",
+        "sahada yapılabilirlik",
+        "önce sor sonra yaz"
+      ],
+      "ipuclari": [
+        "Duruş proje dosyası › Kalite",
+        "Duruş proje dosyası › Kalite",
+        "Aynı duruşu iki yönden çekip noktaları…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### En doğru yöntem neden yayımlanmadı?"
+        }
+      ]
     }
   ]
 }
