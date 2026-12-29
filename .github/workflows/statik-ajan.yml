@@ -25,6 +25,7 @@ jobs:
   # zamanlanmış koşusu yalnız yedektir: son 20 saatte sunucunun başlattığı (workflow_dispatch) koşu varsa atlanır.
   zaman:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     outputs:
       atla: ${{ steps.z.outputs.atla }}
     steps:
@@ -44,6 +45,7 @@ jobs:
     needs: zaman
     if: needs.zaman.outputs.atla != '1'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     outputs:
       siteler: ${{ steps.p.outputs.siteler }}
     steps:
@@ -54,7 +56,7 @@ jobs:
   ajan:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
