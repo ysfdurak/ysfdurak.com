@@ -221,7 +221,7 @@ def calistir(b, kok, en):
     if var('isi'):
         form(g, 'heat', {'tnw': '26', 'tg': '38', 'M': '415'})
         dokum_ac(g)
-        bekle(g, nk('29,6').replace('.', r'\.') + '.*' + nk('26,6').replace('.', r'\.'), 'WBGT rehberi')
+        bekle(g, nk('29,6').replace('.', r'\.') + '.*' + nk('26,0').replace('.', r'\.'), 'WBGT rehberi')
         cek(g, f'rehber/isi-stresi/durus-wbgt{s}', ['#fResult'])
     if var('gurultu'):
         # Rehberdeki örnek: NIOSH HHE 2021-0111-3391 ölçümleri, varsayımlı süreler

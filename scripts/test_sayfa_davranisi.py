@@ -68,7 +68,7 @@ class Sayfa(unittest.TestCase):
             self.p.select_option('[name=gunes]', '1'); self.p.fill('[name=ta]', ''); self.assertIn(hata, self.sonuc())
             self.p.select_option('[name=gunes]', '0'); self.assertIn('WBGT = 26', self.sonuc())
         self.p.select_option('[name=M]', '415')
-        for tg in ('32,7', '32,6'):
+        for tg in ('30,7', '30,6'):
             self.p.fill('[name=tg]', tg); self.assertNotRegex(self.sonuc(), r'[+-]0,0 °C')
         self.p.fill('[name=tnw]', '40'); self.p.fill('[name=tg]', '20'); self.assertIn('ölçümü kontrol et', self.sonuc())
 

@@ -71,9 +71,11 @@
     var r = Math.round(g.O * g.F * g.S * 100) / 100;
     return { risk: r, duzey: r < 20 ? 0 : r < 70 ? 1 : r < 200 ? 2 : r < 400 ? 3 : 4 };
   }
+  // ISO 7243:2017 Tablo A.1 (W: alışık, alışık değil). Referans, denklem ile tablodan düşük olanıdır; Duruş ile aynı (29 Aralık 2026).
+  var WBGT_TABLO = { 115: [33, 32], 180: [30, 29], 300: [28, 26], 415: [26, 23], 520: [25, 20] };
   function wbgt(g) {
     var w = g.gunes ? 0.7 * g.tnw + 0.2 * g.tg + 0.1 * g.ta : 0.7 * g.tnw + 0.3 * g.tg;
-    var ref = g.alisik ? 56.7 - 11.5 * Math.log10(g.M) : 59.9 - 14.1 * Math.log10(g.M), fark = esitle(w - ref, 0);
+    var ref = Math.min(g.alisik ? 56.7 - 11.5 * Math.log10(g.M) : 59.9 - 14.1 * Math.log10(g.M), WBGT_TABLO[g.M][g.alisik ? 0 : 1]), fark = esitle(w - ref, 0);
     // Yaş termometre buharlaşmayla serinler; glob ve kuru değerin üstünde okunuyorsa ölçüm ya da alan karışmıştır.
     return { supheli: g.tnw > g.tg || (!!g.gunes && g.tnw > g.ta), wbgt: w, ref: ref, fark: fark, duzey: fark <= -2 ? 1 : fark <= 0 ? 2 : fark <= 2 ? 3 : 4 };
   }

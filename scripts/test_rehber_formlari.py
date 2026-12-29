@@ -38,7 +38,7 @@ class Kayitli(unittest.TestCase):
         for k, bek in (('reba', (10, 5)), ('rula', (5, 3)), ('rosa', (6, 3)), ('owas', (3, 1))):
             for son, o in (('formu', ('Örnek önce', 'Örnek sonra')), ('worksheet', ('Example before', 'Example after'))):
                 w = ac(f'{k}-{son}.xlsx', data_only=True); self.assertEqual(tuple(w[x][SONUC[k]].value for x in o), bek, f'{k} {son}')
-        for k, sonuc, bek in (('kim19', 'cSm cSf', ([80, 96], [44, 60])), ('kimpp', 'cSm cSf', ([42, 54.6], [21, 27.3])), ('niosh', 'cRWL cLI', ([6.52, 1.84], [12.99, 0.92])), ('noise', 'clex', ([87.1], [83.6])), ('heat', 'cW cR cF', ([29.6, 26.6, 3], [27.8, 28.2, -0.4])), ('light', 'cE cN cU cO', ([660, 480, 0.73, 0.88], [790, 590, 0.75, 1.05]))):
+        for k, sonuc, bek in (('kim19', 'cSm cSf', ([80, 96], [44, 60])), ('kimpp', 'cSm cSf', ([42, 54.6], [21, 27.3])), ('niosh', 'cRWL cLI', ([6.52, 1.84], [12.99, 0.92])), ('noise', 'clex', ([87.1], [83.6])), ('heat', 'cW cR cF', ([29.6, 26, 3.6], [27.8, 28, -0.2])), ('light', 'cE cN cU cO', ([660, 480, 0.73, 0.88], [790, 590, 0.75, 1.05]))):
             for ad, sayfalar in zip(EK[k], (('Örnek önce', 'Örnek sonra'), ('Example before', 'Example after'))):
                 w = ac(ad, data_only=True)
                 for x, b in zip(sayfalar, bek): self.assertEqual([round(w[x][HUCRE[ad]['c'][h]].value, 1 if k == 'heat' else 2) for h in sonuc.split()], b, f'{ad} {x}')
@@ -155,6 +155,47 @@ class YarimForm(unittest.TestCase):
         w = self.hesapla('fine-kinney-tablosu.xlsx', 'Risk tablosu', {'E5': 3, 'F5': 6})
         self.assertEqual(w['I5'].value, 'puan eksik')
 
+    def test_rula_tablolari_yayindakiyle_ayni(self):
+        """Ergonautas (UPV) RULA yardım sayfası, Tablo 13, 14, 17; Duruş tools/e2e/yayin-tablolari.mjs ile aynı kaynak. Elle değiştirme:
+        29 Aralık 2026'ya kadar A tablosunda bir hücre 4 yerine 3'tü ve indirilen formda da öyle basılıyordu."""
+        V = json.loads((KOK / 'scripts/veri/ergo-tablolar.json').read_text(encoding='utf-8')); duz = lambda s: [int(x) for x in s.split()]
+        ac_ = lambda t: [y for x in t for y in (ac_(x) if isinstance(x, list) else [x])]
+        self.assertEqual(ac_(V['RULA_A']), duz('''
+        1 2 2 2 2 3 3 3
+        2 2 2 2 3 3 3 3
+        2 3 3 3 3 3 4 4
+        2 3 3 3 3 4 4 4
+        3 3 3 3 3 4 4 4
+        3 4 4 4 4 4 5 5
+        3 3 4 4 4 4 5 5
+        3 4 4 4 4 4 5 5
+        4 4 4 4 4 5 5 5
+        4 4 4 4 4 5 5 5
+        4 4 4 4 4 5 5 5
+        4 4 4 5 5 5 6 6
+        5 5 5 5 5 6 6 7
+        5 6 6 6 6 7 7 7
+        6 6 6 7 7 7 7 8
+        7 7 7 7 7 8 8 9
+        8 8 8 8 8 9 9 9
+        9 9 9 9 9 9 9 9'''))
+        self.assertEqual(ac_(V['RULA_B']), duz('''
+        1 3 2 3 3 4 5 5 6 6 7 7
+        2 3 2 3 4 5 5 5 6 7 7 7
+        3 3 3 4 4 5 5 6 6 7 7 7
+        5 5 5 6 6 7 7 7 7 7 8 8
+        7 7 7 7 7 8 8 8 8 8 8 8
+        8 8 8 8 8 8 8 9 9 9 9 9'''))
+        self.assertEqual(ac_(V['RULA_C']), duz('''
+        1 2 3 3 4 5 5
+        2 2 3 4 4 5 5
+        3 3 3 4 4 5 6
+        3 3 3 4 5 6 6
+        4 4 4 5 6 7 7
+        4 4 5 6 6 7 7
+        5 5 6 6 7 7 7
+        5 5 6 7 7 7 7'''))
+
     def test_rastgele_girdiler_tabloyla_ayni(self):
         """REBA, RULA, OWAS ve ROSA formundaki işaretler, yayımlanmış tabloların Python karşılığıyla aynı sonucu verir."""
         V = json.loads((KOK / 'scripts/veri/ergo-tablolar.json').read_text(encoding='utf-8')); R = random.Random(16); kis = lambda x, a, b: max(a, min(b, x))
@@ -210,7 +251,7 @@ class YarimForm(unittest.TestCase):
             return ['∞' if r == 0 else g['kg'] / r]
         def noise(g, m): return [yuv(10 * math.log10(sum(g[f'T{i}'] / 8 * 10**(g[f'L{i}'] / 10) for i in range(8) if f'L{i}' in g)), 1)]
         def heat(g, m):
-            W = .7*g['tnw'] + (.2*g['tg'] + .1*g['ta'] if m['env'] == [1] else .3*g['tg']); M = [115, 180, 300, 415, 520][m['M'][0]]; return [W - (56.7 - 11.5*math.log10(M) if m['acc'] == [0] else 59.9 - 14.1*math.log10(M))]
+            W = .7*g['tnw'] + (.2*g['tg'] + .1*g['ta'] if m['env'] == [1] else .3*g['tg']); M = [115, 180, 300, 415, 520][m['M'][0]]; tab = {115: (33, 32), 180: (30, 29), 300: (28, 26), 415: (26, 23), 520: (25, 20)}[M]; return [W - (min(56.7 - 11.5*math.log10(M), tab[0]) if m['acc'] == [0] else min(59.9 - 14.1*math.log10(M), tab[1]))]
         REF = [(100, .4), (100, .4), (150, .5), (200, .4), (300, .5), (200, .4), (200, .6), (300, .6), (500, .6), (750, .7), (1000, .7)]
         def light(g, m):   # Duruş ve rehber hesaplayıcısıyla aynı kural: oran eşikleri, düşük U₀ en az 2. düzey
             L = [g[f'L{i}'] for i in range(12) if f'L{i}' in g]; e, u = REF[m['area'][0]]; o = round(sum(L) / len(L) / e, 6); return [o]
