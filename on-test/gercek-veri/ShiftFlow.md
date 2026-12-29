@@ -16,3 +16,5 @@
 **3.16.0, gerçek Windows, hazır rapor önerisi (25 Aralık 2026):** UCI Online Retail Kasım 2011, 84.711 satır. Öneri 1.368 tekrarlı satırı atıp ülkeye göre tutarı topladı; Excel'e yazılan 24 ülkenin hepsi bağımsız hesapla aynı. Yeni sürüm şeridi izin istedi ve kapandı.
 
 **Excel işlevleri (29 Aralık 2026):** 58 formül, 400 satır, LibreOffice ile karşılaştırma; ayrıca Microsoft'un yuvarlama ve hafta örnekleri. Kuruşlu tutarda yuvarlama ve Excel'den çevrilen HAFTASAY yanlıştı, düzeltildi (#76). Bilinen iki fark hata sayılmadı: MOD'da kayan nokta kalıntısı ve 0 iş günü sonrası (LibreOffice hafta sonunu pazartesiye taşıyor).
+
+**3.17.0 paketi, gerçek Windows ve gerçek Excel (29 Aralık 2026):** uydurma 20.000 satır, 10 formül (YUVARLA, AŞAĞIYUVARLA, YUKARIYUVARLA, bölümün yuvarlanması, HAFTASAY üç tür, HAFTANINGÜNÜ üç tür). Yayımlanan paketin yazdığı 200.000 sonuç, aynı formülleri hesaplayan bilgisayardaki Excel ile aynı; telefonların baştaki sıfırı korundu. Aynı akış pencerede de hatasız çalıştı. Bozuk CSV uyarısı pakette denenmedi.

@@ -15,3 +15,5 @@
 **Yönetici özeti, makro 5.11.4 ve Power Query, gerçek Excel (24 Aralık 2026, uydurma örnek veri):** On aylık ve yalnız Ekim raporu üretildi. Sütunlar sıfırdan başlıyor, makroda tek ayın iki sütunu ortada. İki sürümde Ekim aynı: gerçekleşen 358.066.542,14, bütçe 393.352.301,76. Power Query özetinde eşik metni yarım kalıyordu; düzeltilmiş şablonda tam okundu (#77). Küçük fark: Power Query'de tek ayın sütunları sola yaslı.
 
 **Makro 5.11.6, gerçek Excel (25 Aralık 2026):** 15 modül elle eklendi, panel kuruldu. "Yeni sürüm var mı?" 5.11.6 yazdı ve 5.12.0 sayfasını açtı; sayfadaki makro sürümü de 5.11.6. **Açık kalan:** `Kurulum.vbs` denenmedi.
+
+**`Kurulum.vbs`, gerçek Windows (29 Aralık 2026, v5.12.1):** Excel VBA proje erişimi kapalıyken betik durdu, nedenini ve elle kurulum yolunu yazdı, yarım dosya bırakmadı. Erişim açıkken tam kurulum denenmedi.
