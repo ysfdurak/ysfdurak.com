@@ -16,4 +16,5 @@
 
 **Makro 5.11.6, gerçek Excel (25 Aralık 2026):** 15 modül elle eklendi, panel kuruldu. "Yeni sürüm var mı?" 5.11.6 yazdı ve 5.12.0 sayfasını açtı; sayfadaki makro sürümü de 5.11.6. **Açık kalan:** `Kurulum.vbs` denenmedi.
 
-**`Kurulum.vbs`, gerçek Windows (29 Aralık 2026, v5.12.1):** Excel VBA proje erişimi kapalıyken betik durdu, nedenini ve elle kurulum yolunu yazdı, yarım dosya bırakmadı. Erişim açıkken tam kurulum denenmedi.
+**`Kurulum.vbs`, gerçek Windows (29 Aralık 2026, v5.12.1):** Excel VBA proje erişimi kapalıyken betik durdu, nedenini ve elle kurulum yolunu yazdı, yarım dosya bırakmadı.
+Erişim kullanıcının onayıyla geçici açılınca betik dosyayı sıfırdan kurdu, sonra var olan dosyayı yedekleyip güncelledi; çalışma geçmişi korundu. İki durumda sentetik test 198/198. Üretilen direktörlük raporunda beklenen 68 tutarın 68'i var, hata hücresi yok. Çıkan kusur: geçmişte başlangıç zamanı 46385,49 görünüyor (projenin "Sıradaki sürüm" taslağında düzeltildi). Erişim yeniden kapatıldı.
