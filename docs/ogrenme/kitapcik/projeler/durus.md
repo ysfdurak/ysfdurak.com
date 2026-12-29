@@ -134,3 +134,11 @@ durus/sonuc.webp | Sonuç: puan ve hesap dökümü
 **Senaryo:** Mülakatçı "neden hatayı sıfıra indirmediniz?" diyor. → Tek fotoğrafta derinlik yok; aynı görüntüye uyan birden çok duruş var. Hatayı azaltırım, kalanı ekranda söylerim. Daha doğrusu için ikinci bir çekim yönü gerekir.
 **Sayılar:** 805 kare, eğitimde olmayan iki kişi: dirsek 8,3° → 5,8°, gövde 5,0° → 4,7°, diz 10,9° → 10,2°
 **Anahtar:** düzenli hata öğrenilir, öteki kameralardan doğru cevap, yarısı uygulanır, üst kol alınmadı
+
+### Hassas ölçüm: iki fotoğraf neden bir fotoğraftan iyidir?
+**Nerede:** `ikCoz`, `ikHesap` · ayrıntı `docs/PROJE.md` ("Hassas ölçüm")
+**Ne işe yarar:** Tek fotoğrafta kameraya doğru uzanan kol kısa görünür; ne kadar uzandığı bilinmez. Aynı an ikinci yönden de çekilirse her eklemin uzaydaki yeri tektir. Haritacının iki noktadan bakıp üçüncüyü bulması da aynı iştir. Program eklemlerin yerini, iki kameranın yönünü ve eğimini birlikte çözer.
+**Dikkat:** Kazancın çoğu ikinci fotoğraftan değil, noktaların doğru yerde olmasından gelir. Nokta 1 cm içinde konunca üst kol hatası 4°, 3 cm kayınca 10° çıkıyor. Bu yüzden her açının yanında ± yazar ve noktalar kontrol edilmeden sonuç kesin sayılmaz.
+**Senaryo:** İlk ölçümde yöntem kötü çıktı, üst kol 18° şaşıyordu. Neyi kontrol edersin? → Yöntemi atmadan önce veriyi. Kameralar aynı anda başlamamıştı; aynı sıradaki kareler farklı anlardı. Kayma düzeltilince hata 6–7°'ye indi.
+**Sayılar:** açısı bilinen üretilmiş duruşlar, noktalar 1 cm içinde: gövde 5,0° → 1,9°, üst kol 13,6° → 4,4°, boyun 6,9° → 3,3°
+**Anahtar:** derinlik ikinci yönden gelir, nokta doğruluğu belirler, ± yazılır, aynı an şart

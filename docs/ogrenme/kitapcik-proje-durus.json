@@ -1082,6 +1082,74 @@
           "alinti": "### Otomatik açı nasıl daha doğru okunur hâle geldi?"
         }
       ]
+    },
+    {
+      "id": "pd-projeler-durus-19",
+      "tur": "yaz",
+      "soru": "Hassas ölçüm: iki fotoğraf neden bir fotoğraftan iyidir?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Tek fotoğrafta kameraya doğru uzanan kol kısa görünür; ne kadar uzandığı bilinmez. Aynı an ikinci yönden de çekilirse her eklemin uzaydaki yeri tektir. Haritacının iki noktadan bakıp üçüncüyü bulması da aynı iştir. Program eklemlerin yerini, iki kameranın yönünü ve eğimini birlikte çözer. Dikkat: Kazancın çoğu ikinci fotoğraftan değil, noktaların doğru yerde olmasından gelir. Nokta 1 cm içinde konunca üst kol hatası 4°, 3 cm kayınca 10° çıkıyor. Bu yüzden her açının yanında ± yazar ve noktalar kontrol edilmeden sonuç kesin sayılmaz.",
+      "ozet": {
+        "konu": "Hassas ölçüm: iki fotoğraf neden bir fotoğraftan iyidir?",
+        "arka": "**Nerede:** `ikCoz`, `ikHesap` · ayrıntı `docs/PROJE.md` (\"Hassas ölçüm\")\n\n**Ne işe yarar:** Tek fotoğrafta kameraya doğru uzanan kol kısa görünür; ne kadar uzandığı bilinmez. Aynı an ikinci yönden de çekilirse her eklemin uzaydaki yeri tektir. Haritacının iki noktadan bakıp üçüncüyü bulması da aynı iştir. Program eklemlerin yerini, iki kameranın yönünü ve eğimini birlikte çözer.\n\n**Dikkat:** Kazancın çoğu ikinci fotoğraftan değil, noktaların doğru yerde olmasından gelir. Nokta 1 cm içinde konunca üst kol hatası 4°, 3 cm kayınca 10° çıkıyor. Bu yüzden her açının yanında ± yazar ve noktalar kontrol edilmeden sonuç kesin sayılmaz.",
+        "nerede": "`ikCoz`, `ikHesap` · ayrıntı `docs/PROJE.md` (\"Hassas ölçüm\")",
+        "ne": "Tek fotoğrafta kameraya doğru uzanan kol kısa görünür; ne kadar uzandığı bilinmez. Aynı an ikinci yönden de çekilirse her eklemin uzaydaki yeri tektir. Haritacının iki noktadan bakıp üçüncüyü bulması da aynı iştir. Program eklemlerin yerini, iki kameranın yönünü ve eğimini birlikte çözer.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Kazancın çoğu ikinci fotoğraftan değil, noktaların doğru yerde olmasından gelir. Nokta 1 cm içinde konunca üst kol hatası 4°, 3 cm kayınca 10° çıkıyor. Bu yüzden her açının yanında ± yazar ve noktalar kontrol edilmeden sonuç kesin sayılmaz.",
+        "sayilar": []
+      },
+      "unite": "projeler-durus",
+      "bolum": "Kalite",
+      "anahtar": [
+        "derinlik ikinci yönden gelir",
+        "nokta doğruluğu belirler",
+        "± yazılır",
+        "aynı an şart"
+      ],
+      "ipuclari": [
+        "`ikCoz`, `ikHesap` · ayrıntı `docs/PROJE.md` (\"Hassas ölçüm\")",
+        "Duruş proje dosyası › Kalite",
+        "Tek fotoğrafta kameraya doğru uzanan…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Hassas ölçüm: iki fotoğraf neden bir fotoğraftan iyidir?"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-19s",
+      "tur": "senaryo",
+      "soru": "İlk ölçümde yöntem kötü çıktı, üst kol 18° şaşıyordu. Neyi kontrol edersin?",
+      "cevap": "Yöntemi atmadan önce veriyi. Kameralar aynı anda başlamamıştı; aynı sıradaki kareler farklı anlardı. Kayma düzeltilince hata 6–7°'ye indi.",
+      "unite": "projeler-durus",
+      "bolum": "Kalite",
+      "anahtar": [
+        "derinlik ikinci yönden gelir",
+        "nokta doğruluğu belirler",
+        "± yazılır",
+        "aynı an şart"
+      ],
+      "ipuclari": [
+        "`ikCoz`, `ikHesap` · ayrıntı `docs/PROJE.md` (\"Hassas ölçüm\")",
+        "Duruş proje dosyası › Kalite",
+        "Tek fotoğrafta kameraya doğru uzanan…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Hassas ölçüm: iki fotoğraf neden bir fotoğraftan iyidir?"
+        }
+      ]
     }
   ]
 }
