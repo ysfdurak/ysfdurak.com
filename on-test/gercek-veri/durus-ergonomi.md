@@ -34,3 +34,4 @@
 - İlk hesapta referansın resimdeki kalça noktası kullanılmıştı; dik duran kişi 9° geriye yatık çıkınca anatomik kalça merkezine geçildi ve kural yeniden yazıldı.
 - Önden bakışta çizim, 30°'den çok bükülü 275 dizin 219'unu düz gösterdi; diz kuralı bu yüzden iki okumanın büyüğü.
 - **Sınanmadı:** boyun ve bilek (veride baş ve parmak yok), işyeri ortamı, işaretleyicili hareket yakalama. MOPED25 (25 işyeri görevi) en uygun veri, ama sayfasında indirme bağlantıları kalkmış. Fransız Lyon veri deposu 4 Ocak 2027'ye kadar bakımda.
+**Ortam ölçümleri ve OCRA (29 Aralık 2026):** gürültü (HSE L108), titreşim (AB rehberi, dört örnek), ısı (ISO 7243) ve OCRA puan tabloları 69 karşılaştırmada tuttu; CI'da. Isıya alışık olmayan, çok ağır işte denklem 21,6 °C, tablo 20 °C: hangisinin kullanılacağı karar bekliyor. OCRA'da tam bir vakanın puan dökümü bulunamadı.
