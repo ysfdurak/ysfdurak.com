@@ -33,6 +33,7 @@ DUZGUN = BAS + """
 <input type=file id=c accept="image/*" capture hidden><input type=file id=g accept="image/*" hidden multiple>
 <button id=kaydet onclick="u.textContent='Önce ağırlığı girin'">Kaydet</button><p id=u></p>
 <input id=ara oninput="sonuc.textContent = 'Bulunamadı: ' + this.value"><p id=sonuc style="overflow-wrap:anywhere"></p>
+<svg width=60 height=20><g role=button tabindex=0 aria-label="Satış tablosu"><rect width=60 height=20 /></g></svg>
 <div id=onizleme><table><tr><td>NULL</td></tr></table></div>
 <p style="height:900px"></p><a href="#x">Son bağlantı</a><p style="height:80px"></p></main>
 <button style="position:fixed;left:0;bottom:0;width:200px;height:60px">?</button>"""
