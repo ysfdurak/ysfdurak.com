@@ -131,6 +131,14 @@ class HoyratTesti(unittest.TestCase):
         sayfa = "<main><h1>Çok satırlı düğmesi olan sayfa</h1><button onclick='throw new Error(`coksatir`)'><b>1</b><div>Hiç bilmiyorum</div><small>Başla</small></button></main>"
         self.assertIn("coksatir", kos(False, None, sayfa, "--yalniz", "seri")[1])
 
+    def test_yenilenen_sayfanin_govdesi_yokken_bulgu_yazmaz(self):
+        """Emanet ve Bütçe, 29 Aralık 2026: dil düğmesi sayfayı yeniler; o an bakılınca document.body boştu, "ekran yanıt vermiyor" yazılıyordu."""
+        sayfa, arac = mock.Mock(), mock.Mock()
+        sayfa.evaluate.side_effect = lambda js, *_: None if "document.body &&" in js else self.fail(js)
+        hoyrat.Hoyrat.saglam(arac, sayfa, "ekran", "maymun")
+        arac.not_et.assert_not_called()
+        sayfa.wait_for_load_state.assert_called_once()
+
     def test_canli_adreste_kosmaz(self):
         with mock.patch.object(sys, "argv", ["hoyrat.py", "--adres", "https://kalkan.ysfdurak.com/", "--ayar", "yok.json"]), contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(hoyrat.main(), 2)

@@ -17,7 +17,7 @@ permissions:
   actions: read      # zaman işi: sunucunun bugün başlattığı koşu var mı
 
 concurrency:
-  group: statik-ajan${{ github.event_name == 'schedule' && '-zaman' || '' }}
+  group: statik-ajan-${{ github.event_name == 'schedule' && 'zaman' || github.ref }}   # dal başına: bir PR'ın koşusu ötekininkini iptal ediyordu
   cancel-in-progress: true   # yedek zamanlanmış koşu sunucunun başlattığını iptal etmesin (ayrı grup)
 
 jobs:
