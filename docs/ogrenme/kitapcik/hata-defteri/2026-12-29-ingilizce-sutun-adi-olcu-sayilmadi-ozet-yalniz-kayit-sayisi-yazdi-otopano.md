@@ -8,5 +8,5 @@
 **Düzeltme:** Listedeki Türkçe adların İngilizceleri web sürümüne ve eklentiye birlikte eklendi.
 **Kural:** İngilizce sürüm çıkarken yalnız arayüz değil, veriyi adından tanıyan sözlükler de iki dilde tamamlanır; aynı örnek iki dilde aynı sayıları vermeli.
 **Koruma:** otopano `tests/ekran/ekran.json` (dört örnek, TR = EN). ortak: `sablonlar/ekran-testleri/ekran_testleri.py` "dil" bölümü.
-**Türdeş:** Sütun adından anlam çıkaran öteki projeler (Kıyas, ShiftFlow, Bütçe, Sırdaş, Sentetik) ortak ekran testinin TR = EN bölümünden geçiyor.
+**Türdeş:** Sütun adından anlam çıkaran öteki projelerden Kıyas, ShiftFlow ve Bütçe'de ortak testin TR = EN bölümü, Sırdaş ve Sentetik'te kendi testleri aynı sonucu iki dilde karşılaştırıyor.
 **Anahtar:** İngilizce başlık, ölçü sütunu, sözlük, TR = EN
