@@ -604,6 +604,7 @@ class KararKurallari(unittest.TestCase):
     def test_gizlilik_baglantisi(self):
         d = {'index.html': '<script src="https://olcum.ysfdurak.com/o.js"></script>'}
         self.assertIn('gizlilik-baglantisi', self.k(d))
+        self.assertNotIn('gizlilik-baglantisi', self.k({'tools/build.js': "if (html.includes('olcum.ysfdurak.com')) throw new Error('x');"}))   # derleme denetimi ölçüm değildir
         d['index.html'] += '<a href="https://ysfdurak.com/tr/gizlilik/">Gizlilik</a>'
         self.assertNotIn('gizlilik-baglantisi', self.k(d))
 
