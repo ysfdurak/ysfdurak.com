@@ -1014,6 +1014,74 @@
           "alinti": "### Gerçek veriyle sınama"
         }
       ]
+    },
+    {
+      "id": "pd-projeler-durus-18",
+      "tur": "yaz",
+      "soru": "Otomatik açı nasıl daha doğru okunur hâle geldi?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Nokta bulan model düzenli hatalar yapar: dönmeyi az gösterir, dirseği fazla ya da eksik büker. Düzenli hata öğrenilebilir. Kaldırma işi yapan 19 kişi beş yönden ölçülmüştü; bir karenin doğru cevabı öteki kameralardan hesaplandı ve küçük bir ağ aradaki farkı öğrendi. Ağın bulduğunun yarısı uygulanır. Dikkat: Üst kol için aynı ağ, eğitildiği veride hatayı azalttı ama başka iki kişinin videosunda artırdı (yandan 7°'den 10°'ye). Bu yüzden üst kol düzeltilmiyor. Bir veride iyi çıkan kural, hiç görmediği başka bir veride de denenmeden yayınlanmaz.",
+      "ozet": {
+        "konu": "Otomatik açı nasıl daha doğru okunur hâle geldi?",
+        "arka": "**Nerede:** `ekAcilar`, `aciBirlestir`, `DZ_AG` · ayrıntı `docs/PROJE.md` (\"Beş kamerayla ölçülmüş kaldırma işi\")\n\n**Ne işe yarar:** Nokta bulan model düzenli hatalar yapar: dönmeyi az gösterir, dirseği fazla ya da eksik büker. Düzenli hata öğrenilebilir. Kaldırma işi yapan 19 kişi beş yönden ölçülmüştü; bir karenin doğru cevabı öteki kameralardan hesaplandı ve küçük bir ağ aradaki farkı öğrendi. Ağın bulduğunun yarısı uygulanır.\n\n**Dikkat:** Üst kol için aynı ağ, eğitildiği veride hatayı azalttı ama başka iki kişinin videosunda artırdı (yandan 7°'den 10°'ye). Bu yüzden üst kol düzeltilmiyor. Bir veride iyi çıkan kural, hiç görmediği başka bir veride de denenmeden yayınlanmaz.",
+        "nerede": "`ekAcilar`, `aciBirlestir`, `DZ_AG` · ayrıntı `docs/PROJE.md` (\"Beş kamerayla ölçülmüş kaldırma işi\")",
+        "ne": "Nokta bulan model düzenli hatalar yapar: dönmeyi az gösterir, dirseği fazla ya da eksik büker. Düzenli hata öğrenilebilir. Kaldırma işi yapan 19 kişi beş yönden ölçülmüştü; bir karenin doğru cevabı öteki kameralardan hesaplandı ve küçük bir ağ aradaki farkı öğrendi. Ağın bulduğunun yarısı uygulanır.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": "Üst kol için aynı ağ, eğitildiği veride hatayı azalttı ama başka iki kişinin videosunda artırdı (yandan 7°'den 10°'ye). Bu yüzden üst kol düzeltilmiyor. Bir veride iyi çıkan kural, hiç görmediği başka bir veride de denenmeden yayınlanmaz.",
+        "sayilar": []
+      },
+      "unite": "projeler-durus",
+      "bolum": "Kalite",
+      "anahtar": [
+        "düzenli hata öğrenilir",
+        "öteki kameralardan doğru cevap",
+        "yarısı uygulanır",
+        "üst kol alınmadı"
+      ],
+      "ipuclari": [
+        "`ekAcilar`, `aciBirlestir`, `DZ_AG` · ayrıntı `docs/PROJE.md` (\"Beş kamerayla ölçülmüş kaldırma işi\")",
+        "Duruş proje dosyası › Kalite",
+        "Nokta bulan model düzenli hatalar…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Otomatik açı nasıl daha doğru okunur hâle geldi?"
+        }
+      ]
+    },
+    {
+      "id": "pd-projeler-durus-18s",
+      "tur": "senaryo",
+      "soru": "Mülakatçı \"neden hatayı sıfıra indirmediniz?\" diyor.",
+      "cevap": "Tek fotoğrafta derinlik yok; aynı görüntüye uyan birden çok duruş var. Hatayı azaltırım, kalanı ekranda söylerim. Daha doğrusu için ikinci bir çekim yönü gerekir.",
+      "unite": "projeler-durus",
+      "bolum": "Kalite",
+      "anahtar": [
+        "düzenli hata öğrenilir",
+        "öteki kameralardan doğru cevap",
+        "yarısı uygulanır",
+        "üst kol alınmadı"
+      ],
+      "ipuclari": [
+        "`ekAcilar`, `aciBirlestir`, `DZ_AG` · ayrıntı `docs/PROJE.md` (\"Beş kamerayla ölçülmüş kaldırma işi\")",
+        "Duruş proje dosyası › Kalite",
+        "Nokta bulan model düzenli hatalar…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/durus.md",
+          "alinti": "### Otomatik açı nasıl daha doğru okunur hâle geldi?"
+        }
+      ]
     }
   ]
 }

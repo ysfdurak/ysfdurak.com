@@ -126,3 +126,11 @@ durus/sonuc.webp | Sonuç: puan ve hesap dökümü
 **Dikkat:** NIOSH farkı hata değil: kılavuz inç ve libreyle, Duruş santimetre ve kiloyla hesaplar; metrik olan biraz daha temkinlidir. Videodan okunan açılar henüz uzman ölçümüyle karşılaştırılmadı.
 **Sayılar:** 12 örnek; REBA 9; RULA 7; NIOSH farkı en çok %4
 **Anahtar:** çözümlü örnek, NIOSH, REBA, RULA, metrik yuvarlama
+
+### Otomatik açı nasıl daha doğru okunur hâle geldi?
+**Nerede:** `ekAcilar`, `aciBirlestir`, `DZ_AG` · ayrıntı `docs/PROJE.md` ("Beş kamerayla ölçülmüş kaldırma işi")
+**Ne işe yarar:** Nokta bulan model düzenli hatalar yapar: dönmeyi az gösterir, dirseği fazla ya da eksik büker. Düzenli hata öğrenilebilir. Kaldırma işi yapan 19 kişi beş yönden ölçülmüştü; bir karenin doğru cevabı öteki kameralardan hesaplandı ve küçük bir ağ aradaki farkı öğrendi. Ağın bulduğunun yarısı uygulanır.
+**Dikkat:** Üst kol için aynı ağ, eğitildiği veride hatayı azalttı ama başka iki kişinin videosunda artırdı (yandan 7°'den 10°'ye). Bu yüzden üst kol düzeltilmiyor. Bir veride iyi çıkan kural, hiç görmediği başka bir veride de denenmeden yayınlanmaz.
+**Senaryo:** Mülakatçı "neden hatayı sıfıra indirmediniz?" diyor. → Tek fotoğrafta derinlik yok; aynı görüntüye uyan birden çok duruş var. Hatayı azaltırım, kalanı ekranda söylerim. Daha doğrusu için ikinci bir çekim yönü gerekir.
+**Sayılar:** 805 kare, eğitimde olmayan iki kişi: dirsek 8,3° → 5,8°, gövde 5,0° → 4,7°, diz 10,9° → 10,2°
+**Anahtar:** düzenli hata öğrenilir, öteki kameralardan doğru cevap, yarısı uygulanır, üst kol alınmadı

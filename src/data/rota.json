@@ -298,10 +298,10 @@
       "yayinda": true,
       "canli_url": "https://shiftflow.ysfdurak.com/",
       "repo": "ysfdurak/ShiftFlow",
-      "son_guncelleme": "2026-12-25",
+      "son_guncelleme": "2026-12-29",
       "durum_notu": {
-        "tr": "3.16.0. Kendi dosyanı verince program sütunlara bakıp uygun bir özet öneriyor (ör. depo bazında toplam tutar); onaylarsan Excel raporu hazır oluyor. Bir dosya okunamazsa nedenini ve ne yapman gerektiğini yazıyor. İzin verirsen haftada bir yeni sürüm olup olmadığına bakıyor. Windows sürümü indirilebilir; veri cihazdan çıkmıyor.",
-        "en": "3.16.0. When you give it your own file, the program looks at the columns and suggests a suitable summary (e.g. total amount per warehouse); accept it and the Excel report is ready. If a file cannot be read, it tells you why and what to do. With your permission it checks once a week for a new version. Windows release available; data never leaves the device."
+        "tr": "3.17.0. Yuvarlama ve hafta numarası Excel'le aynı sonucu veriyor; telefon ve kodların başındaki sıfır korunuyor, bozuk CSV satırları uyarıyla bildiriliyor. Kendi dosyanı verince program sütunlara bakıp uygun bir özet öneriyor (ör. depo bazında toplam tutar); onaylarsan Excel raporu hazır oluyor. Bir dosya okunamazsa nedenini ve ne yapman gerektiğini yazıyor. İzin verirsen haftada bir yeni sürüm olup olmadığına bakıyor. Windows sürümü indirilebilir; veri cihazdan çıkmıyor.",
+        "en": "3.17.0. Rounding and week numbers now match Excel; leading zeros in phone numbers and codes are kept, and broken CSV rows are reported. When you give it your own file, the program looks at the columns and suggests a suitable summary (e.g. total amount per warehouse); accept it and the Excel report is ready. If a file cannot be read, it tells you why and what to do. With your permission it checks once a week for a new version. Windows release available; data never leaves the device."
       }
     },
     {
