@@ -212,6 +212,9 @@ def sinirsiz_isler(t):
         if not ad or re.search(r'^    uses:', b, re.M):   # ortak iş akışını çağıran işin sınırı çağrılanda durur
             continue
         s = re.search(r'^    timeout-minutes:[ \t]*(\S+)(.*)$', b, re.M)
+        if len(re.findall(r'^    timeout-minutes:', b, re.M)) > 1:   # aynı anahtar iki kez: GitHub iş akışını hiç başlatmaz
+            sonuc.append((ad[1], 'iki kez yazılmış'))
+            continue
         if not s:
             sonuc.append((ad[1], 'yok'))
         elif s[1].isdigit() and int(s[1]) > 20 and not re.search(r'#\s*neden:\s*\S', s[2]):

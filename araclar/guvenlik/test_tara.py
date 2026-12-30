@@ -356,6 +356,10 @@ class SureSiniri(unittest.TestCase):
     def test_kisa_ve_gerekceli_temiz(self):
         self.assertEqual(self.isler(('a', '    timeout-minutes: 20\n'), ('b', '    timeout-minutes: 45   # neden: ölçümün kendisi\n')), [])
 
+    def test_iki_kez_yazilan_sinir(self):
+        """Pusula yük testi, 30 Aralık 2026: ikinci satır eklenince iş akışı hiç başlamadı."""
+        self.assertEqual(self.isler(('a', '    timeout-minutes: 20\n    timeout-minutes: ${{ inputs.x && 90 || 25 }}   # neden: x\n')), [('a', 'iki kez yazılmış')])
+
     def test_adimdaki_sinir_is_siniri_sayilmaz(self):
         self.assertEqual(tara.sinirsiz_isler('jobs:\n  a:\n    runs-on: x\n    steps:\n      - run: x\n        timeout-minutes: 5\n'), [('a', 'yok')])
 
