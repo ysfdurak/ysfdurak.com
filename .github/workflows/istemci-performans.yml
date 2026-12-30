@@ -1,7 +1,8 @@
 # İstemci performansı: sunucusu VPS'te olmayan (Cloudflare/Pages) siteler için asıl yük kullanıcının telefonundadır.
 # Canlı sitelerde telefon taklidi + yavaş 4G ile Lighthouse ölçümü (sunucuya ek yük yok; ölçüm servisi Lighthouse'u saymaz).
 # Her gün 04:41: yalnız yayın izi değişen siteler (araclar/istemci/sec.py). Pazartesi: tüm siteler (haftalık eğilim).
-# Her site 3 kez ölçülür, puanı ortanca olan ölçüm yazılır. Bulgu kuralı: araclar/istemci/ozet.py başı.
+# Her site 3 kez ölçülür, puanı ortanca olan ölçüm yazılır. Tahmini LCP sınırın %90'ına ulaşan site, bağlantı gerçekten
+# yavaşlatılarak (--throttling-method=devtools) 3 kez daha ölçülür ve karar ona göre verilir (neden: ozet.py başı). Bulgu kuralı: araclar/istemci/ozet.py başı.
 # Adresler ve bütçe: araclar/istemci/siteler.json. Sonucu sabah kontrolü günlükten okur.
 name: istemci-performans
 
@@ -98,7 +99,7 @@ jobs:
           # Pazartesi, elle "hepsi" ve push koşusunda tüm siteler; diğer günler yalnız yayını değişenler
           HEPSI: ${{ (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.hepsi)) && '1' || '' }}
         run: |
-          mkdir -p sonuc
+          mkdir -p sonuc/gercek
           [ -n "$HEPSI" ] || HEPSI=$([ "$(TZ=Europe/Istanbul date +%u)" = 1 ] && echo 1 || echo 0)
           python3 araclar/istemci/sec.py araclar/istemci/siteler.json durum.json "$HEPSI" > sonuc/secilen.txt
           cat sonuc/secilen.txt
@@ -116,6 +117,12 @@ jobs:
                 rm -f "sonuc/$ad-$n.json"
               done
             done
+            if python3 araclar/istemci/ayrinti.py araclar/istemci/siteler.json sonuc --yakin "$ad"; then
+              for n in 1 2 3; do
+                npx -y lighthouse@12 "$url" --only-categories=performance --throttling-method=devtools --output=json \
+                  --output-path="sonuc/gercek/$ad-$n.json" --chrome-flags="--headless=new --no-sandbox" --quiet || rm -f "sonuc/gercek/$ad-$n.json"
+              done
+            fi
             ls sonuc/"$ad"-*.json >/dev/null 2>&1 || echo "::warning::$ad ölçülemedi"
             echo "::endgroup::"
           done < sonuc/secilen.txt

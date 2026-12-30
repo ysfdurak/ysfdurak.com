@@ -2,8 +2,9 @@
 
 Kullanım: python3 ayrinti.py siteler.json sonuc/ [--hepsi]
 Bayraksız: yalnız bir ölçümü LCP bütçesinin %90'ına ulaşan sitelerin satırları. --hepsi: bütün siteler (tek site incelemesi).
+--yakin <ad>: site gerçek kısıtlamayla da ölçülmeli mi? Bir ölçüm %90'a ulaştıysa 0, yoksa 1 ile çıkar (satır yazmaz).
 Neden (30 Aralık 2026): İvme'nin LCP'si aynı yayınla 1,8 ile 4 sn arasında oynuyordu; yalnız ortanca saklandığı için
-nedeni kayıttan okunamıyordu. Çıkış kodu hep 0.
+nedeni kayıttan okunamıyordu.
 """
 import json, pathlib, sys
 
@@ -22,7 +23,7 @@ def oku(yol):
 
 def satirlar(ad, dizin, esik, hepsi=False):
     olcum = []
-    for f in sorted(pathlib.Path(dizin).glob(f"{ad}-*.json")):
+    for f in sorted(pathlib.Path(dizin).glob(f"{ad}-[0-9]*.json")):
         try:
             olcum.append((f.stem, oku(f)))
         except Exception as e:  # yarım kalan ölçüm dosyası özeti durdurmasın
@@ -44,6 +45,9 @@ def satirlar(ad, dizin, esik, hepsi=False):
 
 if __name__ == "__main__":
     ayar, hepsi = json.load(open(sys.argv[1])), "--hepsi" in sys.argv
+    if "--yakin" in sys.argv:
+        ad = sys.argv[sys.argv.index("--yakin") + 1]
+        sys.exit(0 if satirlar(ad, sys.argv[2], 0.9 * ayar["butce"]["ms"]["lcp"]) else 1)
     cikti = [x for ad, *_ in ayar["siteler"] for x in satirlar(ad, sys.argv[2], 0.9 * ayar["butce"]["ms"]["lcp"], hepsi)]
     if cikti:
         print("Ölçüm ayrıntısı (bütçenin %90'ına ulaşan siteler):" if not hepsi else "Ölçüm ayrıntısı:")
