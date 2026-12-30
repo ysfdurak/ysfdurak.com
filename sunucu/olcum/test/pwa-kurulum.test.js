@@ -17,7 +17,10 @@ test('kurulum adıyla görünür, kişi sayılır, "Bir işlem yaptı" adımına
   assert.equal(s.huni.find((h) => h.adim === 'Bir işlem yaptı').kisi, 0);
   const g = await genelOzet(db, 7);
   assert.equal(g[0].kuran, 1);
-  assert.match(anaSayfa({ x: { ad: 'X' } }, g, 7), />1 kurdu</);
-  assert.doesNotMatch(anaSayfa({ x: { ad: 'X' } }, [{ ...g[0], kuran: 0 }], 7), / kurdu</);
+  assert.match(anaSayfa({ x: { ad: 'X' } }, g, 7), />1 yeni kurulum</);
+  assert.doesNotMatch(anaSayfa({ x: { ad: 'X' } }, [{ ...g[0], kuran: 0 }], 7), / yeni kurulum</);
+  // Aynı kişinin üç açılışı ana listede bir kişidir.
+  for (const o of ['k-1', 'k-2', 'k-3']) await olaylariYaz(db, tuz, { p: 'x', z: 'ziyaretci-9', o: 'oturum-' + o, c: 'mobil', d: 'tr', k: 'pwa', e: [{ a: 'oturum:basla' }] });
+  assert.match(anaSayfa({ x: { ad: 'X' } }, await genelOzet(db, 7), 7), / · 1 kişi kurulu uygulamadan/);
   await db.close();
 });

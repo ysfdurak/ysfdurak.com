@@ -403,7 +403,7 @@ test('cihaz ayrımı: mobil tarayıcı, masaüstü tarayıcı ve kurulu uygulama
   assert.match(html, /Mobil tarayıcı/);
   assert.match(html, /Kurulu uygulama/);
   const ana = await (await yonetim('/yonetim?gun=30')).text();
-  assert.match(ana, /%50 · %25 · 1 kurulu/);
+  assert.match(ana, /%50 · %25 · 1 kişi kurulu uygulamadan/);
 });
 
 test('ölçümü kapatan tarayıcının geçmiş ziyaretleri silinir (/v1/unut), başkasınınki kalır', async () => {

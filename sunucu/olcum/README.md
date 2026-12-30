@@ -79,7 +79,7 @@ olabilir: uygulamadaki ders (`ders:<kimlik>`) ve Google'dan gelinen okuma sayfas
 ## Uygulamayı kuranlar (olcum.js 16, 30 Aralık 2026)
 
 Kurulabilen uygulamada (PWA) kişi kurulumu bitirince `pwa:kuruldu` olayı gider (tarayıcının `appinstalled` olayı, sayfada bir kez).
-Proje sayfasında "Uygulamayı cihazına kurdu" işlemi, ana sayfada "N kurdu" olarak görünür; huninin "Bir işlem yaptı" adımına girmez.
+Proje sayfasında "Uygulamayı cihazına kurdu" işlemi, ana sayfada "N yeni kurulum"; kurulu uygulamayı açanlar "N kişi kurulu uygulamadan" olarak görünür; huninin "Bir işlem yaptı" adımına girmez.
 Safari (iPhone, Mac) ve Firefox bu olayı üretmez: orada yalnız kurulu uygulamanın açılışı (kaynak `pwa`) görünür. Kaldırma ölçülemez.
 Ölçümsüz "söz" projelerinde sayılmaz. Testler: `test/pwa-kurulum.test.js`, `test/tarayici_indirme_test.py`.
 
