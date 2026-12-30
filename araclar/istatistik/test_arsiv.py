@@ -391,6 +391,21 @@ class PortfoyTaramasi(unittest.TestCase):
                 "anlik": {"2026-12-21": {a: {"release": dict(once)} for a in adlar},
                           "2026-12-22": {a: {"release": dict(sonra)} for a in adlar}}}
 
+    def test_gece_ozeti(self):
+        a = {"surum": 1, "paket_denetimi": {}, "paketler": {"p": {"gunluk": {"2026-12-29": 1, "2026-11-01": 5}}},
+             "depolar": {"video": {"ziyaret": {}, "klon": {}}},
+             "anlik": {"2026-12-28": {"video": {"release": {"v1/a.zip": 2}}},
+                       "2026-12-29": {"video": {"release": {"v1/a.zip": 4}}}}}
+        k = {"kayitlar": [{"tarih": "2026-12-29", "tur": "release", "hedef": "video/v1/a.zip", "adet": 1, "neden": "deneme"}]}
+        self.assertEqual(arsiv.ozet(a, k, "2026-12-29").splitlines(),
+                         ["Organik indirme: 3 (+1)", "29.12.2026 kaydı.", "Yeni: video +1", "Sunucu paketi (son 30 gün): 1"])
+        k["kayitlar"][0]["adet"] = 2
+        self.assertIn("Organik indirme: 2 (+0)\n", arsiv.ozet(a, k, "2026-12-29"))
+        self.assertIn("Yeni organik indirme yok.", arsiv.ozet(a, k, "2026-12-29"))
+        self.assertIn("2 depo tam okunamadı", arsiv.ozet(a, k, "2026-12-29", eksik=2))
+        del a["anlik"]["2026-12-28"]
+        self.assertTrue(arsiv.ozet(a, k, "2026-12-29").startswith("Organik indirme: 2\n"))
+
     def test_baska_gunun_kendi_kaydi_taramayi_gizlemez(self):
         kendi = {"kayitlar": [{"tarih": "2026-12-10", "tur": "release", "hedef": "d0/v2/x-2-web.zip", "adet": 1,
                                "neden": "deneme"}]}
