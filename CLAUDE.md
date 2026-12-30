@@ -6,13 +6,16 @@ sunucu betikleri (`sunucu/`), öğrenme kitapçıkları ve hata defteri (`docs/o
 ## İşe başlarken
 - Hata defteri iki yerde: yeni kayıtlar `docs/ogrenme/kitapcik/hata-defteri/` (her kayıt ayrı dosya), arşiv `docs/ogrenme/kitapcik/hata-defteri.md`.
   Proje adıyla ikisinde birden ara: `grep -rn -i "<proje>" docs/ogrenme/kitapcik/hata-defteri*`. Uyan kuralları işe baştan koy.
-- Yeni hata düzeltilince deftere yaz: `python3 tools/hata-defteri-yeni.py "<bölüm>" "<başlık>"` dosyayı açar. Arşive kayıt eklenmez.
+- Yeni hata düzeltilince deftere yaz: `python3 tools/hata-defteri-yeni.py "<bölüm>" "<başlık>" <proje> <uygulanir>` dosyayı açar. Arşive kayıt eklenmez.
   `hata-defteri.json`, `kitapcik-kalite.json` ve `docs/ALAN_HARITASI.md` üretilir ve depoda tutulmaz; eklemeye çalışma. Her kayıtta **Koruma** olur (test, betik, tarama kuralı ya da iş akışı);
   otomatikleşmiyorsa nedeni yazılır. `python3 tools/hata-defteri-kontrol.py` her PR'da bunu denetler.
   Etiketi `uygulanir=hepsi` olan kaydın koruması ortak olur: çoğunlukla `araclar/guvenlik/tara.py` kuralı (her projenin PR'ında
   `portfoy-kurallari.yml` ile koşar, yalnız PR'ın eklediği bulguda durur); ortak yapılamıyorsa Koruma'ya "ortak: yok: <neden>".
   **Türdeş** satırı açık iş bırakmaz (31 Aralık 2026'dan sonraki kayıtlar): "bakılmadı", "aranacak", "açık iş" yazan kayıt CI'da durur.
-  Kayıttan önce türdeş projelerin hepsine bakılır; hangi projede, hangi komutla bakıldığı ve ne çıktığı yazılır.
+  Satır sayım gibidir: etiketteki `uygulanir`'e göre envanterdeki bütün depolar adıyla ve sonucuyla geçer, eksik kalan CI'da adıyla çıkar.
+  Listeyi betik hazırlar: `python3 tools/hata-defteri-yeni.py "<bölüm>" "<başlık>" <proje> <uygulanir>`; her "?" yerine bakınca ne çıktığı yazılır.
+  Aramayı da betik yapar: `python3 tools/turdes-ara.py <proje> <uygulanir> "<kalıp>"` depoları taze klonlar, `depo@commit: n dosya eşleşti` satırını ve açılacak dosyaları yazar (birebir aynı içerik bir kez);
+  yanına sonuç eklenir. Commit numarası olmayan, iki depoda aynı olan ya da o depoda bulunmayan kanıt CI'da durur. Elle numara yazılmaz.
 
 - **Sürüm düzeni (24 Aralık 2026):** Bulgu acil değilse kendi sürümünü açmaz; projenin tek taslak "Sıradaki sürüm" PR'ında birikir. Acil: yanlış sayı ya da sonuç, veri kaybı, güvenlik, yapılamayan iş. Ayrıntı ve yanlış veri riski olan projeler: `docs/YOL_HARITASI.md` → "Sürüm düzeni".
 
