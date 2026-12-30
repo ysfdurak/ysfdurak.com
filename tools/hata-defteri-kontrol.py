@@ -30,9 +30,12 @@ Denetlenen:
      Satır sayım gibi okunur: etiketteki uygulanir'e göre envanterden beklenen depo listesi çıkar, adı geçmeyen ya da sonucu
      "?" kalan depo eksiktir (kullanıcının önerisi: sistemdeki ile fizikseli karşılaştır). İlgisiz depo da gerekçesiyle anılır.
      Sayım istemeyen: "yok: <neden>" ve satırda `araclar/guvenlik/tara.py` varsa onun taradığı (herkese açık) depolar.
+     Her deponun yanında bakılan commit yazar (depo@a1b2c3d, tools/turdes-ara.py): sayımda her rafın kendi barkodu gibi. Aynı
+     numara iki depoda geçerse ya da numara o depoda yoksa (--canli) kayıt geçmez; rafa gitmeden yazılan "temiz" böyle yakalanır.
      Aynı tarihten sonra Kural ve Koruma satırı boş da olamaz.
 Çalıştırma: python3 tools/hata-defteri-kontrol.py [--canli [--yerel /home/claude] [--hepsi] [--taban]]
 """
+import collections
 import os
 import re
 import sys
@@ -50,6 +53,7 @@ TAM_BASLANGIC = '2026-12-31'
 _FIIL = r'(?:aran|taran|bakıl|denen|incelen|sınan|düzeltil|kontrol edil)'
 ACIK_TURDES = re.compile(rf'\b(?:{_FIIL}(?:mad[ıi]|med[ıi])\w*|{_FIIL}(?:aca|ece)[kğ]\w*|(?:açık|ayrı|sonraki) iş(?:tir)?)\b', re.I)
 TARANAN = re.compile(r'`araclar/guvenlik/tara\.py`')
+KANIT = re.compile(r'(?<![\w.-])([\w.-]+)@([0-9a-f]{7,40})\b')
 TARIH = re.compile(r'tarih=(\d{4}-\d{2}-\d{2})')
 BU_DEPO = re.compile(r'`((?:araclar|sunucu|tools|scripts|\.github)/[^`\s:]+)')
 
@@ -61,6 +65,17 @@ def turdes_eksigi(etiket, turdes):
     e = coz(etiket.replace('**Etiket:**', '').strip())
     return [d for d in turdes_listesi(e.get('uygulanir', []), e.get('proje', []), bool(TARANAN.search(turdes)))
             if not re.search(rf'(?<![\w.-]){re.escape(d)}(?![\w-]|\.\w|:\s*\?)', turdes, re.I)]
+
+
+def turdes_kaniti(etiket, turdes):
+    """(commit numarası olmayan depolar, aynı numarayı taşıyan depolar). Numarayı tools/turdes-ara.py yazar."""
+    if re.match(r'yok:\s*\S', turdes, re.I):
+        return [], []
+    e = coz(etiket.replace('**Etiket:**', '').strip())
+    no = {d.lower(): n for d, n in KANIT.findall(turdes)}
+    beklenen = turdes_listesi(e.get('uygulanir', []), e.get('proje', []), bool(TARANAN.search(turdes)))
+    sayi = collections.Counter(n[:7] for n in no.values())
+    return [d for d in beklenen if d.lower() not in no], [d for d in no if sayi[no[d][:7]] > 1]
 
 
 def denetle(metin, gecerli_proje=None):
@@ -89,6 +104,13 @@ def denetle(metin, gecerli_proje=None):
         if eksik:
             hatalar.append(f'{baslik}: Türdeş sayımı eksik, bakılmayan depo ({len(eksik)}): {", ".join(eksik)}. '
                            'Her birini sonucuyla yaz; ilgisizse nedeniyle say')
+        elif yeni and turdes:
+            kanitsiz, ayni = turdes_kaniti(parca.split('\n', 2)[1], turdes.group(1))
+            if kanitsiz:
+                hatalar.append(f'{baslik}: bakıldığının kanıtı yok ({len(kanitsiz)}): {", ".join(kanitsiz)}. python3 tools/turdes-ara.py '
+                               'her depoyu arar ve commit numarasıyla yazar (depo@a1b2c3d)')
+            if ayni:
+                hatalar.append(f'{baslik}: aynı commit numarası birden çok depoda: {", ".join(ayni)}. Her deponun numarası kendine aittir')
         for ad in ('Kural', 'Koruma') if yeni else ():
             if re.search(rf'^\*\*{ad}:\*\*[ \t]*$', parca, re.M):
                 hatalar.append(f'{baslik}: **{ad}:** satırı boş')

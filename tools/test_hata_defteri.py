@@ -178,6 +178,26 @@ class TurdesSayimi(unittest.TestCase):
         self.assertTrue(any('sayımı eksik' in h for h in kontrol.denetle('# D\n\n' + metin, PROJE | {'nabiz'})))
 
 
+class TurdesKaniti(unittest.TestCase):
+    """30 Aralık 2026: rafa gitmeden "temiz" yazmak. Kullanıcının önerisi: aynı barkodu tekrar tekrar okutan sayım yakalanır."""
+
+    def hatalar(self, uret_no, degistir=lambda t: t):
+        liste = etiket.turdes_listesi(['vps'], ['pusula-is-takip'])
+        t = degistir(' · '.join(f'{d}@{uret_no(i)}: 0 eşleşme' for i, d in enumerate(liste)))
+        return [h for h in kontrol.denetle('# D\n\n### ' + kayit(TurdesSayimi.VPS) + f'**Türdeş:** {t}\n', PROJE) if 'kanıtı yok' in h or 'aynı commit' in h]
+
+    def test_her_depo_kendi_numarasiyla_gecer(self):
+        self.assertEqual(self.hatalar(lambda i: f'{i:07x}'), [])
+
+    def test_numarasiz_temiz_gecmez(self):
+        h = self.hatalar(lambda i: f'{i:07x}', lambda t: __import__('re').sub(r'kalkan@\w+: 0 eşleşme', 'kalkan: temiz', t))
+        self.assertEqual(len(h), 1)
+        self.assertIn('kanıtı yok (1): kalkan.', h[0])
+
+    def test_ayni_numara_iki_depoda_gecmez(self):
+        self.assertTrue(any('aynı commit' in h for h in self.hatalar(lambda i: 'a1b2c3d')))
+
+
 class OrtakKoruma(unittest.TestCase):
     """24 Aralık 2026: "bütün projelere uygulanır" kayıtların 571/693'ünün koruması tek projede kalıyordu."""
     HEPSI = IYI.replace('2026-12-18', '2026-12-25').replace('uygulanir=vps, mcp', 'uygulanir=hepsi')
