@@ -46,3 +46,7 @@
 - Dönme yakalama %28 → %42, yana eğilme %26 → %47; yalnız üretilmiş karelerde ölçüldü, gerçek videoda dönen kişi yok.
 - Alınmadı: gövde (gerçekte 5,0° → 8–9°), üst kol, diz; kişinin dik karesini sıfır sayma (8,6° → 12,1°).
 - İşyeri verisi: açık ve indirilebilen, açısı ölçülmüş işyeri videosu bulunamadı; kullanıcının nokta düzeltmesinden hesaplanan fark eklendi.
+**KAIST çalışmasıyla (30 Aralık 2026, taslak 2.0.32):** Huang, Kim, Zhang ve Xiong 2020 (CC BY, doi 10.3390/ijerph17176050); 17 hareket sensörü, 20 kişi, 15 iş.
+- Şekil 4'teki ekran: aynı açılar ve aynı gözlemlerle 14 ara puanın hepsi, RULA 7 ve REBA 10 aynı. Kolun ek puanı, bileğin yana bükülmesi ve dönmesi elle işaretlendi; işaretlenmezse RULA 6, REBA 9.
+- Şekil 6'daki 15 küçük fotoğraf (yaklaşık 160×215 piksel): 14'ünde kişi bulundu, önden diz çökmüş kaynakçı (T11) bulunamadı. Makale kareye ait açı vermediği için doğruluk ölçülmedi.
+- Bulunan hata: dört boya karesinde boştaki kol ölçülüyordu. 2.0.32 üçünde soruyor ve doğru kola geçiyor; T6'da öteki dirsek güvenilir görünmediği için sormuyor. T7'de dirsek bulunamıyor.
