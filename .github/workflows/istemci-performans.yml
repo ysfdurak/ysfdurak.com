@@ -85,7 +85,13 @@ jobs:
             npx -y lighthouse@12 "$url" --only-categories=performance --output=json --output-path="sonuc/$SITE-$n.json" \
               --chrome-flags="--headless=new --no-sandbox" --quiet || echo "::warning::$n. ölçüm düştü"
           done
+          mkdir -p sonuc/gercek   # aynı site, bağlantı gerçekten yavaşlatılarak (tahmin yok)
+          for n in 1 2 3; do
+            npx -y lighthouse@12 "$url" --only-categories=performance --throttling-method=devtools --output=json \
+              --output-path="sonuc/gercek/$SITE-$n.json" --chrome-flags="--headless=new --no-sandbox" --quiet || echo "::warning::gerçek $n düştü"
+          done
           python3 araclar/istemci/ayrinti.py araclar/istemci/siteler.json sonuc --hepsi
+          python3 araclar/istemci/ayrinti.py araclar/istemci/siteler.json sonuc/gercek --hepsi
       - name: Ölçülecek siteleri seç
         if: inputs.site == ''
         env:
