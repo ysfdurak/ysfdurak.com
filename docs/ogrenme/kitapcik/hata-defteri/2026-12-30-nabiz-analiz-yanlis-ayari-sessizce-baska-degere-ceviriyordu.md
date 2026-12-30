@@ -8,5 +8,5 @@
 **Düzeltme:** nabiz-analiz #40: yarım adres ve geçersiz sayı açık hata verir, servis başlamaz; ondalık virgül okunur, boş ayar varsayılandır.
 **Kural:** Sonucu değiştiren ayar yanlışsa servis başlamaz ve ayarın adını yazar; sessizce varsayılana ya da sınıra çekilmez.
 **Koruma:** `nabiz-analiz/tests/test_config.py`.
-**Türdeş:** Aynı sessiz sınıra çekme Nabız, Arıza Defteri, Kalkan, Zimmet, Diyalog ve Pusula `server/config.js` ile `sablonlar/python-servis/servis/config.py` içinde var. Çoğu süre ve istek sınırı; sonucu etkileyebilecek olan Arıza Defteri `GECMIS_GUN`. Davranış değişikliği kurulumu durdurabileceği için açık, kullanıcıyla konuşulacak.
+**Türdeş:** Aynı sessiz sınıra çekme Nabız, Arıza Defteri, Kalkan, Zimmet, Diyalog ve Pusula `server/config.js` ile `sablonlar/python-servis/servis/config.py` içinde var. Çoğu süre ve istek sınırı, sonucu değiştirmez; geçersiz ayar kurulumu durdurmasın diye bilerek bırakıldı (kullanıcı kararı, 30 Aralık 2026). Arıza Defteri `GECMIS_GUN` ariza-defteri taslak PR 84 ile düzeltiliyor: yalnız örnek veriyi etkiliyor, kurum verisini değil.
 **Anahtar:** ayar, ortam değişkeni, varsayılan, NaN, ondalık virgül, netloc, PLANSIZ_CARPAN
