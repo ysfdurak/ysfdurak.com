@@ -7,6 +7,6 @@
 **Nasıl yakalandı:** Açık kaynak projelerde hata ararken bulgular kaynak kodla okundu; kullanıcı "neden daha önce göremedik" diye sorunca sekiz lehçe ve dört düzeyde geniş tarama yapıldı. İlk düzeltmelerden biri `FROM siparis s, musteri m WHERE s.durum = 'A'` gibi gerçek bir hatayı da susturmuştu; ana dalla fark taraması okunurken görülüp geri alındı.
 **Düzeltme:** sorgu-haritasi #91 (0.10.2). Aynı örneklerde bir parçası okunamayan 3.124'ten 632'ye indi, önemli uyarı yarıdan aza düştü.
 **Kural:** Yeni denetim kuralı yayımlanmadan önce desteklediğini söylediği her veritabanının gerçek projelerinde koşulur ve bulguların tamamı ya da örneği elle okunur. Uyarıyı susturan her düzeltmenin yanına, susmaması gereken en yakın örnek de test olarak yazılır. Yer tutucu değer, kullanıcının yazdığı değerden ayrı tutulur.
-**Koruma:** sorgu-haritasi `tests/genis-ornekler.test.mjs` ve `tests/mantik.test.mjs` (CI: `npm test`, mcp klasörü); tarama aracı `tools/genis-tarama`. ortak: yok: koruma bu çözümleyicinin kendi kurallarına özgü.
+**Koruma:** sorgu-haritasi `tests/genis-ornekler.test.mjs` ve `tests/mantik.test.mjs` (CI: `npm test`, mcp klasörü); tarama aracı aynı deponun geniş-tarama klasöründe. ortak: yok: koruma bu çözümleyicinin kendi kurallarına özgü.
 **Türdeş:** Measure Sieve'in 15 sağlık kuralı 26 gerçek modelde denenmişti; SQL okuyucusu yok.
 **Anahtar:** yanlış alarm, dbt, Jinja, STRUCT, BigQuery, NULL, düzenli ifade, trimEnd
