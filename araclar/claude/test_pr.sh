@@ -161,3 +161,14 @@ TABAN_KOSU=$(tk "ortak-yuk-testi" success duzeltme 2026-12-24T09:00:00Z | yks); 
 DOSYALAR='[{"filename":"sablonlar/kurum-paketi/yuk/ajan.py"}]'; TABAN_KOSU=$(tk "ortak-yuk-testi" success | yks)
 dene "taban kapısı: ajan değişti, yük ve statik ajan koşuları yeşil" birlesti
 TABAN_KOSU='{"workflow_runs":[]}'; export TABAN_KAPISI_GEREKCE="yalnız yorum satırı"; dene "taban kapısı: gerekçeyle bilerek atlandı" birlesti; unset TABAN_KAPISI_GEREKCE
+# bekle (30 Aralık 2026): ilk kırmızıda durmalı; ysfdurak.com #840'ta kırmızı 2. dakikada belliyken 10 dakika beklendi.
+bekle_dene() {
+  export BEKLE_SATIR=$1 BEKLE_ILK=0 BEKLE_ARA=0 BEKLE_SINIR=0
+  gh() { case "$*" in *check-runs*) printf '%b' "$BEKLE_SATIR" ;; *) echo abc ;; esac; }; export -f gh
+  CIKTI=$(cd "$T/ac" && bash "$BETIK" bekle 1 2>&1) && KOD=0 || KOD=1
+  [[ $KOD == "$2" && $CIKTI == *"$3"* ]] && echo "ok   bekle: $3" || { echo "HATA: bekle ($3): $KOD $CIKTI"; exit 1; }
+}
+bekle_dene 'completed\tfailure\tkontrol\nin_progress\tnull\taltyapi\n' 1 "Kırmızı: kontrol"
+bekle_dene 'completed\tsuccess\tkontrol\nin_progress\tnull\taltyapi\n' 1 "hâlâ süren: altyapi"
+bekle_dene 'completed\tsuccess\tkontrol\ncompleted\tskipped\tx\n' 0 "Yeşil"
+bekle_dene '' 1 "Süre doldu"

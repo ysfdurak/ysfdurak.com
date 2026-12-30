@@ -16,6 +16,8 @@
 # Kullanım (depo klasörünün içinden):
 #   bash araclar/claude/pr.sh ac <baslik> <aciklama-dosyasi> [taban=main]   # geçerli dal için PR açar, numarayı yazar (TASLAK=1: taslak)
 #   bash araclar/claude/pr.sh guncelle [taban=main]                         # sığsa derinleştirir, tabanı dala alır
+#   bash araclar/claude/pr.sh gonder <pr-no>                                # açık PR'a yeni commit: hızlı denetim, gönder, bekle
+#   bash araclar/claude/pr.sh bekle <pr-no>                                 # kontrolleri bekler; İLK kırmızıda durur
 #   bash araclar/claude/pr.sh birlestir <pr-no> [squash]                    # beklenen testler bitmiş ve yeşilse birleştirir
 # Depo adı `git remote get-url origin`'den okunur; DEPO ortam değişkeni başka depo seçmez (farklıysa durur).
 set -euo pipefail
@@ -41,6 +43,13 @@ on_kontrol() {
   for k in tests/artifact.cjs tests/manifest.cjs; do
     if [[ -f $k ]]; then node "$k" >/dev/null || { echo "PR açılmadı: $k kırmızı (release-manifest özetlerini güncelle)." >&2; exit 1; }; fi
   done
+  # 30 Aralık 2026: ysfdurak.com #840'ta eskiyen iddia testi ve üretilmemiş soru bankası iki ayrı turda CI'da görüldü;
+  # her tur 10 dakikayı geçti. İkisi de yerelde saniyeler sürer.
+  if [[ -f tools/ogrenme-kitapcik.py ]]; then
+    python3 tools/ogrenme-kitapcik.py >/dev/null
+    git diff --quiet -- docs/ogrenme || { echo "Gönderilmedi: soru bankası kitapçığın gerisindeydi, yeniden üretildi; docs/ogrenme değişikliğini commit'le." >&2; exit 1; }
+  fi
+  if [[ -f scripts/iddialar.test.mjs ]]; then node --test scripts/iddialar.test.mjs >/dev/null || { echo "Gönderilmedi: node --test scripts/iddialar.test.mjs kırmızı." >&2; exit 1; }; fi
   local artik
   artik=$(git diff --name-only --diff-filter=d "origin/$TABAN...HEAD" 2>/dev/null | grep -E '(^|/)__pycache__/|\.pyc$|(^|/)\.DS_Store$' || true)
   [[ -z $artik ]] || { echo "PR açılmadı, derleme artığı: $artik" >&2; exit 1; }
@@ -169,7 +178,28 @@ beklenen_isler() {
   done
 }
 
+# İlk kırmızıda durur: 30 Aralık 2026'da kırmızı 2. dakikada belliydi, bekleyen döngü en uzun iş bitene kadar 10 dakika bekledi.
+bekle() {
+  local no=$1 sha satirlar kirmizi bitis=$((SECONDS + ${BEKLE_SINIR:-1200}))
+  sha=$(gh api "repos/$(depo)/pulls/$no" --jq .head.sha)
+  sleep "${BEKLE_ILK:-30}"
+  while :; do
+    satirlar=$(gh api "repos/$(depo)/commits/$sha/check-runs?per_page=100" --jq '.check_runs[] | "\(.status)\t\(.conclusion)\t\(.name)"')
+    kirmizi=$(awk -F'\t' '$1=="completed" && $2!~/^(success|skipped|neutral)$/ {print $3}' <<<"$satirlar")
+    [[ -z $kirmizi ]] || { echo "Kırmızı: $kirmizi" >&2; return 1; }
+    if [[ -n $satirlar ]] && ! grep -qv '^completed' <<<"$satirlar"; then echo "Yeşil"; return 0; fi
+    [[ $SECONDS -lt $bitis ]] || { echo "Süre doldu, hâlâ süren: $(awk -F'\t' '$1!="completed"{print $3}' <<<"$satirlar" | paste -sd, -)" >&2; return 1; }
+    sleep "${BEKLE_ARA:-20}"
+  done
+}
+
 case $KOMUT in
+  bekle) bekle "${2:?pr numarası}" ;;
+  gonder)
+    NO=${2:?pr numarası}
+    on_kontrol "$(gh api "repos/$(depo)/pulls/$NO" --jq .base.ref)"
+    git push -q origin "HEAD:$(gh api "repos/$(depo)/pulls/$NO" --jq .head.ref)"
+    bekle "$NO" ;;
   ac)
     BASLIK=${2:?başlık}; DOSYA=${3:?açıklama dosyası}; TABAN=${4:-main}
     [[ -s $DOSYA ]] || { echo "Açıklama dosyası boş ya da yok: $DOSYA" >&2; exit 1; }
@@ -229,5 +259,5 @@ case $KOMUT in
     # geride kaldı). Erişim yoksa sessiz geçer; zamanlanmış eşitleme zaten birkaç saatte bir koşar.
     gh api -X POST repos/ysfdurak/ysfdurak.com/actions/workflows/yapilacaklar-esitle.yml/dispatches -f ref=main >/dev/null 2>&1 || true
     ;;
-  *) sed -n '2,19p' "$0"; exit 2 ;;
+  *) sed -n '2,21p' "$0"; exit 2 ;;
 esac
