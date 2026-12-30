@@ -30,6 +30,7 @@ secilen_dosya = dizin / "secilen.txt"
 secilen = {s.split()[0] for s in secilen_dosya.read_text().splitlines() if s.strip()} if secilen_dosya.exists() else None
 bugun = datetime.date.today().isoformat()
 b = ayar["butce"]
+YAKIN = 0.9  # bütçenin bu payına ulaşan ölçü "sınıra yakın" yazılır (bulgu değil, izlenir)
 
 
 def oku(f):
@@ -88,7 +89,9 @@ for ad, adres, tur, *_ in ayar["siteler"]:
     ilk = "iz" not in eski  # önceki kayıt yok (ilk koşu, önbellek silinmiş ya da yeni eklenen site)
     ardisik = (eski.get("ardisik", 0) + 1) if asim and not yeni_yayin else (1 if asim else 0)
     if not asim:
-        dz, bulgu = "tamam", False
+        # Yavaş yavaş büyüyen sayfa bütçeyi aşmadan görünsün: Duruş 29 Aralık 2026'da 3806 ms "tamam"dı, ertesi gün 4268 ms ile aştı.
+        yakin = [k for k, v, s in (("LCP", o["lcp_ms"], b["ms"]["lcp"]), ("aktarım", o["kb"], b["kb"])) if v >= YAKIN * s]
+        dz, bulgu = "tamam" + (f" · sınıra yakın: {', '.join(yakin)}" if yakin else ""), False
     elif ilk:
         dz, bulgu = f"aşım: {', '.join(asim)} (ilk ölçüm, karşılaştırma yok)", False
     elif yeni_yayin:
