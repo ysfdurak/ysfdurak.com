@@ -14,6 +14,14 @@ on:
         description: 'Değişmeyenler dahil tüm siteleri ölç'
         type: boolean
         default: true
+      site:
+        description: 'İnceleme: yalnız bu site (siteler.json adı); durum kaydedilmez, her isteğin ayrıntısı yazılır'
+        type: string
+        default: ''
+      tekrar:
+        description: 'İncelemede ölçüm sayısı'
+        type: string
+        default: '9'
   push:   # adres listesi, bütçe ya da ölçüm kodu değişince hemen (tam) ölç
     paths: ['araclar/istemci/**', '.github/workflows/istemci-performans.yml']
 
@@ -63,7 +71,23 @@ jobs:
           path: durum.json
           key: istemci-durum-${{ github.run_id }}
           restore-keys: istemci-durum-
+      - name: Tek siteyi incele
+        if: inputs.site != ''
+        env:
+          SITE: ${{ inputs.site }}
+          TEKRAR: ${{ inputs.tekrar }}
+        run: |
+          [[ "$TEKRAR" =~ ^[0-9]{1,2}$ ]] || { echo "::error::tekrar sayı olmalı"; exit 1; }
+          url=$(jq -r --arg s "$SITE" '.siteler[]|select(.[0]==$s)|.[1]' araclar/istemci/siteler.json)
+          [ -n "$url" ] || { echo "::error::$SITE siteler.json'da yok"; exit 1; }
+          mkdir -p sonuc
+          for n in $(seq -w 1 "$TEKRAR"); do
+            npx -y lighthouse@12 "$url" --only-categories=performance --output=json --output-path="sonuc/$SITE-$n.json" \
+              --chrome-flags="--headless=new --no-sandbox" --quiet || echo "::warning::$n. ölçüm düştü"
+          done
+          python3 araclar/istemci/ayrinti.py araclar/istemci/siteler.json sonuc --hepsi
       - name: Ölçülecek siteleri seç
+        if: inputs.site == ''
         env:
           # Pazartesi, elle "hepsi" ve push koşusunda tüm siteler; diğer günler yalnız yayını değişenler
           HEPSI: ${{ (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.hepsi)) && '1' || '' }}
@@ -73,6 +97,7 @@ jobs:
           python3 araclar/istemci/sec.py araclar/istemci/siteler.json durum.json "$HEPSI" > sonuc/secilen.txt
           cat sonuc/secilen.txt
       - name: Lighthouse (site başına 3 ölçüm)
+        if: inputs.site == ''
         run: |
           while read -r ad url; do
             [ -n "$ad" ] || continue
@@ -89,18 +114,19 @@ jobs:
             echo "::endgroup::"
           done < sonuc/secilen.txt
       - name: Özet
-        if: always()
+        if: always() && inputs.site == ''
         run: |
           set -o pipefail   # özet betiği düşerse adım kırmızı (tee çıkış kodunu yutmasın)
           python3 araclar/istemci/ozet.py araclar/istemci/siteler.json sonuc durum.json | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 araclar/istemci/ayrinti.py araclar/istemci/siteler.json sonuc
       - name: Durumu kaydet
-        if: always()
+        if: always() && inputs.site == ''
         uses: actions/cache/save@v6
         with:
           path: durum.json
           key: istemci-durum-${{ github.run_id }}
       - uses: actions/upload-artifact@v7
-        if: always()
+        if: always() && inputs.site == ''
         with:
           name: istemci-performans
           path: |
