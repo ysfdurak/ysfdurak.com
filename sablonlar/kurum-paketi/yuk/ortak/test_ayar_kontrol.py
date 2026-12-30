@@ -257,6 +257,47 @@ class YukteHata(unittest.TestCase):
         self.assertIn('if [ -n "$GECERSIZ$HATALI" ]; then exit 1; fi', kaynak)
 
 
+class DusenAdim(unittest.TestCase):
+    """Nabız "etiket_ac", Aralık 2026: tarayıcı kaydında her gece düştü, yalnız ::warning:: basıldı, iş yeşil kaldı."""
+    def kos(self, dusen, kip):
+        with tempfile.TemporaryDirectory() as t:
+            os.mkdir(os.path.join(t, "nabiz"))
+            json.dump({"kullanici": 1000, "istek": 1000, "p50_ms": 1, "p95_ms": 2, "p99_ms": 3, "hata": 0, "hata_orani": 0, "uclar": {}}, open(os.path.join(t, "nabiz", "oynat.json"), "w"))
+            json.dump({"kullanici": 12, "adim_sayisi": 180, "basarisiz": dusen}, open(os.path.join(t, "nabiz", "tarayici.json"), "w"))
+            burasi = os.path.dirname(os.path.abspath(__file__))
+            ort = {**os.environ, "SONUC": t, "BURASI": burasi, "KIP": kip, "HEDEF": "nabiz", "ACIK": "nabiz", "YUKLU": "nabiz", "ONEK": "yuk-"}
+            subprocess.run([sys.executable, os.path.join(burasi, "ozet.py")], env=ort, check=True, capture_output=True)
+            return os.path.exists(os.path.join(t, "hatali-nabiz.txt"))
+
+    def test_tek_kipte_tekrarlayan_adim_kirmizi(self):
+        self.assertTrue(self.kos({"etiket_ac": 2}, "tek"))
+        self.assertFalse(self.kos({"etiket_ac": 1}, "tek"), "tek düşüş gürültü olabilir")
+        self.assertFalse(self.kos({"etiket_ac": 5}, "komsu"), "komşu yükünde zaman aşımı olabilir; tek kip karar verir")
+        self.assertFalse(self.kos({}, "tek"))
+
+
+class DalZorla(unittest.TestCase):
+    """Duman testi olasılıklı dalları şansa bırakmaz (30 Aralık 2026)."""
+    def test_zorlamali_turlar_dallari_belirler_secimi_bozmaz(self):
+        import importlib.util
+        import random
+        yol = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "senaryo_duman.py")
+        try:
+            s = importlib.util.spec_from_file_location("senaryo_duman", yol)
+            m = importlib.util.module_from_spec(s)
+            s.loader.exec_module(m)
+        except ModuleNotFoundError:
+            self.skipTest("playwright yok")
+        asil = random.random
+        degerler = [d for _, d in m.ZORLAMALI]
+        with m.dal_zorla(min(degerler)):
+            self.assertTrue(random.random() < 0.01)
+            self.assertEqual({random.choice("ab") for _ in range(60)}, {"a", "b"})
+        with m.dal_zorla(max(degerler)):
+            self.assertFalse(random.random() < 0.99)
+        self.assertIs(random.random, asil)
+
+
 class SifirAdim(unittest.TestCase):
     """Nabız kurum, 24 Aralık 2026: kayıtta senaryo hiç adım atamadı (kişi listesi boş), ölçüm yalnız açılış isteklerinden
     oluştu ve geçerli sayıldı. Eski ozet.py'de kırmızı."""

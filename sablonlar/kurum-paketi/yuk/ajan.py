@@ -72,6 +72,10 @@ YUKLER = {
     "turkce": "İŞÇİ SAĞLIĞI 🦺 kontrolü — מחסן ığüşöç",
     "bosluk": "     ",
 }
+TASAN_JS = """() => { const W = document.documentElement.clientWidth;
+  return [...document.querySelectorAll('body *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.right > W + 4 && !e.children.length; })
+    .slice(0, 3).map((e) => e.tagName.toLowerCase() + '.' + String(e.className.baseVal ?? e.className).trim().replace(/\\s+/g, '.') + ' "' + (e.textContent || '').trim().slice(0, 50) + '"').join('; '); }"""
+
 DOKUNMA_JS = """() => [...document.querySelectorAll('button, a[href], select, input:not([type=hidden]), [role=button]')]
   .filter(e => { let r = e.getBoundingClientRect(); const s = getComputedStyle(e);
     // Etiketin içindeki onay kutusu: bütün etiket basılabilir, ölçü etiketin alanıdır
@@ -372,8 +376,11 @@ class Ajan:
                 sayfa.add_style_tag(content="html{font-size:125%!important}")
                 tasma = sayfa.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
                 if tasma > 4:
-                    self.bulgu("düşük", "telefon", f"360 px + %125 yazıda yatay taşma ({rol}/{ad})", sayfa,
-                               beklenen="Yatay kaydırma olmamalı", gercek=f"{tasma} px")
+                    # Orta: sabah kontrolü yalnız orta ve üstünü bildirir; Kalkan'daki 35 px'lik taşma "düşük" kaldığı için
+                    # her gece yazılıp hiç bildirilmedi (30 Aralık 2026). Taşan öğe de yazılır: yalnız geniş yedek yazı tipinde
+                    # (GitHub makinesi, bazı telefonlar) çıkan taşma yerelde kolay üretilmiyor.
+                    self.bulgu("orta", "telefon", f"360 px + %125 yazıda yatay taşma ({rol}/{ad})", sayfa,
+                               beklenen="Yatay kaydırma olmamalı", gercek=f"{tasma} px; taşan: {sayfa.evaluate(TASAN_JS) or '?'}")
                 kucuk = sayfa.evaluate(DOKUNMA_JS)
                 if len(kucuk) > 3:
                     self.bulgu("düşük", "telefon", f"Dokunma alanı 32 px'ten küçük öğeler ({rol}/{ad})", sayfa,

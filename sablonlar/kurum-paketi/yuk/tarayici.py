@@ -81,7 +81,7 @@ def kullanici(no: int, rol: str, a, sen, bitis: float, sonuc, kilit, har: str | 
                 except Exception as e:  # adım başarısız: kaydet, sayfayı yenileyip devam et
                     with kilit:
                         sonuc["basarisiz"][ad] += 1
-                        sonuc["ornek_hata"].setdefault(ad, f"{type(e).__name__}: {str(e)[:200]}")
+                        sonuc["ornek_hata"].setdefault(ad, f"{type(e).__name__}: {str(e)[:200]}" + ekran_iletisi(sayfa))
                     sayfa.reload()
                 # düşünme süresi: kullanıcı ekranı okur, yazar
                 # Senaryo rol başına kendi süresini verebilir (DUSUNME = {"acan": (20, 60)}): sahada çağrı açan biri
@@ -97,6 +97,17 @@ def kullanici(no: int, rol: str, a, sen, bitis: float, sonuc, kilit, har: str | 
                 sonuc["konsol"].extend(hatalar[:20])
             bag.close()
             tarayici.close()
+
+
+def ekran_iletisi(sayfa) -> str:
+    """Adım düştüğünde ekranın kullanıcıya ne dediği. Nabız, 30 Aralık 2026: ekran "arıza türü seçilmeli" diyordu, günlükte
+    yalnız "Timeout 30000ms" vardı; uygulama hatası mı senaryo eksiği mi haftalarca anlaşılmadı."""
+    try:
+        m = sayfa.evaluate("""() => [...document.querySelectorAll('[role=alert], [role=status], [aria-live], .hata, .uyari-kutu')]
+          .map((e) => (e.innerText || '').trim()).filter(Boolean).join(' | ').slice(0, 200)""")
+    except Exception:  # noqa: BLE001 — sayfa kapanmış olabilir
+        return ""
+    return f" · ekranda: {m}" if m else ""
 
 
 def main():
