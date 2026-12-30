@@ -43,6 +43,14 @@ ivme/rapor-olusturucu.webp | Rapor oluşturucu: kazanç ve puan raporları, Exce
 **Senaryo:** Yeni bölüm açıldı, sorumlusu daha belli değil, bir öneri geldi. → Öneri havuzda bekler, yöneticinin ana sayfasında iş olarak görünür; sorumlu atanınca kendiliğinden ona geçer.
 **Anahtar:** öneri tipi, doğrudan düzeltme, müdür kazancı, havuz, Uygula
 
+### Ön değerlendirici karardan sonra neyi görür?
+**Nerede:** `lib/model.ts` → `canSee`; `lib/veri/arsiv.ts` → `gorur`
+**Ne işe yarar:** Kararını verdiği öneri listesinden çıkar. Kendi önerilerini ve ona iş düşenleri görür; öneri yeniden ona gelirse geri döner. 30 Aralık 2026'da sen karar verdin.
+**Dikkat:** Kural iki yerde yazılı: biri kodda, biri veritabanı sorgusunda. Yalnız biri değişirse küçük ve büyük kurulum farklı liste gösterir. `tests/buyuk-veri.integration.cjs` ikisini her rolde karşılaştırır. Bedeli: ön değerlendirici verdiği kararın sonucunu izleyemez.
+**Alternatifler:** Yönlendirme listesini müdürlüğe daraltmak da konuşuldu ve seçilmedi, çünkü geçici olarak vekâlet eden biri başka müdürlükten olabilir.
+**Senaryo:** Ön değerlendirici öneriyi kabul etti. → Öneri ekranından kalkar, bölüm sorumlusunun işlerine düşer.
+**Anahtar:** canSee, gorur, tek adımı yapan rol, vekâlet
+
 ### Yanlış girdim, geri alabilir miyim?
 **Nerede:** Öneri ayrıntısı → Düzelt, Geri çek; `lib/model.ts` → `ownerCanChange`
 **Ne işe yarar:** Değerlendirme başlamadıysa öneren metni düzeltir ya da öneriyi geri çeker. Kayıt silinmez, "İptal edildi" olur; eski metin geçmişte kalır.
