@@ -478,19 +478,44 @@ def organik(arsiv, kendi):
     return {"paketler": paketler, "depolar": depolar}
 
 
+def onceki_gune_don(arsiv, kendi):
+    """(arşiv, kendi) son kayıttan bir önceki güne göre; iki kayıt yoksa None. Kendi indirmelerimizden de yalnız o güne
+    kadarkiler alınır; bugünkü kayıt dünden de düşülürse dünün organiği eksik çıkar ve bizim indirmemiz "yeni organik"
+    görünür (29 Aralık 2026, Video İş Etüdü 2.9.0)."""
+    gunler = sorted(arsiv.get("anlik", {}))
+    if len(gunler) < 2:
+        return None
+    return (dict(arsiv, anlik={t: arsiv["anlik"][t] for t in gunler[:-1]}),
+            dict(kendi, kayitlar=[k for k in kendi.get("kayitlar", []) if k["tarih"] <= gunler[-2]]))
+
+
+def ozet(arsiv, kendi, bugun, eksik=0, pencere=30):
+    """Telefona giden gece bildirimi: ilk satır başlık, kalanı metin (ysf-istatistik.sh gönderir)."""
+    say = lambda a, k: sum(d["release"]["organik"] for d in organik(a, k)["depolar"].values())
+    simdi, onceki = say(arsiv, kendi), onceki_gune_don(arsiv, kendi)
+    bas = (dt.date.fromisoformat(bugun) - dt.timedelta(days=pencere - 1)).isoformat()
+    paket = sum(v["organik"] for g in organik(arsiv, kendi)["paketler"].values() for t, v in g.items() if t >= bas)
+    fark = f" ({simdi - say(*onceki):+d})" if onceki else ""
+    yeni = yeni_organik(arsiv, kendi)
+    satirlar = [f"Organik indirme: {simdi}{fark}",
+                f"{int(bugun[8:])}.{bugun[5:7]}.{bugun[:4]} kaydı.",
+                "Yeni: " + ", ".join(f"{ad} +{n}" for ad, n, _ in yeni) if yeni else "Yeni organik indirme yok.",
+                f"Sunucu paketi (son {pencere} gün): {paket}"]
+    if eksik:
+        satirlar.append(f"{eksik} depo tam okunamadı, sayı eksik olabilir.")
+    return "\n".join(satirlar) + "\n"
+
+
 def yeni_organik(arsiv, kendi):
     """Son arşiv kaydında organik sayılan yeni Release indirmeleri: [(depo, artış, {dosya: ham artış})].
     Toplam sütunu neyin yeni olduğunu göstermiyordu: 24–25 Aralık 2026'da Windows denemesi için indirilen yedi kurulum
     dosyası kendi-indirmeler.json'a yazılmadı, raporda "organik +8" olarak göründü ve kaynağı ancak sorulunca arandı.
     Rapor her gece hangi dosyanın organik sayıldığını adıyla yazar; deneme indirmesiyse kayda eklenir."""
     gunler = sorted(arsiv.get("anlik", {}))
-    if len(gunler) < 2:
+    onceki = onceki_gune_don(arsiv, kendi)
+    if not onceki:
         return []
-    onceki = dict(arsiv, anlik={t: arsiv["anlik"][t] for t in gunler[:-1]})
-    # Önceki güne yalnız o güne kadarki kendi indirmelerimiz uygulanır; bugünkü kayıt dünden de düşülürse dünün
-    # organiği eksik çıkar ve bizim indirmemiz "yeni organik" görünür (29 Aralık 2026, Video İş Etüdü 2.9.0).
-    onceki_kendi = dict(kendi, kayitlar=[k for k in kendi.get("kayitlar", []) if k["tarih"] <= gunler[-2]])
-    simdi, once = organik(arsiv, kendi)["depolar"], organik(onceki, onceki_kendi)["depolar"]
+    simdi, once = organik(arsiv, kendi)["depolar"], organik(*onceki)["depolar"]
     a0, a1 = arsiv["anlik"][gunler[-2]], arsiv["anlik"][gunler[-1]]
     sonuc = []
     for ad in sorted(simdi):
@@ -659,6 +684,7 @@ def main(argv=None):
     p.add_argument("--veri", required=True, help="arşiv klasörü (arsiv.json ve anlik/ burada)")
     p.add_argument("--kendi", required=True, help="kendi-indirmeler.json")
     p.add_argument("--rapor", required=True)
+    p.add_argument("--ozet", help="gece bildiriminin metni (ilk satır başlık) bu dosyaya yazılır")
     p.add_argument("--bugun", default=kapanan_gun())
     p.add_argument("--varsa-atla", action="store_true",
                    help="o günün anlık kaydı zaten varsa hiçbir şey yapma (sunucu tetiklediyse GitHub'ın yedek koşusu)")
@@ -691,6 +717,9 @@ def main(argv=None):
     with open(a.rapor, "w", encoding="utf-8") as f:
         f.write(rapor(arsiv, kendi, a.bugun))
     hatali = {ad: k["hatalar"] for ad, k in anlik["depolar"].items() if k.get("hatalar")}
+    if a.ozet:
+        with open(a.ozet, "w", encoding="utf-8") as f:
+            f.write(ozet(arsiv, kendi, a.bugun, len(hatali)))
     if hatali:
         print("Toplanamayan uçlar (jeton izni?):", json.dumps(hatali, ensure_ascii=False), file=sys.stderr)
         return 1 if len(hatali) == len(anlik["depolar"]) else 0

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ysf-istatistik testi (24 Aralık 2026). Sahte git/curl; arsiv.py yerine istenen çıkış kodunu veren küçük betik.
-# Denenenler: başarılı koşu depoya yazar ve bildirim atmaz; API sınırı (3) yazmaz, bildirir; kayıt zaten varsa (4)
+# Denenenler: başarılı koşu depoya yazar ve organik özeti sessiz bildirir; API sınırı (3) yazmaz, bildirir; kayıt zaten varsa (4)
 # sessizce biter; eksik toplama (1) toplananı yazar ve bildirir; depo herkese açıksa arşiv hiç koşmaz; gönderilemeyen
 # arşiv bildirilir; anahtar yoksa bildirilir; süreyi aşan koşu durdurulup bildirilir.
 # Çalıştırma: bash sunucu/test/istatistik.test.sh
@@ -19,6 +19,7 @@ case $url in
   */repos/ysfdurak/istatistik) printf '{"private": %s}\n' "${SAHTE_GIZLI:-true}" ;;
   */arsiv.py) printf '%s\n' 'import os,sys,time' 'time.sleep(float(os.environ.get("SAHTE_UYKU","0")))' \
       'os.makedirs("veri/anlik",exist_ok=True); open("veri/anlik/g.json","w").write("{}")' \
+      'os.environ.get("SAHTE_OZETSIZ") or open(sys.argv[sys.argv.index("--ozet")+1],"w").write("Organik indirme: 52 (+3)\nYeni: durus +2\n")' \
       'sys.exit(int(os.environ.get("SAHTE_KOD","0")))' > "$cikti" ;;
   */kendi-indirmeler.json) echo '{}' > "$cikti" ;;
   *ntfy*) echo "$veri" >> "$T/bildirim" ;;
@@ -58,7 +59,11 @@ bildirim_var() { [[ -s $T/bildirim ]]; }
 push_var() { grep -q '^git push' "$T/git" 2>/dev/null; }
 
 kos "başarılı koşu" SAHTE_KOD=0
-bekle "çıkış 0" '[[ $son == 0 ]]'; bekle "depoya gönderildi" 'push_var'; bekle "bildirim yok" '! bildirim_var'
+bekle "çıkış 0" '[[ $son == 0 ]]'; bekle "depoya gönderildi" 'push_var'
+bekle "tek bildirim, özet başlıkta" '[[ $(wc -l < "$T/bildirim") == 1 ]] && python3 -c "import json,os; b=json.load(open(os.environ[\"T\"]+\"/bildirim\")); assert b[\"title\"]==\"Organik indirme: 52 (+3)\" and b[\"message\"]==\"Yeni: durus +2\" and b[\"priority\"]==2, b"'
+
+kos "özet yazılmadı" SAHTE_KOD=0 SAHTE_OZETSIZ=1
+bekle "çıkış 0" '[[ $son == 0 ]]'; bekle "eksik olduğu bildirildi" 'grep -q "yaz" "$T/bildirim" && [[ $(wc -l < "$T/bildirim") == 1 ]]'
 
 kos "API sınırı" SAHTE_KOD=3
 bekle "çıkış 1" '[[ $son == 1 ]]'; bekle "gönderilmedi" '! push_var'; bekle "bildirildi" 'grep -q "saatlik API" "$T/bildirim"'
@@ -73,7 +78,7 @@ kos "depo herkese açık" SAHTE_GIZLI=false
 bekle "çıkış 1" '[[ $son == 1 ]]'; bekle "arşiv koşmadı" '[[ ! -d $T/kok/depo/veri ]]'; bekle "bildirildi" 'grep -q "herkese" "$T/bildirim"'
 
 kos "gönderilemedi" SAHTE_PUSH_HATA=1
-bekle "çıkış 1" '[[ $son == 1 ]]'; bekle "bildirildi" 'grep -q "git push" "$T/bildirim"'
+bekle "çıkış 1" '[[ $son == 1 ]]'; bekle "bildirildi" 'grep -q "git push" "$T/bildirim"'; bekle "özet gitmedi" '! grep -q "Organik" "$T/bildirim"'
 
 kos "süre aşımı" SAHTE_UYKU=5 ISTATISTIK_SURE=1s
 bekle "çıkış 1" '[[ $son == 1 ]]'; bekle "gönderilmedi" '! push_var'; bekle "bildirildi" 'grep -q "durduruldu" "$T/bildirim"'

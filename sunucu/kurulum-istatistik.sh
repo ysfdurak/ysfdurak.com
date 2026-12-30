@@ -76,4 +76,4 @@ sudo systemctl enable --now ysf-istatistik.timer >/dev/null
 systemctl list-timers ysf-istatistik.timer --no-pager | head -3
 echo
 echo "Kuruldu. Hemen bir koşu: sudo systemctl start ysf-istatistik && journalctl -u ysf-istatistik -n 30 --no-pager"
-echo "Düşen koşu telefona (nöbetçinin ntfy konusu) bildirilir."
+echo "Her gece organik indirme özeti, bir de düşen koşu telefona (nöbetçinin ntfy konusu) bildirilir."
