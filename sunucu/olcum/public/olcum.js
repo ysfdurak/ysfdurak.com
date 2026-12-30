@@ -171,6 +171,10 @@
   var ekranAdi = null, birikim = 0, sonTik = Date.now();
   var insan = false;
   var etkilesim = function (e) {
+    // Arkada ya da yanda açık duran pencerenin üstünden geçen fare kullanım değildir (olcum.js 15, 30 Aralık 2026): tarayıcı
+    // odakta olmayan pencereye de mousemove yollar, açık unutulan kurulu uygulama saatlerce "kullanılıyor" görünüyordu.
+    // Tıklama, kaydırma, dokunma ve tuş odaktan bağımsız sayılır.
+    if (e && e.type === 'mousemove' && !document.hasFocus()) return;
     sonHareket = Date.now();
     if (ziyaretci && izin()) yaz(oturumDepo, 'olcum_sh', String(sonHareket));
     // Yalnız güvenilir (kullanıcının ürettiği) olay ilk etkileşim sayılır; ilk etkileşimde bekleyen olaylar gönderilir.
@@ -578,7 +582,7 @@
   document.addEventListener('auxclick', indirmeTikla, true);
 
   window.olcum = {
-    surum: 14,
+    surum: 15,
     // Gizlilik sayfasındaki anahtar için: 'kapali' (kendi ayarı), 'dnt' (DNT/GPC), 'otomatik' (test/bot), 'acik'.
     durum: function () {
       if (kendiKapali()) return 'kapali';

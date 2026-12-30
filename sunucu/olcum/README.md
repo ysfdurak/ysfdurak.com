@@ -70,6 +70,8 @@ olabilir: uygulamadaki ders (`ders:<kimlik>`) ve Google'dan gelinen okuma sayfas
 - **Açılış kaydı (olcum.js 14):** dokunmadan başka sekmeye geçilince bekleyen kayıt artık silinmez, ulaşmayan paket yeniden denenir, sekme
   gizlenirken son saniyeler de sayılır. Panel, süresi olup açılışı olmayan oturumu (açılışı dönemden önce kalmış) bir görüntülenme sayar;
   huni, ekran, cihaz ve giriş bölümleri aynı dönemi ve aynı oturumları kullanır. Kaynağı bilinmeyen oturum "bilinmiyor" yazılır.
+- **Odaksız pencere (olcum.js 15, 30 Aralık 2026):** fare hareketi yalnız pencere odaktayken etkileşim sayılır. Öncesinde yanda açık duran
+  pencerenin (çoğunlukla kurulu uygulama) üstünden geçen fare süreyi sürdürüyordu; 30 Aralık ve öncesinin masaüstü süreleri fazla olabilir.
 - **Testler:** `test/tutarli-panel.test.js`, `test/tarayici_acilis_test.py`, `sablonlar/olcum-ders/uret.test.mjs`.
 
 ## İndirmeye gidenler (olcum.js 11, 19 Aralık 2026)
