@@ -27,6 +27,11 @@ class Sure(unittest.TestCase):
         self.assertIn('takılıyor', self.bul((120, 'cancelled'), (5, 'success'))[0])
         self.assertEqual(self.bul((3, 'cancelled'), (5, 'success')), [])   # yeni gönderimle iptal edilen koşu
 
+    def test_kirmizi_kalan_haftalik_kosu(self):
+        k = lambda yol, sonuc, gun: {"path": f".github/workflows/{yol}", "conclusion": sonuc, "created_at": f"2026-12-{gun}T03:00:00Z"}
+        self.assertEqual(sure.kirmizi_kalan([k("hoyrat.yml", "failure", 27), k("hoyrat.yml", "failure", 26), k("hoyrat.yml", "success", 20),
+                                             k("test.yml", "success", 27), k("test.yml", "failure", 26), k("x.yml", "cancelled", 27)]), [("hoyrat.yml", "2026-12-26", 2)])
+
     def test_istisna(self):
         i = {'d/t.yml/test': {'sinir_dk': 40, 'gerekce': 'x', 'bitis': '2027-01-31'}}
         self.assertEqual(self.bul((25, 'success'), istisna=i), [])
