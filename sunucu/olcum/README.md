@@ -62,6 +62,9 @@ olabilir: uygulamadaki ders (`ders:<kimlik>`) ve Google'dan gelinen okuma sayfas
 
 - **24 Aralık 2026 öncesi Python ve Power BI verisi ders bazında okunmaz.** Bu ikisi adresi `pushState` ile değiştiriyor, bağlayıcı yalnız
   `hashchange` dinliyordu: süre, oturumda ilk açılan derse yazıldı, "tek ekranda çıkan" oranı da şişti. Toplam süre doğrudur.
+- **Eski kayıt ayrı satırda (30 Aralık 2026):** `projeler.json` → `dersAyrimi` anından önceki ders kayıtları "Eski ders kayıtları" satırında
+  toplanır; hiçbir dersin süresine karışmaz. Aynı okunur adı taşıyan menü ekranları (`ana` ve `home`) tek satırdır. Huni adımının üçüncü öğesi
+  `"yan"` ise adım huninin altında ayrı giriş yolu olarak durur. Test: `test/ekran-satirlari.test.js`.
 - **Okunur adlar** `ders-adlari.json`'dadır; elle yazılmaz, `python3 araclar/portfoy/ders_adlari.py --depolar <klonlar>` uygulamalardan üretir.
   Haftalık güvenlik taraması eski adı ve şablondan farklı `olcum-ders.js` kopyasını bulgu yapar.
 - **Açılış kaydı (olcum.js 14):** dokunmadan başka sekmeye geçilince bekleyen kayıt artık silinmez, ulaşmayan paket yeniden denenir, sekme
