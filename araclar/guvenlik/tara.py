@@ -925,6 +925,20 @@ def tara(d, audit=False):
         else:
             b('orta', 'kopya-sapma', f'Şablon kopyası kaynağından ayrılmış ({ad}); değişikliği önce şablonda yap, sonra kopyala', f)
 
+    # --- CSV'yi ortak paket okusun (30 Aralık 2026): Sorter Studio paketi yalnız kodlama için kullanıyor, metni SheetJS'e veriyordu;
+    # SheetJS kapanmayan tırnakta dosyanın kalanını tek hücreye alır (100 siparişin 60'ı kayboldu). Kopyanın güncel olması yetmez.
+    csv_urun = [f for f in F if f.endswith(('.js', '.mjs', '.jsx', '.ts', '.tsx', '.html')) and not f.endswith(IKILI)
+                and not f.startswith(tuple(a for a in ATLA if a != 'lib/') + ('docs/', 'tools/', 'araclar/', 'scripts/'))
+                and not re.search(r'(^|/)(tests?|testler|node_modules|dist|vendor)/|\.test\.', f)]
+    for f in csv_urun:
+        if re.search(r"XLSX\.read\([^;]{0,300}?\btype\s*:\s*['\"]string['\"]", yorum_satirsiz(oku(os.path.join(d, f)), f)):
+            b('orta', 'csv-ortak-paket', 'CSV metni SheetJS ile okunuyor: kapanmayan tırnakta satırlar sessizce kaybolur; satirlariOku ve alanSayisiDenetle kullan (sablonlar/ice-aktarma)', f)
+    if depo != 'ysfdurak.com' and not any('sablonlar/ice-aktarma' in ad for _, ad, _ in kopyalar(d, F, depo)):
+        for f in csv_urun:
+            if re.search(r"""accept=\\?["'][^"'>]*(?:\.csv|text/csv)""", oku(os.path.join(d, f))):
+                b('orta', 'csv-ortak-paket', 'Kullanıcıdan CSV alınıyor ama ortak içe aktarma paketi yok: bash sablonlar/ice-aktarma/esitle.sh <depo> <hedef yol>', f)
+                break
+
     # --- "Bugün" UTC'den alınmasın (ortak çatı paket 3, 22 Aralık 2026): Türkiye'de 00.00-03.00 arasında bir gün geride kalır.
     # Sunucu ve ortak kayıt trGunu(), verisi cihazda kalan araç yerelGun() kullanır (sablonlar/ortak-cati/zaman.mjs).
     BETIK = ('.js', '.mjs', '.jsx', '.ts', '.tsx', '.html')

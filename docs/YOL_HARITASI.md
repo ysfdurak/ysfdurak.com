@@ -278,7 +278,10 @@ Sıra: yalın ölçüm (şablon + ilk üç saha projesi: Zimmet, Nabız, Kalkan)
 | Nabız, Arıza Defteri, Kalkan, Aday | Taşındı (22 Aralık) |
 | Termin, Kesit Excel (MCP), İvme, WDL, Kıyas, Teşvik, ShiftFlow, Otopano | Taşındı (22 Aralık; kullanıcı kör testi beklemeden yayılmasını istedi). .xlsx okuyucusu ve projeye özgü doğrulama projede kalır |
 | Zimmet, Pusula, Sorgu Haritası, Ölçü Eleği, Duruş, Zaman Etüdü, Sentetik, Kesit SQL/Python/Power BI/İstatistik ve oyunlar | Gerekmiyor: CSV ya da yapıştırılan tablo okumuyor |
-| Ünite Atölyesi | Bakılmadı: depo bu oturumda klonlanamadı |
+| Sorter Studio | 24 Aralık'ta yalnız kodlama için alındı, listeye yazılmadı ve 1.1.0'da kaldı; 30 Aralık'ta 2.4.0 (sorter-studio #4) |
+| Ünite Atölyesi, SQL Atölyesi | Gerekmiyor: CSV okumuyor (30 Aralık 2026'da bakıldı) |
+
+Liste artık elle tutulmaz: CSV alıp paketi kullanmayan proje `csv-ortak-paket`, eski kopya `kopya-sapma` bulgusudur; gizli depolar haftalık `araclar/portfoy/gizli_kopya.py` ile taranır.
 
 **Durum (22 Aralık 2026), paket 2–6:** `sablonlar/ortak-cati/` yazıldı, sınandı ve parçaları 23 projeye takıldı; üç Kesit projesinde aynı hata satır içinde düzeltildi. Hazır parçaların hangisinin henüz kullanılmadığı paketin README'sinde.
 

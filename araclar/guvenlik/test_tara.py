@@ -520,6 +520,18 @@ class PortfoyAralikKurallari(unittest.TestCase):
         self.assertNotIn('kopya-sapma', {k for k, _ in kurallar({'server/csv.js': sablon})})
         self.assertIn('kopya-sapma', {k for k, _ in kurallar({'server/csv.js': sablon + '\nexport const ek = 1;\n'})})
 
+    def test_csv_ortak_paket(self):
+        """30 Aralık 2026, Sorter Studio: paket kopyası vardı ama CSV metni SheetJS'e veriliyordu."""
+        paket = open(os.path.join(tara.KOK, 'sablonlar/ice-aktarma/ice-aktarma.klasik.cjs'), encoding='utf-8').read()
+        kutu = """h += '<input type="file" accept=".xlsx,.csv,.txt">';\n"""
+        sheet = "return XLSX.read(IceAktarma.metinCoz(b).metin, Object.assign({ type: 'string', raw: true }, ek));\n"
+        var = lambda d: {y for k, y in kurallar(d) if k == 'csv-ortak-paket'}
+        self.assertEqual(var({'src/arayuz.js': kutu + sheet, 'src/ortak/ice-aktarma.js': paket}), {'src/arayuz.js'})
+        self.assertEqual(var({'src/arayuz.js': kutu + 'csvKitap(b);\n', 'src/ortak/ice-aktarma.js': paket}), set())
+        self.assertEqual(var({'src/arayuz.js': kutu}), {'src/arayuz.js'})
+        self.assertEqual(var({'src/arayuz.js': "XLSX.read(b, { type: 'array' });\n"}), set())
+        self.assertEqual(var({'test/ekran.test.js': kutu + sheet, 'docs/a.html': kutu}), set())
+
     def test_kopya_sapma_evren(self):
         kaynak = open(os.path.join(tara.KOK, 'sablonlar/evren/evren.json'), encoding='utf-8').read()
         self.assertNotIn('kopya-sapma', {k for k, _ in kurallar({'evren/evren.json': kaynak})})
