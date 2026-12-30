@@ -327,7 +327,8 @@ def tek_dosya_taramasi(gecmis):
     dosyası birden inmişse bu bütün sürümleri dolaşan bir tarayıcıdır: her sürümde ortak olan en küçük artış toplu
     sayılır, fazlası organik kalır. Sürümün içindeki örüntü (SHA256SUMS ile birlikte inme) tek dosyada görülemediği
     için 22–24 Aralık 2026'da Video Zaman Etüdü'nün dört eski sürümünün zip'i organik yazıldı. İlk kayıttan önceki
-    indirmeler karşılaştırılamaz, dokunulmaz."""
+    indirmeler karşılaştırılamaz, dokunulmaz. Sürümün ilk indirmesi burada sayılmaz: onu toplu_release her tek dosyalı
+    sürümden zaten düşer, aynı indirme iki kez düşülmesin (31 Aralık 2026)."""
     toplu = {}
     for once, sonra in zip(gecmis, gecmis[1:]):
         etiketler = {}
@@ -338,7 +339,9 @@ def tek_dosya_taramasi(gecmis):
         if len(artan) >= TEK_DOSYA_SURUM_EN_AZ:
             ortak = min(artan.values())
             for a in artan:
-                toplu[a] = toplu.get(a, 0) + ortak
+                fazla = ortak if once.get(a, 0) else ortak - 1
+                if fazla:
+                    toplu[a] = toplu.get(a, 0) + fazla
     return toplu
 
 
@@ -406,8 +409,10 @@ def toplu_release(rel, elle_dosya, gecmis=None, portfoy=None):
     """Release dosyaları {"<etiket>/<dosya>": sayı} → (bizden, toplu, organik).
     Bir sürümün bütün dosyalarının (SHA256SUMS dahil) birer kez indirilmesi bir doğrulama işinin ya da tarayıcı
     botun izidir: kullanıcı işine yarayan tek dosyayı indirir. Etiket başına en küçük sayı her dosyada toplu
-    sayılır; fazlası organik kalır. Tek dosyalı sürümde örüntü ayırt edilemez, dokunulmaz (Duruş: 78 indirmenin
-    çoğu her sürümün her dosyasında tam 1'di, 19 Aralık 2026)."""
+    sayılır; fazlası organik kalır (Duruş: 78 indirmenin çoğu her sürümün her dosyasında tam 1'di, 19 Aralık 2026).
+    Tek dosyalı sürümde örüntü görülemez ama aynı tarayıcı oraya da uğrar: 19–30 Aralık 2026'da çıkan 204 sürümün
+    198'inde bütün dosyalar ilk kayıtta en az bir kez inmişti. Bu yüzden ilk indirme toplu sayılır (31 Aralık 2026);
+    gerçek bir ilk kullanıcı da düşebilir, organik bilerek düşük tutulur."""
     etiketler = {}
     biz = 0
     for anahtar, n in rel.items():
@@ -420,7 +425,7 @@ def toplu_release(rel, elle_dosya, gecmis=None, portfoy=None):
     for etiket, dosyalar in etiketler.items():
         if len(dosyalar) < 2:
             (dosya, n), = dosyalar.items()
-            toplu += min(n, tarama.get(f"{etiket}/{dosya}", 0))  # bizden düşülenden fazlası sayılmaz
+            toplu += min(n, 1 + tarama.get(f"{etiket}/{dosya}", 0))  # bizden düşülenden fazlası sayılmaz
             continue
         ortak = etiket_toplu(dosyalar)
         for dosya, n in dosyalar.items():
@@ -604,7 +609,7 @@ def rapor(arsiv, kendi, bugun, pencere=30):
                 "Organik = toplam − bizim ürettiğimiz (CI işleri, Workers Builds, ghcr denetimi, elle yazılan kayıtlar) − toplu.",
                 "Toplu = kaynağı belli olmayan ama kullanıcıya benzemeyen indirme: aynı gün paketlerin yarısından "
                 "çoğunun birden çekilmesi, bir sürümün bütün dosyalarının (SHA256SUMS dahil) birer kez indirilmesi, tek dosyalı "
-                "sürümlerde iki kayıt arasında en az üç ayrı sürümün birden indirilmesi, aynı tür paketin en az beş depoda "
+                "sürümün ilk indirmesi (her yeni sürümü çeken bir tarayıcı var), tek dosyalı sürümlerde iki kayıt arasında en az üç ayrı sürümün birden indirilmesi, aynı tür paketin en az beş depoda "
                 "birden fazladan indirilmesi.",
                 "Ziyarette kimin baktığı bilinmez; iş sayfaları ayrı gösterilir (\"Ziyaretin türü\"). Organik ziyaretin en güvenilir "
                 "işareti GitHub dışından gelen yönlendirmedir (son sütun).", "",

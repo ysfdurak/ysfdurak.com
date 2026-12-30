@@ -672,6 +672,12 @@ class KararKurallari(unittest.TestCase):
         ivme = {'app/page.tsx': 'x', 'app/olcum.ts': 's.src = ayar.url + "/olcum.js";', 'KURULUM.md': '# Kurulum'}
         self.assertIn('kurum-geri-bildirim', self.k(ivme))
 
+    def test_her_istisnanin_gerekcesi_var(self):
+        # 30 Aralık 2026: "her istisna gerekçesiyle" kuralı yazılıydı ama denetlenmiyordu; boş gerekçe taramayı susturabilirdi.
+        bos = [(d, i.get('kural')) for d, liste in tara.ISTISNA.items() if isinstance(liste, list)
+               for i in liste if not str(i.get('neden', '')).strip()]
+        self.assertEqual(bos, [])
+
     def test_suresi_dolan_istisna(self):
         tara.ISTISNA['deneme-depo'] = [{'kural': 'lisans', 'neden': 'x', 'bitis': '2020-01-01'}]
         try:
