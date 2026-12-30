@@ -353,6 +353,15 @@ class YeniOrganik(unittest.TestCase):
         self.assertEqual(arsiv.yeni_organik(self._arsiv(), kendi), [])
         self.assertIn("yeni Release indirmesi yok", arsiv.rapor(self._arsiv(), kendi, "2026-12-25"))
 
+    def test_bugunku_kendi_indirmemiz_dunden_dusulmez(self):
+        # 29 Aralık 2026: dosyanın eski organik indirmesi varken bizim yeni indirmemiz "+1 organik" görünüyordu
+        f = "v2.9.0/program.zip"
+        a = {"surum": 1, "paketler": {}, "paket_denetimi": {}, "depolar": {"video": {"ziyaret": {}, "klon": {}}},
+             "anlik": {"2026-12-28": {"video": {"release": {f: 2}}}, "2026-12-29": {"video": {"release": {f: 3}}}}}
+        kendi = {"kayitlar": [{"tarih": "2026-12-29", "tur": "release", "hedef": "video/" + f, "adet": 1, "neden": "deneme"}]}
+        self.assertEqual(arsiv.yeni_organik(a, kendi), [])
+        self.assertEqual([(ad, n) for ad, n, _ in arsiv.yeni_organik(a, {})], [("video", 1)])
+
     def test_tek_kayitta_karsilastirma_yok(self):
         a = self._arsiv()
         del a["anlik"]["2026-12-24"]
@@ -381,6 +390,14 @@ class PortfoyTaramasi(unittest.TestCase):
                 "depolar": {a: {"ziyaret": {}, "klon": {}} for a in adlar},
                 "anlik": {"2026-12-21": {a: {"release": dict(once)} for a in adlar},
                           "2026-12-22": {a: {"release": dict(sonra)} for a in adlar}}}
+
+    def test_baska_gunun_kendi_kaydi_taramayi_gizlemez(self):
+        kendi = {"kayitlar": [{"tarih": "2026-12-10", "tur": "release", "hedef": "d0/v2/x-2-web.zip", "adet": 1,
+                               "neden": "deneme"}]}
+        elle = arsiv.kendi_sayilari(kendi)
+        self.assertEqual(len(arsiv.portfoy_taramasi(self._arsiv(5), elle)), 5)
+        kendi["kayitlar"][0]["tarih"] = "2026-12-22"
+        self.assertEqual(arsiv.portfoy_taramasi(self._arsiv(5), arsiv.kendi_sayilari(kendi)), {})
 
     def _organik(self, a, kendi=None):
         return [d["release"]["organik"] for d in arsiv.organik(a, kendi or {})["depolar"].values()]
