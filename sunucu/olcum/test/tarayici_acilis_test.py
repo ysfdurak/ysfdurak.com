@@ -87,6 +87,30 @@ def main():
             s.evaluate("olcum.ekran('ders:listeler')")   # sonraki gönderim (2 sn)
             s.wait_for_timeout(2600)
             bekle(ad + ' ilk paket kaybolmaz', (say(g, 'oturum:basla'), say(g, 'ekran')) == (1, 2), g)
+
+        # olcum.js 15: odakta olmayan (yanda açık duran) pencerenin üstünden geçen fare süre yazdırmaz; kaydırma yazdırır.
+        def sure(odak, tekerlek=False):
+            s, g = ortam(b)
+            s.clock.install()
+            s.reload()
+            s.mouse.move(20, 20)
+            s.mouse.click(30, 30)
+            s.evaluate('(o) => { document.hasFocus = () => o; }', odak)
+            for i in range(6):
+                s.clock.run_for(40000)
+                if tekerlek:
+                    s.mouse.wheel(0, 10)
+                else:
+                    s.mouse.move(40 + i * 9, 50)
+            s.clock.run_for(2500)
+            s.wait_for_timeout(300)
+            return sum(e['t'] for e in g if e['a'] == 'sure') / 1000, g
+        n, g = sure(False)
+        bekle('odaksız pencerede 240 sn: yalnız ilk 60 sn sayılır (%.0f)' % n, 50 <= n <= 65, g)
+        n, g = sure(True)
+        bekle('odaktaki pencerede fareyle okuma sayılmaya devam eder (%.0f)' % n, n >= 150, g)
+        n, g = sure(False, True)
+        bekle('odaksız pencerede kaydırma kullanım sayılır (%.0f)' % n, n >= 150, g)
         b.close()
     print('açılış kaydı: ' + ('sorun var' if sorun else 'tamam'))
     sys.exit(1 if sorun else 0)
