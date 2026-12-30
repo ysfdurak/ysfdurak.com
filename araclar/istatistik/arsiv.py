@@ -371,13 +371,13 @@ def portfoy_taramasi(arsiv, elle):
     Bir kullanıcı bir iki ürünü indirir. İki arşiv kaydı arasında aynı tür dosya (web.zip gibi) en az beş ayrı depoda
     birden fazladan inmişse bu bütün depoları dolaşan bir iştir (22 Aralık 2026: on depoda aynı gün birer web.zip).
     Paketlerdeki toplu_paket_gunleri'nin Release karşılığı. İlk kayıttan öncesi karşılaştırılamaz, dokunulmaz."""
-    biz = {}
-    for (tur, hedef, _), n in elle.items():
-        if tur == "release":
-            biz[hedef] = biz.get(hedef, 0) + n
     gunler = sorted(arsiv.get("anlik", {}))
     sonuc = {}
     for g0, g1 in zip(gunler, gunler[1:]):
+        biz = {}  # yalnız bu iki kayıt arasındaki kendi indirmelerimiz; başka günün kaydı bu günün artışını silmesin
+        for (tur, hedef, gun_), n in elle.items():
+            if tur == "release" and g0 < gun_ <= g1:
+                biz[hedef] = biz.get(hedef, 0) + n
         turler = {}
         for depo, a in arsiv["anlik"][g1].items():
             eski = arsiv["anlik"][g0].get(depo)
@@ -487,7 +487,10 @@ def yeni_organik(arsiv, kendi):
     if len(gunler) < 2:
         return []
     onceki = dict(arsiv, anlik={t: arsiv["anlik"][t] for t in gunler[:-1]})
-    simdi, once = organik(arsiv, kendi)["depolar"], organik(onceki, kendi)["depolar"]
+    # Önceki güne yalnız o güne kadarki kendi indirmelerimiz uygulanır; bugünkü kayıt dünden de düşülürse dünün
+    # organiği eksik çıkar ve bizim indirmemiz "yeni organik" görünür (29 Aralık 2026, Video İş Etüdü 2.9.0).
+    onceki_kendi = dict(kendi, kayitlar=[k for k in kendi.get("kayitlar", []) if k["tarih"] <= gunler[-2]])
+    simdi, once = organik(arsiv, kendi)["depolar"], organik(onceki, onceki_kendi)["depolar"]
     a0, a1 = arsiv["anlik"][gunler[-2]], arsiv["anlik"][gunler[-1]]
     sonuc = []
     for ad in sorted(simdi):
