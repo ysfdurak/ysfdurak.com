@@ -1,6 +1,6 @@
 <!-- bolum: Ürün ve iş mantığı -->
 ### Yayımlanan kural numarası bekleyen taslakta başka anlama geliyordu (Zaman Etüdü)
-**Etiket:** proje=video-zaman-etudu · tarih=2026-12-30 · ciddiyet=yuksek · bulan=yontem-denetimi · uygulanir=video-zaman-etudu
+**Etiket:** proje=video-zaman-etudu · tarih=2026-12-30 · ciddiyet=yuksek · bulan=yontem-denetimi · uygulanir=masaustu
 **Nerede:** video-zaman-etudu · `Web/js/core.js` (`RULE`, `resultChange`), `Core/StudyRules.cs`; taslak PR #89
 **Ne oldu:** Etüt dosyası hangi hesap kuralıyla kaydedildiğini numarayla taşır; sonuç değişince program bu numaraya bakıp haber verir. v1.15.6 / v2.10.0 kural 3'ü "makineden uzun iç iş" olarak yayımladı. Bekleyen taslakta 3 numara başka kuraldı. Taslak öyle birleşseydi yeni sürümde onaylanmış 6 saniyelik etüt 10 saniye olacak, "Onaylandı" yazısı kalacak ve hiçbir bildirim çıkmayacaktı. Yayına çıkmadan yakalandı.
 **Kök neden:** Numara iki dalda ayrı ayrı "sıradaki sayı" diye verildi. Aynı numaranın iki anlamı git çakışması olarak görünür ama çakışmanın yanlış çözülmesi hiçbir testi kırmızı yapmıyordu; altın yarış da kayıtlı numarayı değil yalnız sayıyı karşılaştırıyordu.
