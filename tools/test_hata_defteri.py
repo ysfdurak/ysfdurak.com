@@ -198,6 +198,31 @@ class TurdesKaniti(unittest.TestCase):
         self.assertTrue(any('aynı commit' in h for h in self.hatalar(lambda i: 'a1b2c3d')))
 
 
+class TurdesArama(unittest.TestCase):
+    """31 Aralık 2026: tek tip palet dıştan sayılır, karışık palet açılır, farkı çok olan önce."""
+
+    def test_ayni_icerik_bir_kez_cok_eslesen_once(self):
+        s = importlib.util.spec_from_file_location('ara', os.path.join(KLASOR, 'turdes-ara.py'))
+        m = importlib.util.module_from_spec(s)
+        s.loader.exec_module(m)
+        with tempfile.TemporaryDirectory() as t:
+            def depo(ad, dosyalar):
+                k = os.path.join(t, ad)
+                os.makedirs(k)
+                for f, icerik in dosyalar.items():
+                    with open(os.path.join(k, f), 'w', encoding='utf-8') as d:
+                        d.write(icerik)
+                for a in (['init', '-q'], ['add', '-A'], ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '-m', ad]):
+                    subprocess.run(['git', *a], cwd=k, check=True)
+                return m.ara(k, 'kalip')
+            sonuc = {'zimmet': depo('zimmet', {'ortak.js': 'kalip\n'}), 'nabiz': depo('nabiz', {'ortak.js': 'kalip\n', 'öz el.js': 'kalip\nkalip\n'}),
+                     'kalkan': depo('kalkan', {'temiz.js': 'x\n'}), 'emanet': None}
+        self.assertEqual(m.acilacaklar(sonuc), [(2, 'nabiz', 'öz el.js', []), (1, 'zimmet', 'ortak.js', ['nabiz:ortak.js'])])
+        self.assertRegex(m.satir('nabiz', sonuc['nabiz']), r'^nabiz@[0-9a-f]{10}: 2 dosya eşleşti \(öz el\.js, ortak\.js\)$')
+        self.assertRegex(m.satir('kalkan', sonuc['kalkan']), r'^kalkan@[0-9a-f]{10}: 0 dosya eşleşti$')
+        self.assertEqual(m.satir('emanet', None), 'emanet: ?')
+
+
 class OrtakKoruma(unittest.TestCase):
     """24 Aralık 2026: "bütün projelere uygulanır" kayıtların 571/693'ünün koruması tek projede kalıyordu."""
     HEPSI = IYI.replace('2026-12-18', '2026-12-25').replace('uygulanir=vps, mcp', 'uygulanir=hepsi')

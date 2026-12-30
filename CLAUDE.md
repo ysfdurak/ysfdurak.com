@@ -14,7 +14,7 @@ sunucu betikleri (`sunucu/`), öğrenme kitapçıkları ve hata defteri (`docs/o
   **Türdeş** satırı açık iş bırakmaz (31 Aralık 2026'dan sonraki kayıtlar): "bakılmadı", "aranacak", "açık iş" yazan kayıt CI'da durur.
   Satır sayım gibidir: etiketteki `uygulanir`'e göre envanterdeki bütün depolar adıyla ve sonucuyla geçer, eksik kalan CI'da adıyla çıkar.
   Listeyi betik hazırlar: `python3 tools/hata-defteri-yeni.py "<bölüm>" "<başlık>" <proje> <uygulanir>`; her "?" yerine bakınca ne çıktığı yazılır.
-  Aramayı da betik yapar: `python3 tools/turdes-ara.py <proje> <uygulanir> "<kalıp>"` depoları taze klonlar, `depo@commit: n eşleşme` satırını yazar;
+  Aramayı da betik yapar: `python3 tools/turdes-ara.py <proje> <uygulanir> "<kalıp>"` depoları taze klonlar, `depo@commit: n dosya eşleşti` satırını ve açılacak dosyaları yazar (birebir aynı içerik bir kez);
   yanına sonuç eklenir. Commit numarası olmayan, iki depoda aynı olan ya da o depoda bulunmayan kanıt CI'da durur. Elle numara yazılmaz.
 
 - **Sürüm düzeni (24 Aralık 2026):** Bulgu acil değilse kendi sürümünü açmaz; projenin tek taslak "Sıradaki sürüm" PR'ında birikir. Acil: yanlış sayı ya da sonuç, veri kaybı, güvenlik, yapılamayan iş. Ayrıntı ve yanlış veri riski olan projeler: `docs/YOL_HARITASI.md` → "Sürüm düzeni".
