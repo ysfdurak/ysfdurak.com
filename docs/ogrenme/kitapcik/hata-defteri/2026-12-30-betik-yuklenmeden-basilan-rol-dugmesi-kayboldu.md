@@ -1,6 +1,6 @@
 <!-- bolum: Arayüz -->
 ### Betik yüklenmeden basılan rol düğmesi kayboldu
-**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-30 · ciddiyet=orta · bulan=test · uygulanir=worker
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2026-12-30 · ciddiyet=orta · bulan=canli-izleme · uygulanir=worker
 **Nerede:** `app/uygulama.tsx` → demo giriş ekranı, rol düğmeleri
 **Ne oldu:** Yavaş ağda ziyaretçi rol seçiyor, hiçbir şey olmuyordu; hata iletisi de yoktu. İkinci basışta giriyordu.
 **Kök neden:** 20 Aralık'ta açılışı hızlandırmak için giriş ekranı HTML'de hazır gelmeye başladı. Düğme görünüyor ama işlevini sonradan yüklenen betik veriyor; arada basılırsa tıklama hiçbir yere gitmiyor.
