@@ -125,7 +125,7 @@ jobs:
       - name: Playwright ve Pillow
         run: |
           pip install --quiet playwright pillow
-          python -m playwright install --with-deps chromium
+          python -m playwright install chromium
       - uses: actions/setup-node@v7
         with:
           node-version: 26

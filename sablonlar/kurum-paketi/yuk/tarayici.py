@@ -114,7 +114,8 @@ def main():
 
     sen = senaryo_yukle(a.senaryo)
     havuz = [r for r, w in sen.ROLLER.items() for _ in range(w)]
-    roller = [havuz[i % len(havuz)] for i in range(a.kullanici)]
+    # 0: rol başına bir tarayıcı (yalnız kayıt gerektiğinde; komşu projeler)
+    roller = [havuz[i % len(havuz)] for i in range(a.kullanici)] if a.kullanici else list(dict.fromkeys(havuz))
     sonuc = {"sure": defaultdict(list), "basarisiz": defaultdict(int), "ornek_hata": {}, "konsol": [], "adim": 0}
     kilit = threading.Lock()
     bitis = time.time() + a.sure
@@ -135,14 +136,14 @@ def main():
         t.join()
 
     rapor = {
-        "kullanici": a.kullanici, "agirlik": sen.ROLLER, "roller": {r: roller.count(r) for r in set(roller)}, "sure_sn": a.sure,
+        "kullanici": len(roller), "agirlik": sen.ROLLER, "roller": {r: roller.count(r) for r in set(roller)}, "sure_sn": a.sure,
         "adim_sayisi": sonuc["adim"],
         "adimlar": {ad: {"n": len(d), "p50_ms": round(statistics.median(d)), "p95_ms": round(yuzdelik(d, 95)), "en_cok_ms": round(max(d))}
                     for ad, d in sorted(sonuc["sure"].items()) if d},
         "basarisiz": dict(sonuc["basarisiz"]), "ornek_hata": sonuc["ornek_hata"],
         "konsol_hata": sorted(set(sonuc["konsol"]))[:30],
     }
-    print(f"{a.kullanici} tarayıcı, {a.sure} sn, {sonuc['adim']} adım")
+    print(f"{len(roller)} tarayıcı, {a.sure} sn, {sonuc['adim']} adım")
     print(f"{'adım':28} {'n':>5} {'p50':>7} {'p95':>7} {'en çok':>8}")
     for ad, v in rapor["adimlar"].items():
         print(f"{ad:28} {v['n']:>5} {v['p50_ms']:>6}ms {v['p95_ms']:>6}ms {v['en_cok_ms']:>7}ms")

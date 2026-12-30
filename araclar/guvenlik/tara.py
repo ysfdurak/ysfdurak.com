@@ -203,6 +203,25 @@ def eski_kosu_surer(t):
     return not sure or max(sure) > 5
 
 
+def sinirsiz_isler(t):
+    """Süre sınırı olmayan ya da 20 dakikayı gerekçesiz aşan işler. Gerekçe aynı satırda: timeout-minutes: 45   # neden: ..."""
+    m = re.search(r'^jobs:.*\n', t, re.M)
+    sonuc = []
+    for b in re.split(r'(?m)^(?=  [\w-]+:[ \t]*(?:#.*)?$)', t[m.end():] if m else ''):
+        ad = re.match(r'  ([\w-]+):', b)
+        if not ad or re.search(r'^    uses:', b, re.M):   # ortak iş akışını çağıran işin sınırı çağrılanda durur
+            continue
+        s = re.search(r'^    timeout-minutes:[ \t]*(\S+)(.*)$', b, re.M)
+        if len(re.findall(r'^    timeout-minutes:', b, re.M)) > 1:   # aynı anahtar iki kez: GitHub iş akışını hiç başlatmaz
+            sonuc.append((ad[1], 'iki kez yazılmış'))
+            continue
+        if not s:
+            sonuc.append((ad[1], 'yok'))
+        elif s[1].isdigit() and int(s[1]) > 20 and not re.search(r'#\s*neden:\s*\S', s[2]):
+            sonuc.append((ad[1], f'{s[1]} dk'))
+    return sonuc
+
+
 def cift_kosu(t):
     """İş akışı aynı PR commit'inde hem push hem pull_request ile mi koşuyor? push yalnız ana dala, etikete ya da dosya yoluna bağlıysa koşmaz."""
     m = re.search(r'^on:[ \t]*(.*)\n((?:[ \t]+.*\n|[ \t]*#.*\n|\n)*)', t + '\n', re.M)
@@ -756,6 +775,13 @@ def tara(d, audit=False):
                 b('orta', 'actions-surum', f'Sürümsüz action: {u}', wf)
         if re.search(r'run:.*\$\{\{\s*github\.event\.(issue|pull_request|comment|review)[a-z_.]*\.(title|body|head_ref)', t):
             b('YÜKSEK', 'actions-enjeksiyon', 'Kullanıcı metni doğrudan run: içinde', wf)
+        # Hata defteri: "Test 20 dakika sürdü, 17'si yazı tipi indirmekti": GitHub makinesinde Chromium'un kitaplıkları kuruludur;
+        # --with-deps her koşuda Ubuntu yansısından 22 MB Uzak Doğu yazı tipi indirir ve yansı yavaşlayınca işi süre sınırına götürür.
+        if re.search(r'playwright install[^\n]*--with-deps(?![^\n]*(webkit|firefox))', t):
+            b('orta', 'actions-yazi-tipi', "playwright install --with-deps: her koşuda apt'tan yazı tipi iner (yansı yavaşlayınca 16 dk); 'playwright install chromium' yeter", wf)
+        # Hata defteri: "Uzun süren iş rapora yazılıyor, kesilmiyordu": sınırsız iş takılınca 6 saat döner ve sırayı doldurur
+        for ad, ne in sinirsiz_isler(t):
+            b('orta', 'actions-sure-siniri', f"'{ad}' işinin süre sınırı: {ne}; timeout-minutes en çok 20 olur, fazlası aynı satırda '# neden: ...' ister", wf)
         # Hata defteri: "Ölçüm sağlığı denetimi kendi boş çalıştırmalarıyla iptal edildi" — check_run/workflow_run her olayda
         # çalıştırma açar; iş akışı düzeyindeki concurrency grubu, işi `if` ile atlanacak bu çalıştırmaların bekleyen gerçek işi
         # iptal etmesine yol açar. Eşzamanlılık iş düzeyinde olmalı (`if` önce değerlendirilir).

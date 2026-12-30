@@ -344,6 +344,44 @@ class OlayliEszamanlilik(unittest.TestCase):
         r = kurallar({self.WF: 'name: x\non:\n  push:\npermissions:\n  contents: read\nconcurrency:\n  group: x\njobs:\n  a:\n    runs-on: ubuntu-latest\n'})
         self.assertFalse([x for x in r if x[0] == 'actions-olay-esz'])
 
+class SureSiniri(unittest.TestCase):
+    """Her işte süre sınırı: 29 Aralık 2026'da 193 işin 45'inde hiç yoktu, 56'sında 20 dakikanın üstündeydi."""
+
+    def isler(self, *satir):
+        return tara.sinirsiz_isler('on: push\njobs:\n' + ''.join(f'  {a}:\n    runs-on: ubuntu-latest\n{s}    steps:\n      - run: x\n' for a, s in satir))
+
+    def test_sinirsiz_ve_gerekcesiz_uzun(self):
+        self.assertEqual(self.isler(('a', ''), ('b', '    timeout-minutes: 45\n')), [('a', 'yok'), ('b', '45 dk')])
+
+    def test_kisa_ve_gerekceli_temiz(self):
+        self.assertEqual(self.isler(('a', '    timeout-minutes: 20\n'), ('b', '    timeout-minutes: 45   # neden: ölçümün kendisi\n')), [])
+
+    def test_iki_kez_yazilan_sinir(self):
+        """Pusula yük testi, 30 Aralık 2026: ikinci satır eklenince iş akışı hiç başlamadı."""
+        self.assertEqual(self.isler(('a', '    timeout-minutes: 20\n    timeout-minutes: ${{ inputs.x && 90 || 25 }}   # neden: x\n')), [('a', 'iki kez yazılmış')])
+
+    def test_adimdaki_sinir_is_siniri_sayilmaz(self):
+        self.assertEqual(tara.sinirsiz_isler('jobs:\n  a:\n    runs-on: x\n    steps:\n      - run: x\n        timeout-minutes: 5\n'), [('a', 'yok')])
+
+    def test_ortak_is_akisi_cagrisi_temiz(self):
+        self.assertEqual(tara.sinirsiz_isler('jobs:\n  k:\n    uses: a/b/.github/workflows/c.yml@main\n'), [])
+
+
+class YaziTipiIndirme(unittest.TestCase):
+    """playwright install --with-deps chromium: 29 Aralık 2026'da dört işte 16-17 dakika yazı tipi indirme."""
+    WF = '.github/workflows/x.yml'
+
+    def kural(self, komut):
+        return [k for k, _ in kurallar({self.WF: f'name: x\non:\n  pull_request:\npermissions:\n  contents: read\njobs:\n  a:\n    runs-on: ubuntu-latest\n    steps:\n      - run: {komut}\n'})]
+
+    def test_chromium_icin_bulgu(self):
+        self.assertIn('actions-yazi-tipi', self.kural('python3 -m playwright install --with-deps chromium'))
+
+    def test_dogrusu_ve_webkit_temiz(self):
+        for k in ('python3 -m playwright install chromium', 'npx playwright install --with-deps webkit'):
+            self.assertNotIn('actions-yazi-tipi', self.kural(k))
+
+
 class CmdTurkce(unittest.TestCase):
     def test_turkce_yol_yakalanir(self):
         r = kurallar({'Baslat.cmd': '@echo off\r\ncd /d "D:\\İndirilenler\\uygulama"\r\n'})
