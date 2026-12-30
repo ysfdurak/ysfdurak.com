@@ -27,6 +27,9 @@ Denetlenen:
      gibi bir söz varsa kayıt geçmez; türdeş projelerin hepsine bakılır. Neden (30 Aralık 2026): denetim yalnız satırın
      varlığına bakıyordu, 558 kaydın 116'sı böyle bir sözle girmişti; RULA tablosu "taranmadı" yazılıp bırakıldı, altı
      gün sonra aynı hücre indirilen formda yanlış çıktı. Karar kullanıcının: açık iş numarası da geçirmez.
+     Satır sayım gibi okunur: etiketteki uygulanir'e göre envanterden beklenen depo listesi çıkar, adı geçmeyen ya da sonucu
+     "?" kalan depo eksiktir (kullanıcının önerisi: sistemdeki ile fizikseli karşılaştır). İlgisiz depo da gerekçesiyle anılır.
+     Sayım istemeyen: "yok: <neden>" ve satırda `araclar/guvenlik/tara.py` varsa onun taradığı (herkese açık) depolar.
      Aynı tarihten sonra Kural ve Koruma satırı boş da olamaz.
 Çalıştırma: python3 tools/hata-defteri-kontrol.py [--canli [--yerel /home/claude] [--hepsi] [--taban]]
 """
@@ -35,7 +38,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from hata_defteri_etiket import ARSIV_SON, DEFTER, defter_metni, denetle_dosyalar, denetle_etiket, projeler, uret  # noqa: E402
+from hata_defteri_etiket import ARSIV_SON, DEFTER, coz, defter_metni, denetle_dosyalar, denetle_etiket, projeler, turdes_listesi, uret  # noqa: E402
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OTOMATIK = re.compile(r'test|tara\.py|\.ya?ml|\.sh\b|\.py\b|\.mjs\b|CI\b', re.I)
@@ -46,8 +49,18 @@ TAM_BASLANGIC = '2026-12-31'
 # Bakılmamış ya da sonraya bırakılmış türdeş: "bakılmadı", "taranmadığı", "aranacak", "açık iş".
 _FIIL = r'(?:aran|taran|bakıl|denen|incelen|sınan|düzeltil|kontrol edil)'
 ACIK_TURDES = re.compile(rf'\b(?:{_FIIL}(?:mad[ıi]|med[ıi])\w*|{_FIIL}(?:aca|ece)[kğ]\w*|(?:açık|ayrı|sonraki) iş(?:tir)?)\b', re.I)
+TARANAN = re.compile(r'`araclar/guvenlik/tara\.py`')
 TARIH = re.compile(r'tarih=(\d{4}-\d{2}-\d{2})')
 BU_DEPO = re.compile(r'`((?:araclar|sunucu|tools|scripts|\.github)/[^`\s:]+)')
+
+
+def turdes_eksigi(etiket, turdes):
+    """Envanterde olup Türdeş satırında sayılmayan depolar."""
+    if re.match(r'yok:\s*\S', turdes, re.I):
+        return []
+    e = coz(etiket.replace('**Etiket:**', '').strip())
+    return [d for d in turdes_listesi(e.get('uygulanir', []), e.get('proje', []), bool(TARANAN.search(turdes)))
+            if not re.search(rf'(?<![\w.-]){re.escape(d)}(?![\w-]|\.\w|:\s*\?)', turdes, re.I)]
 
 
 def denetle(metin, gecerli_proje=None):
@@ -72,6 +85,10 @@ def denetle(metin, gecerli_proje=None):
         if acik:
             hatalar.append(f'{baslik}: Türdeş satırı işi açık bırakıyor ("{acik.group(0)}"): türdeş projelerin hepsine bak, '
                            'komutu ve sonucu yaz; kayıt ondan sonra girer')
+        eksik = turdes_eksigi(parca.split('\n', 2)[1], turdes.group(1)) if yeni and turdes else []
+        if eksik:
+            hatalar.append(f'{baslik}: Türdeş sayımı eksik, bakılmayan depo ({len(eksik)}): {", ".join(eksik)}. '
+                           'Her birini sonucuyla yaz; ilgisizse nedeniyle say')
         for ad in ('Kural', 'Koruma') if yeni else ():
             if re.search(rf'^\*\*{ad}:\*\*[ \t]*$', parca, re.M):
                 hatalar.append(f'{baslik}: **{ad}:** satırı boş')

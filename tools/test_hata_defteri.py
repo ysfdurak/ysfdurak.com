@@ -126,6 +126,58 @@ class AcikTurdes(unittest.TestCase):
                 self.assertFalse(any('satırı boş' in h for h in kontrol.denetle('# D\n\n### ' + bos.replace('2026-12-31', '2026-12-30'), PROJE)))
 
 
+class TurdesSayimi(unittest.TestCase):
+    """30 Aralık 2026: "Zimmet ve Nabız'a bakıldı" yazıp Kalkan'ı hiç anmayan satır geçiyordu. Beklenen liste envanterden."""
+    VPS = IYI.replace('2026-12-18', '2026-12-31').replace('uygulanir=vps, mcp', 'uygulanir=vps')
+
+    def eksik(self, turdes, etiket=None):
+        h = [x for x in kontrol.denetle('# D\n\n### ' + kayit(etiket or self.VPS) + f'**Türdeş:** {turdes}\n', PROJE) if 'sayımı eksik' in x]
+        return h[0] if h else ''
+
+    def test_anilmayan_depo_adiyla_cikar(self):
+        beklenen = etiket.turdes_listesi(['vps'], ['pusula-is-takip'])
+        self.assertIn('kalkan', beklenen)
+        self.assertNotIn('pusula-is-takip', beklenen)
+        tam = ' · '.join(f'{d}: temiz' for d in beklenen)
+        self.assertEqual(self.eksik(tam), '')
+        h = self.eksik(tam.replace('kalkan: temiz', ''))
+        self.assertIn('(1): kalkan', h)
+
+    def test_soru_isareti_sayilmaz(self):
+        tam = ' · '.join(f'{d}: temiz' for d in etiket.turdes_listesi(['vps'], ['pusula-is-takip']))
+        self.assertIn('(1): zimmet', self.eksik(tam.replace('zimmet: temiz', 'zimmet: ?')))
+
+    def test_benzer_ad_oburunun_yerine_gecmez(self):
+        tam = ' · '.join(f'{d}: temiz' for d in etiket.turdes_listesi(['vps'], ['pusula-is-takip']) if d != 'nabiz')
+        self.assertIn('nabiz-analiz', tam)
+        self.assertIn('(1): nabiz.', self.eksik(tam))
+
+    def test_projeye_ozgu_ve_makineyle_taranan(self):
+        self.assertEqual(self.eksik('yok: yalnız tekrar takvimine özgü'), '')
+        self.assertEqual(self.eksik('`araclar/guvenlik/tara.py` csv-formul bütün depolarda koştu, bulgu yok'), '')
+        hepsi = self.eksik('`araclar/guvenlik/tara.py` koştu', self.VPS.replace('uygulanir=vps', 'uygulanir=hepsi'))
+        self.assertIn('unite-atolyesi', hepsi)   # gizli depo taramaya girmez, ayrıca bakılır
+        self.assertNotIn('zimmet', hepsi)
+
+    def test_eski_kayit_etkilenmez(self):
+        self.assertEqual(self.eksik('zimmet arandı', self.VPS.replace('2026-12-31', '2026-12-30')), '')
+
+    def test_uygulamasi_olmayan_depo_sayilmaz(self):
+        liste = etiket.turdes_listesi(['hepsi'])
+        for d in ('ysfdurak', 'yapilacaklar', 'istatistik'):
+            self.assertNotIn(d, liste)
+        self.assertIn('kiyas', etiket.turdes_listesi(['mcp']))
+
+    def test_sablon_sayim_formuyla_gelir_ve_bos_haliyle_gecmez(self):
+        s = importlib.util.spec_from_file_location('yeni', os.path.join(KLASOR, 'hata-defteri-yeni.py'))
+        yeni = importlib.util.module_from_spec(s)
+        s.loader.exec_module(yeni)
+        metin = yeni.sablon('Arayüz', 'Deneme', '2026-12-31', 'nabiz', 'vps')
+        self.assertIn('kalkan: ?', metin)
+        self.assertNotIn('nabiz: ?', metin)
+        self.assertTrue(any('sayımı eksik' in h for h in kontrol.denetle('# D\n\n' + metin, PROJE | {'nabiz'})))
+
+
 class OrtakKoruma(unittest.TestCase):
     """24 Aralık 2026: "bütün projelere uygulanır" kayıtların 571/693'ünün koruması tek projede kalıyordu."""
     HEPSI = IYI.replace('2026-12-18', '2026-12-25').replace('uygulanir=vps, mcp', 'uygulanir=hepsi')
