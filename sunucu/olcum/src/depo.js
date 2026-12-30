@@ -290,6 +290,7 @@ export async function genelOzet(db, gun) {
        count(DISTINCT ziyaretci) AS ziyaretci,
        count(DISTINCT oturum) FILTER (WHERE ad <> 'geri_bildirim') AS oturum,
        COALESCE(sum(sure_ms) FILTER (WHERE ad = 'sure'), 0) AS sure,
+       count(DISTINCT ziyaretci) FILTER (WHERE ad = 'pwa:kuruldu') AS kuran,
        max(at) AS son
      FROM olay WHERE at >= ${donemBasi(1)} GROUP BY proje`,
     [String(gun)],
@@ -317,6 +318,7 @@ export async function genelOzet(db, gun) {
       ziyaretci: sayi(r.ziyaretci),
       oturum: sayi(r.oturum),
       geriDonen: gdMap.get(r.proje) ?? 0,
+      kuran: sayi(r.kuran),
       kanallar: kanallar(kanalRows.filter((k) => k.proje === r.proje)),
       ortOturumDk: sayi(r.oturum) ? Math.round((sayi(r.sure) / sayi(r.oturum) / 60000) * 10) / 10 : 0,
       ortOturumSn: sayi(r.oturum) ? Math.round(sayi(r.sure) / sayi(r.oturum) / 1000) : 0,
@@ -462,7 +464,7 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
     for (const parca of ifade.split('|')) {
       // Açılış kaydı dönemin dışında kalan ya da kaybolan ziyaretçi de uygulamayı açmıştır: kaydı olan herkes sayılır.
       if (parca === 'oturum:basla') kosullar.push(`ad <> 'geri_bildirim'`);
-      else if (parca === '*islem') kosullar.push(`(ad NOT IN ('ekran','sure','oturum:basla','oturum:giris','geri_bildirim','hata') AND ad NOT LIKE 'indir:%')`);
+      else if (parca === '*islem') kosullar.push(`(ad NOT IN ('ekran','sure','oturum:basla','oturum:giris','geri_bildirim','hata') AND ad NOT LIKE 'indir:%' AND ad <> 'pwa:kuruldu')`);
       else if (parca === '*gecis') kosullar.push(`ad LIKE 'gecis:%'`);
       else if (parca.startsWith('ekran:') && parca.endsWith('*')) {
         // Önek (Kesit, 21 Aralık 2026): 'ekran:ders:*' herhangi bir dersi açan kişidir; ders kimlikleri yüzlerce.
@@ -497,7 +499,7 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
   });
 
   const ekranAdi = (e) => (e === ESKI_DERS ? ESKI_DERS_ADI : ayar.ekranlar?.[e] ?? e);
-  const olayAdi = (a) => ayar.olaylar?.[a] ?? a;
+  const olayAdi = (a) => ayar.olaylar?.[a] ?? (a === 'pwa:kuruldu' ? 'Uygulamayı cihazına kurdu' : a);
   return {
     proje,
     gun,

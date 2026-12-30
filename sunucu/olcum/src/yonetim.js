@@ -63,7 +63,7 @@ export function anaSayfa(projeler, ozet, gun, { kurulumlar = [], surumler = [], 
       const o = ozet.find((x) => x.proje === k) || {};
       const notu = a.dis ? ` <span class="etiket">${o.ulasilamadi ? 'ulaşılamadı' : 'kendi ölçümü'}</span>` : '';
       return `<tr><td><a href="/yonetim/p/${encodeURIComponent(k)}?gun=${gun}">${kac(a.ad || k)}</a>${notu}</td>
-<td class="sag">${o.ziyaretci ?? 0}</td><td class="sag">${o.geriDonen ?? 0}</td><td class="sag" style="white-space:nowrap">${o.kanallar ? kanalKisa(o.kanallar) : '–'}</td><td class="sag">${o.ortOturumSn == null ? '–' : sureYaz(o.ortOturumSn)}</td>
+<td class="sag">${o.ziyaretci ?? 0}</td><td class="sag">${o.geriDonen ?? 0}</td><td class="sag" style="white-space:nowrap">${o.kanallar ? kanalKisa(o.kanallar) : '–'}${o.kuran ? ` · <b title="Bu dönemde uygulamayı cihazına kuran kişi">${o.kuran} kurdu</b>` : ''}</td><td class="sag">${o.ortOturumSn == null ? '–' : sureYaz(o.ortOturumSn)}</td>
 <td class="sag">${o.geriBildirim ?? 0}${o.yeniGeriBildirim ? ` <span class="etiket yeni">${o.yeniGeriBildirim} yeni</span>` : ''}</td>
 <td class="sag">${o.ortPuan ?? '–'}</td>
 <td class="sag">${o.hata?.tur ? `<span class="etiket yeni" title="${o.hata.adet} kez">${o.hata.tur} tür</span>` : a.dis ? '–' : '0'}</td>
@@ -211,7 +211,7 @@ export function projeSayfasi(ad, s) {
 <h2>Ekranlar: nerede vakit geçirildi?</h2><div class="tablo-kaydir"><table><tr><th>Ekran</th><th class="sag">Kişi</th><th class="sag">Görüntülenme</th><th class="sag">Ort. süre</th><th class="sag">Toplam dk</th></tr>${ekranlar}</table></div>
 <p class="alt">Süre yalnızca sekme açıkken ve kişi son 60 saniyede sayfayla etkileşimdeyken sayılır. 30 Aralık 2026'ya kadar yanda açık duran pencerenin üstünden geçen fare de süre yazdırıyordu; o güne kadarki masaüstü süreleri fazla olabilir. Sayfayı açıp hiç kaydırmadan ya da dokunmadan çıkan ziyaretler (çoğunlukla botlar) 6 Aralık 2026'dan beri sayılmıyor.</p>
 <h2>Cihaz: mobil, masaüstü, kurulu uygulama</h2><table><tr><th>Nasıl açtılar?</th><th class="sag">Kişi</th><th class="sag">Oturum</th><th class="sag">Pay</th><th class="sag">Ort. süre / oturum</th><th class="sag">Toplam dk</th></tr>${kanalSatirlari(s.kanallar)}</table>
-<p class="alt">Mobil ve masaüstü: tarayıcıda açılan oturumlar (ekran genişliğine göre, 760 px ve altı mobil). Kurulu uygulama: telefona ya da bilgisayara kurulan uygulama penceresinden açılan oturumlar (kaynak "pwa"); uygulaması olmayan projelerde çıkmaz.</p>
+<p class="alt">Mobil ve masaüstü: tarayıcıda açılan oturumlar (ekran genişliğine göre, 760 px ve altı mobil). Kurulu uygulama: telefona ya da bilgisayara kurulan uygulama penceresinden açılan oturumlar (kaynak "pwa"); uygulaması olmayan projelerde çıkmaz. Kurulum anı aşağıda "Uygulamayı cihazına kurdu" işlemidir (31 Aralık 2026'dan beri; Chrome ve Edge bildirir, iPhone ve Safari bildirmez).</p>
 ${s.site ? siteBolumu(s.site) : ''}
 <h2>İşlemler: neleri denediler?</h2><table><tr><th>İşlem</th><th class="sag">Kişi</th><th class="sag">Adet</th></tr>${olaylar}</table>
 <h2>Nereden geldiler, nasıl açtılar?</h2><table><tr><td>Kaynak <span class="alt">(oturum)</span></td><td>${liste(s.kaynaklar, 'kaynak')}</td></tr><tr><td>Cihaz <span class="alt">(kişi)</span></td><td>${liste(s.cihazlar, 'cihaz')}</td></tr><tr><td>Dil <span class="alt">(kişi)</span></td><td>${liste(s.diller, 'dil')}</td></tr></table>

@@ -72,7 +72,16 @@ olabilir: uygulamadaki ders (`ders:<kimlik>`) ve Google'dan gelinen okuma sayfas
   huni, ekran, cihaz ve giriş bölümleri aynı dönemi ve aynı oturumları kullanır. Kaynağı bilinmeyen oturum "bilinmiyor" yazılır.
 - **Odaksız pencere (olcum.js 15, 30 Aralık 2026):** fare hareketi yalnız pencere odaktayken etkileşim sayılır. Öncesinde yanda açık duran
   pencerenin (çoğunlukla kurulu uygulama) üstünden geçen fare süreyi sürdürüyordu; 30 Aralık ve öncesinin masaüstü süreleri fazla olabilir.
+- **Duran imleç (olcum.js 16):** tarayıcının kendi ürettiği, yeri değişmeyen fare hareketi etkileşim sayılmaz. Öncesinde hiç dokunulmayan
+  masaüstü ziyaretlerinin küçük bir kısmı (denemede 130'da 4) kişi olarak kaydedilebiliyordu.
 - **Testler:** `test/tutarli-panel.test.js`, `test/tarayici_acilis_test.py`, `sablonlar/olcum-ders/uret.test.mjs`.
+
+## Uygulamayı kuranlar (olcum.js 16, 30 Aralık 2026)
+
+Kurulabilen uygulamada (PWA) kişi kurulumu bitirince `pwa:kuruldu` olayı gider (tarayıcının `appinstalled` olayı, sayfada bir kez).
+Proje sayfasında "Uygulamayı cihazına kurdu" işlemi, ana sayfada "N kurdu" olarak görünür; huninin "Bir işlem yaptı" adımına girmez.
+Safari (iPhone, Mac) ve Firefox bu olayı üretmez: orada yalnız kurulu uygulamanın açılışı (kaynak `pwa`) görünür. Kaldırma ölçülemez.
+Ölçümsüz "söz" projelerinde sayılmaz. Testler: `test/pwa-kurulum.test.js`, `test/tarayici_indirme_test.py`.
 
 ## İndirmeye gidenler (olcum.js 11, 19 Aralık 2026)
 

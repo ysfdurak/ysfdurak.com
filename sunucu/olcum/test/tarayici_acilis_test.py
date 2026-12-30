@@ -76,6 +76,26 @@ def main():
         s.goto('about:blank')
         s.wait_for_timeout(400)
         bekle('hiç dokunmadan çıkan ziyaret (bot) yine sayılmaz', g == [], g)
+
+        # olcum.js 16: sayfa duran imlecin altında açılınca tarayıcının kendi ürettiği tek hareket kişi sayılmaz.
+        # İmleç, sayfa açılmadan önce yerindedir (gerçekte de öyle); yoksa tarayıcının 0,0 olayı ile ilk konum "oynadı" görünür.
+        s, g = ortam(b)
+        s.mouse.move(120, 80)
+        s.goto('about:blank')
+        s.wait_for_timeout(300)
+        g.clear()
+        s.goto('https://kesit.ysfdurak.com/python/')
+        s.mouse.move(120, 80)
+        s.mouse.move(120, 80)
+        s.wait_for_timeout(2600)
+        bekle('yeri değişmeyen imleç etkileşim sayılmaz', g == [], g)
+        s.mouse.move(160, 90)
+        s.wait_for_timeout(300)
+        bekle('imleç gerçekten oynayınca ekran kaydı gider', say(g, 'ekran') == 1, g)
+
+        s, g = ortam(b)
+        s.evaluate(GORUNUM, 'hidden')
+        s.goto('about:blank')
         s.goto('https://kesit.ysfdurak.com/python/')
         oku(s, 1)
         s.wait_for_timeout(300)
