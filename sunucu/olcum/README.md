@@ -29,7 +29,7 @@ Uygulama (ivme.ysfdurak.com, durus…)                 Sunucu (VPS)
 
 ## Cihaz ayrımı
 
-Her oturum bir kanala girer: **kurulu uygulama** (kaynağı `pwa` olan oturum, cihazı ne olursa olsun), yoksa tarayıcıda **mobil** (ekran 760 px ve altı) ya da **masaüstü**. Proje sayfasında kanal başına kişi, oturum, pay, ortalama ve toplam süre; ana sayfada mobil ve masaüstü payı ile kurulu uygulama oturum sayısı görünür (`depo.kanallar`).
+Her oturum **mobil** (ekran 760 px ve altı) ya da **masaüstü** sayılır, paylar 100'e tamamlanır. **Kurulu uygulama** (kaynağı `pwa` olan oturum) ayrı bir pay değildir: kendi cihazının satırı altında gösterilir, ana sayfada kişi sayısı olarak yazılır (`depo.kanallar`, 31 Aralık 2026; öncesinde üçüncü kanaldı ve mobil ile masaüstü payını düşürüyordu).
 
 ## Çok sayfalı site (ysfdurak.com, proje "site")
 

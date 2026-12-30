@@ -384,26 +384,25 @@ test('site özeti: giriş sayfası, geçişler, çıkış, uygulamaya geçiş ve
   assert.equal((await db.query('SELECT count(*)::int AS n FROM arama')).rows[0].n, 0);
 });
 
-test('cihaz ayrımı: mobil tarayıcı, masaüstü tarayıcı ve kurulu uygulama ayrı sayılır', async () => {
+test('cihaz payı: kurulu uygulama kendi cihazında sayılır, paylar 100 eder', async () => {
   const P = 'diyalog';
   const KOK = new URL(projeler[P].adres).origin;
   const ilk = await gonder('/v1/olay', { p: P, z: 'cihaz-ziyaretci-01', o: 'cihaz-oturum-0001', d: 'tr', c: 'mobil', k: '', e: [{ a: 'oturum:basla' }, { a: 'ekran', s: 'ana' }, { a: 'sure', s: 'ana', t: 30000 }] }, KOK);
   await gonder('/v1/olay', { p: P, z: 'cihaz-ziyaretci-02', o: 'cihaz-oturum-0002', d: 'tr', c: 'mobil', k: '', e: [{ a: 'oturum:basla' }, { a: 'ekran', s: 'ana' }, { a: 'sure', s: 'ana', t: 90000 }] }, KOK);
   await gonder('/v1/olay', { p: P, z: 'cihaz-ziyaretci-03', o: 'cihaz-oturum-0003', d: 'tr', c: 'masaustu', k: 'google.com', e: [{ a: 'oturum:basla' }, { a: 'ekran', s: 'ana' }, { a: 'sure', s: 'ana', t: 120000 }] }, KOK);
-  // Telefona kurulmuş uygulamadan açılan oturum mobil sayılmaz, kurulu uygulama sayılır.
+  // Telefona kurulmuş uygulamadan açılan oturum da mobildir; mobilin içinde ayrıca gösterilir.
   await gonder('/v1/olay', { p: P, z: 'cihaz-ziyaretci-01', o: 'cihaz-oturum-0004', d: 'tr', c: 'mobil', k: 'pwa', e: [{ a: 'oturum:basla' }, { a: 'ekran', s: 'ana' }, { a: 'sure', s: 'ana', t: 60000 }] }, KOK);
   assert.equal(ilk.status, 200, await ilk.text());
   const s = await (await yonetim(`/yonetim/p/${P}.json?gun=30`)).json();
   assert.deepEqual(s.kanallar, [
-    { kanal: 'mobil', kisi: 2, oturum: 2, payYuzde: 50, ortOturumSn: 60, toplamDk: 2 },
-    { kanal: 'masaustu', kisi: 1, oturum: 1, payYuzde: 25, ortOturumSn: 120, toplamDk: 2 },
-    { kanal: 'kurulu', kisi: 1, oturum: 1, payYuzde: 25, ortOturumSn: 60, toplamDk: 1 },
+    { kanal: 'mobil', kisi: 2, oturum: 3, ortOturumSn: 60, toplamDk: 3, payYuzde: 75, kurulu: { kisi: 1, oturum: 1, ortOturumSn: 60, toplamDk: 1 } },
+    { kanal: 'masaustu', kisi: 1, oturum: 1, ortOturumSn: 120, toplamDk: 2, payYuzde: 25, kurulu: null },
   ]);
   const html = await (await yonetim(`/yonetim/p/${P}?gun=30`)).text();
-  assert.match(html, /Mobil tarayıcı/);
-  assert.match(html, /Kurulu uygulama/);
+  assert.match(html, /<td>Mobil<\/td>/);
+  assert.match(html, /kurulu uygulamadan olanı/);
   const ana = await (await yonetim('/yonetim?gun=30')).text();
-  assert.match(ana, /%50 · %25 · 1 kişi kurulu uygulamadan/);
+  assert.match(ana, /%75 · %25 · 1 kişi kurulu uygulamadan/);
 });
 
 test('ölçümü kapatan tarayıcının geçmiş ziyaretleri silinir (/v1/unut), başkasınınki kalır', async () => {
