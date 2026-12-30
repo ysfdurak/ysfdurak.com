@@ -375,6 +375,22 @@ export function dersAdlariniEkle(projeler, dersAdlari) {
   return projeler;
 }
 
+/**
+ * Aynı okunur adı taşıyan menü ekranları tek satırdır (30 Aralık 2026): Kesit ilk açılışta "ana", menüden dönünce "home"
+ * gönderiyor, panelde iki ayrı "Ana sayfa" satırı çıkıyordu. Dersler ("ders:", "sayfa:") adı aynı olsa da ayrı kalır.
+ */
+export function ekranEsleri(ekranlar = {}) {
+  const ilk = new Map(), es = {};
+  for (const [e, ad] of Object.entries(ekranlar)) {
+    if (/^(ders|sayfa):/.test(e)) continue;
+    if (ilk.has(ad)) es[e] = ilk.get(ad); else ilk.set(ad, e);
+  }
+  return es;
+}
+/** Ders geçişi ölçülmeden önceki kayıtların toplandığı satır (projeler.json "dersAyrimi": geçişin ölçülmeye başladığı an). */
+export const ESKI_DERS = '_eski-dersler';
+export const ESKI_DERS_ADI = "Eski ders kayıtları (24 Aralık 2026 17.00 öncesi, hangi ders olduğu bilinmiyor)";
+
 /** Huni ifadesindeki önek ('ders:*') için LIKE kalıbı; % ve _ harfiyen aranır. */
 const onekKalibi = (onek) => onek.replace(/[\\%_]/g, '\\$&') + '%';
 
@@ -394,14 +410,16 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
   const gunlukRows = await q(
     `SELECT ${gunSql('at')} AS gun, count(DISTINCT ziyaretci) AS ziyaretci FROM olay WHERE ${aralik} GROUP BY 1`,
   );
-  const ekranRows = await q(
+  const ekranRows = (await db.query(
     // Süresi olup görüntülenme kaydı olmayan oturum ekranı en az bir kez görmüştür (açılış dönemden önce kalmış ya da kaybolmuş).
     `SELECT ekran, sum(GREATEST(gor, 1)) AS goruntulenme, count(DISTINCT ziyaretci) AS kisi, sum(sure) AS sure
-     FROM (SELECT ekran, oturum, min(ziyaretci) AS ziyaretci, count(*) FILTER (WHERE ad = 'ekran') AS gor,
+     FROM (SELECT CASE WHEN $4::timestamptz IS NOT NULL AND at < $4::timestamptz AND ekran LIKE 'ders:%' THEN '${ESKI_DERS}'
+               ELSE COALESCE($3::jsonb ->> ekran, ekran) END AS ekran, oturum, min(ziyaretci) AS ziyaretci, count(*) FILTER (WHERE ad = 'ekran') AS gor,
              COALESCE(sum(sure_ms) FILTER (WHERE ad = 'sure'), 0) AS sure
-           FROM olay WHERE ${aralik} AND ad IN ('ekran', 'sure') AND ekran IS NOT NULL GROUP BY ekran, oturum) x
+           FROM olay WHERE ${aralik} AND ad IN ('ekran', 'sure') AND ekran IS NOT NULL GROUP BY 1, oturum) x
      GROUP BY ekran ORDER BY 4 DESC, 2 DESC`,
-  );
+    [...p, JSON.stringify(ekranEsleri(ayar.ekranlar)), ayar.dersAyrimi ?? null],
+  )).rows;
   const olayRows = await q(
     `SELECT ad, count(*) AS adet, count(DISTINCT ziyaretci) AS kisi FROM olay
      WHERE ${aralik} AND ad NOT IN ('ekran', 'sure', 'oturum:basla', 'hata') GROUP BY ad ORDER BY count(DISTINCT ziyaretci) DESC, count(*) DESC`,
@@ -437,7 +455,8 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
     ? ayar.huni
     : [['Uygulamayı açtı', 'oturum:basla'], ['Bir işlem yaptı', '*islem'], ['Geri bildirim verdi', 'geri_bildirim']];
   const huni = [];
-  for (const [etiket, ifade] of huniTanimi) {
+  // Üçüncü öğe "yan": sıradaki adım değil, ayrı giriş yolu (Kesit okuma sayfası). Panelde huninin altında ayrı durur.
+  for (const [etiket, ifade, tur] of huniTanimi) {
     const kosullar = [];
     const params = [...p];
     for (const parca of ifade.split('|')) {
@@ -461,7 +480,7 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
       }
     }
     const { rows } = await db.query(`SELECT count(DISTINCT ziyaretci) AS kisi FROM olay WHERE ${aralik} AND (${kosullar.join(' OR ')})`, params);
-    huni.push({ adim: etiket, kisi: sayi(rows[0].kisi) });
+    huni.push({ adim: etiket, kisi: sayi(rows[0].kisi), ...(tur === 'yan' ? { yan: true } : {}) });
   }
 
   const fbRows = await q(
@@ -477,7 +496,7 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
     return { gun: g, ziyaretci: gunMap.get(g) ?? 0 };
   });
 
-  const ekranAdi = (e) => ayar.ekranlar?.[e] ?? e;
+  const ekranAdi = (e) => (e === ESKI_DERS ? ESKI_DERS_ADI : ayar.ekranlar?.[e] ?? e);
   const olayAdi = (a) => ayar.olaylar?.[a] ?? a;
   return {
     proje,
@@ -500,7 +519,7 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
       ad: ekranAdi(r.ekran),
       // Kayıtta okunur adı olmayan ekran (21 Aralık 2026, Diyalog): kayıttaki adlar gelen adlarla hiç eşleşmiyordu
       // ("oturum" ↔ gelen "ana_oturum"), panel ham adı gösterdi ve kimse fark etmedi. Çok sayfalı sitede sayfa adı ham kalır.
-      tanimsiz: !ayar.site && !Object.hasOwn(ayar.ekranlar ?? {}, r.ekran),
+      tanimsiz: !ayar.site && r.ekran !== ESKI_DERS && !Object.hasOwn(ayar.ekranlar ?? {}, r.ekran),
       kisi: sayi(r.kisi),
       goruntulenme: sayi(r.goruntulenme),
       toplamDk: Math.round((sayi(r.sure) / 60000) * 10) / 10,
@@ -533,6 +552,8 @@ export async function siteOzeti(db, proje, gun, ayar = {}) {
   const aralik = `proje = $1 AND at >= ${donemBasi(2)}`;  // projeOzeti ile aynı dönem (24 Aralık 2026'ya kadar kayan 24 saatti)
   const q = async (sql) => (await db.query(sql, p)).rows;
   const ad = (e) => ayar.ekranlar?.[e] ?? e;
+  const es = ekranEsleri(ayar.ekranlar);
+  const tek = (e) => (e != null && Object.hasOwn(es, e) ? es[e] : e);
 
   // Oturum başına sayfa dizisi (art arda aynı sayfa tek sayılır).
   const sayfaRows = await q(
@@ -550,7 +571,8 @@ export async function siteOzeti(db, proje, gun, ayar = {}) {
   const diziler = new Map();
   for (const r of sayfaRows) {
     const d = diziler.get(r.oturum) ?? [];
-    if (d[d.length - 1] !== r.ekran) d.push(r.ekran);
+    const e = tek(r.ekran);
+    if (d[d.length - 1] !== e) d.push(e);
     diziler.set(r.oturum, d);
   }
 
@@ -572,10 +594,11 @@ export async function siteOzeti(db, proje, gun, ayar = {}) {
   }
   const sirala = (a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]));
 
-  const uygulamaRows = await q(
-    `SELECT ekran, ad, count(DISTINCT oturum) AS oturum, count(DISTINCT ziyaretci) AS kisi FROM olay
+  const uygulamaRows = (await db.query(
+    `SELECT COALESCE($3::jsonb ->> ekran, ekran) AS ekran, ad, count(DISTINCT oturum) AS oturum, count(DISTINCT ziyaretci) AS kisi FROM olay
      WHERE ${aralik} AND ad LIKE 'gecis:%' GROUP BY 1, 2 ORDER BY 3 DESC, 4 DESC LIMIT 30`,
-  );
+    [...p, JSON.stringify(es)],
+  )).rows;
   const aramaRows = await q(
     `SELECT terim, count(*) AS adet, max(sonuc) AS en_cok_sonuc FROM arama WHERE ${aralik} GROUP BY terim ORDER BY 2 DESC, 1 LIMIT 200`,
   );
