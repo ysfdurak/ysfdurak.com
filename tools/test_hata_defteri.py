@@ -95,6 +95,37 @@ class TurdesSatiri(unittest.TestCase):
         self.assertFalse(self.hatalar(kayit(IYI)))
 
 
+class AcikTurdes(unittest.TestCase):
+    """30 Aralık 2026: "bakılmadı" yazan Türdeş satırı denetimden geçiyordu; 558 kaydın 116'sı böyleydi."""
+    YENI = IYI.replace('2026-12-18', '2026-12-31')
+
+    def hatalar(self, turdes, etiket=None):
+        return [h for h in kontrol.denetle('# D\n\n### ' + kayit(etiket or self.YENI) + f'**Türdeş:** {turdes}\n', PROJE) if 'açık bırakıyor' in h]
+
+    def test_bakilmayan_proje_varsa_girmez(self):
+        for t in ("Zimmet ve Nabız'a bakıldı, sorun yok. Kalkan'a bakılmadı.", 'Öteki depolar taranmadı.', 'Diğer projelerde aranacak.',
+                  'Kalkan henüz denenmedi.', 'Kesit SQL ayrıca bakılacak.', 'Zimmet: açık iş #45.', 'Kalkan taranmadığı için bilinmiyor.',
+                  'Aynı hata var, düzeltilmedi.', 'Nabız düzeltilecek.', 'yok: ama öteki depolara bakılmadı'):
+            with self.subTest(t=t):
+                self.assertTrue(self.hatalar(t))
+
+    def test_hepsine_bakildiysa_girer(self):
+        for t in ("zimmet, nabiz, kalkan `grep -rn indexedDB` ile arandı; kalkan'da vardı, düzeltildi (kalkan #45)",
+                  'Bütün depolar tarandı, başka yerde bulunmadı.', "yok: yalnız Pusula'nın tekrar takvimine özgü"):
+            with self.subTest(t=t):
+                self.assertFalse(self.hatalar(t))
+
+    def test_eski_kayit_etkilenmez(self):
+        self.assertFalse(self.hatalar('Öteki depolara bakılmadı.', IYI.replace('2026-12-18', '2026-12-30')))
+
+    def test_bos_kural_ve_koruma(self):
+        for ad, dolu in (('Kural', 'k'), ('Koruma', '`tests/a.test.js`')):
+            bos = kayit(self.YENI).replace(f'**{ad}:** {dolu}', f'**{ad}:** ') + '**Türdeş:** yok: deneme\n'
+            with self.subTest(ad=ad):
+                self.assertTrue(any(f'**{ad}:** satırı boş' in h for h in kontrol.denetle('# D\n\n### ' + bos, PROJE)))
+                self.assertFalse(any('satırı boş' in h for h in kontrol.denetle('# D\n\n### ' + bos.replace('2026-12-31', '2026-12-30'), PROJE)))
+
+
 class OrtakKoruma(unittest.TestCase):
     """24 Aralık 2026: "bütün projelere uygulanır" kayıtların 571/693'ünün koruması tek projede kalıyordu."""
     HEPSI = IYI.replace('2026-12-18', '2026-12-25').replace('uygulanir=vps, mcp', 'uygulanir=hepsi')
