@@ -137,4 +137,4 @@ Aynı arızada nerede durduğunuz, ne yapacağınızı değiştirir:
 
 ## Kaynaklar
 
-- Ohno, T. (1988). *Toyota Production System: Beyond Large-Scale Production*, s. 17. Örneğin İngilizce özeti: [Lean Enterprise Institute, Five Whys](https://www.lean.org/lexicon-terms/five-whys/).
+- Ohno, T. (1988). *Toyota Production System: Beyond Large-Scale Production*, s. 17. Örneğin İngilizce özeti: [Lean Enterprise Institute, Five Whys](https://www.lean.org/lexicon-terms/5-whys/).
