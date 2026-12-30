@@ -3,6 +3,7 @@
 Kullanım: python3 ozet.py siteler.json sonuc/ durum.json
   sonuc/secilen.txt : bugün ölçülen siteler ("ad adres" satırları; sec.py yazar)
   sonuc/<ad>-<n>.json : aynı sitenin tekrar ölçümleri; puanı ortanca olan ölçüm alınır
+  sonuc/gercek/<ad>-<n>.json : tahmini LCP bütçenin %90'ına ulaşan sitenin, bağlantı gerçekten yavaşlatılarak ölçümü
   sonuc/izler.json : sitelerin bugünkü yayın izi (sec.py yazar)
   durum.json : site başına son iz, son değerler ve üst üste aşım sayısı (önbellekte saklanır; burada güncellenir)
 Çıktı: sonuc/ozet.md, sonuc/ozet.json. Çıkış kodu hep 0 (bulgu sabah kontrolünde okunur).
@@ -11,6 +12,9 @@ Bulgu kuralı (tek ölçümün oynaklığı yüzünden):
   - yeni yayından sonraki ortanca ölçüm bütçeyi aşıyorsa bulgu ("yeni yayın");
   - yayın değişmediği hâlde aşım üst üste iki ölçümde sürüyorsa bulgu ("üst üste N");
   - değişmemiş sitede tek seferlik aşım yalnız izlenir ("izleniyor");
+  - tahmin sınıra yaklaşınca LCP ve puan kararını gerçek kısıtlamalı ölçüm verir. Lighthouse'un varsayılan LCP'si tahmindir:
+    ilk çizimden önce inmeyi bitirmiş, çizimi hiç bekletmeyen betikleri de sayar. İvme aynı yayınla 1890–3914 ms arasında
+    oynadı (30 Aralık 2026), gerçek kısıtlamada üç ölçüm de 1885–1888 ms çıktı;
   - önceki kaydı olmayan sitedeki aşım bildirilmez ("ilk ölçüm"); bir sonraki ölçümde sürerse "üst üste 2" olur.
 """
 import datetime, json, pathlib, sys
@@ -46,9 +50,9 @@ def oku(f):
     }
 
 
-def ortanca(ad):
+def ortanca(ad, dizin=dizin):
     olcumler = []
-    for f in sorted(dizin.glob(f"{ad}-*.json")) + [dizin / f"{ad}.json"]:
+    for f in sorted(dizin.glob(f"{ad}-[0-9]*.json")) + [dizin / f"{ad}.json"]:
         try:
             olcumler.append(oku(f))
         except Exception:
@@ -60,8 +64,8 @@ def ortanca(ad):
 
 
 def asimlar(o):
-    return [k for k, v in (("LCP", o["lcp_ms"] > b["ms"]["lcp"]), ("TBT", o["tbt_ms"] > b["ms"]["tbt"]),
-                           ("aktarım", o["kb"] > b["kb"]), ("CLS", o["cls"] > b["cls"]), ("puan", o["puan"] < b["puan"])) if v]
+    return [k for k, v in (("LCP", o.get("lcp_gercek_ms", o["lcp_ms"]) > b["ms"]["lcp"]), ("TBT", o["tbt_ms"] > b["ms"]["tbt"]),
+                           ("aktarım", o["kb"] > b["kb"]), ("CLS", o["cls"] > b["cls"]), ("puan", o.get("puan_gercek", o["puan"]) < b["puan"])) if v]
 
 
 satir = ["## İstemci performansı (telefon, yavaş 4G)", "",
@@ -79,6 +83,9 @@ for ad, adres, tur, *_ in ayar["siteler"]:
         kayit.append({"ad": ad, "tur": tur, "durum": "degismedi", **{k: eski.get(k) for k in ("puan", "lcp_ms", "tbt_ms", "cls", "kb", "tarih")}})
         continue
     o, n = ortanca(ad)
+    gercek, gn = ortanca(ad, dizin / "gercek")
+    if o is not None and gn >= 2:  # tek gerçek ölçüm kararı değiştirmesin
+        o = {**o, "lcp_gercek_ms": gercek["lcp_ms"], "puan_gercek": gercek["puan"]}
     yeni_iz = izler.get(ad)
     yeni_yayin = yeni_iz is None or yeni_iz != eski.get("iz")
     if o is None:
@@ -90,7 +97,7 @@ for ad, adres, tur, *_ in ayar["siteler"]:
     ardisik = (eski.get("ardisik", 0) + 1) if asim and not yeni_yayin else (1 if asim else 0)
     if not asim:
         # Yavaş yavaş büyüyen sayfa bütçeyi aşmadan görünsün: Duruş 29 Aralık 2026'da 3806 ms "tamam"dı, ertesi gün 4268 ms ile aştı.
-        yakin = [k for k, v, s in (("LCP", o["lcp_ms"], b["ms"]["lcp"]), ("aktarım", o["kb"], b["kb"])) if v >= YAKIN * s]
+        yakin = [k for k, v, s in (("LCP", o.get("lcp_gercek_ms", o["lcp_ms"]), b["ms"]["lcp"]), ("aktarım", o["kb"], b["kb"])) if v >= YAKIN * s]
         dz, bulgu = "tamam" + (f" · sınıra yakın: {', '.join(yakin)}" if yakin else ""), False
     elif ilk:
         dz, bulgu = f"aşım: {', '.join(asim)} (ilk ölçüm, karşılaştırma yok)", False
@@ -100,6 +107,8 @@ for ad, adres, tur, *_ in ayar["siteler"]:
         dz, bulgu = f"BULGU aşım: {', '.join(asim)} (üst üste {ardisik})", True
     else:
         dz, bulgu = f"aşım: {', '.join(asim)} (tek ölçüm, izleniyor)", False
+    if "lcp_gercek_ms" in o:
+        dz += f" · gerçek kısıtlamada LCP {o['lcp_gercek_ms']} ms, puan {o['puan_gercek']}"
     if n < 3:
         dz += f" · {n} ölçüm"
     satir.append(f"| [{ad}]({adres}) | {tur} | {o['puan']} | {o['lcp_ms']} ms | {o['tbt_ms']} ms | {o['cls']} | {o['kb']} KB | {o['istek']} | {dz} |")
