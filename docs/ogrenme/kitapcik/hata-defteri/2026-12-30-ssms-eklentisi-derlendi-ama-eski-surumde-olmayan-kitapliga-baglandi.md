@@ -1,6 +1,6 @@
-<!-- bolum: Bağımlılık ve CI -->
+<!-- bolum: Sunucu, yük ve yayın -->
 ### SSMS eklentisi derlendi ama eski SSMS'te olmayan kitaplığa bağlandı
-**Etiket:** proje=sorgu-haritasi · tarih=2026-12-30 · ciddiyet=orta · bulan=claude · uygulanir=tek
+**Etiket:** proje=sorgu-haritasi · tarih=2026-12-30 · ciddiyet=orta · bulan=claude · uygulanir=masaustu
 **Nerede:** sorgu-haritasi, `ssms-eklenti/QueryMap.Ssms.csproj` (yayımlanmadan bulundu)
 **Ne oldu:** SSMS 18 derlemesi hatasızdı, eklenti yüklendi ve panel açıldı; sorgu hiç okunamadı: "CoreUtility, Version=16.0.0.0 bulunamadı".
 **Kök neden:** 15.9.3 sürümlü SDK paketi, düzenleyici paketlerini kendiliğinden 16.x'e yükseltiyor; SSMS 18'de yalnız 15.x var.

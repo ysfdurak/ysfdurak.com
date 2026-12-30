@@ -1,6 +1,6 @@
 <!-- bolum: Arayüz -->
 ### Panelde bulguya basınca satıra gidildi ama klavye panelde kaldı
-**Etiket:** proje=sorgu-haritasi · tarih=2026-12-30 · ciddiyet=orta · bulan=claude · uygulanir=tek
+**Etiket:** proje=sorgu-haritasi · tarih=2026-12-30 · ciddiyet=orta · bulan=claude · uygulanir=masaustu
 **Nerede:** sorgu-haritasi, `ssms-eklenti/src/Duzenleyici.cs` (SSMS 18; yayımlanmadan bulundu)
 **Ne oldu:** İmleç doğru satıra gidiyordu; yazılan harfler sorguya düşmüyordu. SSMS 22'de sorun yoktu.
 **Kök neden:** Odak tıklama sürerken veriliyordu; gömülü tarayıcı tıklama bitince geri alıyordu. SSMS 18'de düzenleyici ayrı bir pencere denetiminin içinde olduğundan WPF odağı da yetmiyordu.
