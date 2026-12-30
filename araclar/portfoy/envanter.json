@@ -745,7 +745,7 @@
           "gerekce": "Gizli depo olduğu için statik.json'da değil; ajan kendi deposunda her gece koşar (gece-deneme.yml, takvim.txt)"
         },
         "guvenlik": {
-          "gerekce": "Gizli depo: haftalık tarama herkese açık klonlar; değişiklikte elle tara.py"
+          "gerekce": "Gizli depo: haftalık tarama herkese açık klonlar; değişiklikte elle tara.py. Ortak paket kopyaları 30 Aralık 2026'dan beri haftalık taranır (araclar/portfoy/gizli_kopya.py)."
         }
       },
       "surumler": [
@@ -883,7 +883,7 @@
           "bitis": "2027-03-31"
         },
         "guvenlik": {
-          "gerekce": "Gizli depo: haftalık tarama herkese açık klonlar; 22 Aralık 2026'da elle tara.py çalıştı, tek bulgu ölçüm kararıydı, giderildi",
+          "gerekce": "Gizli depo: haftalık tarama herkese açık klonlar; 22 Aralık 2026'da elle tara.py çalıştı, tek bulgu ölçüm kararıydı, giderildi. Ortak paket kopyaları 30 Aralık 2026'dan beri haftalık taranır (araclar/portfoy/gizli_kopya.py).",
           "bitis": "2027-03-31"
         }
       },
@@ -921,6 +921,31 @@
       "site_karti": {
         "durum": "gerekmez",
         "gerekce": "Portföy projesi değil"
+      }
+    },
+    "sql-atolyesi": {
+      "tur": [
+        "gizli"
+      ],
+      "muaf": {
+        "guvenlik": {
+          "gerekce": "Gizli depo: haftalık tarama herkese açık klonlar; değişiklikte elle tara.py. Ortak paket kopyaları 30 Aralık 2026'dan beri haftalık taranır (araclar/portfoy/gizli_kopya.py)."
+        }
+      },
+      "surumler": [
+        "tarayıcı"
+      ],
+      "ingilizce": {
+        "durum": "gerekmez",
+        "degerlendirme": "Türkçe ders uygulaması, kişisel"
+      },
+      "kurum": {
+        "durum": "gerekmez",
+        "eksik": "Kişisel ders uygulaması"
+      },
+      "site_karti": {
+        "durum": "gerekmez",
+        "gerekce": "Gizli, kişisel ders uygulaması"
       }
     }
   }

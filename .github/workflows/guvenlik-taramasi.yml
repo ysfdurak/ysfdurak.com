@@ -56,6 +56,19 @@ jobs:
           [ "$k" -gt "$kod" ] && kod=$k
           echo "kod=$kod" >> "$GITHUB_OUTPUT"
           cat rapor.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Gizli depolar (yalnız ortak paket kopyaları)
+        id: gizli
+        # 30 Aralık 2026: gizli depolar hiçbir taramada değildi; Sorter Studio'daki CSV paketi eski kaldı. Rapor herkese açık
+        # issue'ya gittiği için yalnız kopya ve paket kuralları yazılır. Dal gönderiminde koşmaz.
+        if: github.event_name != 'push'
+        env:
+          GIZLI_DEPO_TOKEN: ${{ secrets.GIZLI_DEPO_TOKEN }}
+        run: |
+          set +e
+          python3 araclar/portfoy/gizli_kopya.py > gizli.md; k=$?
+          { echo; cat gizli.md; } >> rapor.md
+          cat gizli.md >> "$GITHUB_STEP_SUMMARY"
+          echo "kod=$k" >> "$GITHUB_OUTPUT"
       - name: Portföy kapsamı (her depo türüne uyan her taramada mı?)
         id: kapsam
         env:
@@ -84,7 +97,10 @@ jobs:
           { echo; cat kapsam.md; } >> rapor.md
           cat kapsam.md >> "$GITHUB_STEP_SUMMARY"
           # Kapsam eksiği issue'yu açık tutar (tarama temiz olsa bile).
-          if [ "$k" != 0 ] && [ "${{ steps.tara.outputs.kod }}" = 0 ]; then echo "kod=1" >> "$GITHUB_OUTPUT"; else echo "kod=${{ steps.tara.outputs.kod }}" >> "$GITHUB_OUTPUT"; fi
+          t="${{ steps.tara.outputs.kod }}"; g="${{ steps.gizli.outputs.kod }}"
+          [ "${g:-0}" -gt "$t" ] && t=$g
+          if [ "$k" != 0 ] && [ "$t" = 0 ]; then t=1; fi
+          echo "kod=$t" >> "$GITHUB_OUTPUT"
       - name: Issue aç / güncelle / kapat
         if: github.event_name != 'push'
         env:

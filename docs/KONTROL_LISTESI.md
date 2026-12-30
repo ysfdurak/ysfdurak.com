@@ -37,7 +37,7 @@ bulgu olur.
 | 9 | Gizlilik bağlantısı (ölçülen demo) | ölçülen | `tara.py` → `gizlilik-baglantisi` |
 | 10 | Sunucuda saat dilimi açık (`TZ`, `ZoneInfo`) | vps | `tara.py` → `saat-dilimi` |
 | 11 | Ortak sözlük ("Kaynak kod" vb.) | arayüzlü | `tara.py` → `ortak-sozluk` |
-| 12 | Şablon kopyası kaynakla aynı | şablon kullanan | `tara.py` → `kopya-sapma` |
+| 12 | Şablon kopyası kaynakla aynı | şablon kullanan | `tara.py` → `kopya-sapma`, `csv-ortak-paket`; gizli depolar: `python3 araclar/portfoy/gizli_kopya.py --yerel <klasör>` |
 | 13 | Gece yedeği + prova | vps, veri tutan | `kapsam.py` → `yedek`; `sunucu/test/yedek-sqlite.test.sh` |
 | 14 | 1000 eşzamanlı kullanıcı + komşu yük | vps, worker | `kapsam.py` → `yuk`; `docs/YUK_TESTI.md` |
 | 15 | Kullanıcı gibi gezen ajan (gezgin, telefon, erişim, dosya) | arayüzlü | `kapsam.py` → `ajan`; erişim personası `AXE_JS` ister (yoksa "orta kapsam" bulgusu) |
