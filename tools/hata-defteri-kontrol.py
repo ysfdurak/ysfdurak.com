@@ -23,6 +23,11 @@ Denetlenen:
      kayıtlarının 693'ü "bütün projelere uygulanır" idi, 571'inin koruması tek projede kaldı; Türdeş taraması o günkü
      kodu arıyor, kardeş projede sonra yazılan kod korumasız kalıyordu. Ortak kurallar artık her projenin PR'ında da
      koşar (.github/workflows/portfoy-kurallari.yml, araclar/guvenlik/pr_tara.py).
+  9. (31 Aralık 2026'dan sonraki kayıtlar) Türdeş satırı açık iş bırakmaz: "bakılmadı", "aranmadı", "denenecek", "açık iş"
+     gibi bir söz varsa kayıt geçmez; türdeş projelerin hepsine bakılır. Neden (30 Aralık 2026): denetim yalnız satırın
+     varlığına bakıyordu, 558 kaydın 116'sı böyle bir sözle girmişti; RULA tablosu "taranmadı" yazılıp bırakıldı, altı
+     gün sonra aynı hücre indirilen formda yanlış çıktı. Karar kullanıcının: açık iş numarası da geçirmez.
+     Aynı tarihten sonra Kural ve Koruma satırı boş da olamaz.
 Çalıştırma: python3 tools/hata-defteri-kontrol.py [--canli [--yerel /home/claude] [--hepsi] [--taban]]
 """
 import os
@@ -37,6 +42,10 @@ OTOMATIK = re.compile(r'test|tara\.py|\.ya?ml|\.sh\b|\.py\b|\.mjs\b|CI\b', re.I)
 TURDES_BASLANGIC = '2026-12-20'
 ORTAK_BASLANGIC = '2026-12-25'
 ORTAK_KORUMA = re.compile(r'`(?:araclar|sablonlar|sunucu|tools|scripts|\.github)/|ortak:\s*yok:', re.I)
+TAM_BASLANGIC = '2026-12-31'
+# Bakılmamış ya da sonraya bırakılmış türdeş: "bakılmadı", "taranmadığı", "aranacak", "açık iş".
+_FIIL = r'(?:aran|taran|bakıl|denen|incelen|sınan|düzeltil|kontrol edil)'
+ACIK_TURDES = re.compile(rf'\b(?:{_FIIL}(?:mad[ıi]|med[ıi])\w*|{_FIIL}(?:aca|ece)[kğ]\w*|(?:açık|ayrı|sonraki) iş(?:tir)?)\b', re.I)
 TARIH = re.compile(r'tarih=(\d{4}-\d{2}-\d{2})')
 BU_DEPO = re.compile(r'`((?:araclar|sunucu|tools|scripts|\.github)/[^`\s:]+)')
 
@@ -58,6 +67,14 @@ def denetle(metin, gecerli_proje=None):
         turdes = re.search(r'^\*\*Türdeş:\*\*\s*(\S.*)$', parca, re.M)
         if tarih and tarih.group(1) >= TURDES_BASLANGIC and not turdes:
             hatalar.append(f'{baslik}: **Türdeş:** satırı yok (aynı türdeki projelerde arandı mı, nerede bulundu, hangi PR; ya da "yok: <neden>")')
+        yeni = bool(tarih and tarih.group(1) >= TAM_BASLANGIC)
+        acik = yeni and turdes and ACIK_TURDES.search(turdes.group(1))
+        if acik:
+            hatalar.append(f'{baslik}: Türdeş satırı işi açık bırakıyor ("{acik.group(0)}"): türdeş projelerin hepsine bak, '
+                           'komutu ve sonucu yaz; kayıt ondan sonra girer')
+        for ad in ('Kural', 'Koruma') if yeni else ():
+            if re.search(rf'^\*\*{ad}:\*\*[ \t]*$', parca, re.M):
+                hatalar.append(f'{baslik}: **{ad}:** satırı boş')
         if not re.search(r'^\*\*Kural:\*\*', parca, re.M):
             hatalar.append(f'{baslik}: **Kural:** satırı yok')
         if not koruma:

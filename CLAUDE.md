@@ -11,6 +11,8 @@ sunucu betikleri (`sunucu/`), öğrenme kitapçıkları ve hata defteri (`docs/o
   otomatikleşmiyorsa nedeni yazılır. `python3 tools/hata-defteri-kontrol.py` her PR'da bunu denetler.
   Etiketi `uygulanir=hepsi` olan kaydın koruması ortak olur: çoğunlukla `araclar/guvenlik/tara.py` kuralı (her projenin PR'ında
   `portfoy-kurallari.yml` ile koşar, yalnız PR'ın eklediği bulguda durur); ortak yapılamıyorsa Koruma'ya "ortak: yok: <neden>".
+  **Türdeş** satırı açık iş bırakmaz (31 Aralık 2026'dan sonraki kayıtlar): "bakılmadı", "aranacak", "açık iş" yazan kayıt CI'da durur.
+  Kayıttan önce türdeş projelerin hepsine bakılır; hangi projede, hangi komutla bakıldığı ve ne çıktığı yazılır.
 
 - **Sürüm düzeni (24 Aralık 2026):** Bulgu acil değilse kendi sürümünü açmaz; projenin tek taslak "Sıradaki sürüm" PR'ında birikir. Acil: yanlış sayı ya da sonuç, veri kaybı, güvenlik, yapılamayan iş. Ayrıntı ve yanlış veri riski olan projeler: `docs/YOL_HARITASI.md` → "Sürüm düzeni".
 
