@@ -24,7 +24,7 @@ const SABAH = new Date('2026-12-24T05:10:00Z'); // 08:10 TR
 test('dün 00:00–23:59 TR sayılır; bugün ve önceki gün karışmaz; aynı kişi bir kez', async () => {
   await olay(1, '00:00:01', 'site', 'a'); await olay(1, '23:59:59', 'site', 'b'); await olay(1, '12:00', 'site', 'a', 'tr:rota');
   await olay(0, '00:00:00', 'site', 'c'); await olay(2, '23:59:59', 'site', 'd');
-  const v = await gunlukVeri(db, projeler);
+  const v = await gunlukVeri(db);
   assert.equal(v.gun, gunOnce(1));
   assert.equal(bul(v, 'site').dun, 2);
   assert.equal(bul(v, 'site').ortalama, 1 / 7);
@@ -37,19 +37,16 @@ test('dün 00:00–23:59 TR sayılır; bugün ve önceki gün karışmaz; aynı 
 test('ortalama dünden önceki 7 günü kapsar; 8. gün girmez, dün de girmez', async () => {
   for (let g = 2; g <= 8; g++) for (const k of ['a', 'b']) await olay(g, '10:00', 'site', k);
   await olay(9, '23:00', 'site', 'eski'); await olay(1, '10:00', 'site', 'x');
-  assert.equal(bul(await gunlukVeri(db, projeler), 'site').ortalama, 2);
+  assert.equal(bul(await gunlukVeri(db), 'site').ortalama, 2);
 });
 
-test('Pusula kendi özetinden okunur, bugünü sayılmaz; okunamazsa sıfır değil "okunamadı" yazar', async () => {
-  const gunluk = [{ gun: gunOnce(0), ziyaretci: 50 }, { gun: gunOnce(1), ziyaretci: 3 }, { gun: gunOnce(2), ziyaretci: 7 }];
-  const v = await gunlukVeri(db, projeler, async () => ({ gunluk }));
-  assert.deepEqual(bul(v, 'pusula'), { proje: 'pusula', dun: 3, ortalama: 1 });
-  const m = ozetMetni(await gunlukVeri(db, projeler, async () => null), projeler);
-  assert.match(m, /Okunamadı: Pusula/);
+test('Pusula öteki uygulamalar gibi olaylardan sayılır (31 Aralık 2026)', async () => {
+  await olay(1, '10:00', 'pusula', 'a', 'mine'); await olay(1, '10:01', 'pusula', 'a', 'tasks'); await olay(0, '09:00', 'pusula', 'b', 'mine');
+  assert.deepEqual(bul(await gunlukVeri(db), 'pusula'), { proje: 'pusula', dun: 1, ortalama: 0 });
 });
 
 test('metin: ilk satırda site; okunur adlar; en çok 5 uygulama; görüş metni ve e-posta yok', async () => {
-  const v = { gun: '2026-12-23', projeler: [{ proje: 'site', dun: 12, ortalama: 8.43 }, ...['ivme', 'diyalog', 'kivilcim', 'emanet', 'kalkan', 'zimmet'].map((proje, i) => ({ proje, dun: 9 - i, ortalama: 1 }))], sayfa: { ekran: 'tr:rota', kisi: 5 }, geriBildirim: 1, hata: 2, ulasilamayan: [], kesinti: true };
+  const v = { gun: '2026-12-23', projeler: [{ proje: 'site', dun: 12, ortalama: 8.43 }, ...['ivme', 'diyalog', 'kivilcim', 'emanet', 'kalkan', 'zimmet'].map((proje, i) => ({ proje, dun: 9 - i, ortalama: 1 }))], sayfa: { ekran: 'tr:rota', kisi: 5 }, geriBildirim: 1, hata: 2, kesinti: true };
   const s = ozetMetni(v, projeler).split('\n');
   assert.equal(s[0], 'Dün siteye 12 kişi geldi (önceki 7 gün ort. 8,4) · 23 Aralık Çarşamba');
   assert.equal(s[1], 'En çok açılan: Rota (5 kişi)');
@@ -57,7 +54,7 @@ test('metin: ilk satırda site; okunur adlar; en çok 5 uygulama; görüş metni
   assert.equal(s[3], '1 geri bildirim · 2 tür tarayıcı hatası');
   assert.match(s[4], /DİKKAT/);
   await db.query("INSERT INTO geri_bildirim (at, proje, ziyaretci, metin, iletisim) VALUES (now() - interval '1 day', 'site', 'z', 'gizli metin', 'kisi@ornek.com')");
-  assert.doesNotMatch(ozetMetni(await gunlukVeri(db, projeler), projeler), /gizli|ornek/);
+  assert.doesNotMatch(ozetMetni(await gunlukVeri(db), projeler), /gizli|ornek/);
 });
 
 test('boş günde de gider', async () => {
