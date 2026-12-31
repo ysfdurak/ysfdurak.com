@@ -1,0 +1,89 @@
+// "Ziyaretler" bölümü ve ekran adları (31 Aralık 2026): Ekranlar tablosu iki kişinin toplamıydı, tek kişinin yolu gibi okundu.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { PGlite } from '@electric-sql/pglite';
+import { kur, projeOzeti, dersAdlariniEkle, ekranAdiBul, ZIYARET_SAYISI } from '../src/depo.js';
+import { projeSayfasi } from '../src/yonetim.js';
+
+const oku = (ad) => JSON.parse(readFileSync(new URL('../' + ad, import.meta.url), 'utf8'));
+const projeler = dersAdlariniEkle(oku('projeler.json'), oku('ders-adlari.json'));
+const P = 'kesit-python', AYAR = projeler[P];
+const ekle = (db, z, o, dk, ad, { ekran = null, sn = null, kaynak = null, cihaz = 'masaustu' } = {}) => db.query(
+  `INSERT INTO olay (proje, ziyaretci, oturum, ad, ekran, sure_ms, kaynak, cihaz, at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8, now() - ($9 || ' minutes')::interval)`,
+  [P, z, o, ad, ekran, sn && sn * 1000, kaynak, cihaz, String(dk)]);
+
+test('iki kişinin gezdiği yerler karışmaz, sıra ve süre korunur', async () => {
+  const db = new PGlite();
+  await kur(db);
+  // İç içe geçen iki ziyaret: gizli-a masaüstünde, gizli-b telefondaki kurulu uygulamada.
+  await ekle(db, 'gizli-a', 'o-a', 9, 'oturum:basla');
+  await ekle(db, 'gizli-a', 'o-a', 9, 'ekran', { ekran: 'ana' });
+  await ekle(db, 'gizli-b', 'o-b', 8, 'oturum:basla', { kaynak: 'pwa', cihaz: 'mobil' });
+  await ekle(db, 'gizli-b', 'o-b', 8, 'ekran', { ekran: 'ders:ilk-program', cihaz: 'mobil' });
+  await ekle(db, 'gizli-a', 'o-a', 7, 'sure', { ekran: 'ana', sn: 8 });
+  await ekle(db, 'gizli-a', 'o-a', 7, 'ekran', { ekran: 'ders:python-nedir' });
+  await ekle(db, 'gizli-b', 'o-b', 6, 'sure', { ekran: 'ders:ilk-program', sn: 20, cihaz: 'mobil' });
+  await ekle(db, 'gizli-b', 'o-b', 6, 'sure', { ekran: 'ders:ilk-program', sn: 15, cihaz: 'mobil' });
+  await ekle(db, 'gizli-a', 'o-a', 5, 'sure', { ekran: 'ders:python-nedir', sn: 60 });
+  await ekle(db, 'gizli-a', 'o-a', 5, 'ekran', { ekran: 'home' });
+  await ekle(db, 'gizli-a', 'o-a', 4, 'ekran', { ekran: 'ders:python-nedir' });
+  await ekle(db, 'gizli-a', 'o-a', 3, 'sure', { ekran: 'ders:python-nedir', sn: 5 });
+  const s = await projeOzeti(db, P, 7, AYAR);
+  const kisa = (z) => [z.kisi, z.cihaz, z.kurulu, z.sn, z.adimlar.map((a) => [a.ad, a.sn])];
+  const NEDIR = 'Python nedir, nerede kullanılır?';
+  assert.deepEqual(s.ziyaretler.map(kisa), [
+    [1, 'masaustu', false, 73, [['Ana sayfa', 8], [NEDIR, 60], ['Ana sayfa', 0], [NEDIR, 5]]],
+    [2, 'mobil', true, 35, [['İlk program: print, yorum, input', 35]]],
+  ]);
+  const toplam = (l, f) => l.reduce((t, x) => t + f(x), 0);
+  // Ortalama yuvarlandığı için ekran başına en çok 1 saniye fark olur.
+  assert.ok(Math.abs(toplam(s.ziyaretler, (z) => z.sn) - toplam(s.ekranlar, (e) => e.ortSn * e.goruntulenme)) <= s.ekranlar.length, 'ziyaretlerin toplamı Ekranlar toplamıyla aynı');
+  assert.doesNotMatch(JSON.stringify(s), /gizli-|"o-a"/, 'kimlik ve oturum dışarı verilmez');
+  const html = projeSayfasi('Kesit Python', s);
+  assert.match(html, /Ziyaretler: kim nereyi gezdi/);
+  assert.match(html, /kurulu uygulama/);
+  assert.doesNotMatch(html, /gizli-/);
+  await db.close();
+});
+
+test('uzun yol katlanır, ziyaret sayısı sınırlıdır, dönemden önce açılan ekranın süresi kaybolmaz', async () => {
+  const db = new PGlite();
+  await kur(db);
+  for (let i = 0; i < ZIYARET_SAYISI + 15; i++) await ekle(db, 'z' + i, 'o' + i, 100 + i, 'ekran', { ekran: 'lessons' });
+  for (let i = 0; i < 30; i++) await ekle(db, 'uzun', 'uzun-1', 60 - i, 'ekran', { ekran: i % 2 ? 'lessons' : 'ders:python-nedir' });
+  await ekle(db, 'yarim', 'yarim-1', 1, 'sure', { ekran: 'ders:ilk-program', sn: 12 });
+  const s = await projeOzeti(db, P, 7, AYAR);
+  assert.equal(s.ziyaretler.length, ZIYARET_SAYISI);
+  assert.deepEqual(s.ziyaretler[0].adimlar.map((a) => a.sn), [12]);
+  assert.equal(s.ziyaretler[1].adimlar.length, 30);
+  assert.match(projeSayfasi('x', s), /20 ekran daha/);
+  await db.close();
+});
+
+test('kimliği adreste değişen ekran panelde tek satırdır', async () => {
+  const db = new PGlite();
+  await kur(db);
+  const A = projeler['kesit-powerbi'];
+  for (const e of ['lab', 'lab-toplam', 'lab-oran', 'patika-vaka', 'patika-satis']) {
+    await db.query("INSERT INTO olay (proje, ziyaretci, oturum, ad, ekran) VALUES ('kesit-powerbi', 'z', 'o', 'ekran', $1)", [e]);
+  }
+  const s = await projeOzeti(db, 'kesit-powerbi', 7, A);
+  assert.deepEqual(s.ekranlar.map((e) => [e.ad, e.kisi, e.goruntulenme, e.tanimsiz]).sort(), [['Measure Lab', 1, 3, false], ['Öğrenme yolu içi', 1, 2, false]]);
+  assert.deepEqual(s.ziyaretler[0].adimlar.map((a) => a.ad), ['Measure Lab', 'Öğrenme yolu içi']);
+  await db.close();
+});
+
+test('Kesit ekranlarının okunur adı var; önekli ad kimliği değişen ekranı karşılar', () => {
+  // Uygulamalar gerçek tarayıcıda gezilince görülen adlar.
+  const gorulen = {
+    'kesit-python': ['path', 'arena-p', 'arena-c', 'task', 'dataset', 'interview-sim', 'menu', 'main'],
+    'kesit-powerbi': ['menu', 'hedef', 'puf', 'karistirilanlar', 'final', 'gorev-12', 'patika-vaka', 'lab-arac-kutusu', 'main'],
+    'kesit-istatistik': ['advanced', 'business', 'curriculum', 'glossary', 'method', 'review', 'sources'],
+    'kesit-excel': ['hakkinda', 'main'],
+  };
+  for (const [p, l] of Object.entries(gorulen)) for (const e of l) assert.ok(ekranAdiBul(projeler[p].ekranlar, e), `${p}: ${e}`);
+  assert.equal(ekranAdiBul({ 'lab-*': 'Lab', 'lab-x-*': 'X', lab: 'L' }, 'lab-x-1'), 'X');
+  assert.equal(ekranAdiBul({ 'lab-*': 'Lab' }, 'yok'), null);
+  assert.equal(ekranAdiBul({}, 'constructor'), null);
+});

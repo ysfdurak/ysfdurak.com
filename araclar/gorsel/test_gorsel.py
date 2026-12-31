@@ -43,7 +43,7 @@ class Isleyici(http.server.BaseHTTPRequestHandler):
         if self.path == '/degisen':
             SAYAC['n'] += 1
             renk = ['#c00', '#0a0', '#00c', '#aa0'][SAYAC['n'] % 4]
-            govde = f'<div style="height:400px;background:{renk}"></div>'
+            govde = f'<h1>Değişen</h1><div class="kutu" style="height:300px;background:{renk}"></div>'
         else:
             govde = SAYFALAR.get(self.path, '<h1>yok</h1>')
         b = KALIP.format(govde, etiket='' if self.path in ETIKETSIZ else ETIKETLER).encode()
@@ -106,6 +106,9 @@ def main():
     _, o3 = kos(d, iz, d / 'k2', d / 'k3')
     if not any('degisen' in b and 'üst üste' in b for b in o3['bulgular']): sorun.append('yayın aynıyken üst üste değişim bulgu olmadı')
     if not (d / 'k3' / 'degisen-telefon-fark.png').exists(): sorun.append('fark görüntüsü yazılmadı')
+    # Bulgu yerini söyler: değişen kutu ve öğenin seçicisi (maske.json'a girecek ad); değişmeyen başlık öğe sayılmaz
+    if not any('degisen' in b and 'değişen alan' in b and 'div.kutu' in b and 'h1' not in b for b in o3['bulgular']):
+        sorun.append('bulgu değişen öğeyi (div.kutu) göstermedi: ' + ' | '.join(b for b in o3['bulgular'] if 'degisen' in b))
 
     _, o4 = kos(d, {**iz, 'degisen': 'i2'}, d / 'k3', d / 'k4')
     if any('degisen' in b for b in o4['bulgular']): sorun.append('yeni yayındaki değişim bulgu sayıldı')

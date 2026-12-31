@@ -39,7 +39,7 @@ Video İş Etüdü (eski adı Video Zaman Etüdü) videodaki iş adımlarını �
 
 ### Standart süre
 **Nerede:** 4 Analiz → Özet
-**Ne işe yarar:** Ölçülen süre tempoyla düzeltilir: normal süre. Üstüne dinlenme ve gecikme payı eklenir: standart süre. Hazır örnekte çevrim başına 9,258 saniye çıkar.
+**Ne işe yarar:** Ölçülen süre tempoyla düzeltilir: normal süre. Üstüne dinlenme ve gecikme payı eklenir: standart süre. Beklemeye tempo ve pay, makineye dinlenme payı eklenmez; arada bir yapılan iş çevrimlere bölünür. Hazır örnekte çevrim başına 9,258 saniye çıkar.
 **Senaryo:** Operatör çok hızlı çalışıyordu, ölçtüğün süreyi aynen hedef yapar mısın? → Hayır. Tempoyu %100'ün üstünde girersin, normal süre uzar. Yoksa ortalama hızdaki çalışan hedefi hiç tutamaz.
 **Ekran:** zaman-etudu/analiz.webp | Analiz: standart süre, kapasite ve hangi adımın kaç ölçüm daha istediği
 **Anahtar:** tempo, normal süre, tolerans, standart süre

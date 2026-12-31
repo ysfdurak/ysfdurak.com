@@ -95,5 +95,25 @@ class TestYayinIzi(unittest.TestCase):
         self.assertEqual(len(sec.iz(self.kok + '/dis/')), 16)  # baska.example'a istek atılsaydı hata verirdi
 
 
+class SinirYakin(unittest.TestCase):
+    """Duruş 29 Aralık 2026'da 3806 ms ile "tamam" yazıldı, ertesi gün 4268 ms ile bütçeyi aştı."""
+    def durum(self, lcp):
+        import json
+        import subprocess
+        import tempfile
+        with tempfile.TemporaryDirectory() as t:
+            d = pathlib.Path(t)
+            (d / "s.json").write_text(json.dumps({"butce": {"ms": {"lcp": 4000, "tbt": 600}, "kb": 2500, "puan": 70, "cls": 0.25}, "siteler": [["x", "https://x/", "statik"]]}))
+            (d / "sonuc").mkdir()
+            olcu = {"largest-contentful-paint": lcp, "total-blocking-time": 0, "cumulative-layout-shift": 0, "total-byte-weight": 1024}
+            (d / "sonuc" / "x-1.json").write_text(json.dumps({"categories": {"performance": {"score": 0.9}}, "audits": {k: {"numericValue": v} for k, v in olcu.items()}}))
+            return subprocess.run([sys.executable, str(pathlib.Path(__file__).parent / "ozet.py"), str(d / "s.json"), str(d / "sonuc")], check=True, capture_output=True, text=True).stdout
+
+    def test_butcenin_yuzde_doksani_yazilir_ama_bulgu_degildir(self):
+        self.assertIn("tamam · sınıra yakın: LCP", self.durum(3806))
+        self.assertNotIn("BULGU", self.durum(3806))
+        self.assertNotIn("sınıra yakın", self.durum(3322))
+
+
 if __name__ == '__main__':
     unittest.main()

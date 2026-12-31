@@ -100,6 +100,23 @@ class TohumVeKapasite(unittest.TestCase):
         fark, notlar = ak.kapasite_denetle('zimmet', k, self.d)
         self.assertEqual((len(fark), len(notlar)), (0, 2))
 
+    def test_kisi_araligi_sanal_kullanicidan_kucukse_durdurur(self):
+        """26 Aralık 2026: zimmet-kurum 600 sicille 1000 sanal kullanıcı; aynı teslim iki kez iade edildi (409/403)."""
+        f = ak.kisi_denetle('zimmet-kurum', {'kisi': 'sicil=20001-20600'}, 1000)
+        self.assertEqual(len(f), 1)
+        self.assertIn('600 kişi', f[0])
+        self.assertEqual(ak.kisi_denetle('zimmet-kurum', {'kisi': 'sicil=20001-21000'}, 1000), [])
+        self.assertIn('biçiminde değil', ak.kisi_denetle('x', {'kisi': 'sicil=21000-20001'}, 10)[0])
+        self.assertEqual(ak.kisi_denetle('x', {}, 1000), [])
+
+    def test_kayitli_projelerde_kisi_araligi_yetiyor(self):
+        proj = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'projeler.json')))['projeler']
+        self.assertEqual([f for a, k in proj.items() for f in ak.kisi_denetle(a, k, 1000)], [])
+
+    def test_calistir_kisi_araligini_tohuma_verir(self):
+        metin = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'calistir.sh'), encoding='utf-8').read()
+        self.assertIn('"YUK_KISI": p["kisi"]', metin)
+
     def test_kayitli_projelerde_kisi_kodlu_tohum_yok(self):
         proj = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'projeler.json')))['projeler']
         kotu = [a for a, k in proj.items() if k.get('kurum_tohum') and not ak.TOHUM_BICIMI.match(k['kurum_tohum'])]
@@ -197,6 +214,21 @@ class YukteHata(unittest.TestCase):
         self.assertEqual(self.isaretler(0, proje="emanet", hedef="emanet", kip="tek", **yavas), ["hatali-emanet.txt"])
         self.assertEqual(self.isaretler(0, proje="emanet-kurum", hedef="emanet-kurum", **yavas), ["hatali-emanet-kurum.txt"])
 
+    def test_alan_siniri_testte_buyuk_projenin_komsu_asiri_yuk_hatasi_not_olur(self):
+        """Zimmet demo komşu, 27 Aralık 2026: kiosk 130 ({"0"}), iade 72 ({"0": 21, "409": 51}), teslim 63 ({"0"}); aynı gece tek kip
+        12 ms 0 hata, kurum temiz. Canlıda DEMO_MAX 200 = bellekteki alan sayısı. Başka kod, sistematik hata, tek kip ve kurum
+        kaydı kırmızı kalır."""
+        asiri = {"GET /api/kiosk": {"n": 9000, "p50_ms": 1, "p95_ms": 2, "hata": {"0": 130}, "ret": 0},
+                 "POST /api/iade": {"n": 4000, "p50_ms": 1, "p95_ms": 2, "hata": {"0": 21, "409": 51}, "ret": 0}}
+        self.assertEqual(self.isaretler(0.001, proje="zimmet", hedef="zimmet", uclar=asiri), [])
+        self.assertEqual(self.isaretler(0.001, proje="zimmet", hedef="zimmet", uclar=asiri, kip="tek"), ["hatali-zimmet.txt"])
+        self.assertEqual(self.isaretler(0.001, proje="zimmet-kurum", hedef="zimmet-kurum", uclar=asiri), ["hatali-zimmet-kurum.txt"])
+        bes = {"POST /api/iade": {"n": 4000, "p50_ms": 1, "p95_ms": 2, "hata": {"500": 80}, "ret": 0}}
+        self.assertEqual(self.isaretler(0.001, proje="zimmet", hedef="zimmet", uclar=bes), ["hatali-zimmet.txt"], "5xx test ayarıyla açıklanmaz")
+        yari = {"GET /api/kiosk": {"n": 9000, "p50_ms": 1, "p95_ms": 2, "hata": {"0": 600}, "ret": 0}}
+        self.assertEqual(self.isaretler(0.001, proje="zimmet", hedef="zimmet", uclar=yari), ["hatali-zimmet.txt"], "sistematik hata kırmızı kalır")
+        self.assertEqual(self.isaretler(0.001, proje="termin", hedef="termin", uclar=asiri), ["hatali-termin.txt"], "alan sınırı farkı olmayan proje")
+
     def test_tek_kipte_disk_beklemesi_kirmizi(self):
         """Zimmet, 25 Aralık 2026: aynı kod bir koşuda p95 24 ms (io_full 6), ötekinde 700 ms (24). Kalkan tek kip 24 Aralık:
         io_full 28, p95 232 ms, iş yeşildi. Sağlıklı tek kip koşularında en çok 6-8."""
@@ -223,6 +255,47 @@ class YukteHata(unittest.TestCase):
     def test_calistir_isareti_okuyup_kirmizi_biter(self):
         kaynak = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "calistir.sh"), encoding="utf-8").read()
         self.assertIn('if [ -n "$GECERSIZ$HATALI" ]; then exit 1; fi', kaynak)
+
+
+class DusenAdim(unittest.TestCase):
+    """Nabız "etiket_ac", Aralık 2026: tarayıcı kaydında her gece düştü, yalnız ::warning:: basıldı, iş yeşil kaldı."""
+    def kos(self, dusen, kip):
+        with tempfile.TemporaryDirectory() as t:
+            os.mkdir(os.path.join(t, "nabiz"))
+            json.dump({"kullanici": 1000, "istek": 1000, "p50_ms": 1, "p95_ms": 2, "p99_ms": 3, "hata": 0, "hata_orani": 0, "uclar": {}}, open(os.path.join(t, "nabiz", "oynat.json"), "w"))
+            json.dump({"kullanici": 12, "adim_sayisi": 180, "basarisiz": dusen}, open(os.path.join(t, "nabiz", "tarayici.json"), "w"))
+            burasi = os.path.dirname(os.path.abspath(__file__))
+            ort = {**os.environ, "SONUC": t, "BURASI": burasi, "KIP": kip, "HEDEF": "nabiz", "ACIK": "nabiz", "YUKLU": "nabiz", "ONEK": "yuk-"}
+            subprocess.run([sys.executable, os.path.join(burasi, "ozet.py")], env=ort, check=True, capture_output=True)
+            return os.path.exists(os.path.join(t, "hatali-nabiz.txt"))
+
+    def test_tek_kipte_tekrarlayan_adim_kirmizi(self):
+        self.assertTrue(self.kos({"etiket_ac": 2}, "tek"))
+        self.assertFalse(self.kos({"etiket_ac": 1}, "tek"), "tek düşüş gürültü olabilir")
+        self.assertFalse(self.kos({"etiket_ac": 5}, "komsu"), "komşu yükünde zaman aşımı olabilir; tek kip karar verir")
+        self.assertFalse(self.kos({}, "tek"))
+
+
+class DalZorla(unittest.TestCase):
+    """Duman testi olasılıklı dalları şansa bırakmaz (30 Aralık 2026)."""
+    def test_zorlamali_turlar_dallari_belirler_secimi_bozmaz(self):
+        import importlib.util
+        import random
+        yol = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "senaryo_duman.py")
+        try:
+            s = importlib.util.spec_from_file_location("senaryo_duman", yol)
+            m = importlib.util.module_from_spec(s)
+            s.loader.exec_module(m)
+        except ModuleNotFoundError:
+            self.skipTest("playwright yok")
+        asil = random.random
+        degerler = [d for _, d in m.ZORLAMALI]
+        with m.dal_zorla(min(degerler)):
+            self.assertTrue(random.random() < 0.01)
+            self.assertEqual({random.choice("ab") for _ in range(60)}, {"a", "b"})
+        with m.dal_zorla(max(degerler)):
+            self.assertFalse(random.random() < 0.99)
+        self.assertIs(random.random, asil)
 
 
 class SifirAdim(unittest.TestCase):

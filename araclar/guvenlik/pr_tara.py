@@ -32,7 +32,8 @@ def anahtar(bulgu):
 
 def yeni_bulgular(pr, taban):
     eski = {anahtar(b) for b in taban}
-    return [b for b in pr if b[0] in DURDURAN and anahtar(b) not in eski]
+    # Bir haftadan uzun eski kalan şablon kopyası tabanda da vardır; yine de durdurur, yoksa kopya hiç güncellenmez (29 Aralık 2026).
+    return [b for b in pr if b[0] in DURDURAN and (b[1] == 'kopya-gecikti' or anahtar(b) not in eski)]
 
 
 def taban_tara(depo_klasoru, taban):

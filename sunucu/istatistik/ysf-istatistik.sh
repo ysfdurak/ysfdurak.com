@@ -5,6 +5,7 @@
 # Neden sunucuda: Arşiv önceden gizli depoda GitHub Actions ile koşuyordu. Gizli depoların dakikaları ücretli kotadan
 # düşüyor; 23 Aralık'ta hesabın ödeme/harcama sınırı yüzünden iş hiç başlamadı ve iki gece kimse fark etmedi. Sunucuda
 # dakika harcanmaz, düşen koşu telefona (nöbetçinin ntfy konusu) bildirilir.
+# Başarılı koşunun organik indirme özeti de aynı yere, sessiz (öncelik 2) gider: gece 00:46'da telefon çalmasın (30 Aralık 2026).
 #
 #   ysf-istatistik            → topla, depoya yaz (systemd zamanlayıcısı --varsa-atla ile çağırır)
 #   ysf-istatistik --varsa-atla → o günün kaydı varsa atla (yedek koşu)
@@ -31,7 +32,7 @@ KOD=$KOK/kod
 URL=${NOBETCI_URL:-}
 export GIT_SSH_COMMAND="ssh -i $SSH_ANAHTAR -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o BatchMode=yes"
 
-haber() { # $1 başlık, $2 metin, $3 öncelik (3 normal, 4 yüksek); nöbetçiyle aynı biçim
+haber() { # $1 başlık, $2 metin, $3 öncelik (2 sessiz, 3 normal, 4 yüksek); nöbetçiyle aynı biçim
   echo "BİLDİRİM: $1 — $2" >&2
   [[ -n $URL ]] || return 0
   local govde
@@ -102,7 +103,9 @@ gizli_mi
 kodu_al
 
 cd "$DEPO" || hata "Depo klasörü yok: $DEPO"
-GH_TRAFIK=$GH_TRAFIK timeout "$SURE" python3 "$KOD/arsiv.py" --veri veri --kendi "$KOD/kendi-indirmeler.json" --rapor RAPOR.md ${1:-}
+OZET=$KOK/ozet.txt
+rm -f "$OZET"   # önceki gecenin özeti yanlışlıkla yeniden gitmesin
+GH_TRAFIK=$GH_TRAFIK timeout "$SURE" python3 "$KOD/arsiv.py" --veri veri --kendi "$KOD/kendi-indirmeler.json" --rapor RAPOR.md --ozet "$OZET" ${1:-}
 kod=$?
 echo "arsiv.py çıkış kodu: $kod"
 [[ $kod == 4 ]] && exit 0                                   # o günün kaydı zaten var (yedek koşu)
@@ -119,4 +122,9 @@ if [[ -d veri ]]; then
   fi
 fi
 [[ $kod == 0 ]] || hata "Toplama eksik kaldı (kod $kod); toplanan kısım kaydedildi. 'Toplanamayan uçlar' için: journalctl -u ysf-istatistik"
+if [[ -s $OZET ]]; then
+  haber "$(head -1 "$OZET")" "$(tail -n +2 "$OZET")" 2
+else
+  haber "İstatistik arşivi: özet yok" "Arşiv kaydedildi ama organik indirme özeti yazılmadı." 3
+fi
 exit 0

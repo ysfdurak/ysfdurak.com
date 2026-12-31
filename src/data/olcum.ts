@@ -16,6 +16,7 @@ const AD: Record<string, { tr: string; en: string } | null> = {
   'kalkan': { tr: 'Kalkan', en: 'Kalkan' },
   'kivilcim-zihin-oyunlari': { tr: 'Kıvılcım', en: 'Kıvılcım' },
   'nabiz': { tr: 'Nabız', en: 'Nabız' },
+  'pusula-is-takip': { tr: 'Pusula', en: 'Pusula' },
   'termin-olasiligi': { tr: 'Termin Olasılığı', en: 'Deadline Odds (Termin Olasılığı)' },
   'video-zaman-etudu': { tr: 'Video İş Etüdü (tarayıcı)', en: 'Video Work Study (browser)' },
   'zimmet': { tr: 'Zimmet', en: 'Zimmet' },

@@ -16,10 +16,10 @@
       "yayinda": true,
       "canli_url": "https://zaman-etudu.ysfdurak.com/",
       "repo": "ysfdurak/video-zaman-etudu",
-      "son_guncelleme": "2026-12-25",
+      "son_guncelleme": "2026-12-30",
       "durum_notu": {
-        "tr": "Tarayıcı 1.15.5, Windows 2.9.0. Aynı işi iki kişi ayrı ayrı ölçtüyse sonuçları yan yana konup aradaki fark görülüyor. Bir adımın başlangıcını ya da bitişini yanlış işaretlediysen ölçümü baştan yapmadan düzeltebiliyorsun.",
-        "en": "Browser 1.15.5, Windows 2.9.0. If two people timed the same job separately, their results can be placed side by side to see the difference. If you marked the start or end of a step wrongly, you can correct it without timing everything again."
+        "tr": "Tarayıcı 1.16.0, Windows 2.11.0. Hesap kuralları sahaya göre düzeltildi: beklemeye tempo, makineye dinlenme payı eklenmiyor; arada bir yapılan iş çevrimlere bölünüyor. Eski etüdünün sonucu değiştiyse program eski ve yeni süreyi nedeniyle yazıyor. Aynı işi iki kişi ayrı ayrı ölçtüyse sonuçları yan yana konup aradaki fark görülüyor. Bir adımın başlangıcını ya da bitişini yanlış işaretlediysen ölçümü baştan yapmadan düzeltebiliyorsun.",
+        "en": "Browser 1.16.0, Windows 2.11.0. The calculation rules now match the shop floor: waiting is not multiplied by the pace, machines get no rest allowance, and occasional tasks are spread over the cycles. If the result of an older study changed, the app shows the old and new time with the reason. If two people timed the same job separately, their results can be placed side by side to see the difference. If you marked the start or end of a step wrongly, you can correct it without timing everything again."
       },
       "ozel_not": "Sıradaki: yerel, salt okunur MCP (Seviye 1). Kullanım sınırı fikri sonra."
     },
@@ -298,10 +298,10 @@
       "yayinda": true,
       "canli_url": "https://shiftflow.ysfdurak.com/",
       "repo": "ysfdurak/ShiftFlow",
-      "son_guncelleme": "2026-12-25",
+      "son_guncelleme": "2026-12-29",
       "durum_notu": {
-        "tr": "3.16.0. Kendi dosyanı verince program sütunlara bakıp uygun bir özet öneriyor (ör. depo bazında toplam tutar); onaylarsan Excel raporu hazır oluyor. Bir dosya okunamazsa nedenini ve ne yapman gerektiğini yazıyor. İzin verirsen haftada bir yeni sürüm olup olmadığına bakıyor. Windows sürümü indirilebilir; veri cihazdan çıkmıyor.",
-        "en": "3.16.0. When you give it your own file, the program looks at the columns and suggests a suitable summary (e.g. total amount per warehouse); accept it and the Excel report is ready. If a file cannot be read, it tells you why and what to do. With your permission it checks once a week for a new version. Windows release available; data never leaves the device."
+        "tr": "3.17.0. Yuvarlama ve hafta numarası Excel'le aynı sonucu veriyor; telefon ve kodların başındaki sıfır korunuyor, bozuk CSV satırları uyarıyla bildiriliyor. Kendi dosyanı verince program sütunlara bakıp uygun bir özet öneriyor (ör. depo bazında toplam tutar); onaylarsan Excel raporu hazır oluyor. Bir dosya okunamazsa nedenini ve ne yapman gerektiğini yazıyor. İzin verirsen haftada bir yeni sürüm olup olmadığına bakıyor. Windows sürümü indirilebilir; veri cihazdan çıkmıyor.",
+        "en": "3.17.0. Rounding and week numbers now match Excel; leading zeros in phone numbers and codes are kept, and broken CSV rows are reported. When you give it your own file, the program looks at the columns and suggests a suitable summary (e.g. total amount per warehouse); accept it and the Excel report is ready. If a file cannot be read, it tells you why and what to do. With your permission it checks once a week for a new version. Windows release available; data never leaves the device."
       }
     },
     {
@@ -788,10 +788,10 @@
       },
       "durum": "canli",
       "yayinda": true,
-      "son_guncelleme": "2026-12-25",
+      "son_guncelleme": "2026-12-30",
       "durum_notu": {
-        "tr": "Yayında (0.8.5). SQL Server, PostgreSQL gibi sekiz veritabanının SQL yazımını tanıyor; sorguda sık yapılan hataları 41 SQL kuralıyla, Power BI modelindekileri 8 kuralla arıyor. Okuyamadığı bir sorgu için \"sorun yok\" demiyor, okuyamadığını söylüyor. Çok uzun betikler de hızlı açılıyor. VS Code eklentisi var.",
-        "en": "Live (0.8.5). It understands the SQL of eight databases, such as SQL Server and PostgreSQL, and looks for common mistakes with 41 rules for SQL and 8 for Power BI models. If it cannot read a query, it says so instead of reporting no problems. Very long scripts also open quickly. A VS Code extension is available."
+        "tr": "Yayında (0.10.0). SQL Server, PostgreSQL gibi sekiz veritabanının SQL yazımını tanıyor; sorguda sık yapılan hataları 49 SQL kuralıyla, Power BI modelindekileri 8 kuralla arıyor. Okuyamadığı bir sorgu için \"sorun yok\" demiyor, okuyamadığını söylüyor. Çok uzun betikler de hızlı açılıyor. VS Code eklentisi var.",
+        "en": "Live (0.10.0). It understands the SQL of eight databases, such as SQL Server and PostgreSQL, and looks for common mistakes with 49 rules for SQL and 8 for Power BI models. If it cannot read a query, it says so instead of reporting no problems. Very long scripts also open quickly. A VS Code extension is available."
       },
       "proje": "sorgu-haritasi",
       "canli_url": "https://sorgu-haritasi.ysfdurak.com/",

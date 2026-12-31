@@ -139,12 +139,35 @@ for p in yuklu:
         # bozuktur. Nabız kurum, 17-23 Aralık: açılışta 1000/1000 kullanıcıya 401 (%0,6), yedi gece bildirilmedi. Diyalog,
         # 24 Aralık: yer dolunca okunan oturum siliniyordu, ilk soruda 223 kullanıcıya 404 (%0,13); "yarısından çoğu"
         # eşiği bunu da kaçırırdı. Gece testlerinde (22-24 Aralık) bunlar dışında hiçbir uçta hata yoktu.
+        # Alan sınırı testte canlıdan büyük tutulan projenin KOMŞU kipinde, aşırı yükün imzası olan tekrarlı hata (0: bağlantı
+        # düştü ya da zaman aşımı; 409: zaman aşımına uğrayan yazmanın yeniden denemesi "zaten yapıldı" aldı) da yavaşlık gibi
+        # nottur (28 Aralık 2026: Zimmet demo komşu üç gecede iki kez kırmızı; canlıda DEMO_MAX 200 = bellekteki alan sayısı,
+        # testte 5000; aynı gece tek kip 12 ms 0 hata, kurum kaydı temiz). Başka durum kodu (5xx, 4xx) ve sistematik hata kırmızı
+        # kalır; tek kip ve -kurum kaydı ayrı iş olarak yine kırmızı yapar.
+        asiri_yuk = {"0", "409"}
         for uc, n, h in hatali:
             if n >= max(10, o["kullanici"] / 20):
                 tur = "SİSTEMATİK HATA" if n >= o["kullanici"] / 2 else "TEKRARLI HATA"
+                if test_ayari and tur == "TEKRARLI HATA" and set(h) <= asiri_yuk:
+                    satirlar += [f"**TEKRARLI HATA (test ayarı) · {p}:** `{uc}` {n} hata ({json.dumps(h)}): bağlantı düşmesi ve zaman aşımı "
+                                 f"sonrası yeniden deneme. {', '.join(test_ayari)} testte canlıdan büyük: canlıda olmayan alan yükü. "
+                                 "Canlı karar tek kip ve -kurum kaydına göre.", ""]
+                    continue
                 satirlar += [f"**{tur} · {p}:** `{uc}` {n} hata ({json.dumps(h)}), {o['kullanici']} sanal kullanıcının "
                              f"%{n * 100 // o['kullanici']}'i. Oran sınırın altında olsa da bir adım bozuk.", ""]
                 sorun.append(f"{uc} {tur.split()[0].lower()} {n} hata")
+        # Tarayıcı kaydında aynı adım tek kipte en az iki kez düştüyse komşu yükü bahane olamaz: ya ekran ya senaryo bozuk.
+        # Nabız "etiket_ac", Aralık 2026: her gece düştü, yalnız ::warning:: basıldı, iş yeşil kaldı.
+        try:
+            dusen = json.load(open(S / p / "tarayici.json")).get("basarisiz") or {}
+        except (OSError, ValueError):
+            dusen = {}
+        dusen = {a: n for a, n in dusen.items() if n >= 2}
+        if dusen and kip != "komsu":
+            ad = ", ".join(f"{a} {n} kez" for a, n in sorted(dusen.items()))
+            satirlar += [f"**SENARYO ADIMI DÜŞÜYOR · {p}:** tarayıcı kaydında {ad}. Ekranın iletisi günlükte 'başarısız:' satırında: "
+                         "uygulama hatasıysa düzelt, yeni zorunlu alansa tests/yuk/senaryo.py'ye ekle.", ""]
+            sorun.append(f"senaryo adımı düştü ({ad})")
         if sorun:
             onceki = (S / f"hatali-{p}.txt").read_text() if (S / f"hatali-{p}.txt").exists() else ""
             (S / f"hatali-{p}.txt").write_text((onceki.strip() + "; " if onceki.strip() else "") + ", ".join(sorun) + "\n")

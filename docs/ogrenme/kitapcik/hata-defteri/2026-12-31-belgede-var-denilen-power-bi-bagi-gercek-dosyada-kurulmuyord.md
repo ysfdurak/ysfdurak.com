@@ -1,0 +1,12 @@
+<!-- bolum: Ürün ve iş mantığı -->
+### Belgede var denilen Power BI bağı gerçek dosyada kurulmuyordu
+**Etiket:** proje=sorgu-haritasi · tarih=2026-12-31 · ciddiyet=orta · bulan=claude · uygulanir=mcp
+**Nerede:** sorgu-haritasi `web/js/embedded.js`, `web/js/project.js`; README "Power BI anlam katmanı".
+**Ne oldu:** README "zincir SQL sütunundan Power BI sütununa kadar izlenir" diyordu. 26 gerçek PBIP modelinin yalnız birinde bağ kuruluyordu; Wide World Importers'ta 22 sütunun hiçbiri bağlı değildi. Ekran bunu söylemiyordu, liste sessizce boştu.
+**Kök neden:** Power Query'nin yalnız kaynak satırı okunuyordu; yeniden adlandırma, başka sorguya başvuru, DirectLake bölümü ve eski .pbix'in DataMashup'ı yok sayılıyordu. Testlerdeki örnek modeli biz yazmıştık ve hepsinde sütun adı veritabanındakiyle aynıydı.
+**Nasıl yakalandı:** Tek zincir özelliği yazılmadan önce var olan bağ gerçek bir depoda (SQL, SSIS ve PBIX birlikte) koşuldu.
+**Düzeltme:** `mquery.js` adımları izliyor; SSIS eşlemesi, yordam çıktısı ve geçici tablolar akışa girdi. İzlenemeyen sütun ekranda "izlenemedi" diye yazıyor.
+**Kural:** Bir bağ kurma özelliği "var" diye yazılmadan önce bizim yazmadığımız dosyalarda kaç öğeyi bağladığı sayılır. Bağlanamayan öğe ekranda sayısıyla görünür; boş liste başarı gibi durmaz.
+**Koruma:** sorgu-haritasi `tests/zincir.test.mjs` (cevabı bilinen zincirler, izlenemeyen sütun ayrı durum) ve `tests/ekran/zincir_testi.py` (CI'da).
+**Türdeş:** `git grep -E "pbix|tmdl|DataMashup"`: ivme-oneri-kaizen@ff18a5684e: 0 dosya eşleşti · pusula-is-takip@31356fbed8: 0 dosya eşleşti · diyalog-atolyesi@45a9ae4613: 0 dosya eşleşti · termin-olasiligi@f51e0f175f: 0 dosya eşleşti · nabiz@bd8db1296a: 0 dosya eşleşti · zimmet@ef13bda4b8: 0 dosya eşleşti · kalkan@e3d5bde1db: 0 dosya eşleşti · emanet@3dddd0b3cd: 0 dosya eşleşti · ariza-defteri@ac057e93a0: 0 dosya eşleşti · nabiz-analiz@03f1f142f3: 0 dosya eşleşti · kiyas@e857595c6a: 0 dosya eşleşti · sentetik-veri-atolyesi@3ee50c6831: 0 dosya eşleşti · tesvik-laboratuvari@bdc5f3bd50: 0 dosya eşleşti · measure-sieve@b6409196cb: 33 dosya eşleşti; aynı metni yalnız "kullanılıyor mu" için okuyor, sütun bağı kurmuyor (web/js/core.js açıldı) · sirdas@9c5697f144: 0 dosya eşleşti · kesit-excel@dd93e90e61: 0 dosya eşleşti · warehouse-decision-lab@8f9e5b354b: 0 dosya eşleşti
+**Anahtar:** power query, soy ağacı, sütun kökeni, gerçek veri, sessiz boş liste

@@ -184,7 +184,7 @@ class ArsivVeOrganik(unittest.TestCase):
 
     def test_release_organik_ve_dis_yonlendiren(self):
         d = arsiv.organik(arsiv.birlestir(None, self.anlik), KENDI)["depolar"]["kiyas"]
-        self.assertEqual(d["release"], {"toplam": 7, "biz": 2, "toplu": 0, "organik": 5})  # tek dosya: örüntü yok
+        self.assertEqual(d["release"], {"toplam": 7, "biz": 2, "toplu": 1, "organik": 4})  # tek dosya: ilk indirme toplu
         self.assertEqual([y["referrer"] for y in d["dis_yonlendiren"]], ["glama.ai"])
 
     def test_github_yonlendirmesi_alan_adiyla_ayrilir(self):
@@ -195,7 +195,7 @@ class ArsivVeOrganik(unittest.TestCase):
 
     def test_rapor_sayilari_tabloyla_ayni(self):
         r = arsiv.rapor(arsiv.birlestir(None, self.anlik), KENDI, "2026-12-14")
-        self.assertIn("| kiyas | 1 | 5 | 10 | 6 | **4** | **5** / 0 / 7 | glama.ai 3 |", r)
+        self.assertIn("| kiyas | 1 | 5 | 10 | 6 | **4** | **4** / 1 / 7 | glama.ai 3 |", r)
         self.assertIn("| termin-olasiligi | 2 | 0 | 0 | **2** |", r)
 
     def test_glama_bolumu(self):
@@ -282,10 +282,10 @@ class TopluIndirme(unittest.TestCase):
             self.assertIn("name: surum-dosyalari", metin, ad)
             self.assertIn("upload-artifact", metin, ad)
 
-    def test_elle_kayit_once_dusulur_tek_dosya_dokunulmaz(self):
+    def test_elle_kayit_once_dusulur(self):
         rel = {"v1/a.zip": 3, "v1/b.zip": 2, "v2/tek.vsix": 4}
-        # a.zip'in birini biz indirdik: kalan 2 ve 2 → toplu 4, organik tek.vsix'in 4'ü
-        self.assertEqual(arsiv.toplu_release(rel, {"v1/a.zip": 1}), (1, 4, 4))
+        # a.zip'in birini biz indirdik: kalan 2 ve 2 → toplu 4; tek.vsix'in ilk indirmesi de toplu, 3'ü organik
+        self.assertEqual(arsiv.toplu_release(rel, {"v1/a.zip": 1}), (1, 5, 3))
 
 
 class TekDosyaliSurumTaramasi(unittest.TestCase):
@@ -296,13 +296,13 @@ class TekDosyaliSurumTaramasi(unittest.TestCase):
 
     def test_uc_ve_fazla_surum_birden_inince_ortak_artis_toplu(self):
         self.assertEqual(arsiv.tek_dosya_taramasi([self.ONCE, self.SONRA]), {a: 1 for a in self.SONRA})
-        # 19 indirmenin 4'ü tarama; v2.7.2'deki ikinci indirme organik kalır
-        self.assertEqual(arsiv.toplu_release(self.SONRA, {}, [self.ONCE, self.SONRA]), (0, 4, 15))
+        # 19 indirmenin 4'ü sürümlerin ilk indirmesi, 4'ü tarama; v2.7.2'deki ikinci indirme organik kalır
+        self.assertEqual(arsiv.toplu_release(self.SONRA, {}, [self.ONCE, self.SONRA]), (0, 8, 11))
 
     def test_son_surum_ve_bir_oncekini_indiren_kullanici_organik(self):
         sonra = dict(self.ONCE, **{"v2.7.5/uyg.zip": 3, "v2.8.0/uyg.zip": 7})
         self.assertEqual(arsiv.tek_dosya_taramasi([self.ONCE, sonra]), {})
-        self.assertEqual(arsiv.toplu_release(sonra, {}, [self.ONCE, sonra])[1], 0)
+        self.assertEqual(arsiv.toplu_release(sonra, {}, [self.ONCE, sonra])[1], 4)  # yalnız ilk indirmeler
 
     def test_cok_dosyali_surum_bu_kurala_girmez(self):
         # SHA256SUMS'lı sürümler sürüm içi kuralla sayılır; iki kural aynı indirmeyi iki kez düşmesin
@@ -311,9 +311,21 @@ class TekDosyaliSurumTaramasi(unittest.TestCase):
         self.assertEqual(arsiv.tek_dosya_taramasi([once, sonra]), {})
         self.assertEqual(arsiv.toplu_release(sonra, {}, [once, sonra]), (0, 8, 0))
 
-    def test_ilk_kayit_ve_gecmissiz_cagri_dokunmaz(self):
+    def test_gecmissiz_cagrida_yalniz_ilk_indirme_toplu(self):
         self.assertEqual(arsiv.tek_dosya_taramasi([self.SONRA]), {})
-        self.assertEqual(arsiv.toplu_release(self.SONRA, {}), (0, 0, 19))
+        self.assertEqual(arsiv.toplu_release(self.SONRA, {}), (0, 4, 15))
+
+    def test_yeni_surumun_ilk_indirmesi_toplu_ikincisi_organik(self):
+        # 30 Aralık 2026: Video İş Etüdü 2.10.0 ve 2.11.0 aynı gün çıktı, ikisi de birer kez indi, "organik +2" göründü
+        self.assertEqual(arsiv.toplu_release({"v2.10.0/uyg.zip": 1, "v2.11.0/uyg.zip": 1}, {}), (0, 2, 0))
+        self.assertEqual(arsiv.toplu_release({"v2.10.0/uyg.zip": 0, "v2.11.0/uyg.zip": 2}, {}), (0, 1, 1))
+
+    def test_ilk_indirme_tarama_ile_iki_kez_dusulmez(self):
+        once = {f"v{i}/uyg.zip": 0 for i in range(3)}
+        sonra = {a: 2 for a in once}  # üç yeni sürüm: ilk indirme + bir tarama; ikisi de toplu, fazlası düşülmez
+        self.assertEqual(arsiv.toplu_release(sonra, {}, [once, sonra]), (0, 6, 0))
+        sonra = {a: n + (a == "v0/uyg.zip") for a, n in {a: 1 for a in once}.items()}
+        self.assertEqual(arsiv.toplu_release(sonra, {}, [once, sonra]), (0, 3, 1))
 
     def test_bizden_dusulen_indirme_ikinci_kez_toplu_sayilmaz(self):
         once = {a: 0 for a in self.ONCE}
@@ -325,7 +337,7 @@ class TekDosyaliSurumTaramasi(unittest.TestCase):
         a = {"surum": 1, "paketler": {}, "paket_denetimi": {}, "depolar": {"vze": {"ziyaret": {}, "klon": {}}},
              "anlik": {"2026-12-22": {"vze": {"release": self.ONCE}}, "2026-12-24": {"vze": {"release": self.SONRA}}}}
         self.assertEqual(arsiv.organik(a, {})["depolar"]["vze"]["release"],
-                         {"toplam": 19, "biz": 0, "toplu": 4, "organik": 15})
+                         {"toplam": 19, "biz": 0, "toplu": 8, "organik": 11})
 
 
 class YeniOrganik(unittest.TestCase):
@@ -353,6 +365,15 @@ class YeniOrganik(unittest.TestCase):
         self.assertEqual(arsiv.yeni_organik(self._arsiv(), kendi), [])
         self.assertIn("yeni Release indirmesi yok", arsiv.rapor(self._arsiv(), kendi, "2026-12-25"))
 
+    def test_bugunku_kendi_indirmemiz_dunden_dusulmez(self):
+        # 29 Aralık 2026: dosyanın eski organik indirmesi varken bizim yeni indirmemiz "+1 organik" görünüyordu
+        f = "v2.9.0/program.zip"
+        a = {"surum": 1, "paketler": {}, "paket_denetimi": {}, "depolar": {"video": {"ziyaret": {}, "klon": {}}},
+             "anlik": {"2026-12-28": {"video": {"release": {f: 2}}}, "2026-12-29": {"video": {"release": {f: 3}}}}}
+        kendi = {"kayitlar": [{"tarih": "2026-12-29", "tur": "release", "hedef": "video/" + f, "adet": 1, "neden": "deneme"}]}
+        self.assertEqual(arsiv.yeni_organik(a, kendi), [])
+        self.assertEqual([(ad, n) for ad, n, _ in arsiv.yeni_organik(a, {})], [("video", 1)])
+
     def test_tek_kayitta_karsilastirma_yok(self):
         a = self._arsiv()
         del a["anlik"]["2026-12-24"]
@@ -368,6 +389,107 @@ class YeniOrganik(unittest.TestCase):
                   "destek-merkezi/v1.10.0/destek-merkezi-1.10.0-windows-x64.zip",
                   "butce-sapmasi-rapor-otomasyonu/v5.12.0/butce-sapmasi-excel-makro-5.12.0.zip"):
             self.assertIn(h, hedefler)
+
+
+class PortfoyTaramasi(unittest.TestCase):
+    """22 Aralık 2026: on depoda aynı gün birer web.zip fazladan indi, on ayrı kullanıcı sanıldı."""
+
+    def _arsiv(self, depo_sayisi, fazla=1):
+        once = {"v1/x-1-web.zip": 1, "v1/x-1-kaynak.zip": 1, "v1/SHA256SUMS.txt": 1}
+        sonra = dict(once, **{"v2/x-2-web.zip": 1 + fazla, "v2/x-2-kaynak.zip": 1, "v2/SHA256SUMS.txt": 1})
+        adlar = [f"d{i}" for i in range(depo_sayisi)]
+        return {"surum": 1, "paketler": {}, "paket_denetimi": {},
+                "depolar": {a: {"ziyaret": {}, "klon": {}} for a in adlar},
+                "anlik": {"2026-12-21": {a: {"release": dict(once)} for a in adlar},
+                          "2026-12-22": {a: {"release": dict(sonra)} for a in adlar}}}
+
+    def test_gece_ozeti(self):
+        a = {"surum": 1, "paket_denetimi": {}, "paketler": {"p": {"gunluk": {"2026-12-29": 1, "2026-11-01": 5}}},
+             "depolar": {"video": {"ziyaret": {}, "klon": {}}},
+             "anlik": {"2026-12-28": {"video": {"release": {"v1/a.zip": 2}}},
+                       "2026-12-29": {"video": {"release": {"v1/a.zip": 4}}}}}
+        k = {"kayitlar": [{"tarih": "2026-12-29", "tur": "release", "hedef": "video/v1/a.zip", "adet": 1, "neden": "deneme"}]}
+        self.assertEqual(arsiv.ozet(a, k, "2026-12-29").splitlines(),
+                         ["Organik indirme: 2 (+1)", "29.12.2026 kaydı.", "Yeni: video +1", "Sunucu paketi (son 30 gün): 1"])
+        k["kayitlar"][0]["adet"] = 2
+        self.assertIn("Organik indirme: 1 (+0)\n", arsiv.ozet(a, k, "2026-12-29"))
+        self.assertIn("Yeni organik indirme yok.", arsiv.ozet(a, k, "2026-12-29"))
+        self.assertIn("2 depo tam okunamadı", arsiv.ozet(a, k, "2026-12-29", eksik=2))
+        del a["anlik"]["2026-12-28"]
+        self.assertTrue(arsiv.ozet(a, k, "2026-12-29").startswith("Organik indirme: 1\n"))
+
+    def test_baska_gunun_kendi_kaydi_taramayi_gizlemez(self):
+        kendi = {"kayitlar": [{"tarih": "2026-12-10", "tur": "release", "hedef": "d0/v2/x-2-web.zip", "adet": 1,
+                               "neden": "deneme"}]}
+        elle = arsiv.kendi_sayilari(kendi)
+        self.assertEqual(len(arsiv.portfoy_taramasi(self._arsiv(5), elle)), 5)
+        kendi["kayitlar"][0]["tarih"] = "2026-12-22"
+        self.assertEqual(arsiv.portfoy_taramasi(self._arsiv(5), arsiv.kendi_sayilari(kendi)), {})
+
+    def _organik(self, a, kendi=None):
+        return [d["release"]["organik"] for d in arsiv.organik(a, kendi or {})["depolar"].values()]
+
+    def test_bes_depoda_ayni_tur_dosya_toplu_sayilir(self):
+        self.assertEqual(self._organik(self._arsiv(5)), [0] * 5)
+
+    def test_dort_depoda_organik_kalir(self):
+        self.assertEqual(self._organik(self._arsiv(4)), [1] * 4)
+
+    def test_ortak_olandan_fazlasi_organik_kalir(self):
+        a = self._arsiv(5)
+        a["anlik"]["2026-12-22"]["d0"]["release"]["v2/x-2-web.zip"] += 2
+        self.assertEqual(self._organik(a), [2, 0, 0, 0, 0])
+
+    def test_bizden_dusulen_ikinci_kez_dusulmez(self):
+        kendi = {"kayitlar": [{"tarih": "2026-12-22", "tur": "release", "hedef": "d0/v2/x-2-web.zip", "adet": 1,
+                               "neden": "deneme"}]}
+        r = arsiv.organik(self._arsiv(6), kendi)["depolar"]["d0"]["release"]
+        self.assertEqual((r["biz"], r["toplu"], r["organik"], r["toplam"]), (1, 6, 0, 7))
+
+    def test_ilk_kez_gorulen_depo_ve_ilk_kayit_karsilastirilmaz(self):
+        a = self._arsiv(5)
+        a["anlik"]["2026-12-21"] = {}
+        self.assertEqual(self._organik(a), [1] * 5)
+
+    def test_kasim_aralik_denemeleri_kayitta(self):
+        # 27 Aralık 2026'da sohbet kayıtlarından çıkarıldı; silinirse bizim indirmelerimiz yeniden kullanıcı sayılır
+        with open(os.path.join(KLASOR, "kendi-indirmeler.json"), encoding="utf-8") as f:
+            hedefler = {k["hedef"] for k in json.load(f)["kayitlar"]}
+        for h in ("ivme-oneri-kaizen/v1.0.2/ivme-1.0.2-kurulum-kiti.zip", "zimmet/v0.3.2/zimmet-0.3.2-kurulum-kiti.zip",
+                  "kalkan/v0.3.2/kalkan-0.3.2-kaynak.zip", "emanet/v2026.12.17/emanet-2026.12.17-kurulum-kiti.zip",
+                  "video-zaman-etudu/v2.2.3/VideoZamanEtudu_Windows_x64.zip",
+                  "durus-ergonomi/v2.0.12/Durus-2.0.12-kurulum.exe",
+                  "destek-merkezi/v1.9.0/destek-merkezi-1.9.0-windows-x64.zip",
+                  "sorgu-haritasi/v0.7.3/sorgu-haritasi-0.7.3.vsix"):
+            self.assertIn(h, hedefler)
+
+
+class ZiyaretTurleri(unittest.TestCase):
+    """28 Aralık 2026: site deposunun 56 ziyareti dış ilgi sanıldı; açılan sayfalar PR, dal ve issue'ydu."""
+
+    def test_sayfa_turu(self):
+        for yol, tur in (("/y/kiyas", "ana"), ("/y/kiyas/", "ana"), ("/y/kiyas/pull/3", "is"), ("/y/kiyas/branches/all", "is"),
+                         ("/y/kiyas/actions/workflows/a.yml", "is"), ("/y/kiyas/releases/new", "is"),
+                         ("/y/kiyas/releases/tag/v1", "surum"), ("/y/kiyas/releases", "surum"),
+                         ("/y/kiyas/tree/main/docs", "diger"), ("/y/pulls", "ana")):
+            self.assertEqual(arsiv.sayfa_turu(yol), tur, yol)
+
+    def test_rapor_site_deposunu_dis_ilgiye_katmaz(self):
+        s = lambda yol, n: {"yol": yol, "tekil": n, "sayi": n}
+        a = {"surum": 1, "paketler": {}, "paket_denetimi": {}, "depolar": {},
+             "anlik": {"2026-12-27": {
+                 "kiyas": {"sayfalar": [s("/y/kiyas", 3), s("/y/kiyas/pull/1", 2)],
+                           "yonlendiren": [{"referrer": "Google", "count": 4, "uniques": 1}]},
+                 "ysfdurak.com": {"sayfalar": [s("/y/ysfdurak.com", 9)], "yonlendiren": []},
+                 "sessiz": {}}}}
+        r = arsiv.rapor(a, {}, "2026-12-27")
+        self.assertIn("| kiyas | 3 | 0 | 0 | 2 | 1 |", r)
+        self.assertIn("| **Toplam** | **3** | **0** | **0** | **2** | **1** |", r)
+        self.assertNotIn("| ysfdurak.com |", r)
+        self.assertNotIn("| sessiz |", r)
+
+    def test_kayit_yoksa_bos(self):
+        self.assertEqual(arsiv.ziyaret_turleri({"anlik": {}}), [])
 
 
 class ZiyaretKesinligi(unittest.TestCase):
