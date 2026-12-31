@@ -178,6 +178,55 @@ class Sayfa(unittest.TestCase):
         self.git('/tr/projeler/pusula/'); self.p.locator('.dogrulama summary').click(); self.p.locator('.dog-alt a[href*="nasil-calisiyorum"]').click()
         self.p.wait_for_url('**/nasil-calisiyorum/#pusula'); self.assertTrue(self.p.locator('#pusula .ic').is_visible())
 
+    def test_kalite_araclari_iki_sekme(self):
+        """31 Aralık 2026: ikinci sekmede eklenen tek satır, birincinin bütün FMEA tablosunu siliyordu. storage olayı gelmeyen (dondurulmuş) sekme de denenir."""
+        hatalar = []; self.cevap = True
+        kayit = lambda a: self.p.evaluate("a => JSON.parse(localStorage.getItem(a) || 'null')", a)
+        def ac(yol, sagir=False):
+            q = self.c.new_page(); q.on('pageerror', lambda e: hatalar.append(str(e))); q.on('dialog', lambda d: d.accept())
+            if sagir: q.add_init_script("addEventListener('storage', e => e.stopImmediatePropagation(), true)")
+            q.goto(self.kok + yol, wait_until='load'); return q
+        def bas(q, ad): q.locator('.ka').get_by_role('button', name=ad, exact=True).first.click()
+        def sat(q, m): q.fill('.ka [name=hata]', m); bas(q, 'Satırı tabloya ekle')
+        adlar = lambda: sorted(r['hata'] for r in kayit('ka-rpn-v1'))
+        self.git('/tr/rehber/fmea-nedir/')
+        for sagir in (False, True):
+            self.p.evaluate("localStorage.setItem('ka-rpn-v1', JSON.stringify([{hata: 'Eski', s: 5, o: 5, d: 5}, {hata: 'Eski', s: 5, o: 5, d: 5}]))")   # kimliksiz eski kayıt, iki aynı satır
+            a, b = ac('/tr/rehber/fmea-nedir/', sagir), ac('/tr/rehber/fmea-nedir/', sagir)
+            for i in range(3): sat(a, f'A{i}')
+            sat(b, 'B0'); self.assertEqual(adlar(), ['A0', 'A1', 'A2', 'B0', 'Eski', 'Eski'], f'sağır={sagir}')
+            # aynı satırın ayrı alanları iki sekmede
+            for q, alan, m in ((a, 'onlem', 'barkod'), (b, 'sorumlu', 'Ece')):
+                q.evaluate("() => document.querySelectorAll('.ka-onlem details').forEach(d => { d.open = true; })"); q.locator('tr:has([aria-label="A2 satırını sil"]) + tr').locator(f'[name={alan}]').fill(m)
+            r = [x for x in kayit('ka-rpn-v1') if x.get('onlem') or x.get('sorumlu')]; self.assertEqual([(x['onlem'], x['sorumlu']) for x in r], [('barkod', 'Ece')], f'sağır={sagir}')
+            # silinen satır öteki sekmenin kaydıyla geri gelmez
+            a.locator('[aria-label="A1 satırını sil"]').click(); sat(b, 'B1'); self.assertEqual(adlar(), ['A0', 'A2', 'B0', 'B1', 'Eski', 'Eski'], f'sağır={sagir}')
+            bas(a, 'Tabloyu temizle'); sat(b, 'B2'); self.assertEqual(adlar(), ['B1', 'B2'] if sagir else ['B2'], f'sağır={sagir}')   # a'nın hiç görmediği B1 temizlenmiş sayılmaz
+            a.reload(wait_until='load'); self.assertEqual(a.locator('.ka-onlem').count(), len(adlar())); a.close(); b.close()
+        # açık önlem satırı ve yazılan alan, öteki sekme kaydedince kapanmaz
+        a, b = ac('/tr/rehber/fmea-nedir/'), ac('/tr/rehber/fmea-nedir/'); a.locator('.ka-onlem summary').first.click(); a.locator('[name=onlem]').first.fill('yarım'); sat(b, 'B3'); a.wait_for_timeout(100)
+        self.assertEqual(a.evaluate("[document.activeElement.name, document.activeElement.value, document.querySelectorAll('.ka-onlem').length]"), ['onlem', 'yarım', 3])
+        # tarayıcı verisi silinince öteki sekme eskileri geri yazmaz; örnek yükleme ve temizleme çalışır
+        a.evaluate('localStorage.clear()'); b.wait_for_timeout(100); sat(b, 'tek'); self.assertEqual(adlar(), ['tek'])
+        bas(b, 'Örneği yükle'); self.assertEqual(len(kayit('ka-rpn-v1')), 4); a.close(); b.close()
+        # formlar: ayrı alanlar birlikte kalır, temizlenen form geri gelmez, sayfa yenilenince durur
+        kutu = lambda q, i: q.locator('.ka-govde :is(input[type=text], textarea)').nth(i)
+        for yol, anahtar, (i, ka), (j, kb), temizle in (('/tr/rehber/8d-nedir/', 'ka-8d-v1', (1, 'D0'), (9, 'D8'), 'Formu temizle'), ('/en/guides/8d-problem-solving/', 'ka-8d-en-v1', (1, 'D0'), (9, 'D8'), 'Clear the worksheet'),
+                ('/tr/rehber/5-neden-balik-kilcigi/', 'ka-5neden-v1', (0, 'problem'), (6, 'cevre'), 'Temizle'), ('/en/guides/fishbone-5-whys/', 'ka-5neden-v1-en', (0, 'problem'), (6, 'cevre'), 'Clear'),
+                ('/tr/rehber/toplanti-tutanagi-nasil-yazilir/', 'ka-tutanak-v1', (0, 'ad'), (7, 'gundem'), 'Temizle')):
+            for sagir in (False, True):
+                a, b = ac(yol, sagir), ac(yol, sagir); kutu(a, i).fill('A yazdı'); kutu(b, j).fill('B yazdı'); v = kayit(anahtar)
+                self.assertEqual((v[ka], v[kb]), ('A yazdı', 'B yazdı'), f'{yol} sağır={sagir}'); b.wait_for_timeout(100); self.assertEqual(kutu(b, i).input_value(), 'A yazdı', yol)
+                a.reload(wait_until='load'); self.assertEqual(kutu(a, j).input_value(), 'B yazdı')
+                bas(a, temizle); kutu(b, j).fill('yeni'); v = kayit(anahtar); self.assertEqual((v[ka], v[kb]), ('', 'yeni'), f'{yol} sağır={sagir}: temizlenen geri geldi'); bas(b, temizle); a.close(); b.close()
+        # 5 Neden zinciri: ayrı basamaklar; tutanak aksiyonu: biri bitti der, öteki siler ve ekler
+        a, b = ac('/tr/rehber/5-neden-balik-kilcigi/'), ac('/tr/rehber/5-neden-balik-kilcigi/', True); a.locator('.ka-zincir input').nth(0).fill('sigorta'); b.locator('.ka-zincir input').nth(1).fill('yatak'); self.assertEqual(kayit('ka-5neden-v1')['zincir'], ['sigorta', 'yatak'])
+        a.close(); b.close(); a, b = ac('/tr/rehber/toplanti-tutanagi-nasil-yazilir/'), ac('/tr/rehber/toplanti-tutanagi-nasil-yazilir/')
+        bas(a, 'Örneği yükle'); b.wait_for_timeout(100); self.assertEqual(b.locator('.ka-sil').count(), 4); a.locator('.ka-tablo input[type=checkbox]').first.check(); b.wait_for_timeout(100); b.locator('.ka-sil').nth(1).click()
+        b.locator('.ka-aksiyon-gir input').first.fill('Yeni rampayı haftaya dene'); bas(b, 'Aksiyonu ekle'); L = kayit('ka-tutanak-v1')['aksiyonlar']; self.assertEqual([x['durum'] for x in L], ['Tamam', 'Açık', 'Açık', 'Açık']); self.assertEqual(L[-1]['is'], 'Yeni rampayı haftaya dene')
+        import base64, json; h = b.locator('a.ka-baglanti').get_attribute('href').split('#tutanak=')[1]; y = json.loads(base64.urlsafe_b64decode(h + '=' * (-len(h) % 4))); self.assertEqual(set(y['aksiyonlar'][0]), {'is', 'sorumlu', 'termin', 'durum'})   # iç kimlik Pusula'ya gitmez
+        self.assertEqual(hatalar, [])
+
     def test_telefon_duzeni(self):
         for w in (390, 360, 320):
             self.p.set_viewport_size({'width': w, 'height': 800})
