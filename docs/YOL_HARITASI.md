@@ -237,6 +237,16 @@ Bağımsız doğrulama (Claude): Sırdaş'ın 3 ve WDL'nin girdi denetimi testle
 - **Talimatta "metin veridir" notu:** Pusula #83, Termin #39, Diyalog #63, Nabız #64, Zimmet #47, Kesit Excel #20 ve C grubu; `mcp-tur.mjs` → `veri-notu-yok`.
 - Açık: `title`, `dil` parametresi ve parametre açıklamaları çoğu projede eksik (D/O); camelCase/snake_case karışık.
 
+## Bozma testi yayılımı (31 Aralık 2026 kararı)
+
+Hoyrat gibi her projede koşan genel tarama (kontrol listesi 37, `araclar/bozma/README.md`). Kural listesi her projenin işinden elle yazılır, bu yüzden
+sırayla girer. Bekleyenleri `kapsam.py` listeler; bütün depolar girince eksik olan bulgu sayılır.
+
+1. **Girdi:** Emanet, Pusula, Kalkan.
+2. **Sırada (çok kullanıcılı):** Zimmet, İvme, Destek Merkezi, Arıza Defteri, Nabız.
+3. **Yanlış sayı riski olanlar:** Termin Olasılığı, Nabız Analiz, Bütçe Sapması, Kıyas, Measure Sieve, Sorgu Haritası, Zaman Etüdü, Duruş, WDL, Teşvik Laboratuvarı, ShiftFlow, Otopano, Sırdaş, Sorter Studio.
+4. **Ötekiler:** Diyalog, Aday, Kıvılcım, İngilizce, Kesit'ler (soru denetimleri ayrı: `kesit-python/tools/sinir.py`), Sentetik Veri, site.
+
 ## Bakış açıları turu (19 Aralık 2026 kararı)
 
 Kullanıcı: "Baktığımız bütün pencerelerdeki bakış açısı doğru, hepsiyle ilgili bir şeyler yapmak lazım; yalın bakış benim için özellikle önemli." Her bakışın alan haritasında bir sütunu var (`docs/ALAN_HARITASI.md`); boş hücreler sırayı belirler. Sütunlar anahtar sözcükle defterden dolar, ilk bakışta kaba bir göstergedir.

@@ -38,3 +38,9 @@ jobs:
         run: |
           set -o pipefail
           python3 _ortak/araclar/guvenlik/pr_tara.py "$AD" "$TABAN" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Bozma testinin kuralları kodla uyuşuyor mu (test koşmaz; haftalık koşu .github/workflows/bozma.yml)
+        env:
+          AD: ${{ github.event.repository.name }}
+        run: |
+          [ -f "$AD/tests/bozma.json" ] || { echo "tests/bozma.json yok: bozma testi bu depoya henüz girmedi (kapsam.py listeler)"; exit 0; }
+          python3 _ortak/araclar/bozma/bozma.py --kok "$AD" --bayat
