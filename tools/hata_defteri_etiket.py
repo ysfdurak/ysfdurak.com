@@ -88,6 +88,24 @@ def projeler():
         return sorted(json.load(f)['depolar']) + EK_PROJE
 
 
+def turdes_listesi(uygulanir, haric=(), taranan=False, depolar=None):
+    """Sayım listesi: etiketteki kapsama göre bakılması gereken depolar. Beklenen liste elle değil envanterden gelir.
+    Uygulaması olmayan depo (profil sayfası, arşiv, liste) sayılmaz. taranan=True: tara.py'nin baktıkları düşülür,
+    yalnız taramadan muaf (gizli) depolar kalır."""
+    if depolar is None:
+        with open(ENVANTER, encoding='utf-8') as f:
+            depolar = json.load(f)['depolar']
+    sonuc = []
+    for ad, b in depolar.items():
+        surum = b.get('surumler') or []
+        if 'belge' in b.get('tur', []) or all('uygulama yok' in str(x) for x in surum) or taranan and 'guvenlik' not in b.get('muaf', {}):
+            continue
+        ozellik = set(b.get('tur', [])) | ({'mcp'} if any('mcp' in str(x).lower() for x in surum) else set())
+        if ad not in haric and ('hepsi' in uygulanir or ozellik & set(uygulanir)):
+            sonuc.append(ad)
+    return sonuc
+
+
 def coz(metin):
     """'a=b · c=d, e' → {'a': 'b', 'c': ['d', 'e']}; proje ve uygulanir liste, diğerleri tek değer."""
     sonuc = {}

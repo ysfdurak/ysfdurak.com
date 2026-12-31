@@ -6,28 +6,38 @@ import { sentetikTablolari, temizle as sentetikTemizle } from './sentetik.js';
 
 const sayi = (v) => Number(v ?? 0);
 
-// Oturum kanalı: kurulu uygulama (PWA) penceresinden açılan oturum "kurulu"; diğerleri tarayıcıda mobil ya da masaüstü.
-const KANAL_SIRA = ['mobil', 'masaustu', 'kurulu', 'bilinmiyor'];
+// Cihaz payı: her oturum mobil ya da masaüstüdür, paylar 100'e tamamlanır. Kurulu uygulama (PWA) bir cihaz değil açılış
+// biçimidir (31 Aralık 2026): ayrı kanal sayılınca telefondaki kurulu uygulama mobil payını düşürüyordu. Cihazın içinde ayrıca gösterilir.
+const CIHAZ_SIRA = ['mobil', 'masaustu', 'bilinmiyor'];
 const kanalSql = (aralik) => `WITH o AS (
-    SELECT proje, oturum, max(cihaz) AS cihaz, bool_or(ad = 'oturum:basla' AND kaynak = 'pwa') AS pwa,
+    SELECT proje, oturum, COALESCE(max(cihaz), 'bilinmiyor') AS cihaz, COALESCE(bool_or(ad = 'oturum:basla' AND kaynak = 'pwa'), false) AS pwa,
       min(ziyaretci) AS ziyaretci, COALESCE(sum(sure_ms) FILTER (WHERE ad = 'sure'), 0) AS sure
     FROM olay WHERE ${aralik} AND ad <> 'geri_bildirim' GROUP BY proje, oturum)
-  SELECT proje, CASE WHEN pwa THEN 'kurulu' ELSE COALESCE(cihaz, 'bilinmiyor') END AS kanal,
-    count(DISTINCT ziyaretci) AS kisi, count(*) AS oturum, sum(sure) AS sure
-  FROM o GROUP BY 1, 2`;
-function kanallar(rows) {
-  const toplam = rows.reduce((t, r) => t + sayi(r.oturum), 0);
-  return rows
-    .map((r) => ({
-      kanal: r.kanal,
-      kisi: sayi(r.kisi),
-      oturum: sayi(r.oturum),
-      payYuzde: toplam ? Math.round((sayi(r.oturum) / toplam) * 100) : 0,
-      ortOturumSn: sayi(r.oturum) ? Math.round(sayi(r.sure) / sayi(r.oturum) / 1000) : 0,
-      toplamDk: Math.round((sayi(r.sure) / 60000) * 10) / 10,
-    }))
-    .sort((a, b) => KANAL_SIRA.indexOf(a.kanal) - KANAL_SIRA.indexOf(b.kanal));
+  SELECT proje, cihaz, pwa, count(DISTINCT ziyaretci) AS kisi, count(*) AS oturum, sum(sure) AS sure
+  FROM o GROUP BY GROUPING SETS ((proje, cihaz), (proje, cihaz, pwa), (proje, pwa))`;
+/** Tam sayı yüzdeler toplamı 100 kalsın: artan puan en büyük küsurata gider. */
+export function paylar(sayilar) {
+  const toplam = sayilar.reduce((t, n) => t + n, 0);
+  if (!toplam) return sayilar.map(() => 0);
+  const ham = sayilar.map((n) => (n * 100) / toplam);
+  const pay = ham.map(Math.floor);
+  const sira = ham.map((h, i) => [h - pay[i], i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+  for (let i = 0, kalan = 100 - pay.reduce((t, n) => t + n, 0); i < kalan; i++) pay[sira[i][1]] += 1;
+  return pay;
 }
+function kanalOzet(r) {
+  const n = sayi(r?.oturum);
+  return { kisi: sayi(r?.kisi), oturum: n, ortOturumSn: n ? Math.round(sayi(r.sure) / n / 1000) : 0, toplamDk: Math.round((sayi(r?.sure) / 60000) * 10) / 10 };
+}
+function kanallar(rows) {
+  const cihazlar = rows.filter((r) => r.cihaz != null && r.pwa == null).sort((a, b) => CIHAZ_SIRA.indexOf(a.cihaz) - CIHAZ_SIRA.indexOf(b.cihaz));
+  const pay = paylar(cihazlar.map((r) => sayi(r.oturum)));
+  return cihazlar.map((r, i) => {
+    const k = rows.find((x) => x.cihaz === r.cihaz && x.pwa === true);
+    return { kanal: r.cihaz, ...kanalOzet(r), payYuzde: pay[i], kurulu: k ? kanalOzet(k) : null };
+  });
+}
+const kuruluKisi = (rows) => sayi(rows.find((r) => r.cihaz == null && r.pwa === true)?.kisi);
 export const AD = /^[a-z0-9_:-]{1,48}$/;
 const TZ = 'Europe/Istanbul';
 const gunSql = (kolon) => `to_char(${kolon} AT TIME ZONE '${TZ}', 'YYYY-MM-DD')`;
@@ -290,6 +300,7 @@ export async function genelOzet(db, gun) {
        count(DISTINCT ziyaretci) AS ziyaretci,
        count(DISTINCT oturum) FILTER (WHERE ad <> 'geri_bildirim') AS oturum,
        COALESCE(sum(sure_ms) FILTER (WHERE ad = 'sure'), 0) AS sure,
+       count(DISTINCT ziyaretci) FILTER (WHERE ad = 'pwa:kuruldu') AS kuran,
        max(at) AS son
      FROM olay WHERE at >= ${donemBasi(1)} GROUP BY proje`,
     [String(gun)],
@@ -317,7 +328,9 @@ export async function genelOzet(db, gun) {
       ziyaretci: sayi(r.ziyaretci),
       oturum: sayi(r.oturum),
       geriDonen: gdMap.get(r.proje) ?? 0,
+      kuran: sayi(r.kuran),
       kanallar: kanallar(kanalRows.filter((k) => k.proje === r.proje)),
+      kuruluKisi: kuruluKisi(kanalRows.filter((k) => k.proje === r.proje)),
       ortOturumDk: sayi(r.oturum) ? Math.round((sayi(r.sure) / sayi(r.oturum) / 60000) * 10) / 10 : 0,
       ortOturumSn: sayi(r.oturum) ? Math.round(sayi(r.sure) / sayi(r.oturum) / 1000) : 0,
       geriBildirim: f ? sayi(f.adet) : 0,
@@ -375,6 +388,14 @@ export function dersAdlariniEkle(projeler, dersAdlari) {
   return projeler;
 }
 
+/** Ekranın okunur adı; kayıtta yoksa null. "lab-*" gibi önekli ad, kimliği adreste değişen ekranı tek adla karşılar (31 Aralık 2026). */
+export function ekranAdiBul(ekranlar, e) {
+  if (!ekranlar || e == null) return null;
+  if (Object.hasOwn(ekranlar, e)) return ekranlar[e];
+  const onek = Object.keys(ekranlar).filter((k) => k.endsWith('*') && e.startsWith(k.slice(0, -1))).sort((a, b) => b.length - a.length)[0];
+  return onek ? ekranlar[onek] : null;
+}
+
 /**
  * Aynı okunur adı taşıyan menü ekranları tek satırdır (30 Aralık 2026): Kesit ilk açılışta "ana", menüden dönünce "home"
  * gönderiyor, panelde iki ayrı "Ana sayfa" satırı çıkıyordu. Dersler ("ders:", "sayfa:") adı aynı olsa da ayrı kalır.
@@ -382,8 +403,20 @@ export function dersAdlariniEkle(projeler, dersAdlari) {
 export function ekranEsleri(ekranlar = {}) {
   const ilk = new Map(), es = {};
   for (const [e, ad] of Object.entries(ekranlar)) {
-    if (/^(ders|sayfa):/.test(e)) continue;
+    if (/^(ders|sayfa):/.test(e) || e.endsWith('*')) continue;
     if (ilk.has(ad)) es[e] = ilk.get(ad); else ilk.set(ad, e);
+  }
+  return es;
+}
+/** ekranEsleri + önekli adlar: dönemde gelen "lab-toplam", "lab-oran" tek "Measure Lab" satırında toplanır. */
+async function esHaritasi(db, p, aralik, ekranlar = {}) {
+  const es = ekranEsleri(ekranlar);
+  if (!Object.keys(ekranlar).some((k) => k.endsWith('*'))) return es;
+  const { rows } = await db.query(`SELECT DISTINCT ekran FROM olay WHERE ${aralik} AND ekran IS NOT NULL`, p);
+  for (const { ekran } of rows) {
+    if (Object.hasOwn(ekranlar, ekran)) continue;
+    const ad = ekranAdiBul(ekranlar, ekran);
+    if (ad != null) es[ekran] = Object.keys(ekranlar).find((k) => ekranlar[k] === ad && !/^(ders|sayfa):/.test(k));
   }
   return es;
 }
@@ -395,6 +428,33 @@ export const ESKI_DERS_ADI = "Eski ders kayıtları (24 Aralık 2026 17.00 önce
 const onekKalibi = (onek) => onek.replace(/[\\%_]/g, '\\$&') + '%';
 
 /** Tek projenin ayrıntılı özeti. `ayar`: projeler.json'daki kayıt (huni, ekran ve olay adları). */
+/**
+ * Son ziyaretler (31 Aralık 2026): "Ekranlar" tablosu herkesin toplamıdır, iki kişinin gezdiği yerler tek kişinin yolu gibi okundu.
+ * Burada her ziyaret ayrı satırdır. Kişi yalnız sayfadaki sırasıyla anılır ("Kişi 1"); karıştırılmış kimlik bile dışarı verilmez.
+ */
+export const ZIYARET_SAYISI = 40;
+export function ziyaretler(yeniden, ayar = {}, es = ekranEsleri(ayar.ekranlar)) {
+  const kisiNo = new Map(), m = new Map();
+  for (const r of [...yeniden].reverse()) {
+    if (!kisiNo.has(r.ziyaretci)) kisiNo.set(r.ziyaretci, kisiNo.size + 1);
+    if (!m.has(r.oturum)) m.set(r.oturum, { kisi: kisiNo.get(r.ziyaretci), basla: r.at, son: r.at, cihaz: null, kurulu: false, kurdu: false, kaynak: null, sn: 0, adimlar: [] });
+    const z = m.get(r.oturum);
+    z.son = r.at;
+    z.cihaz = r.cihaz ?? z.cihaz;
+    if (r.ad === 'oturum:basla') { z.kurulu = r.kaynak === 'pwa'; z.kaynak = r.kaynak ?? null; }
+    if (r.ad === 'pwa:kuruldu') z.kurdu = true;
+    if (r.ekran == null || (r.ad !== 'ekran' && r.ad !== 'sure')) continue;
+    const e = Object.hasOwn(es, r.ekran) ? es[r.ekran] : r.ekran, a = z.adimlar, ms = r.ad === 'sure' ? sayi(r.sure_ms) : 0;
+    // Süre, ekranın son açılışına yazılır; açılışı dönemden önce kalan ekran kendi adımını açar.
+    let x = a[a.length - 1]?.ekran === e ? a[a.length - 1] : r.ad === 'sure' ? a.findLast((y) => y.ekran === e) : null;
+    if (!x) a.push((x = { ekran: e, ad: ekranAdiBul(ayar.ekranlar, e) ?? e, ms: 0 }));
+    x.ms += ms;
+    z.sn += ms;
+  }
+  return [...m.values()].reverse().sort((a, b) => new Date(b.son) - new Date(a.son))
+    .map((z) => ({ ...z, sn: Math.round(z.sn / 1000), adimlar: z.adimlar.map(({ ekran, ad, ms }) => ({ ekran, ad, sn: Math.round(ms / 1000) })) }));
+}
+
 export async function projeOzeti(db, proje, gun, ayar = {}) {
   const p = [proje, String(gun)];
   const aralik = `proje = $1 AND at >= ${donemBasi(2)}`;
@@ -410,6 +470,7 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
   const gunlukRows = await q(
     `SELECT ${gunSql('at')} AS gun, count(DISTINCT ziyaretci) AS ziyaretci FROM olay WHERE ${aralik} GROUP BY 1`,
   );
+  const es = await esHaritasi(db, p, aralik, ayar.ekranlar);
   const ekranRows = (await db.query(
     // Süresi olup görüntülenme kaydı olmayan oturum ekranı en az bir kez görmüştür (açılış dönemden önce kalmış ya da kaybolmuş).
     `SELECT ekran, sum(GREATEST(gor, 1)) AS goruntulenme, count(DISTINCT ziyaretci) AS kisi, sum(sure) AS sure
@@ -418,7 +479,7 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
              COALESCE(sum(sure_ms) FILTER (WHERE ad = 'sure'), 0) AS sure
            FROM olay WHERE ${aralik} AND ad IN ('ekran', 'sure') AND ekran IS NOT NULL GROUP BY 1, oturum) x
      GROUP BY ekran ORDER BY 4 DESC, 2 DESC`,
-    [...p, JSON.stringify(ekranEsleri(ayar.ekranlar)), ayar.dersAyrimi ?? null],
+    [...p, JSON.stringify(es), ayar.dersAyrimi ?? null],
   )).rows;
   const olayRows = await q(
     `SELECT ad, count(*) AS adet, count(DISTINCT ziyaretci) AS kisi FROM olay
@@ -436,6 +497,14 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
      FROM olay o JOIN k ON k.oturum = o.oturum WHERE o.proje = $1 AND o.at >= ${donemBasi(2)}`,
   );
   const kanalRows = await q(kanalSql(aralik));
+  // Son ziyaretler: oturum seçimi ve olayları tek sorguda; satır sayısı sınırlı (uzun oturum 20 saniyede bir süre yazar).
+  const ziyaretRows = await q(
+    `WITH s AS (SELECT oturum FROM olay WHERE ${aralik} AND ad <> 'geri_bildirim' GROUP BY oturum ORDER BY max(at) DESC, oturum LIMIT ${ZIYARET_SAYISI})
+     SELECT o.oturum, o.ziyaretci, o.ad, o.ekran, o.sure_ms, o.kaynak, o.cihaz, o.at
+     FROM olay o JOIN s ON s.oturum = o.oturum
+     WHERE o.proje = $1 AND o.at >= ${donemBasi(2)} AND o.ad IN ('oturum:basla', 'ekran', 'sure', 'pwa:kuruldu')
+     ORDER BY o.at DESC, o.id DESC LIMIT 12000`,
+  );
   // Tarayıcı hataları: aynı ileti ve dosya tek satır; etkilenen kişi olay tablosundaki "hata" olayından (ileti olmadan).
   const hataRows = await q(
     `SELECT mesaj, min(yer) AS yer, count(*) AS adet, max(ekran) AS ekran, min(at) AS ilk, max(at) AS son,
@@ -462,7 +531,7 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
     for (const parca of ifade.split('|')) {
       // Açılış kaydı dönemin dışında kalan ya da kaybolan ziyaretçi de uygulamayı açmıştır: kaydı olan herkes sayılır.
       if (parca === 'oturum:basla') kosullar.push(`ad <> 'geri_bildirim'`);
-      else if (parca === '*islem') kosullar.push(`(ad NOT IN ('ekran','sure','oturum:basla','oturum:giris','geri_bildirim','hata') AND ad NOT LIKE 'indir:%')`);
+      else if (parca === '*islem') kosullar.push(`(ad NOT IN ('ekran','sure','oturum:basla','oturum:giris','geri_bildirim','hata') AND ad NOT LIKE 'indir:%' AND ad <> 'pwa:kuruldu')`);
       else if (parca === '*gecis') kosullar.push(`ad LIKE 'gecis:%'`);
       else if (parca.startsWith('ekran:') && parca.endsWith('*')) {
         // Önek (Kesit, 21 Aralık 2026): 'ekran:ders:*' herhangi bir dersi açan kişidir; ders kimlikleri yüzlerce.
@@ -496,8 +565,8 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
     return { gun: g, ziyaretci: gunMap.get(g) ?? 0 };
   });
 
-  const ekranAdi = (e) => (e === ESKI_DERS ? ESKI_DERS_ADI : ayar.ekranlar?.[e] ?? e);
-  const olayAdi = (a) => ayar.olaylar?.[a] ?? a;
+  const ekranAdi = (e) => (e === ESKI_DERS ? ESKI_DERS_ADI : ekranAdiBul(ayar.ekranlar, e) ?? e);
+  const olayAdi = (a) => ayar.olaylar?.[a] ?? (a === 'pwa:kuruldu' ? 'Uygulamayı cihazına kurdu' : a);
   return {
     proje,
     gun,
@@ -514,12 +583,13 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
     },
     kanallar: kanallar(kanalRows),
     gunluk,
+    ziyaretler: ziyaretler(ziyaretRows, ayar, es),
     ekranlar: ekranRows.map((r) => ({
       ekran: r.ekran,
       ad: ekranAdi(r.ekran),
       // Kayıtta okunur adı olmayan ekran (21 Aralık 2026, Diyalog): kayıttaki adlar gelen adlarla hiç eşleşmiyordu
       // ("oturum" ↔ gelen "ana_oturum"), panel ham adı gösterdi ve kimse fark etmedi. Çok sayfalı sitede sayfa adı ham kalır.
-      tanimsiz: !ayar.site && r.ekran !== ESKI_DERS && !Object.hasOwn(ayar.ekranlar ?? {}, r.ekran),
+      tanimsiz: !ayar.site && r.ekran !== ESKI_DERS && ekranAdiBul(ayar.ekranlar, r.ekran) == null,
       kisi: sayi(r.kisi),
       goruntulenme: sayi(r.goruntulenme),
       toplamDk: Math.round((sayi(r.sure) / 60000) * 10) / 10,
@@ -551,8 +621,8 @@ export async function siteOzeti(db, proje, gun, ayar = {}) {
   const p = [proje, String(gun)];
   const aralik = `proje = $1 AND at >= ${donemBasi(2)}`;  // projeOzeti ile aynı dönem (24 Aralık 2026'ya kadar kayan 24 saatti)
   const q = async (sql) => (await db.query(sql, p)).rows;
-  const ad = (e) => ayar.ekranlar?.[e] ?? e;
-  const es = ekranEsleri(ayar.ekranlar);
+  const ad = (e) => ekranAdiBul(ayar.ekranlar, e) ?? e;
+  const es = await esHaritasi(db, p, aralik, ayar.ekranlar);
   const tek = (e) => (e != null && Object.hasOwn(es, e) ? es[e] : e);
 
   // Oturum başına sayfa dizisi (art arda aynı sayfa tek sayılır).
