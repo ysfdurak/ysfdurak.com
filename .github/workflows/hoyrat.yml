@@ -15,7 +15,7 @@ concurrency:
 jobs:
   hoyrat:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -31,7 +31,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: npm ci --no-audit --no-fund && npm run build
-      - run: pip install 'playwright==1.*' && python3 -m playwright install --with-deps chromium
+      - run: pip install 'playwright==1.*' && python3 -m playwright install chromium
       - name: Sayfaları hoyratça kullan
         env:
           PYTHONUNBUFFERED: '1'

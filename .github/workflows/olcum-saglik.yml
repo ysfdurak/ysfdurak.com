@@ -51,7 +51,7 @@ jobs:
       - name: Playwright
         run: |
           pip install --quiet playwright
-          python -m playwright install --with-deps chromium
+          python -m playwright install chromium
       - name: Yayın sonrası bekleme
         if: github.event_name == 'check_run'
         run: sleep 90   # yeni sürüm kenar sunuculara yayılsın

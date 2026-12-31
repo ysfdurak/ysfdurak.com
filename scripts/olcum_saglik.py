@@ -42,7 +42,7 @@ def hedefler():
         if ad.startswith('_'):
             continue
         a = {**p[a['kopya']], **a} if a.get('kopya') else a
-        if a.get('dis') or not a.get('adres') or (sadece and ad not in sadece):
+        if not a.get('adres') or (sadece and ad not in sadece):
             continue
         sonuc.append({'proje': ad, 'ad': a.get('ad', ad), 'url': a['adres'].rstrip('/') + YOL.get(ad, '/')})
     adresler = [s['url'] for s in sonuc]

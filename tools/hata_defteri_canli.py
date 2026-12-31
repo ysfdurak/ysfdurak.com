@@ -14,6 +14,7 @@ kırmızı değil, "bakılamadı" sayısıyla raporlanır: sessizlik başarı sa
 Kaynak: CI'da her depo sığ ve blobsuz klonlanır (API kotası harcamaz); PR durumu GitHub REST API'den (GITHUB_TOKEN).
 Yerelde `--yerel /home/claude` verilirse klonlar yerine o klasördeki depoların origin/main'i okunur.
 """
+import datetime
 import fnmatch
 import hashlib
 import json
@@ -379,6 +380,32 @@ def graphql(sorgu):
         return None
 
 
+# ---------- Türdeş kanıtı
+def kanit_denetle(metin, depolar, bugun, sorgula=None):
+    """Türdeş satırındaki depo@commit o depoda gerçekten var mı: (aykırılıklar, bakılamayan depolar, bakılan sayısı).
+    Tek GraphQL sorgusuyla (100'erli) ve yalnız son 14 günün kayıtlarında: API sınırı kayıt sayısıyla büyümesin."""
+    istenen = []
+    for parca in re.split(r'\n### ', metin)[1:]:
+        t = re.search(r'tarih=(\d{4}-\d{2}-\d{2})', parca)
+        s = re.search(r'^\*\*Türdeş:\*\*(.*)$', parca, re.M)
+        if t and s and (bugun - datetime.date.fromisoformat(t.group(1))).days <= 14:
+            istenen += [(parca.split('\n', 1)[0].strip(), d, n) for d, n in re.findall(r'(?<![\w.-])([\w.-]+)@([0-9a-f]{7,40})\b', s.group(1)) if d in depolar]
+    ayk, bakilamadi, bakilan = [], set(), 0
+    for i in range(0, len(istenen), 100):
+        dilim = istenen[i:i + 100]
+        govde = ' '.join(f'a{j}: repository(owner: "{SAHIP}", name: "{d}") {{ object(expression: "{n}") {{ __typename }} }}' for j, (_, d, n) in enumerate(dilim))
+        veri = ((sorgula or graphql)('{ ' + govde + ' }') or {}).get('data') or {}
+        for j, (baslik, d, n) in enumerate(dilim):
+            depo = veri.get(f'a{j}')
+            if depo is None:   # gizli depo ya da ağ yok
+                bakilamadi.add(d)
+                continue
+            bakilan += 1
+            if (depo.get('object') or {}).get('__typename') != 'Commit':
+                ayk.append((anahtar('turdes-kanit', baslik, f'{d}@{n}'), f'{baslik}: Türdeş satırındaki commit o depoda yok: {d}@{n}'))
+    return ayk, bakilamadi, bakilan
+
+
 # ---------- denetim
 def denetle(metin, depolar, getir, durum):
     """(aykırılıklar [(anahtar, ileti)], bakılamayan sayısı, bakılan sayısı). getir(depo) → Depo|None, durum(depo, tür, değer)."""
@@ -431,6 +458,9 @@ def calistir(metin, yerel=None, taban_yaz=False):
     print(f'PR durumu toplu alındı: {len(pr_durum)}')
     with tempfile.TemporaryDirectory() as gecici:
         ayk, bakilamadi, bakilan = denetle(metin, depolar, lambda a: depo_getir(a, yerel, gecici), lambda *a: atif_durumu(*a, pr_durum))
+    k_ayk, k_yok, k_bakilan = kanit_denetle(metin, depolar, datetime.date.today())
+    print(f'Türdeş kanıtı: {k_bakilan} commit soruldu, {len(k_ayk)} tanesi o depoda yok')
+    ayk, bakilamadi, bakilan = ayk + k_ayk, sorted(set(bakilamadi) | k_yok), bakilan + k_bakilan
     anahtarlar = sorted({a for a, _ in ayk})
     if taban_yaz:
         eski = set(json.load(open(TABAN, encoding='utf-8'))['kayitlar']) if os.path.exists(TABAN) else None

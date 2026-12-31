@@ -5,6 +5,6 @@
     "POST /v1/olay (süre)": 2,
     "POST /v1/geri-bildirim": 3,
     "GET /yonetim/ozet.json": 6,
-    "GET /yonetim/p/:proje.json": 23
+    "GET /yonetim/p/:proje.json": 24
   }
 }

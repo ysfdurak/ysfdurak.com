@@ -68,8 +68,8 @@ test('Video İş Etüdü: ölçülen uygulamanın yöntem sayfası ölçüm adre
 // Hata defteri: "Yöntem sayfası uygulamanın eski formülünü anlatıyordu" (16 Aralık 2026)
 test('Video İş Etüdü yöntem sayfası: iki tolerans formülü, makine adımı ve en az gözlem iki dilde', () => {
   const [tr, en] = oku('src/components/ZamanEtuduYontem.astro').split('<h1>Method and privacy</h1>');
-  for (const x of ['Normal × (1 + tolerans ÷ 100)', 'Normal ÷ (1 − tolerans ÷ 100)', 'Türü "Makine"', 'en az 30 gözlem']) assert.ok(tr.includes(x), x);
-  for (const x of ['Normal × (1 + allowance ÷ 100)', 'Normal ÷ (1 − allowance ÷ 100)', 'type "Machine"', 'at least 30 observations']) assert.ok(en.includes(x), x);
+  for (const x of ['Normal × (1 + tolerans ÷ 100)', 'Normal ÷ (1 − tolerans ÷ 100)', 'Türü "Makine"', 'ilk hedef 100', 'Makine ve bekleme adımına dinlenme payı eklenmez', 'tek çevrimlik etütte de']) assert.ok(tr.includes(x), x);
+  for (const x of ['Normal × (1 + allowance ÷ 100)', 'Normal ÷ (1 − allowance ÷ 100)', 'type "Machine"', 'the first target is 100', 'No rest allowance is added to machine or waiting steps', 'also in a single-cycle study']) assert.ok(en.includes(x), x);
 });
 
 test('Video İş Etüdü tanıtımının kaynağı depoda', () => {

@@ -24,6 +24,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # şablon kopyasının kaç gündür eski olduğu git geçmişinden okunur (tara.py kopya_gecikme)
       - uses: actions/setup-node@v7
         with:
           node-version: 26

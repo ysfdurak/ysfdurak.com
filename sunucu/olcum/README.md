@@ -1,6 +1,6 @@
 # Ortak ölçüm ve geri bildirim (olcum.ysfdurak.com)
 
-Tüm uygulamalar için tek bir servis: kaç kişinin denediği, hangi ekranlarda ne kadar vakit geçirildiği, hangi işlemlerin yapıldığı, nereden gelindiği ve kullanıcıların geri bildirimleri. Pusula'daki ölçüm yapısının (pusula-is-takip → `server/analytics.js`) bütün projeler için ortak hâlidir.
+Tüm uygulamalar için tek bir servis: kaç kişinin denediği, hangi ekranlarda ne kadar vakit geçirildiği, hangi işlemlerin yapıldığı, nereden gelindiği ve kullanıcıların geri bildirimleri. Pusula'daki ilk ölçümden doğdu; 31 Aralık 2026'dan beri Pusula'nın web kullanımı da buradadır.
 
 ## Nasıl çalışır?
 
@@ -29,7 +29,7 @@ Uygulama (ivme.ysfdurak.com, durus…)                 Sunucu (VPS)
 
 ## Cihaz ayrımı
 
-Her oturum bir kanala girer: **kurulu uygulama** (kaynağı `pwa` olan oturum, cihazı ne olursa olsun), yoksa tarayıcıda **mobil** (ekran 760 px ve altı) ya da **masaüstü**. Proje sayfasında kanal başına kişi, oturum, pay, ortalama ve toplam süre; ana sayfada mobil ve masaüstü payı ile kurulu uygulama oturum sayısı görünür (`depo.kanallar`).
+Her oturum **mobil** (ekran 760 px ve altı) ya da **masaüstü** sayılır, paylar 100'e tamamlanır. **Kurulu uygulama** (kaynağı `pwa` olan oturum) ayrı bir pay değildir: kendi cihazının satırı altında gösterilir, ana sayfada kişi sayısı olarak yazılır (`depo.kanallar`, 31 Aralık 2026; öncesinde üçüncü kanaldı ve mobil ile masaüstü payını düşürüyordu).
 
 ## Çok sayfalı site (ysfdurak.com, proje "site")
 
@@ -62,12 +62,40 @@ olabilir: uygulamadaki ders (`ders:<kimlik>`) ve Google'dan gelinen okuma sayfas
 
 - **24 Aralık 2026 öncesi Python ve Power BI verisi ders bazında okunmaz.** Bu ikisi adresi `pushState` ile değiştiriyor, bağlayıcı yalnız
   `hashchange` dinliyordu: süre, oturumda ilk açılan derse yazıldı, "tek ekranda çıkan" oranı da şişti. Toplam süre doğrudur.
+- **Eski kayıt ayrı satırda (30 Aralık 2026):** `projeler.json` → `dersAyrimi` anından önceki ders kayıtları "Eski ders kayıtları" satırında
+  toplanır; hiçbir dersin süresine karışmaz. Aynı okunur adı taşıyan menü ekranları (`ana` ve `home`) tek satırdır. Huni adımının üçüncü öğesi
+  `"yan"` ise adım huninin altında ayrı giriş yolu olarak durur. Test: `test/ekran-satirlari.test.js`.
 - **Okunur adlar** `ders-adlari.json`'dadır; elle yazılmaz, `python3 araclar/portfoy/ders_adlari.py --depolar <klonlar>` uygulamalardan üretir.
   Haftalık güvenlik taraması eski adı ve şablondan farklı `olcum-ders.js` kopyasını bulgu yapar.
 - **Açılış kaydı (olcum.js 14):** dokunmadan başka sekmeye geçilince bekleyen kayıt artık silinmez, ulaşmayan paket yeniden denenir, sekme
   gizlenirken son saniyeler de sayılır. Panel, süresi olup açılışı olmayan oturumu (açılışı dönemden önce kalmış) bir görüntülenme sayar;
   huni, ekran, cihaz ve giriş bölümleri aynı dönemi ve aynı oturumları kullanır. Kaynağı bilinmeyen oturum "bilinmiyor" yazılır.
+- **Odaksız pencere (olcum.js 15, 30 Aralık 2026):** fare hareketi yalnız pencere odaktayken etkileşim sayılır. Öncesinde yanda açık duran
+  pencerenin (çoğunlukla kurulu uygulama) üstünden geçen fare süreyi sürdürüyordu; 30 Aralık ve öncesinin masaüstü süreleri fazla olabilir.
+- **Duran imleç (olcum.js 16):** tarayıcının kendi ürettiği, yeri değişmeyen fare hareketi etkileşim sayılmaz. Öncesinde hiç dokunulmayan
+  masaüstü ziyaretlerinin küçük bir kısmı (denemede 130'da 4) kişi olarak kaydedilebiliyordu.
 - **Testler:** `test/tutarli-panel.test.js`, `test/tarayici_acilis_test.py`, `sablonlar/olcum-ders/uret.test.mjs`.
+
+## Pusula ortak ölçümde (31 Aralık 2026)
+
+Pusula ziyaretçiyi kendi sunucusunda sayıyordu: demo isteği ulaşınca kişi yazılıyordu. Panelde "3 ziyaretçi" göründü ama hiçbir ekran, işlem ya da
+süre yoktu; sayfayı çalıştırmayan robot da aynı kaydı bırakıyor. Artık web kullanımı öteki uygulamalarla aynı kuralla (ilk gerçek etkileşim) sayılır.
+Ortak servis tarayıcıdan geçmeyen Claude (MCP) kullanımını göremez; o ve geri bildirim `ek` ile okunur (`src/ek.js`), ziyaretçi sayısına katılmaz.
+31 Aralık öncesi Pusula ziyaretleri panelde yoktur.
+
+## Ziyaretler: kim nereyi gezdi? (31 Aralık 2026)
+
+Ekranlar tablosu herkesin toplamıdır; iki kişinin gezdiği yerler tek kişinin yolu gibi okunabiliyordu. Proje sayfasındaki **Ziyaretler** bölümü
+dönemin son 40 oturumunu ayrı satırda verir: başlama saati, "Kişi N", cihaz, kurulu uygulama mı, süre ve sırayla açılan ekranlar (`depo.ziyaretler`).
+"Kişi N" yalnız o sayfadaki sıradır; ziyaretçi ve oturum kimliği HTML'e de JSON'a da yazılmaz. Yeni veri toplanmaz, var olan kayıt oturuma göre dizilir.
+Kimliği adreste değişen ekran (`lab-toplam`) `projeler.json`'da `"lab-*"` ile adlandırılır ve tek satırda toplanır. Testler: `test/ziyaretler.test.js`.
+
+## Uygulamayı kuranlar (olcum.js 16, 30 Aralık 2026)
+
+Kurulabilen uygulamada (PWA) kişi kurulumu bitirince `pwa:kuruldu` olayı gider (tarayıcının `appinstalled` olayı, sayfada bir kez).
+Proje sayfasında "Uygulamayı cihazına kurdu" işlemi, ana sayfada "N yeni kurulum"; kurulu uygulamayı açanlar "N kişi kurulu uygulamadan" olarak görünür; huninin "Bir işlem yaptı" adımına girmez.
+Safari (iPhone, Mac) ve Firefox bu olayı üretmez: orada yalnız kurulu uygulamanın açılışı (kaynak `pwa`) görünür. Kaldırma ölçülemez.
+Ölçümsüz "söz" projelerinde sayılmaz. Testler: `test/pwa-kurulum.test.js`, `test/tarayici_indirme_test.py`.
 
 ## İndirmeye gidenler (olcum.js 11, 19 Aralık 2026)
 
@@ -126,7 +154,7 @@ Kullanıcının ekranında patlayan JavaScript hatası artık sessiz kalmıyor. 
 - **İleti temizliği (`depo.hataMetni`):** tırnak içindeki metin yalnız kod adına benziyorsa kalır (`'kayitlar'`), değilse `"…"` olur (JSON.parse hatası girilen metni gösterir); e-posta, adres ve 3+ basamaklı sayı silinir; 160 karakter.
 - **Haber:** bir projede daha önce görülmemiş hata (aynı ileti + dosya:satır) ilk kez gelince `KURULUM_HABER_URL` (ntfy) ve e-posta kanalına kısa haber gider; günde en çok 10.
 - **Panel:** ana tabloda "Hata" sütunu (farklı ileti sayısı), proje sayfasında "Tarayıcı hataları" bölümü.
-- **Kapsamayanlar:** kendi ölçümü olan projeler (Pusula) ve ölçümsüz "söz" projeleri (Duruş, Sırdaş, Measure Sieve, ShiftFlow); `olcum.js` yüklenmeden önce olan hata.
+- **Kapsamayanlar:** ölçümsüz "söz" projeleri (Duruş, Sırdaş, Measure Sieve, ShiftFlow); `olcum.js` yüklenmeden önce olan hata.
 - **Testler:** `test/hata.test.js` (temizlik, saklama, haber, panel) ve `test/tarayici_hata_test.py` (gerçek Chromium: kendi hatası gider; eklenti, başka site ve ağ gürültüsü gitmez; 5 sınırı).
 
 ## Gizlilik kararları (neden böyle?)
@@ -215,9 +243,9 @@ Testler gerçek PostgreSQL yerine aynı SQL'i çalıştıran PGlite kullanır: k
 | Nabız (TPM) | nabiz.ysfdurak.com | `web/app.js`; ekran = adresin ilk parçası (`#/e/F-03` → `e`), işlem = POST yolunun sabit parçaları (`islem:etiket_kapat`); kimlik ve ekipman kodu gitmez |
 | Bütçe Sapması (tarayıcı demosu) | butce.ysfdurak.com/demo | `demo/olcum.js`, yalnız resmî demo adresinde; `data-page` tıklamaları ekran, rapor üretimi `islem:rapor_uret`. Masaüstü arayüz dosyasına dokunulmadı |
 | İngilizce Atölyesi | ingilizce-atolyesi.ysfdurak.com | `olcum.js` (eski GA sarmalayıcısının yerine), yalnız bu adreste; `dkScreen(bölüm)` ile yalnız bölüm adı. Çerez ve izin penceresi yok |
-| Pusula | pusula.ysfdurak.com | Ölçüm Pusula'nın kendi sunucusunda; panel özeti iç ağdan okur (`projeler.json` → `dis`, `GET http://pusula:8080/ic/istatistik.json`, anahtar `PUSULA_ISTATISTIK_ANAHTARI` ↔ Pusula `ISTATISTIK_OKUMA_ANAHTARI`, `kurulum-olcum.sh` üretir). Caddy `/ic/*` yolunu dışarıya kapatır |
+| Pusula | pusula.ysfdurak.com | Sunucu, yalnız bu adreste ve demo kipinde sayfaya `<meta name="olcum">` yazar ve CSP'yi açar; `src/lib/olcum.js` yükler. Ekran = giriş ekranı (`giris`) ya da uygulamanın ekranı, işlem = sunucunun kayıt yanıtında döndürdüğü tür (`is:created`). Yönetici alanı ve şirket kurulumu ölçülmez. **Ek özet:** Claude kullanımı ve geri bildirim Pusula'da durur, panel iç ağdan okur (`projeler.json` → `ek`, `GET http://pusula:8080/ic/istatistik.json`, anahtar `PUSULA_ISTATISTIK_ANAHTARI` ↔ Pusula `ISTATISTIK_OKUMA_ANAHTARI`, `kurulum-olcum.sh` üretir). Caddy `/ic/*` yolunu dışarıya kapatır |
 
-Bilerek bağlanmayanlar: **Sırdaş**, **Duruş**, **Measure Sieve** ve **ShiftFlow** "dosya/veri cihazından çıkmaz" sözü verir (Measure Sieve ve ShiftFlow ayrıca "analitik yok", "dış adrese istek yok" der; ShiftFlow'un uçtan uca testi dış isteği hata sayar); dış adrese bağlantı bu sözü zayıflatır. **Pusula** ölçümü kendi sunucusunda yapar; panel yalnız okur (yukarıdaki tablo). **İngilizce Atölyesi**'nin kendi izinli ölçümü var. Kesit uygulamaları "dış bağımlılık yok" ilkesiyle yayımlanıyor; eklenmesi ayrı karar.
+Bilerek bağlanmayanlar: **Sırdaş**, **Duruş**, **Measure Sieve** ve **ShiftFlow** "dosya/veri cihazından çıkmaz" sözü verir (Measure Sieve ve ShiftFlow ayrıca "analitik yok", "dış adrese istek yok" der; ShiftFlow'un uçtan uca testi dış isteği hata sayar); dış adrese bağlantı bu sözü zayıflatır. **İngilizce Atölyesi**'nin kendi izinli ölçümü var. Kesit uygulamaları "dış bağımlılık yok" ilkesiyle yayımlanıyor; eklenmesi ayrı karar.
 
 Yeni bir proje bağlamak: `projeler.json`'a ad ve adres ekle; projede yalnız resmî adreste çalışan küçük bir yükleyici koy (`location.hostname` denetimi), CSP'de `script-src` ve `connect-src`'ye `https://olcum.ysfdurak.com` ekle. Betik stillerini `adoptedStyleSheets` ile verdiği için `style-src 'unsafe-inline'` gerekmez.
 

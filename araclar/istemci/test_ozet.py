@@ -1,0 +1,72 @@
+"""ozet.py ve ayrinti.py: tahmini LCP sınıra yaklaşınca kararı gerçek kısıtlamalı ölçüm verir.
+
+Neden (30 Aralık 2026): İvme'nin tahmini LCP'si aynı yayınla 1,9–3,9 sn arasında oynadı; ekran her seferinde aynı anda geliyordu.
+Çalıştırma: python3 -m unittest araclar/istemci/test_ozet.py
+"""
+import json
+import pathlib
+import subprocess
+import sys
+import tempfile
+import unittest
+
+KLASOR = pathlib.Path(__file__).parent
+AYAR = {"butce": {"ms": {"lcp": 4000, "tbt": 600}, "kb": 2500, "puan": 70, "cls": 0.25},
+        "siteler": [["a", "https://a.example/", "statik"], ["a-iki", "https://b.example/", "statik"]]}
+
+
+def lh(lcp, puan=0.9):
+    say = lambda v: {"numericValue": v}  # noqa: E731
+    return {"categories": {"performance": {"score": puan}},
+            "audits": {"largest-contentful-paint": say(lcp), "first-contentful-paint": say(1100), "total-blocking-time": say(10),
+                       "cumulative-layout-shift": say(0), "total-byte-weight": say(400 * 1024)}}
+
+
+class Ozet(unittest.TestCase):
+    def kos(self, tahmin, gercek=(), puan=0.9, puan_gercek=0.9, onceki=None):
+        with tempfile.TemporaryDirectory() as t:
+            t = pathlib.Path(t)
+            (t / "s/gercek").mkdir(parents=True)
+            (t / "ayar.json").write_text(json.dumps(AYAR))
+            (t / "durum.json").write_text(json.dumps(onceki or {"a": {"iz": "eski"}}))
+            (t / "s/izler.json").write_text('{"a": "yeni"}')
+            (t / "s/secilen.txt").write_text("a https://a.example/\n")
+            for i, v in enumerate(tahmin, 1):
+                (t / f"s/a-{i}.json").write_text(json.dumps(lh(v, puan)))
+            for i, v in enumerate(gercek, 1):
+                (t / f"s/gercek/a-{i}.json").write_text(json.dumps(lh(v, puan_gercek)))
+            (t / "s/a-iki-1.json").write_text(json.dumps(lh(9999, 0.1)))  # adı "a-" ile başlayan öteki site karışmasın
+            subprocess.run([sys.executable, KLASOR / "ozet.py", t / "ayar.json", t / "s", t / "durum.json"], check=True, capture_output=True)
+            yakin = subprocess.run([sys.executable, KLASOR / "ayrinti.py", t / "ayar.json", t / "s", "--yakin", "a"]).returncode == 0
+            return json.loads((t / "s/ozet.json").read_text())[0], (t / "s/ozet.md").read_text(), yakin
+
+    def test_tahmin_asar_gercek_asmazsa_bulgu_degil(self):
+        k, md, yakin = self.kos([4100, 4200, 4300], [1885, 1886, 1888], puan=0.6)
+        self.assertTrue(yakin)
+        self.assertFalse(k["bulgu"])
+        self.assertEqual(k["asim"], [])
+        self.assertIn("gerçek kısıtlamada LCP 1886 ms", md)
+        self.assertNotIn("sınıra yakın", md)
+
+    def test_gercek_de_asarsa_bulgu(self):
+        k, _, _ = self.kos([4100, 4200, 4300], [4500, 4600, 4700])
+        self.assertTrue(k["bulgu"])
+
+    def test_tahmin_sinirda_gercek_asarsa_bulgu(self):
+        k, _, _ = self.kos([3700, 3700, 3700], [4500, 4600, 4700])
+        self.assertTrue(k["bulgu"])
+
+    def test_gercek_olcum_yoksa_tahmin_karar_verir(self):
+        for gercek in ([], [1886]):
+            k, _, _ = self.kos([4100, 4200, 4300], gercek)
+            self.assertTrue(k["bulgu"], gercek)
+
+    def test_hizli_site_ikinci_kez_olculmez(self):
+        k, md, yakin = self.kos([1900, 2000, 2100])
+        self.assertFalse(yakin)
+        self.assertEqual(k["olcum"], 3)
+        self.assertNotIn("gerçek", md)
+
+
+if __name__ == "__main__":
+    unittest.main()

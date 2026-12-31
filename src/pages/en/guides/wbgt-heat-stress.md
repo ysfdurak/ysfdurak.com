@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "WBGT calculator: heat stress limits by workload, formulas and a worked example"
 description: "Free WBGT calculator with ISO 7243 reference values by workload and acclimatisation, indoor and outdoor formulas, a loading-dock example and the controls that help."
-updated: "2026-12-16"
+updated: "2026-12-29"
 image: "/img/durus/og.jpg"
 topic: "WBGT heat stress"
 group: "ergonomics"
@@ -45,21 +45,21 @@ The wet-bulb reading carries 70% of the weight for a reason: in humid air sweat 
 
 ## Reference values
 
-The reference value falls as the metabolic rate rises, and it is lower again for people who are not acclimatised (new starters, people back from holiday or sick leave). The values below come from the ISO 7243 reference curves at typical metabolic rates for each work class.
+The reference value falls as the metabolic rate rises, and it is lower again for people who are not acclimatised (new starters, people back from holiday or sick leave). ISO 7243 gives this value both as an equation and as a table, and the two differ by up to 1.6 °C. The table below shows the lower, more cautious of the two for each workload.
 
 <div class="table-wrap" role="region" aria-label="WBGT reference values by workload" tabindex="0">
 
 | Workload | Example | Acclimatised | Not acclimatised |
 | --- | --- | --- | --- |
 | Resting | Sitting | 33.0 °C | 30.8 °C |
-| Light | Seated hand work, slow walking | 30.8 °C | 28.1 °C |
-| Moderate | Sustained arm and leg work, pushing a hand truck | 28.2 °C | 25.0 °C |
-| Heavy | Intense arm and trunk work, carrying heavy cartons | 26.6 °C | 23.0 °C |
-| Very heavy | Climbing stairs, working near maximum pace | 25.5 °C | 21.6 °C |
+| Light | Seated hand work, slow walking | 30.0 °C | 28.1 °C |
+| Moderate | Sustained arm and leg work, pushing a hand truck | 28.0 °C | 25.0 °C |
+| Heavy | Intense arm and trunk work, carrying heavy cartons | 26.0 °C | 23.0 °C |
+| Very heavy | Climbing stairs, working near maximum pace | 25.0 °C | 20.0 °C |
 
 </div>
 
-These values assume ordinary work clothing. Coveralls and other protective clothing need a clothing adjustment.
+These values assume ordinary work clothing. For other clothing, add the ISO 7243 clothing adjustment to the measured WBGT and compare the total with the reference: +3 °C for double-layer woven clothing, +2 °C for non-woven polyolefin coveralls, +11 °C for vapour-barrier coveralls with a hood.
 
 In the United States, OSHA and NIOSH use the same WBGT measurement with their own limit tables (the NIOSH recommended alert and exposure limits and the ACGIH threshold limit values). The logic is the same: higher workload, lower limit; not acclimatised, lower again.
 
@@ -73,13 +73,13 @@ A July afternoon, manual loading on an enclosed dock. The dock doors face the su
 
 > WBGT = 0.7 × 26 + 0.3 × 38 = **29.6 °C**
 >
-> Reference (heavy work, acclimatised) = **26.6 °C** → **3.0 °C over**
+> Reference (heavy work, acclimatised) = **26.0 °C** → **3.6 °C over**
 
 The reference value is clearly exceeded. For a new starter who is not acclimatised, the reference is 23.0 °C, so the margin grows to 6.6 °C.
 
 <figure class="rehber-gorsel dar">
-  <a href="/img/rehber/isi-stresi/durus-wbgt-en.webp" title="Open full size"><img src="/img/rehber/isi-stresi/durus-wbgt-en.webp" width="1143" height="532" alt="Duruş heat stress result: WBGT 29.6 °C, reference for heavy work 26.6, difference plus 3.0 °C, high risk" loading="lazy" decoding="async" /></a>
-  <figcaption>The same example in Duruş: WBGT 29.6 °C against a reference of 26.6 °C for heavy, acclimatised work. The app suggests controls below the result.</figcaption>
+  <a href="/img/rehber/isi-stresi/durus-wbgt-en.webp" title="Open full size"><img src="/img/rehber/isi-stresi/durus-wbgt-en.webp" width="1143" height="534" alt="Duruş heat stress result: WBGT 29.6 °C, reference for heavy work 26.0, difference plus 3.6 °C, high risk" loading="lazy" decoding="async" /></a>
+  <figcaption>The same example in Duruş: WBGT 29.6 °C against a reference of 26.0 °C for heavy, acclimatised work. The app suggests controls below the result.</figcaption>
 </figure>
 
 **Controls:**
@@ -89,7 +89,7 @@ The reference value is clearly exceeded. For a new starter who is not acclimatis
 
 > New WBGT = 0.7 × 26 + 0.3 × 32 = **27.8 °C**
 >
-> New reference (moderate work, acclimatised) = **28.2 °C** → 0.4 °C below the reference
+> New reference (moderate work, acclimatised) = **28.0 °C** → 0.2 °C below the reference
 
 The result is now just under the limit, which is not a comfortable margin. Drinking water, a shaded rest area and monitoring are still needed, and a work–rest schedule should be planned for the hottest hours.
 

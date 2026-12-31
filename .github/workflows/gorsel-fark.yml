@@ -25,6 +25,7 @@ jobs:
   # zamanlanmış koşusu yalnız yedektir: son 20 saatte sunucunun başlattığı (workflow_dispatch) koşu varsa atlanır.
   zaman:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     outputs:
       atla: ${{ steps.z.outputs.atla }}
     steps:
@@ -44,7 +45,7 @@ jobs:
     needs: zaman
     if: needs.zaman.outputs.atla != '1'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -53,7 +54,7 @@ jobs:
       - name: Playwright ve Pillow
         run: |
           pip install --quiet playwright pillow
-          python -m playwright install --with-deps chromium
+          python -m playwright install chromium
       # Bir önceki çekimler ve site başına durum. 7 gün kullanılmazsa silinir; o zaman ilk çekim yalnız taşma ve hata bakar.
       - name: Önceki çekimleri geri yükle
         uses: actions/cache/restore@v6

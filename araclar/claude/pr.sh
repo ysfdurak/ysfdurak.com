@@ -11,10 +11,13 @@
 #                                               o dalla koşmuş yeşil bir ortak yük testi görmeden birleştirmez (yuk_kapisi).
 #   "Kural sıkılaştı, eski sorunlar bir gecede kırmızı" → birlestir, ortak gece kuralının dosyasını değiştiren PR'ı o dalla
 #                                               bütün hedeflerde koşmuş yeşil taban koşusu görmeden birleştirmez (taban_kapisi).
+#   "Zincirin altı önce birleşti, yarım sürüm paketlendi" → birlestir, dalına açık başka PR varken durur.
 #
 # Kullanım (depo klasörünün içinden):
 #   bash araclar/claude/pr.sh ac <baslik> <aciklama-dosyasi> [taban=main]   # geçerli dal için PR açar, numarayı yazar (TASLAK=1: taslak)
 #   bash araclar/claude/pr.sh guncelle [taban=main]                         # sığsa derinleştirir, tabanı dala alır
+#   bash araclar/claude/pr.sh gonder <pr-no>                                # açık PR'a yeni commit: hızlı denetim, gönder, bekle
+#   bash araclar/claude/pr.sh bekle <pr-no>                                 # kontrolleri bekler; İLK kırmızıda durur
 #   bash araclar/claude/pr.sh birlestir <pr-no> [squash]                    # beklenen testler bitmiş ve yeşilse birleştirir
 # Depo adı `git remote get-url origin`'den okunur; DEPO ortam değişkeni başka depo seçmez (farklıysa durur).
 set -euo pipefail
@@ -40,6 +43,13 @@ on_kontrol() {
   for k in tests/artifact.cjs tests/manifest.cjs; do
     if [[ -f $k ]]; then node "$k" >/dev/null || { echo "PR açılmadı: $k kırmızı (release-manifest özetlerini güncelle)." >&2; exit 1; }; fi
   done
+  # 30 Aralık 2026: ysfdurak.com #840'ta eskiyen iddia testi ve üretilmemiş soru bankası iki ayrı turda CI'da görüldü;
+  # her tur 10 dakikayı geçti. İkisi de yerelde saniyeler sürer.
+  if [[ -f tools/ogrenme-kitapcik.py ]]; then
+    python3 tools/ogrenme-kitapcik.py >/dev/null
+    git diff --quiet -- docs/ogrenme || { echo "Gönderilmedi: soru bankası kitapçığın gerisindeydi, yeniden üretildi; docs/ogrenme değişikliğini commit'le." >&2; exit 1; }
+  fi
+  if [[ -f scripts/iddialar.test.mjs ]]; then node --test scripts/iddialar.test.mjs >/dev/null || { echo "Gönderilmedi: node --test scripts/iddialar.test.mjs kırmızı." >&2; exit 1; }; fi
   local artik
   artik=$(git diff --name-only --diff-filter=d "origin/$TABAN...HEAD" 2>/dev/null | grep -E '(^|/)__pycache__/|\.pyc$|(^|/)\.DS_Store$' || true)
   [[ -z $artik ]] || { echo "PR açılmadı, derleme artığı: $artik" >&2; exit 1; }
@@ -67,12 +77,9 @@ on_kontrol() {
 # yeni ve yeşil bir ortak-yuk-testi aranır. Yeşil: hata %1'in altında, p95 800 ms'nin altında, sistematik hata yok, ajanda
 # ağır bulgu yok (ozet.py). Bilerek atlamak: YUK_KAPISI_GEREKCE="..." (gerekçe çıktıya yazılır).
 YUK_PROJELER=${YUK_PROJELER:-$(cd "$(dirname "$0")/../.." && pwd)/sablonlar/kurum-paketi/yuk/ortak/projeler.json}
-yuk_kapisi() {
-  local no=$1 sha=$2 ad kayitlar dosyalar dal zaman kosular sonuc
-  [[ -f $YUK_PROJELER ]] || return 0
-  ad=$(basename "$(depo)")
-  dosyalar=$(gh api "repos/$(depo)/pulls/$no/files?per_page=100" --jq '.[].filename')
-  kayitlar=$(python3 - "$YUK_PROJELER" "$ad" "$dosyalar" <<'PY'
+# PR'ın dosyaları yük kapısına giriyorsa hedeflenecek kayıtlar (boşluklu); girmiyorsa boş. Kapı ve erken başlatma aynı kuralı kullanır.
+yuk_kayitlari() { # <depo adı> <dosyalar>
+  python3 - "$YUK_PROJELER" "$1" "$2" <<'PY'
 import json, re, sys
 d = json.load(open(sys.argv[1]))["projeler"]
 ad, dosyalar = sys.argv[2], [f for f in sys.argv[3].splitlines() if f]
@@ -84,7 +91,30 @@ if klasor:
     sunucu = [f for f in sunucu if any(f.startswith(k) for k in klasor)]
 print(" ".join(sorted(kayit)) if kayit and sunucu else "")
 PY
-)
+}
+# 30 Aralık 2026 (#843): yük testi 26 dakika sürer; "birleştir" denince başlatıldığı için kullanıcı baştan sona bekledi.
+# PR açılınca ve yeni commit gidince kendiliğinden başlar, öteki kontrollerle yan yana koşar. Taslakta başlamaz. Başlatılamazsa
+# PR'ı bozmaz, yalnız yazar; kapı birleştirirken yine arar. YUK_ERKEN=0 kapatır.
+yuk_baslat() { # <pr no>
+  local ad dosyalar kayitlar dal bilgi
+  [[ ${YUK_ERKEN:-1} == 1 && -f $YUK_PROJELER ]] || return 0
+  bilgi=$(gh api "repos/$(depo)/pulls/$1" --jq '"\(.draft) \(.head.ref)"') || return 0
+  [[ $bilgi != true\ * ]] || return 0
+  dal=${bilgi#* }; ad=$(basename "$(depo)")
+  dosyalar=$(gh api "repos/$(depo)/pulls/$1/files?per_page=100" --jq '.[].filename') || return 0
+  kayitlar=$(yuk_kayitlari "$ad" "$dosyalar") || return 0
+  [[ -n $kayitlar ]] || return 0
+  if gh api -X POST repos/ysfdurak/ysfdurak.com/actions/workflows/ortak-yuk-testi.yml/dispatches -f ref=main \
+    -f "inputs[hedefler]=${kayitlar// /,}" -f "inputs[dallar]=$ad=$dal" >/dev/null; then
+    echo "Yük testi başladı ($kayitlar; ~26 dk): birleştirmeden önce yeşil olmalı." >&2
+  else echo "Yük testi başlatılamadı; birlestir komutu elle başlatma satırını verir." >&2; fi
+}
+yuk_kapisi() {
+  local no=$1 sha=$2 ad kayitlar dosyalar dal zaman kosular sonuc
+  [[ -f $YUK_PROJELER ]] || return 0
+  ad=$(basename "$(depo)")
+  dosyalar=$(gh api "repos/$(depo)/pulls/$no/files?per_page=100" --jq '.[].filename')
+  kayitlar=$(yuk_kayitlari "$ad" "$dosyalar")
   [[ -n $kayitlar ]] || return 0
   if [[ -n ${YUK_KAPISI_GEREKCE:-} ]]; then echo "Yük kapısı bilerek atlandı ($kayitlar): $YUK_KAPISI_GEREKCE" >&2; return 0; fi
   dal=$(gh api "repos/$(depo)/pulls/$no" --jq .head.ref)
@@ -168,7 +198,29 @@ beklenen_isler() {
   done
 }
 
+# İlk kırmızıda durur: 30 Aralık 2026'da kırmızı 2. dakikada belliydi, bekleyen döngü en uzun iş bitene kadar 10 dakika bekledi.
+bekle() {
+  local no=$1 sha satirlar kirmizi bitis=$((SECONDS + ${BEKLE_SINIR:-1200}))
+  sha=$(gh api "repos/$(depo)/pulls/$no" --jq .head.sha)
+  sleep "${BEKLE_ILK:-30}"
+  while :; do
+    satirlar=$(gh api "repos/$(depo)/commits/$sha/check-runs?per_page=100" --jq '.check_runs[] | "\(.status)\t\(.conclusion)\t\(.name)"')
+    kirmizi=$(awk -F'\t' '$1=="completed" && $2!~/^(success|skipped|neutral)$/ {print $3}' <<<"$satirlar")
+    [[ -z $kirmizi ]] || { echo "Kırmızı: $kirmizi" >&2; return 1; }
+    if [[ -n $satirlar ]] && ! grep -qv '^completed' <<<"$satirlar"; then echo "Yeşil"; return 0; fi
+    [[ $SECONDS -lt $bitis ]] || { echo "Süre doldu, hâlâ süren: $(awk -F'\t' '$1!="completed"{print $3}' <<<"$satirlar" | paste -sd, -)" >&2; return 1; }
+    sleep "${BEKLE_ARA:-20}"
+  done
+}
+
 case $KOMUT in
+  bekle) bekle "${2:?pr numarası}" ;;
+  gonder)
+    NO=${2:?pr numarası}
+    on_kontrol "$(gh api "repos/$(depo)/pulls/$NO" --jq .base.ref)"
+    git push -q origin "HEAD:$(gh api "repos/$(depo)/pulls/$NO" --jq .head.ref)"
+    yuk_baslat "$NO"
+    bekle "$NO" ;;
   ac)
     BASLIK=${2:?başlık}; DOSYA=${3:?açıklama dosyası}; TABAN=${4:-main}
     [[ -s $DOSYA ]] || { echo "Açıklama dosyası boş ya da yok: $DOSYA" >&2; exit 1; }
@@ -178,7 +230,9 @@ case $KOMUT in
     git push -q -u origin "$DAL"   # gönderilmemiş dalla API "422 head invalid" verir; güncel dalda işlem yapmaz
     # TASLAK=1: taslak (draft) PR; projenin "Sıradaki sürüm" PR'ı böyle açılır (docs/YOL_HARITASI.md "Sürüm düzeni").
     # Taslağa çevirme sonradan yalnız GraphQL'le yapılabiliyor (kapalı), bu yüzden açılışta verilir.
-    gh api "repos/$(depo)/pulls" -f title="$BASLIK" -f head="$DAL" -f base="$TABAN" -F body=@"$DOSYA" ${TASLAK:+-F draft=true} --jq '.number, .html_url'
+    ACILAN=$(gh api "repos/$(depo)/pulls" -f title="$BASLIK" -f head="$DAL" -f base="$TABAN" -F body=@"$DOSYA" ${TASLAK:+-F draft=true} --jq '.number, .html_url')
+    echo "$ACILAN"
+    [[ -n ${TASLAK:-} ]] || yuk_baslat "$(head -1 <<<"$ACILAN")"
     ;;
   guncelle)
     TABAN=${2:-main}
@@ -216,6 +270,10 @@ case $KOMUT in
       EKSIK=$(grep -vxF -f <(echo "$YESIL") <<<"$BEKLENEN" || true)
       [[ -z $EKSIK ]] || { echo "Birleştirilmedi, bu commit'te henüz yeşil bitmeyen iş akışı:" $EKSIK "(hiç başlamıyorsa PR'da çakışma olabilir)" >&2; exit 1; }
     fi
+    # 28 Aralık 2026: kiyas #57, #56'nın dalına açıktı; #57 beklerken #56 birleşti ve yarım hâl 0.7.0 diye paketlenmeye başladı.
+    DAL=$(gh api "repos/$(depo)/pulls/$NO" --jq '.head.ref // empty')
+    USTTE=$([[ -z $DAL ]] || gh api "repos/$(depo)/pulls?state=open&base=$DAL" --jq '[.[] | "#\(.number)"] | join(", ")')
+    [[ -z $USTTE || -n ${ZINCIR_GEREKCE:-} ]] || { echo "Durdu: bu dala açık PR var: $USTTE. Önce onu birleştir. Bilerek atlamak için: ZINCIR_GEREKCE=\"neden\"" >&2; exit 1; }
     yuk_kapisi "$NO" "$SHA" || exit 1
     taban_kapisi "$NO" "$SHA" || exit 1
     # sha: denetimden sonra dala yeni commit geldiyse GitHub birleştirmeyi reddeder.
@@ -224,5 +282,5 @@ case $KOMUT in
     # geride kaldı). Erişim yoksa sessiz geçer; zamanlanmış eşitleme zaten birkaç saatte bir koşar.
     gh api -X POST repos/ysfdurak/ysfdurak.com/actions/workflows/yapilacaklar-esitle.yml/dispatches -f ref=main >/dev/null 2>&1 || true
     ;;
-  *) sed -n '2,19p' "$0"; exit 2 ;;
+  *) sed -n '2,21p' "$0"; exit 2 ;;
 esac

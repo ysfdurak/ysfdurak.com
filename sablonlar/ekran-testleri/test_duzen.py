@@ -33,6 +33,7 @@ DUZGUN = BAS + """
 <input type=file id=c accept="image/*" capture hidden><input type=file id=g accept="image/*" hidden multiple>
 <button id=kaydet onclick="u.textContent='Önce ağırlığı girin'">Kaydet</button><p id=u></p>
 <input id=ara oninput="sonuc.textContent = 'Bulunamadı: ' + this.value"><p id=sonuc style="overflow-wrap:anywhere"></p>
+<svg width=60 height=20><g role=button tabindex=0 aria-label="Satış tablosu"><rect width=60 height=20 /></g></svg>
 <div id=onizleme><table><tr><td>NULL</td></tr></table></div>
 <p style="height:900px"></p><a href="#x">Son bağlantı</a><p style="height:80px"></p></main>
 <button style="position:fixed;left:0;bottom:0;width:200px;height:60px">?</button>"""
@@ -68,6 +69,15 @@ class Duzen(unittest.TestCase):
 
     def test_duzgun_sayfada_bulgu_yok(self):
         self.assertEqual(self.bulgular(DUZGUN), "")
+
+    def test_denetlenemeyen_cek_sec_dugmesi_sessiz_gecilmez(self):
+        """27 Aralık 2026: tıklama hatası yutuluyordu; denetim hiç yapılmamışken bölüm yeşildi."""
+        ortu = '<div style="position:fixed;inset:0;z-index:9"></div>'
+        b = self.bulgular(BAS + '<button onclick="g.click()">Fotoğraf seç</button><input type=file id=g accept="image/*" hidden multiple>' + ortu + "</main>", self.YALNIZ_DUZEN)
+        self.assertIn('"Fotoğraf seç" denetlenemedi', b)
+        # kendi kamera ekranını açan düğme dosya seçici açmaz: bulgu değildir; kapanan ekranın öteki düğmesi de
+        b = self.bulgular(BAS + '<div id=k><button onclick="k.hidden=true;v.hidden=false">Fotoğraf çek</button><button>Galeriden dosya seç</button></div><p id=v hidden>Kamera ekranı</p></main>', self.YALNIZ_DUZEN)
+        self.assertNotIn("çek/seç", b)
 
     YALNIZ_DUZEN = {"bos": [], "yok": {"kayma": "ayrı sınanır", "bos": "formu olmayan sayfa"}}
 

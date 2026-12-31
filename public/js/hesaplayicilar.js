@@ -71,9 +71,11 @@
     var r = Math.round(g.O * g.F * g.S * 100) / 100;
     return { risk: r, duzey: r < 20 ? 0 : r < 70 ? 1 : r < 200 ? 2 : r < 400 ? 3 : 4 };
   }
+  // ISO 7243:2017 Tablo A.1 (W: alışık, alışık değil). Referans, denklem ile tablodan düşük olanıdır; Duruş ile aynı (29 Aralık 2026).
+  var WBGT_TABLO = { 115: [33, 32], 180: [30, 29], 300: [28, 26], 415: [26, 23], 520: [25, 20] };
   function wbgt(g) {
     var w = g.gunes ? 0.7 * g.tnw + 0.2 * g.tg + 0.1 * g.ta : 0.7 * g.tnw + 0.3 * g.tg;
-    var ref = g.alisik ? 56.7 - 11.5 * Math.log10(g.M) : 59.9 - 14.1 * Math.log10(g.M), fark = esitle(w - ref, 0);
+    var ref = Math.min(g.alisik ? 56.7 - 11.5 * Math.log10(g.M) : 59.9 - 14.1 * Math.log10(g.M), WBGT_TABLO[g.M][g.alisik ? 0 : 1]), fark = esitle(w - ref, 0);
     // Yaş termometre buharlaşmayla serinler; glob ve kuru değerin üstünde okunuyorsa ölçüm ya da alan karışmıştır.
     return { supheli: g.tnw > g.tg || (!!g.gunes && g.tnw > g.ta), wbgt: w, ref: ref, fark: fark, duzey: fark <= -2 ? 1 : fark <= 0 ? 2 : fark <= 2 ? 3 : 4 };
   }
@@ -98,10 +100,10 @@
     var normal = ort * g.tempo / 100;
     return { n: n, ort: ort, s: s, t: tDeger(g.guven, n - 1), hata: hata(n), gerek: gerek, yeter: hata(n) <= g.hedef, normal: normal, standart: normal / (1 - g.tolerans / 100) };
   }
-  // Aydınlatma: EN 12464-1 bakım aydınlık düzeyi Ēm (lx) ve düzgünlük U₀ (en düşük ÷ ortalama). Satırlar, sıra ve adlar Duruş'un LUX tablosuyla
+  // Aydınlatma: EN 12464-1:2021 bakım aydınlık düzeyi Ēm (lx) ve düzgünlük U₀ (en düşük ÷ ortalama). Satırlar, sıra ve adlar Duruş'un LUX tablosuyla
   // aynı (durus-ergonomi tools/lux-kontrol.mjs aynı değerleri denetler); rehberdeki Excel formu da bu sırayı kullanır.
   // Düzey eşikleri Duruş'un aydınlatma formuyla aynı: referansın %100, %80, %50'si; düzgünlük düşükse en az "biraz yetersiz".
-  var ISIK = [[100, 0.4], [100, 0.4], [300, 0.6], [150, 0.4], [200, 0.6], [300, 0.6], [500, 0.6], [750, 0.7], [1000, 0.7]];
+  var ISIK = [[100, 0.4], [100, 0.4], [150, 0.5], [200, 0.4], [300, 0.5], [200, 0.4], [200, 0.6], [300, 0.6], [500, 0.6], [750, 0.7], [1000, 0.7]];
   function isik(g) {
     var r = ISIK[g.alan] || ISIK[0], oran = esitle(g.ort / r[0], 1), u = g.enaz > 0 ? esitle(g.enaz / g.ort, r[1]) : null;
     var duzey = oran >= 1 ? 1 : oran >= 0.8 ? 2 : oran >= 0.5 ? 3 : 4, uDusuk = u != null && u < r[1];
@@ -215,11 +217,12 @@
       ad: D('Aydınlatma hesaplayıcı', 'Lighting calculator'), alt: D('Alanı seç, ölçtüğün ortalama ve en düşük lüksü gir; referansla karşılaştır.', 'Pick the area, enter your average and lowest lux readings and compare them with the reference.'),
       alan: [
         sec('alan', D('Alan / iş', 'Area / task'), [
-          [0, D('Koridor, geçiş alanı · 100 lx', 'Corridor, passageway · 100 lx')], [1, D('Depo, stok alanı · 100 lx', 'Warehouse, storage area · 100 lx')],
-          [2, D('Depo: toplama, paketleme, sevkiyat · 300 lx', 'Warehouse: picking, packing, dispatch · 300 lx')], [3, D('Yükleme rampası, yükleme-boşaltma · 150 lx', 'Loading ramp, loading and unloading · 150 lx')],
-          [4, D('Kaba montaj · 200 lx', 'Rough assembly · 200 lx')], [5, D('Orta hassasiyetli montaj, makine başı · 300 lx', 'Medium-precision assembly, machine work · 300 lx')],
-          [6, D('Ofis: yazma, okuma, bilgisayar · 500 lx', 'Office: writing, reading, computer · 500 lx')], [7, D('İnce montaj, dikiş, kalite kontrol · 750 lx', 'Fine assembly, sewing, quality control · 750 lx')],
-          [8, D('Çok hassas montaj, renk kontrolü · 1000 lx', 'Very fine assembly, colour inspection · 1000 lx')]], 7),
+          [0, D('Koridor, geçiş alanı · 100 lx', 'Corridor, passageway · 100 lx')], [1, D('Depo odası, stok odası · 100 lx', 'Store room, stock room · 100 lx')],
+          [2, D('Raflı depo: raf arası koridor, yerde · 150 lx', 'Rack storage: aisle between racks, floor level · 150 lx')], [3, D('Açık stok alanı, rafsız · 200 lx', 'Open goods storage, no racks · 200 lx')],
+          [4, D('Depo: toplama, paketleme, sevkiyat · 300 lx', 'Warehouse: picking, packing, dispatch · 300 lx')], [5, D('Yükleme rampası, yükleme-boşaltma · 200 lx', 'Loading ramp, loading and unloading · 200 lx')],
+          [6, D('Kaba montaj · 200 lx', 'Rough assembly · 200 lx')], [7, D('Orta hassasiyetli montaj, makine başı · 300 lx', 'Medium-precision assembly, machine work · 300 lx')],
+          [8, D('Ofis: yazma, okuma, bilgisayar · 500 lx', 'Office: writing, reading, computer · 500 lx')], [9, D('İnce montaj, dikiş, kalite kontrol · 750 lx', 'Fine assembly, sewing, quality control · 750 lx')],
+          [10, D('Çok hassas montaj, renk kontrolü · 1000 lx', 'Very fine assembly, colour inspection · 1000 lx')]], 9),
         say('ort', D('Ortalama aydınlık düzeyi (lx)', 'Average illuminance (lx)'), 600, 1, 100000, D('Çalışma düzlemindeki ölçüm noktalarının ortalaması', 'Mean of the readings on the working plane')),
         say('enaz', D('En düşük ölçüm (lx)', 'Lowest reading (lx)'), 0, 0, 100000, D('Düzgünlük için; bilmiyorsan 0 bırak', 'For uniformity; leave 0 if unknown'))
       ],

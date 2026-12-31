@@ -123,7 +123,7 @@ python3 araclar/gorsel/test_gorsel.py   # aracın kendi testi: taşan, hata atan
 **Ne zaman:** Ürün canlıya çıktığı andan itibaren. Bu olmadan hatayı ancak kullanıcı yazarsa öğrenirsin; çoğu kullanıcı yazmaz, çıkar gider.
 **Nasıl:** Ölçüm betiği yüklü her projede kendiliğinden çalışır, ek kod gerekmez. Panelde hata satırı: ileti, `dosya:satır:sütun`, ekran, adet, mobil adet, son görülme.
 **Alternatifler:** Sentry, Bugsnag gibi hazır servisler (zengin: yığın izi, sürüm, kullanıcı oturumu tekrarı; ama veri başka şirkete gider, gizlilik sayfası ve çerez/aydınlatma yükü büyür, ücretsiz kota sınırlı). Kendi servisimiz yeterince bilgi verir ve kişiye bağlanmaz.
-**Senin projelerinde:** Yalnız sitenin ve ölçüm betiğinin kendi dosyalarındaki hatalar alınır; eklenti, reklam ve "Script error." atılır, ağ kopması gürültü sayılır. İletideki tırnak içi metin kod adına benzemiyorsa silinir (JSON.parse hatası girilen metni gösterir); e-posta, adres ve uzun sayılar hiç saklanmaz. Pusula kendi ölçümünü kullanır; "veri cihazdan çıkmaz" sözü veren projelerde (Duruş, Sırdaş, Measure Sieve, ShiftFlow) ölçüm de hata kaydı da yoktur.
+**Senin projelerinde:** Yalnız sitenin ve ölçüm betiğinin (`sunucu/olcum/public/olcum.js`) kendi dosyalarındaki hatalar alınır; eklenti, reklam ve "Script error." atılır, ağ kopması gürültü sayılır. İletideki tırnak içi metin kod adına benzemiyorsa silinir (JSON.parse hatası girilen metni gösterir); e-posta, adres ve uzun sayılar hiç saklanmaz. "veri cihazdan çıkmaz" sözü veren projelerde (Duruş, Sırdaş, Measure Sieve, ShiftFlow) ölçüm de hata kaydı da yoktur.
 **Dikkat:** Gizlilik sayfası toplanan veriyi listeler; yeni bir veri türü eklenince sayfa da aynı PR'da güncellenir (bu değişiklikte "Uygulama hataları" maddesi eklendi).
 **Senaryo:** Panelde aynı hata 40 kez, hepsi mobil. Ne yaparsın? → Ekran ve satır bilgisiyle telefon görünümünde o ekranı açar, hatayı yerelde yeniden üretir, düzeltir, düzeltmeyi bir testle korur ve hata defterine yazarsın.
 **Anahtar:** window.onerror, unhandledrejection, kendi köken, ileti temizliği, ilk görülünce haber
@@ -150,6 +150,14 @@ bash sunucu/test/geri-yukleme-provasi.test.sh # betiğin testi: gerçek PostgreS
 **Ne işe yarar:** Hâkimiyet sorularındaki her kaynak alıntısının belirtilen dosyada aynen geçip geçmediğine bakar. Kod ya da belge değişip soru eskirse CI kırmızıya döner.
 **Senin projelerinde:** Projeler kitabındaki her soru, kart ve dosya eşleştirmesi bu denetimden geçiyor.
 **Anahtar:** alıntı aynen, eskiyen soru, CI kırmızı
+
+### Bozma testi (testlerin testi)
+**Nerede:** `araclar/bozma/`, projelerde `tests/bozma.json`; her hafta `bozma.yml`
+**Ne işe yarar:** Koda bilerek tek bir yanlış yazar ve bütün testleri koşar. Testler kırmızı oluyorsa kural korunuyordur, hepsi yeşilse o kuralı kimse beklemiyordur. Yangın alarmını sınamak gibi: ışığına bakmazsın, duman verirsin. Alandaki adı mutasyon testidir.
+**Akış:** Kuralı seç (iznin son günü de izinlidir) → kodda bir kez boz (`<=` yerine `<`) → testleri koş → yeşil kaldıysa tam sınırı deneyen test yaz → kodu geri al
+**Senin projelerinde:** Emanet'in 506 testi yeşildi; 50 kural bozulunca 19'unu hiçbir test görmedi (emanet#117, 31 Aralık 2026). Uygulama doğru çalışıyordu, bozulsa haber veren yoktu.
+**Dikkat:** Test sayısı güvence değildir. Boşlukların çoğunda test işlevi çağırıyordu ama verisi kuralı zorlamıyordu: "çağrı gönderene dönmez" örneğinde gönderen zaten öteki ekipte değildi.
+**Anahtar:** mutasyon testi, kuralı boz, kırmızı bekle, tam sınır değeri, kuralı zorlayan veri
 
 ### Örneklem testi
 **Nerede:** Proje rehberlerinin test tabloları

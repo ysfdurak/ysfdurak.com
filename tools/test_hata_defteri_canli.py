@@ -116,5 +116,18 @@ class Duzeltme(unittest.TestCase):
         self.assertEqual(o, {})
 
 
+class TurdesKanitiCanli(unittest.TestCase):
+    def test_olmayan_commit_kirmizi_okunamayan_depo_bakilamadi(self):
+        import datetime
+        from hata_defteri_canli import kanit_denetle
+        metin = '# D\n\n### K\n**Etiket:** proje=nabiz · tarih=2026-12-31 · x\n**Türdeş:** zimmet@aaaaaaa: 0 · emanet@bbbbbbb: 0 · gizli@ccccccc: 0\n'
+        veri = {'a0': {'object': {'__typename': 'Commit'}}, 'a1': {'object': None}, 'a2': None}
+        sorgular = []
+        ayk, yok, bakilan = kanit_denetle(metin, {'zimmet', 'emanet', 'gizli'}, datetime.date(2027, 1, 2), lambda q: sorgular.append(q) or {'data': veri})
+        self.assertEqual([i for _, i in ayk], ['K: Türdeş satırındaki commit o depoda yok: emanet@bbbbbbb'])
+        self.assertEqual((yok, bakilan, len(sorgular)), ({'gizli'}, 2, 1))
+        self.assertEqual(kanit_denetle(metin, {'zimmet'}, datetime.date(2027, 3, 1), lambda q: self.fail('eski kayıt sorulmaz')), ([], set(), 0))
+
+
 if __name__ == '__main__':
     unittest.main()
