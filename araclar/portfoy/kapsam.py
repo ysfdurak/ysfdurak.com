@@ -168,6 +168,16 @@ def hoyratsiz(envanter, depo_klasoru):
             and os.path.isdir(os.path.join(depo_klasoru, d)) and not os.path.exists(os.path.join(depo_klasoru, d, ".github", "workflows", "hoyrat.yml"))]
 
 
+def bozmasiz(envanter, depo_klasoru):
+    """Bozma testi (araclar/bozma: kuralı bilerek boz, test kırmızı oluyor mu) girmemiş uygulama depoları; yalnız listelenir.
+    Neden (31 Aralık 2026): Emanet'in 506 testi yeşildi, 50 kuralın 19'u bozulunca hiçbiri kırmızı olmadı; Pusula'da oran daha yüksek
+    çıktı. Projelere kural listesi yazılarak sırayla giriyor, bitince denetle() içine alınır. Kural listesi (tests/bozma.json) tek
+    başına yetmez: haftalık çağıran iş akışı (.github/workflows/bozma.yml) da olmalı."""
+    return [d for d, b in envanter.items() if set(b.get("tur", [])) & {"statik", "worker", "vps", "masaustu"} and "bozma" not in b.get("muaf", {})
+            and os.path.isdir(os.path.join(depo_klasoru, d))
+            and not all(os.path.exists(os.path.join(depo_klasoru, d, *y)) for y in (("tests", "bozma.json"), (".github", "workflows", "bozma.yml")))]
+
+
 def senaryo_dumansiz(envanter, depo_klasoru):
     """Yük senaryosu (tests/yuk/senaryo.py) olup senaryo duman testi (tests/yuk/senaryo_duman.py, ortak şablon
     sablonlar/kurum-paketi/yuk/senaryo_duman.py) olmayan depolar; yalnız listelenir. Neden (19 Aralık 2026): uygulama
@@ -281,6 +291,7 @@ def main():
     print(f"Gerçek veriyle sınama bekleyen: {', '.join(gercek_verisiz(env)) or 'yok'}.\n")
     if secenek("depolar"):
         print(f"Hoyrat testi (hoyrat.yml) bekleyen: {', '.join(hoyratsiz(env, secenek('depolar'))) or 'yok'}.\n")
+        print(f"Bozma testi (bozma.yml, tests/bozma.json) bekleyen: {', '.join(bozmasiz(env, secenek('depolar'))) or 'yok'}.\n")
         print(f"Yük senaryosu duman testi (tests/yuk/senaryo_duman.py) bekleyen: {', '.join(senaryo_dumansiz(env, secenek('depolar'))) or 'yok'}.\n")
         print(f"Rol × ekran okuma testi (tests/yuk/rol_ekran.py) bekleyen: {', '.join(rol_ekransiz(env, secenek('depolar'))) or 'yok'}.\n")
         kurumsuz = kurum_kipi_prsiz(env, secenek('depolar'))

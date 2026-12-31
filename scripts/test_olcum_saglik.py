@@ -78,7 +78,7 @@ class UctanUca(unittest.TestCase):
         spec.loader.exec_module(m)
         os.environ.pop('SADECE', None)
         h = {x['proje']: x for x in m.hedefler()}
-        self.assertNotIn('pusula', h)  # kendi ölçümü var
+        self.assertEqual(h['pusula']['url'], 'https://pusula.ysfdurak.com/')  # 31 Aralık 2026'dan beri ortak ölçümde
         self.assertEqual(h['site']['url'], 'https://ysfdurak.com/tr/')
         # Aynı alan adındaki uygulamalar kendi sayfasını açar (21 Aralık 2026: beş Kesit uygulaması ana sayfayı açıp yanlış alarm verdi)
         self.assertEqual(h['kesit-sql']['url'], 'https://kesit.ysfdurak.com/sql/')

@@ -17,7 +17,7 @@ permissions:
   actions: read      # zaman işi: sunucunun bugün başlattığı koşu var mı
 
 concurrency:
-  group: statik-ajan${{ github.event_name == 'schedule' && '-zaman' || '' }}
+  group: statik-ajan-${{ github.event_name == 'schedule' && 'zaman' || github.ref }}   # dal başına: bir PR'ın koşusu ötekininkini iptal ediyordu
   cancel-in-progress: true   # yedek zamanlanmış koşu sunucunun başlattığını iptal etmesin (ayrı grup)
 
 jobs:
@@ -25,6 +25,7 @@ jobs:
   # zamanlanmış koşusu yalnız yedektir: son 20 saatte sunucunun başlattığı (workflow_dispatch) koşu varsa atlanır.
   zaman:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     outputs:
       atla: ${{ steps.z.outputs.atla }}
     steps:
@@ -44,6 +45,7 @@ jobs:
     needs: zaman
     if: needs.zaman.outputs.atla != '1'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     outputs:
       siteler: ${{ steps.p.outputs.siteler }}
     steps:
@@ -54,7 +56,7 @@ jobs:
   ajan:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -66,7 +68,7 @@ jobs:
           python-version: '3.12'
       - name: Playwright
         run: |
-          python3 -m pip install -q playwright && python3 -m playwright install --with-deps chromium >/dev/null
+          python3 -m pip install -q playwright && python3 -m playwright install chromium >/dev/null
           npm i --no-save --prefix /tmp/axe axe-core@4 >/dev/null && echo "AXE_JS=/tmp/axe/node_modules/axe-core/axe.min.js" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v7
         if: matrix.site.derle

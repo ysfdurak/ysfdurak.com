@@ -33,7 +33,7 @@ const ic = (adres, govde, anahtar = ANAHTAR) =>
 
 test('ortak servisi kullanan HER proje haber verir; metin ve e-posta habere girmez', async () => {
   const adres = await baslat({ gbHaberSiniri: 100 });
-  const adlar = Object.keys(projeler).filter((p) => !p.startsWith('_') && !projeler[p].dis);
+  const adlar = Object.keys(projeler).filter((p) => !p.startsWith('_') && !projeler[p].ek);
   assert.ok(adlar.length >= 15);
   for (const p of adlar) {
     haberler.length = 0;
@@ -69,7 +69,7 @@ test('günlük sınır: kayıt sürer, son haber sınırı söyler', async () =>
 test('Pusula iç ucu: doğru anahtarla haber; yanlış/boş anahtar, başka proje ve bozuk gövde 404', async () => {
   const adres = await baslat();
   assert.equal((await ic(adres, { p: 'pusula', r: 5, s: 'archive', k: 'claude', c: true, m: 'sızmamalı' })).status, 200);
-  assert.equal(haberler[0], "Yeni geri bildirim · Pusula · 5/5 · ekran: archive · Claude'dan · cevap bekliyor");
+  assert.equal(haberler[0], "Yeni geri bildirim · Pusula · 5/5 · ekran: Arşiv · Claude'dan · cevap bekliyor");
   haberler.length = 0;
   assert.equal((await ic(adres, { p: 'pusula' }, 'y'.repeat(64))).status, 404);
   assert.equal((await ic(adres, { p: 'kalkan' })).status, 404);

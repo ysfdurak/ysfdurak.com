@@ -156,6 +156,18 @@ for p in yuklu:
                 satirlar += [f"**{tur} · {p}:** `{uc}` {n} hata ({json.dumps(h)}), {o['kullanici']} sanal kullanıcının "
                              f"%{n * 100 // o['kullanici']}'i. Oran sınırın altında olsa da bir adım bozuk.", ""]
                 sorun.append(f"{uc} {tur.split()[0].lower()} {n} hata")
+        # Tarayıcı kaydında aynı adım tek kipte en az iki kez düştüyse komşu yükü bahane olamaz: ya ekran ya senaryo bozuk.
+        # Nabız "etiket_ac", Aralık 2026: her gece düştü, yalnız ::warning:: basıldı, iş yeşil kaldı.
+        try:
+            dusen = json.load(open(S / p / "tarayici.json")).get("basarisiz") or {}
+        except (OSError, ValueError):
+            dusen = {}
+        dusen = {a: n for a, n in dusen.items() if n >= 2}
+        if dusen and kip != "komsu":
+            ad = ", ".join(f"{a} {n} kez" for a, n in sorted(dusen.items()))
+            satirlar += [f"**SENARYO ADIMI DÜŞÜYOR · {p}:** tarayıcı kaydında {ad}. Ekranın iletisi günlükte 'başarısız:' satırında: "
+                         "uygulama hatasıysa düzelt, yeni zorunlu alansa tests/yuk/senaryo.py'ye ekle.", ""]
+            sorun.append(f"senaryo adımı düştü ({ad})")
         if sorun:
             onceki = (S / f"hatali-{p}.txt").read_text() if (S / f"hatali-{p}.txt").exists() else ""
             (S / f"hatali-{p}.txt").write_text((onceki.strip() + "; " if onceki.strip() else "") + ", ".join(sorun) + "\n")

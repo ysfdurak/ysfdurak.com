@@ -60,6 +60,37 @@ def isler(depo, oku=gh):
     return sonuc
 
 
+def ana_kosular(depo, oku=gh):
+    """Ana dalın bitmiş koşuları, yeniden eskiye. Çok iş koşan depoda haftalık test son 100 koşunun dışında kalır (30 Aralık 2026:
+    Sırdaş, İvme ve sitenin kırmızı hoyrat testi rapora girmedi); listede görünmeyen iş akışının koşuları ayrıca sorulur."""
+    kok = f"repos/ysfdurak/{depo}/actions"
+    v = (oku(f"{kok}/runs?branch=main&status=completed&per_page=100") or {}).get("workflow_runs", [])
+    gorulen = {k["path"] for k in v if k["conclusion"] in ("success", "failure", "timed_out")}
+    for w in (oku(f"{kok}/workflows?per_page=100") or {}).get("workflows", []):
+        if w["state"] == "active" and w["path"].startswith(".github/") and w["path"] not in gorulen:
+            v += (oku(f"{kok}/workflows/{w['id']}/runs?branch=main&status=completed&per_page=10") or {}).get("workflow_runs", [])
+    return v
+
+
+def kirmizi_kalan(kosular):
+    """Ana dalda son bitmiş koşusu kırmızı olan iş akışları: [(dosya, kaç gündür, kaç koşudur)]. 29 Aralık 2026: Kıyas'ın ve
+    İvme'nin haftalık hoyrat testi 3 gündür kırmızıydı, rapor yalnız süreye baktığı için kimse görmedi."""
+    grup = collections.defaultdict(list)
+    for k in kosular:   # yeniden eskiye
+        if k["conclusion"] in ("success", "failure", "timed_out"):
+            grup[k["path"].split("/")[-1]].append(k)
+    sonuc = []
+    for dosya, v in sorted(grup.items()):
+        seri = []
+        for k in v:
+            if k["conclusion"] == "success":
+                break
+            seri.append(k)
+        if seri:
+            sonuc.append((dosya, an(seri[-1]["created_at"]).date().isoformat(), len(seri)))
+    return sonuc
+
+
 def denetle(depo, liste, istisna, bugun):
     grup = collections.defaultdict(list)
     for dosya, ad, dk, sonuc in liste:
@@ -92,6 +123,13 @@ def main():
         sonuc = dict(zip(depolar, h.map(isler, depolar)))
     okunamayan = [d for d, x in sonuc.items() if x is None]
     bulgu = [b for d, x in sonuc.items() if x for b in denetle(d, x, istisna, bugun)]
+    with concurrent.futures.ThreadPoolExecutor(6) as h:
+        kirmizi = [(d, *x) for d, v in zip(depolar, h.map(ana_kosular, depolar)) for x in kirmizi_kalan(v)]
+    print("\n## Ana dalda kırmızı kalan koşular\n")
+    for depo, dosya, gun, kac in kirmizi:
+        print(f"- **{depo}** [{dosya}] {gun} gününden beri kırmızı ({kac} koşu): günlüğünü oku, düzelt")
+    if not kirmizi:
+        print("Yok: her iş akışının ana daldaki son koşusu yeşil.")
     print("\n## İş süreleri\n")
     print(f"{len(depolar) - len(okunamayan)} deponun son koşularına bakıldı; sınır iş başına {SINIR} dk.")
     if okunamayan:
@@ -101,7 +139,7 @@ def main():
         print(f"- **{depo}** [{dosya} › {ad}] {ne}")
     if not bulgu:
         print("Sınırı aşan iş yok.")
-    return 2 if len(okunamayan) == len(depolar) else 1 if bulgu else 0
+    return 2 if len(okunamayan) == len(depolar) else 1 if bulgu or kirmizi else 0
 
 
 if __name__ == "__main__":

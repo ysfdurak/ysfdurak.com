@@ -139,4 +139,4 @@ A countermeasure that never becomes a task is forgotten. Give each one an **owne
 
 ## Sources
 
-- Ohno, T. (1988). *Toyota Production System: Beyond Large-Scale Production*, p. 17. Summary of the example: [Lean Enterprise Institute, Five Whys](https://www.lean.org/lexicon-terms/five-whys/).
+- Ohno, T. (1988). *Toyota Production System: Beyond Large-Scale Production*, p. 17. Summary of the example: [Lean Enterprise Institute, Five Whys](https://www.lean.org/lexicon-terms/5-whys/).

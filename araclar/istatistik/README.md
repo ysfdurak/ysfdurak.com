@@ -20,6 +20,9 @@ hepsini gizli `ysfdurak/istatistik` deposuna yazar ve bizim ürettiğimiz trafi�
   inenlerin en küçüğü toplu sayılır (22 Aralık 2026). Tek dosyalı sürümde sürüm içi örüntü
   görülemez; onun yerine iki arşiv kaydı arasında en az üç ayrı tek dosyalı sürüm birden indiyse ortak artış toplu
   sayılır (25 Aralık 2026: Video Zaman Etüdü'nün dört eski sürümü). Son sürümle bir öncekini indiren kullanıcı organik kalır.
+- *Tek dosyalı sürümün ilk indirmesi* (31 Aralık 2026): her yeni sürümün bütün dosyalarını birer kez çeken, kim olduğu
+  bilinmeyen bir tarayıcı var (19–30 Aralık'ta çıkan 204 sürümün 198'i). Çok dosyalı sürümde sürüm içi kural bunu ayırır;
+  tek dosyalıda (Video İş Etüdü) ilk indirme toplu sayılır. Gerçek bir ilk kullanıcı da düşebilir.
 - *Denetim kuralı* (`kurallar`) paketin bütün 30 günlük dökümüne uygulanır, yalnız arşivin tuttuğu günlere değil.
 
 Kalan "organik" hâlâ üst sınırdır. Gerçek ilginin en güvenilir işareti yıldız ve GitHub dışından gelen yönlendirmedir.

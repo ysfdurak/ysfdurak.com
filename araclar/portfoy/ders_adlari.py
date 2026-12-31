@@ -127,6 +127,26 @@ def eski_kopyalar(depolar):
     return [p for p, y in KOPYALAR.items() if oku(depolar, p, y) != sablon]
 
 
+def adsiz_ekranlar(depolar, kayit):
+    """Uygulamanın açabildiği ama panelde okunur adı olmayan ekranlar (31 Aralık 2026: menüde olmayan 30'a yakın ekran adsızdı).
+
+    Ekran listesi kodda tek düzende duran iki uygulamada okunur; İstatistik ve Excel'inkiler olcum/test/ziyaretler.test.js'te elle.
+    """
+    elle = json.loads(oku(KOK, 'sunucu/olcum/projeler.json'))
+    kod = {
+        'kesit-python': {a or b for f in ('app.js', 'app2.js', 'portfolio.js')
+                         for a, b in re.findall(r"\bVIEWS(?:\.([a-z]+)|\['([a-z-]+)'\]) = ", oku(depolar, 'kesit-python', f))} - {'lesson'},
+        'kesit-powerbi': set(re.findall(r'\bhash:"([a-z]+)"', oku(depolar, 'kesit-powerbi', 'kesit.js'))) - {'ders'},
+    }
+    eksik = []
+    for proje, ekranlar in kod.items():
+        if len(ekranlar) < 15:
+            raise ValueError(f'{proje}: yalnız {len(ekranlar)} ekran okundu, dosya düzeni değişmiş olabilir')
+        ad = {**kayit.get(proje, {}), **elle[proje].get('ekranlar', {})}
+        eksik += [f'{proje}: {e}' for e in sorted(ekranlar) if e not in ad and f'{e}-*' not in ad]
+    return eksik
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument('--depolar', required=True)
@@ -135,6 +155,7 @@ def main():
     try:
         yeni = adlar(a.depolar)
         kopya = eski_kopyalar(a.depolar) if a.kontrol else []
+        adsiz = adsiz_ekranlar(a.depolar, yeni) if a.kontrol else []
     except (OSError, ValueError) as e:
         print(f'- Ders adları **tamamlanamadı**: {e}')
         return 2
@@ -149,11 +170,13 @@ def main():
     fark += [f'{p}: {k} (kalktı)' for p in eski for k in eski[p] if k not in yeni.get(p, {})]
     if kopya:
         print(f'- `olcum-ders.js` şablondan farklı: {", ".join(kopya)}. Düzeltme: `sablonlar/olcum-ders/olcum-ders.js` dosyasını kopyala.')
+    if adsiz:
+        print(f'- Ölçüm panelinde okunur adı olmayan ekran: {", ".join(adsiz)}. Düzeltme: `sunucu/olcum/projeler.json` → o projenin `ekranlar` listesi.')
     if fark:
         print(f'- Ölçüm panelindeki ders adları eski ({len(fark)}): {", ".join(fark[:8])}. Düzeltme: `python3 araclar/portfoy/ders_adlari.py --depolar <klonlar>`')
     else:
         print('- Ölçüm panelindeki ders adları güncel.')
-    return 1 if fark or kopya else 0
+    return 1 if fark or kopya or adsiz else 0
 
 
 if __name__ == '__main__':

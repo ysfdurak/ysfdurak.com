@@ -22,7 +22,7 @@ async function ortam(buyuk, sayac, acik) {
   const ham = new PGlite();
   const tuz = await kur(ham);
   const db = sayac.sar(ham, ['query']); // uygulama yalnız db.query kullanır
-  const isle = uygulamaOlustur({ db, tuz, projeler, kokenler: ['https://ysfdurak.com', 'https://*.ysfdurak.com'], yonetim: { kullanici: 'yusuf', sifre: SIFRE }, dakikaSiniri: 100000, disOku: async () => null });
+  const isle = uygulamaOlustur({ db, tuz, projeler, kokenler: ['https://ysfdurak.com', 'https://*.ysfdurak.com'], yonetim: { kullanici: 'yusuf', sifre: SIFRE }, dakikaSiniri: 100000 });
   const sunucu = createServer(isle);
   await new Promise((r) => sunucu.listen(0, r));
   acik.push(async () => { sunucu.close(); await ham.close(); });

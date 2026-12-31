@@ -1,0 +1,12 @@
+<!-- bolum: Ürün ve iş mantığı -->
+### Metin çalıştıran yordam çağrısı söylenmeden atlanıyordu
+**Etiket:** proje=sorgu-haritasi · tarih=2026-12-31 · ciddiyet=orta · bulan=claude · uygulanir=mcp
+**Nerede:** sorgu-haritasi `web/js/parser.js` (EXEC ifadesi), `web/js/analyze.js` (INSERT … EXEC).
+**Ne oldu:** `EXEC sys.sp_executesql @sql` yazımı okunmuyor, okunamadığı da söylenmiyordu. Yedi açık kaynak depoda metin çalıştıran 2.033 çağrının 871'i böyle sessizce atlanmıştı; dosya "okunamayan yok" görünüyordu. Tersine, `EXEC @rc = yordam` sıradan çağrı olduğu hâlde 137 yerde "okunamadı" deniyordu. Satırları EXEC ile gelen INSERT de geçici tablonun bilinen sütun türlerini siliyordu.
+**Kök neden:** Bildirim yalnız tek parça yazılan `sp_executesql` adına bakıyordu; şemalı (`sys.`) ve veritabanlı yazım denenmemişti. Testlerin hepsi kısa yazımla kurulmuştu, gerçek depolar ise uzun yazımı kullanıyordu.
+**Nasıl yakalandı:** Dinamik SQL okuma eklenirken gerçek depolardaki bütün çağrılar tek tek sayıldı; "okunan + bildirilen" toplamı bütün çağrıları vermedi.
+**Düzeltme:** sorgu-haritasi#100: çağrının metin çalıştırıp çalıştırmadığı addan bağımsız belirleniyor; okunamayan her biri bildiriliyor.
+**Kural:** "Okunamayanı söyleriz" diyen üründe sınama yalnız bildirilenlere bakmaz: gerçek dosyada o yapının bütün geçişleri ayrı bir yoldan sayılır, okunan ile bildirilenin toplamı bu sayıya eşit olmalıdır.
+**Koruma:** sorgu-haritasi `tests/dinamik.test.mjs` (şemalı, veritabanlı ve değişkenden gelen yazımlar; sıradan çağrı bildirilmez) ve altın soru "dinamik: sıradan yordam çağrısı okunamayan sayılmaz" (CI'da).
+**Türdeş:** `git grep -E "sp_executesql|dynamicSql"`: ivme-oneri-kaizen@ff18a5684e: 0 dosya eşleşti · pusula-is-takip@31356fbed8: 0 dosya eşleşti · diyalog-atolyesi@45a9ae4613: 0 dosya eşleşti · termin-olasiligi@f51e0f175f: 0 dosya eşleşti · nabiz@bd8db1296a: 0 dosya eşleşti · zimmet@ef13bda4b8: 0 dosya eşleşti · kalkan@e3d5bde1db: 0 dosya eşleşti · emanet@3dddd0b3cd: 0 dosya eşleşti · ariza-defteri@ac057e93a0: 0 dosya eşleşti · nabiz-analiz@03f1f142f3: 0 dosya eşleşti · kiyas@e857595c6a: 0 dosya eşleşti · sentetik-veri-atolyesi@3ee50c6831: 0 dosya eşleşti · tesvik-laboratuvari@bdc5f3bd50: 0 dosya eşleşti · measure-sieve@b6409196cb: 0 dosya eşleşti · sirdas@9c5697f144: 0 dosya eşleşti · kesit-excel@dd93e90e61: 0 dosya eşleşti · warehouse-decision-lab@8f9e5b354b: 0 dosya eşleşti
+**Anahtar:** dinamik sql, sp_executesql, sessiz atlama, okunamayan parça, geçici tablo türü
