@@ -414,6 +414,13 @@
       "hedef": "durus-ergonomi/v2.0.14/Durus-2.0.14-kurulum.exe",
       "adet": 1,
       "neden": "Windows denemesi: kullanıcı Claude'un verdiği bağlantıdan indirip kurdu. 31 Aralık 2026'da sohbet kaydından sonradan yazıldı."
+    },
+    {
+      "tarih": "2026-12-04",
+      "tur": "release",
+      "hedef": "sorgu-haritasi/v0.7.1/sorgu-haritasi-0.7.1.vsix",
+      "adet": 1,
+      "neden": "VS Code denemesi: Claude'un 4 Aralık'ta verdiği komutla kullanıcının bilgisayarına indi (dosya 9 Aralık temizlik listesinde ayrı klasörde görülüyor). 31 Aralık 2026'da sohbet kaydından sonradan yazıldı."
     }
   ]
 }

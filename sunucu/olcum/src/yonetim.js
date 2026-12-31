@@ -109,6 +109,20 @@ const kanalKisa = (k = [], kurulu = 0) => {
   return `%${pay('mobil')} · %${pay('masaustu')}${kurulu ? ` · ${kurulu} kişi kurulu uygulamadan` : ''}`;
 };
 
+const saatYaz = (iso) => new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+/** Her ziyaret ayrı satır: ne zaman, kaçıncı kişi, hangi cihaz, sırayla açtığı ekranlar ve süreleri. */
+export function ziyaretBolumu(liste = []) {
+  if (!liste.length) return '';
+  const adim = (a) => `${kac(a.ad)} <span class="alt">${sureYaz(a.sn)}</span>`;
+  const yol = (l) => {
+    if (l.length <= 12) return l.map(adim).join(' → ');
+    return `${l.slice(0, 10).map(adim).join(' → ')}<details><summary class="alt">${l.length - 10} ekran daha</summary>→ ${l.slice(10).map(adim).join(' → ')}</details>`;
+  };
+  const satir = (z) => `<tr><td style="white-space:nowrap">${saatYaz(z.basla)}</td><td style="white-space:nowrap">Kişi ${z.kisi}</td><td>${KANAL_ADI[z.cihaz] ?? 'Bilinmiyor'}${z.kurulu ? '<br><span class="alt">kurulu uygulama</span>' : ''}${z.kurdu ? '<br><span class="alt">cihazına kurdu</span>' : ''}</td><td class="sag" style="white-space:nowrap">${sureYaz(z.sn)}</td><td>${z.adimlar.length ? yol(z.adimlar) : '<span class="alt">Ekran kaydı yok</span>'}</td></tr>`;
+  return `<h2>Ziyaretler: kim nereyi gezdi?</h2><div class="tablo-kaydir"><table><tr><th>Başladı</th><th>Kişi</th><th>Cihaz</th><th class="sag">Süre</th><th>Sırayla açtığı ekranlar</th></tr>${liste.map(satir).join('')}</table></div>
+<p class="alt">Bu dönemin son ${liste.length} ziyareti, en yenisi üstte. "Kişi 1" yalnız bu sayfadaki sıradır, kim olduğu bilinmez; aynı numara aynı tarayıcıdır. Başka tarayıcı ya da cihaz ayrı kişi sayılır. Ekranın yanındaki süre, o açılışta etkin geçen süredir.</p>`;
+}
+
 /** Çok sayfalı site için ek bölümler: giriş sayfaları, sayfa geçişleri, çıkışlar, uygulamaya geçiş, arama. */
 export function siteBolumu(t) {
   const bos = (n, m) => `<tr><td colspan="${n}" class="alt">${m}</td></tr>`;
@@ -209,8 +223,9 @@ export function projeSayfasi(ad, s) {
 <div class="grid">${kart(s.ziyaretci, 'ziyaretçi')}${kart(s.oturum, 'oturum')}${kart(s.geriDonen, 'farklı günde geri dönen')}${kart(sureYaz(s.ortOturumSn), 'ortalama aktif süre / oturum')}${kart(s.geriBildirim.ortPuan ?? '–', `ortalama puan (${s.geriBildirim.adet} geri bildirim)`)}</div>
 <h2>Günlük ziyaretçi</h2><div class="kart" style="display:flex;gap:2px;align-items:flex-end">${cubuklar}</div>
 <h2>Huni: ziyaretçiler nereye kadar geldi?</h2><table>${huni}</table>${yanYol}
-<h2>Ekranlar: nerede vakit geçirildi?</h2><div class="tablo-kaydir"><table><tr><th>Ekran</th><th class="sag">Kişi</th><th class="sag">Görüntülenme</th><th class="sag">Ort. süre</th><th class="sag">Toplam dk</th></tr>${ekranlar}</table></div>
+<h2>Ekranlar: nerede vakit geçirildi? (herkesin toplamı)</h2><div class="tablo-kaydir"><table><tr><th>Ekran</th><th class="sag">Kişi</th><th class="sag">Görüntülenme</th><th class="sag">Ort. süre</th><th class="sag">Toplam dk</th></tr>${ekranlar}</table></div>
 <p class="alt">Süre yalnızca sekme açıkken ve kişi son 60 saniyede sayfayla etkileşimdeyken sayılır. 30 Aralık 2026'ya kadar yanda açık duran pencerenin üstünden geçen fare de süre yazdırıyordu; o güne kadarki masaüstü süreleri fazla olabilir. Sayfayı açıp hiç kaydırmadan ya da dokunmadan çıkan ziyaretler (çoğunlukla botlar) 6 Aralık 2026'dan beri sayılmıyor.</p>
+${ziyaretBolumu(s.ziyaretler)}
 <h2>Cihaz: mobil mi, masaüstü mü?</h2><table><tr><th>Cihaz</th><th class="sag">Kişi</th><th class="sag">Oturum</th><th class="sag">Pay</th><th class="sag">Ort. süre / oturum</th><th class="sag">Toplam dk</th></tr>${kanalSatirlari(s.kanallar)}</table>
 <p class="alt">Her oturum mobil ya da masaüstüdür (ekran genişliğine göre, 760 px ve altı mobil); paylar 100'e tamamlanır. Kurulu uygulama, o cihazın içinden uygulama penceresinde açılan oturumlardır (kaynak "pwa"), ayrıca toplanmaz. Kurulum anı aşağıda "Uygulamayı cihazına kurdu" işlemidir (31 Aralık 2026'dan beri; Chrome ve Edge bildirir, iPhone ve Safari bildirmez).</p>
 ${s.site ? siteBolumu(s.site) : ''}

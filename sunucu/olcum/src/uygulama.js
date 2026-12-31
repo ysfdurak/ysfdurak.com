@@ -104,7 +104,7 @@ export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = t
     const parca = [
       `Yeni geri bildirim · ${ayar.ad}`,
       puan ? `${puan}/5` : 'puansız',
-      e && `ekran: ${ayar.ekranlar?.[e] || e}`,
+      e && `ekran: ${depo.ekranAdiBul(ayar.ekranlar, e) ?? e}`,
       kanal === 'claude' && "Claude'dan",
       cevapIstiyor && 'cevap bekliyor',
     ].filter(Boolean).join(' · ');
