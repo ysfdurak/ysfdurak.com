@@ -18,7 +18,7 @@ before(async () => {
   const isle = uygulamaOlustur({
     db, tuz, projeler, kokenler: ['https://ysfdurak.com', 'https://*.ysfdurak.com'],
     yonetim: { kullanici: 'yusuf', sifre: SIFRE }, dakikaSiniri: 1000,
-    disOku: async (ayar, gun) => (ayar.dis?.url?.includes('pusula') && DIS_ACIK ? { ...PUSULA_OZET, donem: { gun } } : null),
+    ekOku: async (ayar, gun) => (ayar.ek?.url?.includes('pusula') && EK_ACIK ? { ...PUSULA_OZET, donem: { gun } } : null),
   });
   sunucu = createServer(isle);
   await new Promise((r) => sunucu.listen(0, r));
@@ -31,12 +31,10 @@ const gonder = (yol, govde, koken = KOKEN) =>
 const yonetim = (yol, ek = {}) =>
   fetch(adres + yol, { ...ek, headers: { Authorization: 'Basic ' + Buffer.from('yusuf:' + SIFRE).toString('base64'), ...(ek.headers || {}) } });
 const Z1 = 'ziyaretci-bir-0001', Z2 = 'ziyaretci-iki-0002';
-let DIS_ACIK = true;
+let EK_ACIK = true;
 const PUSULA_OZET = {
-  ziyaretci: 7, yeniDemoAlani: 5, geriDonen: 2, claudeKullanan: 1, claudeBaglayan: 1,
-  gunluk: [{ gun: '2026-11-24', ziyaretci: 3, yeni: 2 }, { gun: '2026-11-25', ziyaretci: 4, yeni: 3 }],
-  ozellikler: [{ olay: 'is:created', ad: 'İş oluşturdu', kanal: 'web', kullanim: 9, kisi: 4 }],
-  huni: [{ adim: 'Demoyu açtı ya da giriş yaptı', kisi: 7 }, { adim: 'İş oluşturdu', kisi: 4 }],
+  claudeKullanan: 1, claudeBaglayan: 1, gunluk: [{ gun: '2026-11-25', kisi: 1 }],
+  ozellikler: [{ olay: 'claude:panom', ad: 'Claude: panom', kanal: 'claude', kullanim: 9, kisi: 1 }, { olay: 'is:created', ad: 'Eski web kaydı', kanal: 'web', kullanim: 4, kisi: 3 }],
   geriBildirim: { adet: 1, ortalamaPuan: 4, son: [{ tarih: '2026-11-25', puan: 4, metin: '<b>güzel</b>', ekran: 'tasks', kanal: 'web' }] },
 };
 
@@ -276,34 +274,39 @@ test('geri bildirim için ayrı, sıkı hız sınırı', async () => {
   assert.deepEqual(kodlar, [200, 200, 429, 200], 'geri bildirim sınırı olayları etkilemez');
 });
 
-test('kendi ölçümü olan proje (Pusula): özet iç ağdan okunur, olay kabul edilmez', async () => {
-  const ana = await (await yonetim('/yonetim')).text();
-  assert.match(ana, /Pusula<\/a> <span class="etiket">kendi ölçümü<\/span>/);
-  const json = await (await yonetim('/yonetim/ozet.json')).json();
-  const p = json.find((r) => r.proje === 'pusula');
-  assert.equal(p.ziyaretci, 7);
-  assert.equal(p.ortPuan, 4);
-  const sayfa = await (await yonetim('/yonetim/p/pusula?gun=30')).text();
-  assert.match(sayfa, /İş oluşturdu/);
-  assert.match(sayfa, /&lt;b&gt;güzel&lt;\/b&gt;/, 'dış metin de kaçışlı');
-  assert.match(sayfa, /pusula\.ysfdurak\.com\/yonetim\/istatistik/);
-  const r = await gonder('/v1/olay', { p: 'pusula', z: 'ziyaretci-bir-0001', o: 'oturum-bir-0001', e: [] }, 'https://pusula.ysfdurak.com');
-  assert.equal(r.status, 400);
-  DIS_ACIK = false;
-  assert.match(await (await yonetim('/yonetim')).text(), /ulaşılamadı/);
-  assert.match(await (await yonetim('/yonetim/p/pusula')).text(), /Özet okunamadı/);
-  assert.equal((await yonetim('/yonetim/p/pusula.json')).status, 502);
-  DIS_ACIK = true;
+test('Pusula: ziyaret olcum.js\'ten, Claude kullanımı ve geri bildirim uygulamadan; biri okunamazsa öteki kaybolmaz', async () => {
+  const bul = async () => (await (await yonetim('/yonetim/ozet.json')).json()).filter((r) => r.proje === 'pusula');
+  const bos = await bul();
+  assert.equal(bos.length, 1);
+  assert.equal(bos[0].ziyaretci, 0, 'uygulamanın sayısı ziyaretçiye karışmaz');
+  assert.equal(bos[0].geriBildirim, 1);
+  const r = await gonder('/v1/olay', { p: 'pusula', z: 'ziyaretci-pus-0001', o: 'oturum-pus-0001', d: 'tr', c: 'mobil', e: [{ a: 'oturum:basla' }, { a: 'ekran', s: 'giris' }, { a: 'ekran', s: 'mine' }, { a: 'is:created', s: 'mine' }, { a: 'sure', s: 'mine', t: 12000 }] }, 'https://pusula.ysfdurak.com');
+  assert.equal(r.status, 200);
+  const [dolu] = await bul();
+  assert.equal(dolu.ziyaretci, 1);
+  assert.equal(dolu.ortPuan, 4);
+  const oku = async () => (await yonetim('/yonetim/p/pusula?gun=30')).text();
+  const sayfa = await oku();
+  for (const x of [/Giriş ekranı/, /Benim panom/, /İş oluşturdu/, /Ziyaretler: kim nereyi gezdi/, /Claude: panom/, /&lt;b&gt;güzel&lt;\/b&gt;/, /Ekran: İş listesi/, /pusula\.ysfdurak\.com\/yonetim\/istatistik/]) assert.match(sayfa, x);
+  assert.doesNotMatch(sayfa, /Eski web kaydı|kayıtta adı yok/);
+  assert.equal(sayfa.split('<h2>Geri bildirimler</h2>').length, 2, 'geri bildirim tek yerde');
+  EK_ACIK = false;
+  assert.match(await (await yonetim('/yonetim')).text(), /ek özet okunamadı/);
+  const yarim = await oku();
+  assert.match(yarim, /Okunamadı: uygulama kapalı olabilir/);
+  assert.match(yarim, /Benim panom/, 'ziyaretler yine görünür');
+  assert.equal((await bul())[0].ziyaretci, 1);
+  EK_ACIK = true;
 });
 
-test('dış okuyucu: anahtar yoksa istek atmaz, varsa Bearer ve gün gönderir', async () => {
-  const { disOkuyucu } = await import('../src/dis.js');
+test('ek okuyucu: anahtar yoksa istek atmaz, varsa Bearer ve gün gönderir', async () => {
+  const { ekOkuyucu } = await import('../src/ek.js');
   const istekler = [];
   const sahte = async (u, o) => { istekler.push([String(u), o.headers.Authorization]); return { ok: true, json: async () => ({ ziyaretci: 1 }) }; };
-  const ayar = { dis: { url: 'http://pusula:8080/ic/istatistik.json', anahtar: 'PA' } };
-  assert.equal(await disOkuyucu({}, { fetchFn: sahte })(ayar, 30), null);
+  const ayar = { ek: { url: 'http://pusula:8080/ic/istatistik.json', anahtar: 'PA' } };
+  assert.equal(await ekOkuyucu({}, { fetchFn: sahte })(ayar, 30), null);
   assert.equal(istekler.length, 0);
-  assert.deepEqual(await disOkuyucu({ PA: 'gizli' }, { fetchFn: sahte })(ayar, 90), { ziyaretci: 1 });
+  assert.deepEqual(await ekOkuyucu({ PA: 'gizli' }, { fetchFn: sahte })(ayar, 90), { ziyaretci: 1 });
   assert.deepEqual(istekler[0], ['http://pusula:8080/ic/istatistik.json?gun=90', 'Bearer gizli']);
 });
 
@@ -384,26 +387,25 @@ test('site özeti: giriş sayfası, geçişler, çıkış, uygulamaya geçiş ve
   assert.equal((await db.query('SELECT count(*)::int AS n FROM arama')).rows[0].n, 0);
 });
 
-test('cihaz ayrımı: mobil tarayıcı, masaüstü tarayıcı ve kurulu uygulama ayrı sayılır', async () => {
+test('cihaz payı: kurulu uygulama kendi cihazında sayılır, paylar 100 eder', async () => {
   const P = 'diyalog';
   const KOK = new URL(projeler[P].adres).origin;
   const ilk = await gonder('/v1/olay', { p: P, z: 'cihaz-ziyaretci-01', o: 'cihaz-oturum-0001', d: 'tr', c: 'mobil', k: '', e: [{ a: 'oturum:basla' }, { a: 'ekran', s: 'ana' }, { a: 'sure', s: 'ana', t: 30000 }] }, KOK);
   await gonder('/v1/olay', { p: P, z: 'cihaz-ziyaretci-02', o: 'cihaz-oturum-0002', d: 'tr', c: 'mobil', k: '', e: [{ a: 'oturum:basla' }, { a: 'ekran', s: 'ana' }, { a: 'sure', s: 'ana', t: 90000 }] }, KOK);
   await gonder('/v1/olay', { p: P, z: 'cihaz-ziyaretci-03', o: 'cihaz-oturum-0003', d: 'tr', c: 'masaustu', k: 'google.com', e: [{ a: 'oturum:basla' }, { a: 'ekran', s: 'ana' }, { a: 'sure', s: 'ana', t: 120000 }] }, KOK);
-  // Telefona kurulmuş uygulamadan açılan oturum mobil sayılmaz, kurulu uygulama sayılır.
+  // Telefona kurulmuş uygulamadan açılan oturum da mobildir; mobilin içinde ayrıca gösterilir.
   await gonder('/v1/olay', { p: P, z: 'cihaz-ziyaretci-01', o: 'cihaz-oturum-0004', d: 'tr', c: 'mobil', k: 'pwa', e: [{ a: 'oturum:basla' }, { a: 'ekran', s: 'ana' }, { a: 'sure', s: 'ana', t: 60000 }] }, KOK);
   assert.equal(ilk.status, 200, await ilk.text());
   const s = await (await yonetim(`/yonetim/p/${P}.json?gun=30`)).json();
   assert.deepEqual(s.kanallar, [
-    { kanal: 'mobil', kisi: 2, oturum: 2, payYuzde: 50, ortOturumSn: 60, toplamDk: 2 },
-    { kanal: 'masaustu', kisi: 1, oturum: 1, payYuzde: 25, ortOturumSn: 120, toplamDk: 2 },
-    { kanal: 'kurulu', kisi: 1, oturum: 1, payYuzde: 25, ortOturumSn: 60, toplamDk: 1 },
+    { kanal: 'mobil', kisi: 2, oturum: 3, ortOturumSn: 60, toplamDk: 3, payYuzde: 75, kurulu: { kisi: 1, oturum: 1, ortOturumSn: 60, toplamDk: 1 } },
+    { kanal: 'masaustu', kisi: 1, oturum: 1, ortOturumSn: 120, toplamDk: 2, payYuzde: 25, kurulu: null },
   ]);
   const html = await (await yonetim(`/yonetim/p/${P}?gun=30`)).text();
-  assert.match(html, /Mobil tarayıcı/);
-  assert.match(html, /Kurulu uygulama/);
+  assert.match(html, /<td>Mobil<\/td>/);
+  assert.match(html, /kurulu uygulamadan olanı/);
   const ana = await (await yonetim('/yonetim?gun=30')).text();
-  assert.match(ana, /%50 · %25 · 1 kurulu/);
+  assert.match(ana, /%75 · %25 · 1 kişi kurulu uygulamadan/);
 });
 
 test('ölçümü kapatan tarayıcının geçmiş ziyaretleri silinir (/v1/unut), başkasınınki kalır', async () => {

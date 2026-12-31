@@ -102,6 +102,18 @@ class Kapsam(unittest.TestCase):
         os.remove(os.path.join(d, 'deneme', '.github/workflows/portfoy-kurallari.yml'))
         self.assertEqual({t for _, t, _ in kapsam.denetle(env, depo_klasoru=d, bugun='2026-12-24', tum_envanter=False)}, {'kurallar'})
 
+    def test_bozma_testi_listesi_ve_haftalik_isi_birlikte_ister(self):
+        d, env = self._arayuzlu('deneme')
+        os.makedirs(os.path.join(d, 'deneme', 'tests'))
+        self.assertEqual(kapsam.bozmasiz(env, d), ['deneme'])
+        open(os.path.join(d, 'deneme', 'tests', 'bozma.json'), 'w').close()
+        self.assertEqual(kapsam.bozmasiz(env, d), ['deneme'], 'listesi var, haftalık koşusu yok: hiç koşmaz')
+        open(os.path.join(d, 'deneme', '.github', 'workflows', 'bozma.yml'), 'w').close()
+        self.assertEqual(kapsam.bozmasiz(env, d), [])
+        env['belge'] = {'tur': ['belge']}
+        os.makedirs(os.path.join(d, 'belge'))
+        self.assertEqual(kapsam.bozmasiz(env, d), [])
+
     def test_hoyratsiz_depo_bulgu(self):
         # 22 Aralık 2026: haftalık hoyrat testi olmayan 19 depo yalnız listeleniyordu.
         d, env = self._arayuzlu('deneme', 'tests/ekran/ekran.json')

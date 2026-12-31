@@ -52,6 +52,11 @@
 43 6 * * 6     zimmet            hoyrat.yml
 53 6 * * 6     nabiz             hoyrat.yml
 3 7 * * 6      ariza-defteri     hoyrat.yml
+# Taze altın sorular: yayındaki sürüme karşı, her hafta o günün tarihiyle yeni soru
+47 3 * * 0     sorgu-haritasi    surekli-kontrol.yml  tohum=bugun
+47 3 * * 0     video-zaman-etudu surekli-kontrol.yml  tohum=bugun
+47 3 * * 0     measure-sieve     surekli-kontrol.yml  tohum=bugun
+17 4 * * 0     destek-merkezi    kurum-yuku.yml       # 50 yetkili, 10 dakika gerçek yoğunluk
 3 4 * * 0      kiyas             hoyrat.yml
 13 4 * * 0     measure-sieve     hoyrat.yml
 23 4 * * 0     tesvik-laboratuvari hoyrat.yml
@@ -69,6 +74,7 @@
 17 8 * * 1    ysfdurak.github.io vaka-tutarlilik.yml
 47 8 * * 1    ysfdurak.github.io gezinme.yml
 17 9 * * 1    ysfdurak.com      dis-baglanti.yml
+17 5 * * 1    nabiz             bakim-seti.yml
 
 # Her ayın 1'i
 29 8 1 * *    ysfdurak.com      portfoy-turu.yml
@@ -94,6 +100,7 @@
 23 9 1 * *    kiyas             durum.yml
 23 9 1 * *    measure-sieve     durum.yml
 23 9 1 * *    nabiz             durum.yml
+23 9 1 * *    otopano           durum.yml
 23 9 1 * *    nabiz-analiz      durum.yml
 23 9 1 * *    sentetik-veri-atolyesi durum.yml
 23 9 1 * *    sirdas            durum.yml

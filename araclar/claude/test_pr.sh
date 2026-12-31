@@ -140,6 +140,31 @@ YUK_KOSU=$({ yk "ortak-yuk-testi · uzak=duzeltme · uzak,uzak-kurum" success 20
 YUK_KOSU='{"workflow_runs":[]}'; export YUK_KAPISI_GEREKCE="yalnız günlük iletisi değişti"; dene "yük kapısı: gerekçeyle bilerek atlandı" birlesti; unset YUK_KAPISI_GEREKCE
 CIKTI=$(cd "$T/ac" && bash "$BETIK" birlestir 1 2>&1 || true)
 [[ $CIKTI == *"inputs[dallar]=uzak=duzeltme"* && $CIKTI == *"inputs[hedefler]=uzak,uzak-kurum"* ]] && echo "ok   yük kapısı başlatma komutunu verdi" || { echo "HATA: yük kapısı komut vermedi: $CIKTI"; exit 1; }
+# Yük testi PR açılınca kendiliğinden başlar (30 Aralık 2026, #843: birleştir denince başlayan 26 dakikalık test baştan sona beklendi).
+eval "$(declare -f gh | sed '1s/^gh/gh_eski/')"; export -f gh_eski; export TASLAK_MI=false
+gh() {
+  case " $* " in
+    *" POST "*dispatches*) echo "$*" >> "$T/baslat.log" ;;
+    *" title="*) printf '7\nhttps://example.test/7\n' ;;
+    *"--jq \"\\(.draft)"*) echo "$TASLAK_MI duzeltme" ;;
+    *) gh_eski "$@" ;;
+  esac
+}
+export -f gh; export T
+erken() { # <ad> <beklenen başlatma sayısı> [ortam...]
+  local ad=$1 n=$2; shift 2; : > "$T/baslat.log"
+  (cd "$T/ac" && env "$@" bash "$BETIK" ac "x" "$T/aciklama.md" >/dev/null 2>&1) || { echo "HATA: $ad: ac düştü"; exit 1; }
+  [[ $(wc -l < "$T/baslat.log") == "$n" ]] && echo "ok   erken yük testi: $ad" || { echo "HATA: erken yük testi: $ad: $(cat "$T/baslat.log")"; exit 1; }
+}
+git -C "$T/ac" checkout -q -B duzeltme
+erken "sunucu kodu değişti → başladı" 1 A=1
+grep -q "inputs\[hedefler\]=uzak,uzak-kurum -f inputs\[dallar\]=uzak=duzeltme" "$T/baslat.log" && echo "ok   erken yük testi: hedef ve dal doğru" || { echo "HATA: $(cat "$T/baslat.log")"; exit 1; }
+erken "taslak PR → başlamadı" 0 TASLAK=1
+erken "YUK_ERKEN=0 → başlamadı" 0 YUK_ERKEN=0
+DOSYALAR='[{"filename":"docs/NOT.md"}]'; erken "yalnız belge → başlamadı" 0 A=1
+DOSYALAR='[{"filename":"emanet/api.py"}]'
+eval "$(declare -f gh_eski | sed '1s/^gh_eski/gh/')"; export -f gh
+git -C "$T/ac" checkout -q main
 # birlestir taban kapısı (25 Aralık 2026): ortak gece kuralını değiştiren ysfdurak.com PR'ı, o dalla bütün hedeflerde koşmuş
 # yeşil taban koşusu olmadan birleşmemeli. 24 Aralık'ta #666 ve #672 birleşti, eski sorunlar aynı gece bir anda kırmızıya döndü.
 export YUK_PROJELER="$T/yok.json" TABAN_DEPO; TABAN_DEPO=$(git -C "$T/ac" remote get-url origin | sed -E 's#(\.git)?$##; s#.*github\.com[:/]##')
@@ -161,3 +186,14 @@ TABAN_KOSU=$(tk "ortak-yuk-testi" success duzeltme 2026-12-24T09:00:00Z | yks); 
 DOSYALAR='[{"filename":"sablonlar/kurum-paketi/yuk/ajan.py"}]'; TABAN_KOSU=$(tk "ortak-yuk-testi" success | yks)
 dene "taban kapısı: ajan değişti, yük ve statik ajan koşuları yeşil" birlesti
 TABAN_KOSU='{"workflow_runs":[]}'; export TABAN_KAPISI_GEREKCE="yalnız yorum satırı"; dene "taban kapısı: gerekçeyle bilerek atlandı" birlesti; unset TABAN_KAPISI_GEREKCE
+# bekle (30 Aralık 2026): ilk kırmızıda durmalı; ysfdurak.com #840'ta kırmızı 2. dakikada belliyken 10 dakika beklendi.
+bekle_dene() {
+  export BEKLE_SATIR=$1 BEKLE_ILK=0 BEKLE_ARA=0 BEKLE_SINIR=0
+  gh() { case "$*" in *check-runs*) printf '%b' "$BEKLE_SATIR" ;; *) echo abc ;; esac; }; export -f gh
+  CIKTI=$(cd "$T/ac" && bash "$BETIK" bekle 1 2>&1) && KOD=0 || KOD=1
+  [[ $KOD == "$2" && $CIKTI == *"$3"* ]] && echo "ok   bekle: $3" || { echo "HATA: bekle ($3): $KOD $CIKTI"; exit 1; }
+}
+bekle_dene 'completed\tfailure\tkontrol\nin_progress\tnull\taltyapi\n' 1 "Kırmızı: kontrol"
+bekle_dene 'completed\tsuccess\tkontrol\nin_progress\tnull\taltyapi\n' 1 "hâlâ süren: altyapi"
+bekle_dene 'completed\tsuccess\tkontrol\ncompleted\tskipped\tx\n' 0 "Yeşil"
+bekle_dene '' 1 "Süre doldu"

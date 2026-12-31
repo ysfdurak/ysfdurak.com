@@ -24,6 +24,9 @@ içeriği örtmesi. Bilerek yana kayan tablo, üç noktayla kısaltılan yazı v
 ve (19 Aralık 2026'dan beri) ekranda kalmış artık için geçerlidir: veri aracının SQL `NULL`'u gösteren önizlemesi gibi bilerek gösterilen değer
 o alanla dışarıda bırakılır. İçerikte konu adı olarak geçen sözcük (Python dersinde pandas `NaN`) `"artik_izin": ["NaN"]` ile gerekçesiyle izinlidir.
 
+**Dosya seçici (27 Aralık 2026):** seçici açan düğme `dosya_secici(sayfa, eylem)` ile denenir; `expect_file_chooser` yakalamanın kurulmasını beklemediği
+için yüklü makinede olay kaçıyordu. Tıklanamayan "fotoğraf çek/seç" düğmesi artık "denetlenemedi" bulgusudur; kendi kamera ekranını açan düğme bulgu değildir.
+
 **Hata kutusu (24 Aralık 2026):** ekran açılır açılmaz (ayardaki adımlardan sonra, test başka bir şeye dokunmadan) hata kutusu görünüyorsa bulgudur.
 Kutu: yazısı görünen `role="alert"`, adı `hata`/`error` ile biten sınıf ya da kimlik (`form-hata`, `error-banner`), `.alert.danger`; ayrıca hangi öğede
 olursa olsun tarayıcının hata cümlesi (`X is not defined`, `Failed to fetch`; kod örneği `pre`/`code` hariç). Gizli ve boş kutu sayılmaz. Arıza Defteri'nin

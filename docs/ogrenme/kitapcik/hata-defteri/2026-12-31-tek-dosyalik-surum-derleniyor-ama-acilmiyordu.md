@@ -1,0 +1,12 @@
+<!-- bolum: Sunucu, yük ve yayın -->
+### Tek dosyalık sürüm derleniyor ama açılmıyordu
+**Etiket:** proje=measure-sieve · tarih=2026-12-31 · ciddiyet=orta · bulan=claude · uygulanir=statik
+**Nerede:** measure-sieve `tools/build-artifact.mjs` (bütün modülleri tek HTML dosyasında birleştirir).
+**Ne oldu:** Üretilen sayfa boş örnekle bile açılmıyor, "Cannot use import statement outside a module" hatası veriyordu. CI'daki derleme adımı yeşildi. Site etkilenmedi; yalnız tek dosyalık sürüm bozuktu.
+**Kök neden:** Betik `import` satırlarını düzenli ifadeyle çeviriyor. Sonradan eklenen `ortak-zaman.js` dosyasının adında tire vardı; ifade tireyi tanımıyordu, satır olduğu gibi kaldı. Dosya sıralı listeye de eklenmemişti. Betik çeviremediği satırı sessizce geçiyordu, CI da çıkan sayfayı hiç açmıyordu.
+**Nasıl yakalandı:** Power BI Desktop düğmesi aynı betiği kullanınca sayfa gerçek tarayıcıda açılıp denendi.
+**Düzeltme:** measure-sieve#75: ifade tireyi tanıyor, liste tamam, çevrilemeyen satırda ya da listede olmayan dosyada derleme hata veriyor.
+**Kural:** Bir dosya üreten derleme adımı, ürettiği dosya bir kez açılıp çalıştırılmadan yeşil sayılmaz. Metin çeviren betik, tanımadığı satırda durur.
+**Koruma:** measure-sieve `tests/ekran/desktop_dugmesi_testi.py`: üretilen sayfa gerçek tarayıcıda açılır, sayfa hatası varsa kırmızı (CI'da).
+**Türdeş:** `git grep -E "IIFE|[Tt]ek dosyal"`: ysfdurak.com@ff0017487c: 0 dosya eşleşti · ysfdurak.github.io@22856429c6: 0 dosya eşleşti · kiyas@e857595c6a: 0 dosya eşleşti · sorgu-haritasi@c854beedbc: 3 dosya eşleşti (ssms/build.mjs, .github/workflows/test.yml, ssms/src/ssms.mjs); esbuild kullanıyor ve çıkan sayfa `tests/ekran/ssms_testi.py` ile açılıyor, aynı hata yok · sentetik-veri-atolyesi@3ee50c6831: 0 dosya eşleşti · tesvik-laboratuvari@bdc5f3bd50: 0 dosya eşleşti · sirdas@9c5697f144: 0 dosya eşleşti · durus-ergonomi@f5f832ccf2: 0 dosya eşleşti · video-zaman-etudu@670abf1337: 0 dosya eşleşti · butce-sapmasi-rapor-otomasyonu@d24af936c0: 0 dosya eşleşti · kivilcim-zihin-oyunlari@01015d3717: 0 dosya eşleşti · kesit-sql@f8d6203074: 0 dosya eşleşti · kesit-python@b968e4cbda: 0 dosya eşleşti · kesit-powerbi@93a3cfdc74: 0 dosya eşleşti · kesit-istatistik@242c89c6db: 0 dosya eşleşti · kesit-excel@dd93e90e61: 0 dosya eşleşti · ingilizce-ogrenme-atolyesi@4ec583b88c: 0 dosya eşleşti · ShiftFlow@f9078bf968: 0 dosya eşleşti · warehouse-decision-lab@8f9e5b354b: 0 dosya eşleşti · otopano@f80ecbd63d: 0 dosya eşleşti
+**Anahtar:** derleme, tek dosya, import, sessiz geçme, tire

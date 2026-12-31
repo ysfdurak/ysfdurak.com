@@ -27,6 +27,22 @@ class Sure(unittest.TestCase):
         self.assertIn('takılıyor', self.bul((120, 'cancelled'), (5, 'success'))[0])
         self.assertEqual(self.bul((3, 'cancelled'), (5, 'success')), [])   # yeni gönderimle iptal edilen koşu
 
+    def test_kirmizi_kalan_haftalik_kosu(self):
+        k = lambda yol, sonuc, gun: {"path": f".github/workflows/{yol}", "conclusion": sonuc, "created_at": f"2026-12-{gun}T03:00:00Z"}
+        self.assertEqual(sure.kirmizi_kalan([k("hoyrat.yml", "failure", 27), k("hoyrat.yml", "failure", 26), k("hoyrat.yml", "success", 20),
+                                             k("test.yml", "success", 27), k("test.yml", "failure", 26), k("x.yml", "cancelled", 27)]), [("hoyrat.yml", "2026-12-26", 2)])
+
+    def test_son_yuz_kosuda_gorunmeyen_haftalik_test(self):
+        k = lambda yol, sonuc: {"path": f".github/workflows/{yol}", "conclusion": sonuc, "created_at": "2026-12-26T03:00:00Z"}
+        def oku(yol):
+            if "/workflows/7/" in yol:
+                return {"workflow_runs": [k("hoyrat.yml", "failure")]}
+            if yol.endswith("/workflows?per_page=100"):
+                return {"workflows": [{"id": i, "state": "active", "path": f".github/workflows/{f}"} for i, f in ((3, "test.yml"), (7, "hoyrat.yml"))]}
+            self.assertNotIn("/workflows/3/", yol)   # listede görünen ayrıca sorulmaz
+            return {"workflow_runs": [k("test.yml", "success")] * 100}
+        self.assertEqual(sure.kirmizi_kalan(sure.ana_kosular("x", oku)), [("hoyrat.yml", "2026-12-26", 1)])
+
     def test_istisna(self):
         i = {'d/t.yml/test': {'sinir_dk': 40, 'gerekce': 'x', 'bitis': '2027-01-31'}}
         self.assertEqual(self.bul((25, 'success'), istisna=i), [])
