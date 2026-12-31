@@ -76,6 +76,13 @@ olabilir: uygulamadaki ders (`ders:<kimlik>`) ve Google'dan gelinen okuma sayfas
   masaüstü ziyaretlerinin küçük bir kısmı (denemede 130'da 4) kişi olarak kaydedilebiliyordu.
 - **Testler:** `test/tutarli-panel.test.js`, `test/tarayici_acilis_test.py`, `sablonlar/olcum-ders/uret.test.mjs`.
 
+## Ziyaretler: kim nereyi gezdi? (31 Aralık 2026)
+
+Ekranlar tablosu herkesin toplamıdır; iki kişinin gezdiği yerler tek kişinin yolu gibi okunabiliyordu. Proje sayfasındaki **Ziyaretler** bölümü
+dönemin son 40 oturumunu ayrı satırda verir: başlama saati, "Kişi N", cihaz, kurulu uygulama mı, süre ve sırayla açılan ekranlar (`depo.ziyaretler`).
+"Kişi N" yalnız o sayfadaki sıradır; ziyaretçi ve oturum kimliği HTML'e de JSON'a da yazılmaz. Yeni veri toplanmaz, var olan kayıt oturuma göre dizilir.
+Kimliği adreste değişen ekran (`lab-toplam`) `projeler.json`'da `"lab-*"` ile adlandırılır ve tek satırda toplanır. Testler: `test/ziyaretler.test.js`.
+
 ## Uygulamayı kuranlar (olcum.js 16, 30 Aralık 2026)
 
 Kurulabilen uygulamada (PWA) kişi kurulumu bitirince `pwa:kuruldu` olayı gider (tarayıcının `appinstalled` olayı, sayfada bir kez).

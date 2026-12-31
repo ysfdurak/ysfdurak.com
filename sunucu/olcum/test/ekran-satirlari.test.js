@@ -52,7 +52,7 @@ test('hiçbir projede aynı adlı iki menü satırı çıkmaz; dersler birleşti
   for (const [p, v] of Object.entries(projeler)) {
     if (!v || typeof v !== 'object') continue;
     const es = ekranEsleri(v.ekranlar);
-    const adlar = Object.entries(v.ekranlar ?? {}).filter(([e]) => !/^(ders|sayfa):/.test(e) && !es[e]).map(([, ad]) => ad);
+    const adlar = Object.entries(v.ekranlar ?? {}).filter(([e]) => !/^(ders|sayfa):|\*$/.test(e) && !es[e]).map(([, ad]) => ad);
     assert.equal(new Set(adlar).size, adlar.length, p);
   }
   assert.deepEqual(ekranEsleri({ 'ders:a': 'X', 'ders:b': 'X', ana: 'Ana', home: 'Ana' }), { home: 'ana' });
