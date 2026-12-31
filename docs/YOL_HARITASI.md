@@ -242,8 +242,8 @@ Bağımsız doğrulama (Claude): Sırdaş'ın 3 ve WDL'nin girdi denetimi testle
 Hoyrat gibi her projede koşan genel tarama (kontrol listesi 37, `araclar/bozma/README.md`). Kural listesi her projenin işinden elle yazılır, bu yüzden
 sırayla girer. Bekleyenleri `kapsam.py` listeler; bütün depolar girince eksik olan bulgu sayılır.
 
-1. **Girdi:** Emanet, Pusula, Kalkan.
-2. **Sırada (çok kullanıcılı):** Zimmet, İvme, Destek Merkezi, Arıza Defteri, Nabız.
+1. **Girdi:** Emanet, Pusula, Kalkan (ana dalda). Zimmet, İvme, Destek Merkezi, Arıza Defteri, Nabız ("Sıradaki sürüm" taslağında; birleşince takvime Salı 04:13, 04:33, 04:53, 05:13, 05:33 eklenir).
+2. **Yöntem:** Listeyi yazınca önce GitHub'da koştur (dilimler yan yana), sonra yalnız açık çıkanlara test yaz; o kurallara `test` alanı ver.
 3. **Yanlış sayı riski olanlar:** Termin Olasılığı, Nabız Analiz, Bütçe Sapması, Kıyas, Measure Sieve, Sorgu Haritası, Zaman Etüdü, Duruş, WDL, Teşvik Laboratuvarı, ShiftFlow, Otopano, Sırdaş, Sorter Studio.
 4. **Ötekiler:** Diyalog, Aday, Kıvılcım, İngilizce, Kesit'ler (soru denetimleri ayrı: `kesit-python/tools/sinir.py`), Sentetik Veri, site.
 
