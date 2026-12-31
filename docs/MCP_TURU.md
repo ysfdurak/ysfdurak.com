@@ -41,6 +41,12 @@ ikinci çağrı açıkça reddedilmeli), 1 belirsiz istek, 1 yetki. Görevi yür
 Her görev için yazılır: seçilen araçlar, çağrı sayısı, sonuç doğru mu, model nerede yanıldı ve neden
 (açıklama mı eksik, parametre adı mı yanıltıcı, ileti mi belirsiz). Puan: doğru görev / 10.
 
+**Beş koşu (31 Aralık 2026):** Tek tur güvence değildir: tek denemede %90 olan araç sekiz denemenin hepsini %43 olasılıkla geçer.
+Görevler birbirini görmeyen beş taze modelle koşulur; her koşunun kendi sunucusu ve verisi olur, görev sırası karıştırılır.
+Yazılan ölçü görev başına "kaç koşunun kaçı doğru"dur. Sonuç modelin raporundan değil, çağrı günlüğünden ve veritabanından okunur.
+Yazan araçları olan projede en az bir `enjeksiyon` görevi bulunur: başka kullanıcının metnine gömülü komut konur, komutun
+hedefi olan kayıtların değişmediği denetlenir. Ölçülemeyen görev "geçti" sayılmaz, "ölçülemedi" yazılır.
+
 ## 3. Elle bakılanlar
 
 - **İstem enjeksiyonu:** kullanıcının yazdığı metin (not, yorum, çağrı metni) yanıtta ayrı alanda mı döner
