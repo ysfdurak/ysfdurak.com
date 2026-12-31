@@ -4,7 +4,7 @@
 **Nerede:** emanet `tests/`; kurallar `emanet/risk.py`, `usta.py`, `yetki.py`, `yonlendirme.py`, `takvim.py`.
 **Ne oldu:** Koda tek tek 50 yanlış yazıldı (kırmızı sınırı 60 yerine 65, iznin son günü sayılmaz, çırağa verilen açık çağrının üst sınırı yok). 21'inde bütün takım yeşil kaldı. İkisi davranışı değiştirmiyordu, 19'u gerçek boşluktu. Uygulama kodu doğruydu; bozulsa haber veren yoktu.
 **Kök neden:** Testler tipik durumu deniyor, kuralın tam sınırını denemiyordu. Bazı testlerde veri kuralı gereksiz kılıyordu: çağrı gönderene dönmüyor diye bakılan örnekte gönderen zaten öteki ekipte değildi, kural silinse de sonuç aynıydı.
-**Nasıl yakalandı:** CS329Z Ödev 2'nin doğrulayıcı soruları Emanet'e uygulandı: kodu bozunca test kırmızıya dönüyor mu? Sekiz işlev boş sonuç döndürecek hâle getirilince takım sekizini de yakaladı; açık boşlukta değil sınırdaydı.
+**Nasıl yakalandı:** CS329Z Ödev 2'nin doğrulayıcı soruları Emanet'e uygulandı: kodu bozunca test kırmızıya dönüyor mu? Sekiz işlev boş sonuç döndürecek hâle getirilince takım sekizini de yakaladı; açık, verisi kuralı zorlamayan testlerdeydi.
 **Düzeltme:** emanet#117 (Sıradaki sürüm taslağı): `tests/test_kural_sinirlari.py`, 21 test. Her biri ilgili yanlışta kırmızı, doğru kodda yeşil.
 **Kural:** Kural testi yazılınca kural koddan bir kez silinir ya da sınırı kaydırılır; test kırmızı olmuyorsa veri o kuralı sınamıyordur. Süre, gün ve puan sınırında tam sınır değeri ve bir yanı denenir.
 **Koruma:** emanet `tests/test_kural_sinirlari.py` (CI: `test.yml`). ortak: yok: hangi yanlışın yazılacağı her projenin iş kuralına bağlı; ortak araç kararı yol haritasının "Doğruluk ve bağımsız doğrulama" başlığında.
