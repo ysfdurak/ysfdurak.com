@@ -6,28 +6,38 @@ import { sentetikTablolari, temizle as sentetikTemizle } from './sentetik.js';
 
 const sayi = (v) => Number(v ?? 0);
 
-// Oturum kanalı: kurulu uygulama (PWA) penceresinden açılan oturum "kurulu"; diğerleri tarayıcıda mobil ya da masaüstü.
-const KANAL_SIRA = ['mobil', 'masaustu', 'kurulu', 'bilinmiyor'];
+// Cihaz payı: her oturum mobil ya da masaüstüdür, paylar 100'e tamamlanır. Kurulu uygulama (PWA) bir cihaz değil açılış
+// biçimidir (31 Aralık 2026): ayrı kanal sayılınca telefondaki kurulu uygulama mobil payını düşürüyordu. Cihazın içinde ayrıca gösterilir.
+const CIHAZ_SIRA = ['mobil', 'masaustu', 'bilinmiyor'];
 const kanalSql = (aralik) => `WITH o AS (
-    SELECT proje, oturum, max(cihaz) AS cihaz, bool_or(ad = 'oturum:basla' AND kaynak = 'pwa') AS pwa,
+    SELECT proje, oturum, COALESCE(max(cihaz), 'bilinmiyor') AS cihaz, COALESCE(bool_or(ad = 'oturum:basla' AND kaynak = 'pwa'), false) AS pwa,
       min(ziyaretci) AS ziyaretci, COALESCE(sum(sure_ms) FILTER (WHERE ad = 'sure'), 0) AS sure
     FROM olay WHERE ${aralik} AND ad <> 'geri_bildirim' GROUP BY proje, oturum)
-  SELECT proje, CASE WHEN pwa THEN 'kurulu' ELSE COALESCE(cihaz, 'bilinmiyor') END AS kanal,
-    count(DISTINCT ziyaretci) AS kisi, count(*) AS oturum, sum(sure) AS sure
-  FROM o GROUP BY 1, 2`;
-function kanallar(rows) {
-  const toplam = rows.reduce((t, r) => t + sayi(r.oturum), 0);
-  return rows
-    .map((r) => ({
-      kanal: r.kanal,
-      kisi: sayi(r.kisi),
-      oturum: sayi(r.oturum),
-      payYuzde: toplam ? Math.round((sayi(r.oturum) / toplam) * 100) : 0,
-      ortOturumSn: sayi(r.oturum) ? Math.round(sayi(r.sure) / sayi(r.oturum) / 1000) : 0,
-      toplamDk: Math.round((sayi(r.sure) / 60000) * 10) / 10,
-    }))
-    .sort((a, b) => KANAL_SIRA.indexOf(a.kanal) - KANAL_SIRA.indexOf(b.kanal));
+  SELECT proje, cihaz, pwa, count(DISTINCT ziyaretci) AS kisi, count(*) AS oturum, sum(sure) AS sure
+  FROM o GROUP BY GROUPING SETS ((proje, cihaz), (proje, cihaz, pwa), (proje, pwa))`;
+/** Tam sayı yüzdeler toplamı 100 kalsın: artan puan en büyük küsurata gider. */
+export function paylar(sayilar) {
+  const toplam = sayilar.reduce((t, n) => t + n, 0);
+  if (!toplam) return sayilar.map(() => 0);
+  const ham = sayilar.map((n) => (n * 100) / toplam);
+  const pay = ham.map(Math.floor);
+  const sira = ham.map((h, i) => [h - pay[i], i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+  for (let i = 0, kalan = 100 - pay.reduce((t, n) => t + n, 0); i < kalan; i++) pay[sira[i][1]] += 1;
+  return pay;
 }
+function kanalOzet(r) {
+  const n = sayi(r?.oturum);
+  return { kisi: sayi(r?.kisi), oturum: n, ortOturumSn: n ? Math.round(sayi(r.sure) / n / 1000) : 0, toplamDk: Math.round((sayi(r?.sure) / 60000) * 10) / 10 };
+}
+function kanallar(rows) {
+  const cihazlar = rows.filter((r) => r.cihaz != null && r.pwa == null).sort((a, b) => CIHAZ_SIRA.indexOf(a.cihaz) - CIHAZ_SIRA.indexOf(b.cihaz));
+  const pay = paylar(cihazlar.map((r) => sayi(r.oturum)));
+  return cihazlar.map((r, i) => {
+    const k = rows.find((x) => x.cihaz === r.cihaz && x.pwa === true);
+    return { kanal: r.cihaz, ...kanalOzet(r), payYuzde: pay[i], kurulu: k ? kanalOzet(k) : null };
+  });
+}
+const kuruluKisi = (rows) => sayi(rows.find((r) => r.cihaz == null && r.pwa === true)?.kisi);
 export const AD = /^[a-z0-9_:-]{1,48}$/;
 const TZ = 'Europe/Istanbul';
 const gunSql = (kolon) => `to_char(${kolon} AT TIME ZONE '${TZ}', 'YYYY-MM-DD')`;
@@ -290,6 +300,7 @@ export async function genelOzet(db, gun) {
        count(DISTINCT ziyaretci) AS ziyaretci,
        count(DISTINCT oturum) FILTER (WHERE ad <> 'geri_bildirim') AS oturum,
        COALESCE(sum(sure_ms) FILTER (WHERE ad = 'sure'), 0) AS sure,
+       count(DISTINCT ziyaretci) FILTER (WHERE ad = 'pwa:kuruldu') AS kuran,
        max(at) AS son
      FROM olay WHERE at >= ${donemBasi(1)} GROUP BY proje`,
     [String(gun)],
@@ -317,7 +328,9 @@ export async function genelOzet(db, gun) {
       ziyaretci: sayi(r.ziyaretci),
       oturum: sayi(r.oturum),
       geriDonen: gdMap.get(r.proje) ?? 0,
+      kuran: sayi(r.kuran),
       kanallar: kanallar(kanalRows.filter((k) => k.proje === r.proje)),
+      kuruluKisi: kuruluKisi(kanalRows.filter((k) => k.proje === r.proje)),
       ortOturumDk: sayi(r.oturum) ? Math.round((sayi(r.sure) / sayi(r.oturum) / 60000) * 10) / 10 : 0,
       ortOturumSn: sayi(r.oturum) ? Math.round(sayi(r.sure) / sayi(r.oturum) / 1000) : 0,
       geriBildirim: f ? sayi(f.adet) : 0,
@@ -462,7 +475,7 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
     for (const parca of ifade.split('|')) {
       // Açılış kaydı dönemin dışında kalan ya da kaybolan ziyaretçi de uygulamayı açmıştır: kaydı olan herkes sayılır.
       if (parca === 'oturum:basla') kosullar.push(`ad <> 'geri_bildirim'`);
-      else if (parca === '*islem') kosullar.push(`(ad NOT IN ('ekran','sure','oturum:basla','oturum:giris','geri_bildirim','hata') AND ad NOT LIKE 'indir:%')`);
+      else if (parca === '*islem') kosullar.push(`(ad NOT IN ('ekran','sure','oturum:basla','oturum:giris','geri_bildirim','hata') AND ad NOT LIKE 'indir:%' AND ad <> 'pwa:kuruldu')`);
       else if (parca === '*gecis') kosullar.push(`ad LIKE 'gecis:%'`);
       else if (parca.startsWith('ekran:') && parca.endsWith('*')) {
         // Önek (Kesit, 21 Aralık 2026): 'ekran:ders:*' herhangi bir dersi açan kişidir; ders kimlikleri yüzlerce.
@@ -497,7 +510,7 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
   });
 
   const ekranAdi = (e) => (e === ESKI_DERS ? ESKI_DERS_ADI : ayar.ekranlar?.[e] ?? e);
-  const olayAdi = (a) => ayar.olaylar?.[a] ?? a;
+  const olayAdi = (a) => ayar.olaylar?.[a] ?? (a === 'pwa:kuruldu' ? 'Uygulamayı cihazına kurdu' : a);
   return {
     proje,
     gun,

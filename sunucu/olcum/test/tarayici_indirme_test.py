@@ -51,17 +51,19 @@ def calistir():
         for kimlik in ['surum', 'dosya', 'kod', 'yabanci', 'yerel', 'niteligi', 'sayfa']:
             s.click('#' + kimlik)
         s.wait_for_timeout(300)
+        # Uygulama kurulumu (olcum.js 16): tarayıcının appinstalled olayı bir kez sayılır.
+        s.evaluate("for (let i = 0; i < 2; i++) window.dispatchEvent(new Event('appinstalled'))")
         # Son tıklama sayfayı GitHub'a götürür: olay sayfadan çıkmadan gitmeli.
         s.click('#gecis')
         s.wait_for_load_state()
         s.wait_for_timeout(500)
         b.close()
-    return [e['a'] for e in gelen if e['a'].startswith('indir:')]
+    return [e['a'] for e in gelen if e['a'].startswith(('indir:', 'pwa:'))]
 
 
 if __name__ == '__main__':
     indir = calistir()
-    beklenen = ['indir:durus-ergonomi', 'indir:sorgu-haritasi', 'indir:durus', 'indir:durus', 'indir:ivme-oneri-kaizen']
+    beklenen = ['indir:durus-ergonomi', 'indir:sorgu-haritasi', 'indir:durus', 'indir:durus', 'indir:ivme-oneri-kaizen', 'pwa:kuruldu']
     hata = []
     if sorted(indir) != sorted(beklenen):
         hata.append(f'indirme olayları {indir}, beklenen {beklenen}')
