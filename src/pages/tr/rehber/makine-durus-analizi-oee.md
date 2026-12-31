@@ -127,7 +127,7 @@ Performans %100'ü geçiyorsa ideal hız düşük tanımlanmıştır ya da adet 
 
 ### %85 dünya sınıfı mı?
 
-Sık anılan "%85 dünya sınıfı OEE" (kullanılabilirlik %90 × performans %95 × kalite %99,9) Seiichi Nakajima'nın üretim hatları için verdiği bir kıyastır. Depo ekipmanında yol gösterici olarak kullanılabilir ama **hedef olarak konmamalıdır.** Kendi ekipmanınızın geçen ayki değerini kıyas almak daha anlamlıdır.
+Sık anılan "%85 dünya sınıfı OEE" Seiichi Nakajima'nın üretim için verdiği bir kıyastır: kullanılabilirlik %90'ın, performans %95'in, kalite %99'un üstünde. (Bazı kaynaklarda kalite %99,9 yazar; kitaptaki eşik %99'dur.) Depo ekipmanında yol gösterici olarak kullanılabilir ama **hedef olarak konmamalıdır.** Kendi ekipmanınızın geçen ayki değerini kıyas almak daha anlamlıdır.
 
 ## 4. adım: Pareto ile önceliği bulmak
 

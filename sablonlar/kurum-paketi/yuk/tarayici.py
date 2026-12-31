@@ -81,7 +81,7 @@ def kullanici(no: int, rol: str, a, sen, bitis: float, sonuc, kilit, har: str | 
                 except Exception as e:  # adım başarısız: kaydet, sayfayı yenileyip devam et
                     with kilit:
                         sonuc["basarisiz"][ad] += 1
-                        sonuc["ornek_hata"].setdefault(ad, f"{type(e).__name__}: {str(e)[:200]}")
+                        sonuc["ornek_hata"].setdefault(ad, f"{type(e).__name__}: {str(e)[:200]}" + ekran_iletisi(sayfa))
                     sayfa.reload()
                 # düşünme süresi: kullanıcı ekranı okur, yazar
                 # Senaryo rol başına kendi süresini verebilir (DUSUNME = {"acan": (20, 60)}): sahada çağrı açan biri
@@ -99,6 +99,17 @@ def kullanici(no: int, rol: str, a, sen, bitis: float, sonuc, kilit, har: str | 
             tarayici.close()
 
 
+def ekran_iletisi(sayfa) -> str:
+    """Adım düştüğünde ekranın kullanıcıya ne dediği. Nabız, 30 Aralık 2026: ekran "arıza türü seçilmeli" diyordu, günlükte
+    yalnız "Timeout 30000ms" vardı; uygulama hatası mı senaryo eksiği mi haftalarca anlaşılmadı."""
+    try:
+        m = sayfa.evaluate("""() => [...document.querySelectorAll('[role=alert], [role=status], [aria-live], .hata, .uyari-kutu')]
+          .map((e) => (e.innerText || '').trim()).filter(Boolean).join(' | ').slice(0, 200)""")
+    except Exception:  # noqa: BLE001 — sayfa kapanmış olabilir
+        return ""
+    return f" · ekranda: {m}" if m else ""
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--adres", required=True)
@@ -114,7 +125,8 @@ def main():
 
     sen = senaryo_yukle(a.senaryo)
     havuz = [r for r, w in sen.ROLLER.items() for _ in range(w)]
-    roller = [havuz[i % len(havuz)] for i in range(a.kullanici)]
+    # 0: rol başına bir tarayıcı (yalnız kayıt gerektiğinde; komşu projeler)
+    roller = [havuz[i % len(havuz)] for i in range(a.kullanici)] if a.kullanici else list(dict.fromkeys(havuz))
     sonuc = {"sure": defaultdict(list), "basarisiz": defaultdict(int), "ornek_hata": {}, "konsol": [], "adim": 0}
     kilit = threading.Lock()
     bitis = time.time() + a.sure
@@ -135,14 +147,14 @@ def main():
         t.join()
 
     rapor = {
-        "kullanici": a.kullanici, "agirlik": sen.ROLLER, "roller": {r: roller.count(r) for r in set(roller)}, "sure_sn": a.sure,
+        "kullanici": len(roller), "agirlik": sen.ROLLER, "roller": {r: roller.count(r) for r in set(roller)}, "sure_sn": a.sure,
         "adim_sayisi": sonuc["adim"],
         "adimlar": {ad: {"n": len(d), "p50_ms": round(statistics.median(d)), "p95_ms": round(yuzdelik(d, 95)), "en_cok_ms": round(max(d))}
                     for ad, d in sorted(sonuc["sure"].items()) if d},
         "basarisiz": dict(sonuc["basarisiz"]), "ornek_hata": sonuc["ornek_hata"],
         "konsol_hata": sorted(set(sonuc["konsol"]))[:30],
     }
-    print(f"{a.kullanici} tarayıcı, {a.sure} sn, {sonuc['adim']} adım")
+    print(f"{len(roller)} tarayıcı, {a.sure} sn, {sonuc['adim']} adım")
     print(f"{'adım':28} {'n':>5} {'p50':>7} {'p95':>7} {'en çok':>8}")
     for ad, v in rapor["adimlar"].items():
         print(f"{ad:28} {v['n']:>5} {v['p50_ms']:>6}ms {v['p95_ms']:>6}ms {v['en_cok_ms']:>7}ms")

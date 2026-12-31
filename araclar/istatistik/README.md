@@ -10,7 +10,7 @@ hepsini gizli `ysfdurak/istatistik` deposuna yazar ve bizim ürettiğimiz trafi�
 | ghcr paket indirmesi | ghcr görünürlük denetimi (14 Aralık 2026'ya kadar manifest GET'i), elle çekilen imaj | Sayfadaki günlük döküm − o gün denetimin çalışma sayısı − `kendi-indirmeler.json` |
 | Release dosyası indirmesi | Bizim indirdiğimiz dosyalar | Birikimli sayı − `kendi-indirmeler.json` |
 | Depo klonu | Her Actions işi (atlananlar hariç), her Workers Builds derlemesi | Günlük klon − o günkü iş sayısı − Workers derlemesi − elle kayıt. İkisi de commit başına tek check-runs isteğiyle sayılır (22 Aralık 2026) |
-| Ziyaret | Sahibin kendi gezintisi | Ayrılamaz; GitHub dışından gelen yönlendirme (glama.ai, reddit, google…) organik işarettir |
+| Ziyaret | Sahibin kendi gezintisi | Kişi olarak ayrılamaz, sayfa türüyle kabaca ayrılır ("Ziyaretin türü"); GitHub dışından gelen yönlendirme (glama.ai, reddit, google…) organik işarettir |
 
 **Toplu (19 Aralık 2026):** Kaynağı bilinmeyen ama kullanıcıya benzemeyen indirme ayrı sütundur, organiğe girmez.
 - *Paket:* Aynı gün paketlerin yarısından çoğu (en az 3) birden indirildiyse o günün bütün indirmeleri toplu sayılır
@@ -20,6 +20,9 @@ hepsini gizli `ysfdurak/istatistik` deposuna yazar ve bizim ürettiğimiz trafi�
   inenlerin en küçüğü toplu sayılır (22 Aralık 2026). Tek dosyalı sürümde sürüm içi örüntü
   görülemez; onun yerine iki arşiv kaydı arasında en az üç ayrı tek dosyalı sürüm birden indiyse ortak artış toplu
   sayılır (25 Aralık 2026: Video Zaman Etüdü'nün dört eski sürümü). Son sürümle bir öncekini indiren kullanıcı organik kalır.
+- *Tek dosyalı sürümün ilk indirmesi* (31 Aralık 2026): her yeni sürümün bütün dosyalarını birer kez çeken, kim olduğu
+  bilinmeyen bir tarayıcı var (19–30 Aralık'ta çıkan 204 sürümün 198'i). Çok dosyalı sürümde sürüm içi kural bunu ayırır;
+  tek dosyalıda (Video İş Etüdü) ilk indirme toplu sayılır. Gerçek bir ilk kullanıcı da düşebilir.
 - *Denetim kuralı* (`kurallar`) paketin bütün 30 günlük dökümüne uygulanır, yalnız arşivin tuttuğu günlere değil.
 
 Kalan "organik" hâlâ üst sınırdır. Gerçek ilginin en güvenilir işareti yıldız ve GitHub dışından gelen yönlendirmedir.
@@ -66,3 +69,10 @@ python3 -m unittest araclar/istatistik/test_arsiv.py
 **Yeni organik indirmeler (26 Aralık 2026):** Raporun "Son kayıttan beri organik sayılan indirmeler" tablosu, organik
 sayısı artan depoları ve o arada inen dosyaları adıyla yazar. Deneme için indirilen dosya `kendi-indirmeler.json`'a
 eklenince tablodan düşer. Kullanıcıya bağlantı verilip indirtilen dosya da bizim indirmemizdir.
+
+**Depolar arası tarama (27 Aralık 2026):** İki arşiv kaydı arasında aynı tür paket (`web.zip`, `kaynak.zip`,
+`kurulum-kiti.zip`) en az beş ayrı depoda birden fazladan indiyse her depoda ortak olan adet toplu sayılır, fazlası
+organik kalır (`portfoy_taramasi`). Arşivin ilk kaydından (19 Aralık 2026) önceki indirmelere uygulanmaz.
+
+**Ziyaretin türü (28 Aralık 2026):** Raporun aynı adlı tablosu sayfaları ana sayfa, sürüm, belge ve kod, iş sayfası diye
+ayırır. İş sayfaları (PR, issue, dal, iş akışı) bizim gezintimiz sayılır. Site ve profil depoları tabloya girmez.

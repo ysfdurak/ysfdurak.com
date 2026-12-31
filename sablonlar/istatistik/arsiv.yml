@@ -22,7 +22,7 @@ concurrency:
 jobs:
   arsivle:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 20
     steps:
       - name: Depo gizli mi
         # Trafik, yönlendiren siteler ve indirmeler herkese açık bir depoya yazılmasın.

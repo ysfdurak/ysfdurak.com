@@ -40,12 +40,7 @@ const botNotu = (b) =>
     : '';
 
 /** Ölçüm sağlığı hücresi: son sentetik test kaydı (.github/workflows/olcum-saglik.yml). 26 saatten eskiyse kırmızı. */
-export function saglikHucre(a, iso, o = {}) {
-  // Kendi ölçümünü tutan proje (Pusula) olcum.js kullanmaz; sentetik test oraya girmez. Burada gösterilen, özetin şu an
-  // iç ağdan okunabildiğidir (bağlantı ve anahtar sağlam). Pusula'nın kendi olay kaydı ayrıca test edilmez.
-  if (a.dis) return o.ulasilamadi
-    ? '<span class="etiket yeni" title="Projenin kendi ölçüm özeti okunamadı (servis kapalı ya da anahtar farklı)">✗ okunamıyor</span>'
-    : '<span title="Kendi ölçümü: özet iç ağdan okunabiliyor. Uçtan uca sentetik test bu projeye uygulanmaz.">✓ özet okunuyor</span>';
+export function saglikHucre(iso) {
   if (!iso) return '<span class="alt" title="Bu projeden henüz ölçüm testi kaydı yok">–</span>';
   const saat = (Date.now() - new Date(iso).getTime()) / 3600e3;
   const ne = saat < 1 ? 'az önce' : saat < 48 ? `${Math.floor(saat)} sa önce` : `${Math.floor(saat / 24)} gün önce`;
@@ -61,19 +56,19 @@ export function anaSayfa(projeler, ozet, gun, { kurulumlar = [], surumler = [], 
     .filter(([k]) => !k.startsWith('_'))
     .map(([k, a]) => {
       const o = ozet.find((x) => x.proje === k) || {};
-      const notu = a.dis ? ` <span class="etiket">${o.ulasilamadi ? 'ulaşılamadı' : 'kendi ölçümü'}</span>` : '';
+      const notu = o.ekOkunamadi ? ' <span class="etiket yeni" title="Claude kullanımı ve geri bildirim uygulamadan okunamadı; ziyaretçi sayıları etkilenmez.">ek özet okunamadı</span>' : '';
       return `<tr><td><a href="/yonetim/p/${encodeURIComponent(k)}?gun=${gun}">${kac(a.ad || k)}</a>${notu}</td>
-<td class="sag">${o.ziyaretci ?? 0}</td><td class="sag">${o.geriDonen ?? 0}</td><td class="sag" style="white-space:nowrap">${o.kanallar ? kanalKisa(o.kanallar) : '–'}</td><td class="sag">${o.ortOturumSn == null ? '–' : sureYaz(o.ortOturumSn)}</td>
+<td class="sag">${o.ziyaretci ?? 0}</td><td class="sag">${o.geriDonen ?? 0}</td><td class="sag" style="white-space:nowrap">${o.kanallar ? kanalKisa(o.kanallar, o.kuruluKisi) : '–'}${o.kuran ? ` · <b title="Bu dönemde uygulamayı cihazına kuran kişi">${o.kuran} yeni kurulum</b>` : ''}</td><td class="sag">${o.ortOturumSn == null ? '–' : sureYaz(o.ortOturumSn)}</td>
 <td class="sag">${o.geriBildirim ?? 0}${o.yeniGeriBildirim ? ` <span class="etiket yeni">${o.yeniGeriBildirim} yeni</span>` : ''}</td>
 <td class="sag">${o.ortPuan ?? '–'}</td>
-<td class="sag">${o.hata?.tur ? `<span class="etiket yeni" title="${o.hata.adet} kez">${o.hata.tur} tür</span>` : a.dis ? '–' : '0'}</td>
-<td class="sag" style="white-space:nowrap">${saglikHucre(a, saglik.son?.[k], o)}</td></tr>`;
+<td class="sag">${o.hata?.tur ? `<span class="etiket yeni" title="${o.hata.adet} kez">${o.hata.tur} tür</span>` : '0'}</td>
+<td class="sag" style="white-space:nowrap">${saglikHucre(saglik.son?.[k])}</td></tr>`;
     })
     .join('');
   return sayfa(
     'Projeler',
     `<p class="alt"><b>ysfdurak.com</b> · ortak ölçüm</p><h1>Projeler</h1>${donemSec('/yonetim', gun)}${saglikNotu(saglik.bekci)}${botNotu(botTemizligi)}
-<div class="tablo-kaydir"><table><tr><th>Proje</th><th class="sag">Ziyaretçi</th><th class="sag">Geri dönen</th><th class="sag" title="Oturumların mobil ve masaüstü tarayıcı payı; kurulu uygulamadan açılan oturum sayısı">Mobil · Masaüstü</th><th class="sag">Ort. oturum</th><th class="sag">Geri bildirim</th><th class="sag">Ort. puan</th><th class="sag" title="Tarayıcıda yakalanan JavaScript hatası (farklı ileti sayısı)">Hata</th><th class="sag" title="Günlük ölçüm testi: gerçek tarayıcı sayfayı açtı ve kaydı buraya ulaştı mı? 26 saatten eskiyse kırmızı. Sayımlara girmez.">Ölçüm testi</th></tr>${satirlar}</table></div>
+<div class="tablo-kaydir"><table><tr><th>Proje</th><th class="sag">Ziyaretçi</th><th class="sag">Geri dönen</th><th class="sag" title="Bütün oturumların mobil ve masaüstü payı (kurulu uygulama dahil); kurulu uygulamayı (PWA) açan kişi; yeni kurulum: bu dönemde cihazına kuran kişi">Mobil · Masaüstü</th><th class="sag">Ort. oturum</th><th class="sag">Geri bildirim</th><th class="sag">Ort. puan</th><th class="sag" title="Tarayıcıda yakalanan JavaScript hatası (farklı ileti sayısı)">Hata</th><th class="sag" title="Günlük ölçüm testi: gerçek tarayıcı sayfayı açtı ve kaydı buraya ulaştı mı? 26 saatten eskiyse kırmızı. Sayımlara girmez.">Ölçüm testi</th></tr>${satirlar}</table></div>
 <p class="alt">Kişiler tarayıcıda üretilen rastgele bir kimliğin sunucuda yeniden karıştırılmış hâliyle sayılır; ad, e-posta, IP ya da girilen içerik tutulmaz. <a href="/yonetim/ozet.json?gun=${gun}">JSON</a></p>
 ${indirmeBolumu(projeler, indirme, gun)}
 ${kurulumBolumu(projeler, kurulumlar, surumler, gun)}`,
@@ -96,17 +91,32 @@ export function indirmeBolumu(projeler, t, gun) {
 <p class="alt"><a href="/yonetim/indirme.json?gun=${gun}">JSON</a></p>`;
 }
 
-export const KANAL_ADI = { mobil: 'Mobil tarayıcı', masaustu: 'Masaüstü tarayıcı', kurulu: 'Kurulu uygulama', bilinmiyor: 'Bilinmiyor' };
+export const KANAL_ADI = { mobil: 'Mobil', masaustu: 'Masaüstü', bilinmiyor: 'Bilinmiyor' };
 export function kanalSatirlari(k) {
-  if (!k.length) return '<tr><td colspan="6" class="alt">Henüz veri yok.</td></tr>';
-  return k.map((x) => `<tr><td>${KANAL_ADI[x.kanal] ?? kac(x.kanal)}</td><td class="sag">${x.kisi}</td><td class="sag">${x.oturum}</td><td class="sag">%${x.payYuzde}</td><td class="sag">${sureYaz(x.ortOturumSn)}</td><td class="sag">${x.toplamDk}</td></tr>`).join('');
+  if (!k?.length) return '<tr><td class="alt" colspan="6">Henüz veri yok.</td></tr>';
+  const satir = (ad, x, pay) => `<tr><td>${ad}</td><td class="sag">${x.kisi}</td><td class="sag">${x.oturum}</td><td class="sag">${pay}</td><td class="sag">${sureYaz(x.ortOturumSn)}</td><td class="sag">${x.toplamDk}</td></tr>`;
+  return k.map((x) => satir(KANAL_ADI[x.kanal] ?? kac(x.kanal), x, `%${x.payYuzde}`)
+    + (x.kurulu ? satir('<span class="alt">&nbsp;&nbsp;↳ bunun kurulu uygulamadan olanı</span>', x.kurulu, '') : '')).join('');
 }
-/** Ana sayfa için kısa cihaz dağılımı: oturum payı. */
-const kanalKisa = (k = []) => {
+/** Ana liste için kısa yazım: "%67 · %33 · 1 kişi kurulu uygulamadan". Paylar bütün oturumların cihazıdır; kurulu ayrı bir pay değildir. */
+const kanalKisa = (k = [], kurulu = 0) => {
   const pay = (ad) => k.find((x) => x.kanal === ad)?.payYuzde ?? 0;
-  const kurulu = k.find((x) => x.kanal === 'kurulu')?.oturum ?? 0;
-  return `%${pay('mobil')} · %${pay('masaustu')}${kurulu ? ` · ${kurulu} kurulu` : ''}`;
+  return `%${pay('mobil')} · %${pay('masaustu')}${kurulu ? ` · ${kurulu} kişi kurulu uygulamadan` : ''}`;
 };
+
+const saatYaz = (iso) => new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+/** Her ziyaret ayrı satır: ne zaman, kaçıncı kişi, hangi cihaz, sırayla açtığı ekranlar ve süreleri. */
+export function ziyaretBolumu(liste = []) {
+  if (!liste.length) return '';
+  const adim = (a) => `${kac(a.ad)} <span class="alt">${sureYaz(a.sn)}</span>`;
+  const yol = (l) => {
+    if (l.length <= 12) return l.map(adim).join(' → ');
+    return `${l.slice(0, 10).map(adim).join(' → ')}<details><summary class="alt">${l.length - 10} ekran daha</summary>→ ${l.slice(10).map(adim).join(' → ')}</details>`;
+  };
+  const satir = (z) => `<tr><td style="white-space:nowrap">${saatYaz(z.basla)}</td><td style="white-space:nowrap">Kişi ${z.kisi}</td><td>${KANAL_ADI[z.cihaz] ?? 'Bilinmiyor'}${z.kurulu ? '<br><span class="alt">kurulu uygulama</span>' : ''}${z.kurdu ? '<br><span class="alt">cihazına kurdu</span>' : ''}</td><td class="sag" style="white-space:nowrap">${sureYaz(z.sn)}</td><td>${z.adimlar.length ? yol(z.adimlar) : '<span class="alt">Ekran kaydı yok</span>'}</td></tr>`;
+  return `<h2>Ziyaretler: kim nereyi gezdi?</h2><div class="tablo-kaydir"><table><tr><th>Başladı</th><th>Kişi</th><th>Cihaz</th><th class="sag">Süre</th><th>Sırayla açtığı ekranlar</th></tr>${liste.map(satir).join('')}</table></div>
+<p class="alt">Bu dönemin son ${liste.length} ziyareti, en yenisi üstte. "Kişi 1" yalnız bu sayfadaki sıradır, kim olduğu bilinmez; aynı numara aynı tarayıcıdır. Başka tarayıcı ya da cihaz ayrı kişi sayılır. Ekranın yanındaki süre, o açılışta etkin geçen süredir.</p>`;
+}
 
 /** Çok sayfalı site için ek bölümler: giriş sayfaları, sayfa geçişleri, çıkışlar, uygulamaya geçiş, arama. */
 export function siteBolumu(t) {
@@ -166,12 +176,17 @@ export function projeSayfasi(ad, s) {
     )
     .join('');
   const ilk = s.huni[0]?.kisi || 1;
-  const huni = s.huni
+  const huniSatirlari = (adimlar) => adimlar
     .map((h) => `<tr><td>${kac(h.adim)}</td><td class="sag">${h.kisi}</td><td style="width:40%"><div class="cubuk" style="width:${Math.round((h.kisi / ilk) * 100)}%"></div></td></tr>`)
     .join('');
+  const yan = s.huni.filter((h) => h.yan);
+  const huni = huniSatirlari(s.huni.filter((h) => !h.yan));
+  const yanYol = yan.length
+    ? `<h3 style="font-size:15px">Ayrı giriş yolu: ders okuma sayfası</h3><p class="alt">Çoğunlukla Google'dan gelinir. Uygulamayı doğrudan açan kişi bu sayfalara uğramaz; buradaki 0 kayıp değildir.</p><table>${huniSatirlari(yan)}</table>`
+    : '';
   const bos = (n, m) => `<tr><td colspan="${n}" class="alt">${m}</td></tr>`;
   const ekranlar = s.ekranlar.length
-    ? s.ekranlar.map((e) => `<tr><td>${kac(e.ad)}${e.tanimsiz ? ' <span class="alt" title="Bu ad projeler.json → ekranlar listesinde yok: gelen ad ile kayıttaki ad eşleşmiyor olabilir.">(kayıtta adı yok)</span>' : ''}</td><td class="sag">${e.kisi}</td><td class="sag">${e.goruntulenme}</td><td class="sag">${e.ortSn}</td><td class="sag">${e.toplamDk}</td></tr>`).join('')
+    ? s.ekranlar.map((e) => `<tr><td>${kac(e.ad)}${e.tanimsiz ? ' <span class="alt" title="Bu ad projeler.json → ekranlar listesinde yok: gelen ad ile kayıttaki ad eşleşmiyor olabilir.">(kayıtta adı yok)</span>' : ''}</td><td class="sag">${e.kisi}</td><td class="sag">${e.goruntulenme}</td><td class="sag" style="white-space:nowrap">${sureYaz(e.ortSn)}</td><td class="sag">${e.toplamDk}</td></tr>`).join('')
     : bos(5, 'Henüz ekran verisi yok.');
   const olaylar = s.olaylar.length
     ? s.olaylar.map((o) => `<tr><td>${kac(o.ad)}</td><td class="sag">${o.kisi}</td><td class="sag">${o.adet}</td></tr>`).join('')
@@ -200,56 +215,40 @@ export function projeSayfasi(ad, s) {
   return sayfa(
     ad,
     `<p class="alt"><a href="/yonetim?gun=${s.gun}">← Projeler</a></p><h1>${kac(ad)}</h1>${donemSec(yol, s.gun)}
-<div class="grid">${kart(s.ziyaretci, 'ziyaretçi')}${kart(s.oturum, 'oturum')}${kart(s.geriDonen, 'farklı günde geri dönen')}${kart(sureYaz(s.ortOturumSn), 'ortalama aktif süre / oturum')}${kart(s.geriBildirim.ortPuan ?? '–', `ortalama puan (${s.geriBildirim.adet} geri bildirim)`)}</div>
+<div class="grid">${kart(s.ziyaretci, 'ziyaretçi')}${kart(s.oturum, 'oturum')}${kart(s.geriDonen, 'farklı günde geri dönen')}${kart(sureYaz(s.ortOturumSn), 'ortalama aktif süre / oturum')}${s.ek ? kart(s.ek.geriBildirim.ortalamaPuan ?? '–', `ortalama puan (${s.ek.geriBildirim.adet} geri bildirim)`) : kart(s.geriBildirim.ortPuan ?? '–', `ortalama puan (${s.geriBildirim.adet} geri bildirim)`)}</div>
 <h2>Günlük ziyaretçi</h2><div class="kart" style="display:flex;gap:2px;align-items:flex-end">${cubuklar}</div>
-<h2>Huni: ziyaretçiler nereye kadar geldi?</h2><table>${huni}</table>
-<h2>Ekranlar: nerede vakit geçirildi?</h2><div class="tablo-kaydir"><table><tr><th>Ekran</th><th class="sag">Kişi</th><th class="sag">Görüntülenme</th><th class="sag">Ort. sn</th><th class="sag">Toplam dk</th></tr>${ekranlar}</table></div>
-<p class="alt">Süre yalnızca sekme açıkken ve kişi son 60 saniyede sayfayla etkileşimdeyken sayılır. Sayfayı açıp hiç kaydırmadan ya da dokunmadan çıkan ziyaretler (çoğunlukla botlar) 6 Aralık 2026'dan beri sayılmıyor.</p>
-<h2>Cihaz: mobil, masaüstü, kurulu uygulama</h2><table><tr><th>Nasıl açtılar?</th><th class="sag">Kişi</th><th class="sag">Oturum</th><th class="sag">Pay</th><th class="sag">Ort. süre / oturum</th><th class="sag">Toplam dk</th></tr>${kanalSatirlari(s.kanallar)}</table>
-<p class="alt">Mobil ve masaüstü: tarayıcıda açılan oturumlar (ekran genişliğine göre, 760 px ve altı mobil). Kurulu uygulama: telefona ya da bilgisayara kurulan uygulama penceresinden açılan oturumlar (kaynak "pwa"); uygulaması olmayan projelerde çıkmaz.</p>
+<h2>Huni: ziyaretçiler nereye kadar geldi?</h2><table>${huni}</table>${yanYol}
+<h2>Ekranlar: nerede vakit geçirildi? (herkesin toplamı)</h2><div class="tablo-kaydir"><table><tr><th>Ekran</th><th class="sag">Kişi</th><th class="sag">Görüntülenme</th><th class="sag">Ort. süre</th><th class="sag">Toplam dk</th></tr>${ekranlar}</table></div>
+<p class="alt">Süre yalnızca sekme açıkken ve kişi son 60 saniyede sayfayla etkileşimdeyken sayılır. 30 Aralık 2026'ya kadar yanda açık duran pencerenin üstünden geçen fare de süre yazdırıyordu; o güne kadarki masaüstü süreleri fazla olabilir. Sayfayı açıp hiç kaydırmadan ya da dokunmadan çıkan ziyaretler (çoğunlukla botlar) 6 Aralık 2026'dan beri sayılmıyor.</p>
+${ziyaretBolumu(s.ziyaretler)}
+<h2>Cihaz: mobil mi, masaüstü mü?</h2><table><tr><th>Cihaz</th><th class="sag">Kişi</th><th class="sag">Oturum</th><th class="sag">Pay</th><th class="sag">Ort. süre / oturum</th><th class="sag">Toplam dk</th></tr>${kanalSatirlari(s.kanallar)}</table>
+<p class="alt">Her oturum mobil ya da masaüstüdür (ekran genişliğine göre, 760 px ve altı mobil); paylar 100'e tamamlanır. Kurulu uygulama, o cihazın içinden uygulama penceresinde açılan oturumlardır (kaynak "pwa"), ayrıca toplanmaz. Kurulum anı aşağıda "Uygulamayı cihazına kurdu" işlemidir (31 Aralık 2026'dan beri; Chrome ve Edge bildirir, iPhone ve Safari bildirmez).</p>
 ${s.site ? siteBolumu(s.site) : ''}
 <h2>İşlemler: neleri denediler?</h2><table><tr><th>İşlem</th><th class="sag">Kişi</th><th class="sag">Adet</th></tr>${olaylar}</table>
 <h2>Nereden geldiler, nasıl açtılar?</h2><table><tr><td>Kaynak <span class="alt">(oturum)</span></td><td>${liste(s.kaynaklar, 'kaynak')}</td></tr><tr><td>Cihaz <span class="alt">(kişi)</span></td><td>${liste(s.cihazlar, 'cihaz')}</td></tr><tr><td>Dil <span class="alt">(kişi)</span></td><td>${liste(s.diller, 'dil')}</td></tr></table>
 <p class="alt">Kaynak oturum sayar: aynı kişi iki kez gelirse iki sayılır. Cihaz ve dil kişi sayar; dil değiştiren kişi iki dilde de sayılır, bu yüzden toplam kişi sayısını geçebilir.</p>
 <h2>Tarayıcı hataları: kullanıcının ekranında ne patladı?</h2><p class="alt">${h.kisi ? `Bu dönemde ${h.kisi} kişi en az bir hatayla karşılaştı.` : ''} Yalnız ileti ve dosya:satır saklanır; iletideki kullanıcı metni "…" ile silinir, kişiyle ilişkilendirilmez. Yeni bir hata ilk görüldüğünde telefona haber gelir.</p>
 <div class="tablo-kaydir"><table><tr><th>Hata</th><th class="sag">Adet</th><th class="sag">Son</th></tr>${hatalar}</table></div>
-<h2>Geri bildirimler</h2><p class="alt">Durumu "Uygulandı" yapıp ne değiştirdiğini yazarsan, bu kayıt vaka sayfasındaki "geri bildirimden değişikliğe" bölümünün kaynağı olur.</p>
-<div class="tablo-kaydir"><table>${fb}</table></div>
+${s.ek ? ekBolumu(s.ek) : `<h2>Geri bildirimler</h2><p class="alt">Durumu "Uygulandı" yapıp ne değiştirdiğini yazarsan, bu kayıt vaka sayfasındaki "geri bildirimden değişikliğe" bölümünün kaynağı olur.</p>
+<div class="tablo-kaydir"><table>${fb}</table></div>`}
 <p class="alt"><a href="${yol}.json?gun=${s.gun}">JSON</a></p>`,
   );
 }
 
-/** Kendi ölçümü olan proje (ör. Pusula): özet iç ağdan okunur; geri bildirim durumu o uygulamanın kendi sayfasında yönetilir. */
-export function disProjeSayfasi(ayar, proje, s, gun) {
-  const ad = ayar.ad || proje;
-  const yol = `/yonetim/p/${encodeURIComponent(proje)}`;
-  const kendi = ayar.dis?.sayfa ? ` · <a href="${kac(ayar.dis.sayfa)}">Uygulamanın kendi sayfası</a>` : '';
-  const ust = `<p class="alt"><a href="/yonetim?gun=${gun}">← Projeler</a>${kendi}</p><h1>${kac(ad)}</h1>${donemSec(yol, gun)}`;
-  if (!s) return sayfa(ad, `${ust}<p>Özet okunamadı: uygulama kapalı olabilir ya da okuma anahtarı (${kac(ayar.dis?.anahtar || '')}) iki tarafta aynı değil.</p>`);
-  const max = Math.max(1, ...s.gunluk.map((d) => d.ziyaretci));
-  const cubuklar = s.gunluk
-    .map((d) => `<div title="${kac(d.gun)}: ${d.ziyaretci} ziyaretçi" style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:110px">
-<div style="background:#2c6549;border-radius:3px 3px 0 0;height:${Math.round((d.ziyaretci / max) * 100)}%;min-height:${d.ziyaretci ? 2 : 0}px"></div></div>`)
-    .join('');
-  const ilk = s.huni[0]?.kisi || 1;
-  const huni = s.huni.map((h) => `<tr><td>${kac(h.adim)}</td><td class="sag">${h.kisi}</td><td style="width:40%"><div class="cubuk" style="width:${Math.round((h.kisi / ilk) * 100)}%"></div></td></tr>`).join('');
+/** Uygulamadan okunan ek özet (Pusula): Claude'dan kullanım ve uygulamada duran geri bildirimler. */
+export function ekBolumu(e) {
+  const yer = e.sayfa ? ` <a href="${kac(e.sayfa)}">Uygulamanın kendi sayfası</a>` : '';
+  if (!e.okundu) return `<h2>Claude'dan kullanım ve geri bildirimler</h2><p>Okunamadı: uygulama kapalı olabilir ya da okuma anahtarı iki tarafta aynı değil. Yukarıdaki ziyaret sayıları bundan etkilenmez.${yer}</p>`;
   const bos = (n, m) => `<tr><td colspan="${n}" class="alt">${m}</td></tr>`;
-  const oz = s.ozellikler.length
-    ? s.ozellikler.map((o) => `<tr><td>${kac(o.ad)}</td><td>${o.kanal === 'claude' ? 'Claude' : 'Web'}</td><td class="sag">${o.kisi}</td><td class="sag">${o.kullanim}</td></tr>`).join('')
-    : bos(4, 'Henüz kullanım yok.');
-  const fb = s.geriBildirim.son.length
-    ? s.geriBildirim.son.map((f) => `<tr><td style="white-space:nowrap">${kac(f.tarih)}</td><td>${f.puan ? '★'.repeat(f.puan) + '☆'.repeat(5 - f.puan) + '<br>' : ''}${f.metin ? `<div style="white-space:pre-wrap">${kac(f.metin)}</div>` : ''}<div class="alt">${f.ekran ? 'Ekran: ' + kac(f.ekran) : ''}${f.kanal === 'claude' ? ' · Claude' : ''}</div></td></tr>`).join('')
-    : bos(2, 'Henüz geri bildirim yok.');
-  return sayfa(
-    ad,
-    `${ust}<p class="alt">Bu projenin ölçümü kendi sunucusunda (giriş yapan demo kullanıcıları, takma kimlikle); burada iç ağdan okunan özeti görüyorsun.</p>
-<div class="grid">${kart(s.ziyaretci, 'ziyaretçi')}${kart(s.yeniDemoAlani, 'yeni demo alanı')}${kart(s.geriDonen, 'farklı günde geri dönen')}${kart(s.claudeKullanan, "Claude'dan kullanan")}${kart(s.geriBildirim.ortalamaPuan ?? '–', `ortalama puan (${s.geriBildirim.adet} geri bildirim)`)}</div>
-<h2>Günlük ziyaretçi</h2><div class="kart" style="display:flex;gap:2px;align-items:flex-end">${cubuklar}</div>
-<h2>Huni</h2><table>${huni}</table>
-<h2>Özellikler: neleri kullandılar?</h2><div class="tablo-kaydir"><table><tr><th>Özellik</th><th>Kanal</th><th class="sag">Kişi</th><th class="sag">Kullanım</th></tr>${oz}</table></div>
-<h2>Geri bildirimler</h2><p class="alt">Durum ve not, uygulamanın kendi sayfasında tutulur.</p><div class="tablo-kaydir"><table>${fb}</table></div>
-<p class="alt"><a href="${yol}.json?gun=${gun}">JSON</a></p>`,
-  );
+  const araclar = e.ozellikler.length
+    ? e.ozellikler.map((o) => `<tr><td>${kac(o.ad)}</td><td class="sag">${o.kisi}</td><td class="sag">${o.kullanim}</td></tr>`).join('')
+    : bos(3, "Bu dönemde Claude'dan kullanan yok.");
+  const fb = e.geriBildirim.son.length
+    ? e.geriBildirim.son.map((f) => `<tr><td style="white-space:nowrap">${kac(f.tarih)}</td><td>${f.puan ? '★'.repeat(f.puan) + '☆'.repeat(5 - f.puan) + '<br>' : ''}${f.metin ? `<div style="white-space:pre-wrap">${kac(f.metin)}</div>` : ''}<div class="alt">${f.ekran ? 'Ekran: ' + kac(f.ekran) : ''}${f.kanal === 'claude' ? ' · Claude' : ''}</div></td></tr>`).join('')
+    : bos(2, 'Bu dönemde geri bildirim yok.');
+  return `<h2>Claude'dan kullanım</h2><p class="alt">Bu dönemde ${e.claudeKullanan} kişi. Tarayıcıdan geçmediği için yukarıdaki ziyaretçi sayısına girmez; uygulamanın kendi kaydından okunur.</p>
+<div class="tablo-kaydir"><table><tr><th>Araç</th><th class="sag">Kişi</th><th class="sag">Kullanım</th></tr>${araclar}</table></div>
+<h2>Geri bildirimler</h2><p class="alt">Uygulamada durur, burada yalnız okunur; dönüş istenen e-posta burada görünmez.${yer}</p><div class="tablo-kaydir"><table>${fb}</table></div>`;
 }
 
 /** Kurum kurulumları: yöneticisi onaylayıp bildiren kurumlar ve sürüm kontrolü sayıları (src/kurulum.js). */

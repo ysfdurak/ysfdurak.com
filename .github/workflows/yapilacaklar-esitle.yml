@@ -1,7 +1,9 @@
-# Yapılacaklar eşitleme: docs/YAPILACAKLAR.md'deki açık PR listesini GitHub'dan baştan üretir, işaretli maddelerden
+# Yapılacaklar eşitleme: açık işler listesindeki açık PR bloğunu GitHub'dan baştan üretir, işaretli maddelerden
 # bitenleri (depo açıldı, iş akışı başarılı çalıştı, PR kapandı) düşer ve sonucu "yapilacaklar" etiketli sabit issue'ya yazar.
-# main'e yazmaz: main kuralı PR + "kontrol" ister, bot PR'ında o test onay bekler (20 Aralık 2026); kural delinmez.
-# 3 günü geçen PR'lar için "bekleyen-pr" issue'su açar (GitHub e-postayla haber verir).
+# Liste ve issue GİZLİ depodadır (ysfdurak/yapilacaklar, 26 Aralık 2026): açık depodayken sunucu adımları, fatura durumu ve
+# açık güvenlik işleri dışarıdan okunuyordu. İş burada (açık depoda) koşar çünkü gizli depoda Actions ödeme sınırına takılıyor;
+# gizli depoya YAPILACAKLAR_TOKEN ile uzanır. Bu deponun günlüğü herkese açık: günlüğe madde metni yazılmaz, yalnız sayı.
+# 3 günü geçen PR'lar için "bekleyen-pr" issue'su açar (o da gizli depoda; GitHub e-postayla haber verir).
 # Tetik: sunucudaki tetikçi (sunucu/tetik/takvim.txt), yedek GitHub zamanlayıcısı ve pr.sh birlestir (birleşmeden hemen sonra).
 # Neden ve işaret biçimi: scripts/yapilacaklar-kural.mjs.
 name: Yapılacaklar eşitleme
@@ -12,8 +14,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  issues: write   # canlı liste ve bekleyen-pr issue'ları
+  contents: read   # issue'lar gizli depoya YAPILACAKLAR_TOKEN ile yazılır; bu depoda yazma izni gerekmez
 
 concurrency:
   group: yapilacaklar-esitle
@@ -33,4 +34,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           IZLEME_TOKEN: ${{ secrets.IZLEME_TOKEN }}   # varsa gizli depoların PR'ları da okunur (Pull requests: Read gerekir)
+          # Yalnız ysfdurak/yapilacaklar: Contents Read, Issues Read+Write, Pull requests Read. Yoksa ya da süresi dolduysa iş kırmızı biter.
+          YAPILACAKLAR_TOKEN: ${{ secrets.YAPILACAKLAR_TOKEN }}
         run: node scripts/yapilacaklar-esitle.mjs

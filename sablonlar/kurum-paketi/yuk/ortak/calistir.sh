@@ -159,7 +159,8 @@ for p in $ACIK; do
   komut=$(q 'print(d[sys.argv[1]].get("kurum_tohum",""))' "$p")
   [ -z "$komut" ] && continue
   kap=$ONEK$(q 'print(d[sys.argv[1]]["kap"])' "$p")
-  envs=$(q 'import shlex; p=d[sys.argv[1]]; e=dict(p.get("kayit_env",{})); e["YUK_KURUM_TOHUM"]="1"; print(" ".join("-e %s=%s" % (k, shlex.quote(v)) for k, v in e.items()))' "$p")
+  # kisi (ör. sicil=20001-21000) tohuma YUK_KISI olarak gider: oynatmanın dağıttığı her kişi kurum verisinde olsun (26 Aralık 2026)
+  envs=$(q 'import shlex; p=d[sys.argv[1]]; e=dict(p.get("kayit_env",{})); e["YUK_KURUM_TOHUM"]="1"; e.update({"YUK_KISI": p["kisi"]} if p.get("kisi") else {}); print(" ".join("-e %s=%s" % (k, shlex.quote(v)) for k, v in e.items()))' "$p")
   # Üretim imajı tools/ klasörünü içermez: tohum aracı depodan test kabına kopyalanır (yalnız test kabı).
   # tohum_dizin: kabın çalışma klasörü (varsayılan /app; İvme /uygulama); komut o klasörde çalışır.
   dizin=$(q 'print(d[sys.argv[1]].get("tohum_dizin","/app"))' "$p")
@@ -174,19 +175,32 @@ if [ "$KIP" = "komsu" ]; then
   for p in $ACIK; do [ "$p" != "$HEDEF" ] && [ -n "$(q 'print(d[sys.argv[1]].get("senaryo","") or d[sys.argv[1]].get("k6",{}).get("senaryo",""))' "$p")" ] && YUKLU="$YUKLU $p" || true; done
 fi
 
-# Katman 1: gerçek tarayıcı kaydı (HAR)
+# Katman 1: gerçek tarayıcı kaydı (HAR). Her rolün yalnız ilk tarayıcısı kaydedilir (tarayici.py); hedefteki öbürleri gerçek
+# tarayıcıyla da ölçüm verir. Komşuda bu ölçüm kullanılmaz: rol başına bir tarayıcı açılır ve komşular KAYIT_PARALEL'er
+# birlikte kaydedilir. 29 Aralık 2026: yedi komşu 12'şer tarayıcıyla sırayla kaydediliyordu, 17,5 dakika sürüyordu.
+kaydet() {
+  local p=$1 n=$2 sen
+  sen="$ISYERI/$p/$(q 'print(d[sys.argv[1]]["senaryo"])' "$p")"
+  # Senaryonun kayıt sırasında istediği ortam değişkenleri (ör. kurum kipinde site şifresi): yalnız bu kaydınki, alt kabukta
+  ( eval "$(kayit_ortami "$p")"
+    PY "$YUK/tarayici.py" --adres "http://127.0.0.1:${HOSTPORT[$p]}/" --senaryo "$sen" --kullanici "$n" \
+      --sure "$KAYIT_SURE" --anahtar "$ANAHTAR" --har "$SONUC/$p/yuk-{rol}.har" --cikti "$SONUC/$p/tarayici.json" ) || echo "::warning::$p tarayıcı katmanında hata (ayrıntı tarayici.json)"
+}
+KOMSU_KAYIT=()
 for p in $YUKLU; do
   mkdir -p "$SONUC/$p"
   [ -z "$(q 'print(d[sys.argv[1]].get("senaryo",""))' "$p")" ] && continue
-  sen="$ISYERI/$p/$(q 'print(d[sys.argv[1]]["senaryo"])' "$p")"
   # Senaryo dosyası projenin denenen dalında yoksa (ör. ana dala henüz girmedi) bu proje kayıtsız kalır, test sürer
+  sen="$ISYERI/$p/$(q 'print(d[sys.argv[1]]["senaryo"])' "$p")"
   [ -f "$sen" ] || { echo "::warning::$p için senaryo dosyası yok ($sen); kaydedilmiyor, oynatılmıyor"; continue; }
-  echo "::group::tarayıcı kaydı $p"
-  # Senaryonun kayıt sırasında istediği ortam değişkenleri (ör. kurum kipinde site şifresi): yalnız bu kaydınki, alt kabukta
-  ( eval "$(kayit_ortami "$p")"
-    PY "$YUK/tarayici.py" --adres "http://127.0.0.1:${HOSTPORT[$p]}/" --senaryo "$sen" --kullanici "$KAYIT_KULLANICI" \
-      --sure "$KAYIT_SURE" --anahtar "$ANAHTAR" --har "$SONUC/$p/yuk-{rol}.har" --cikti "$SONUC/$p/tarayici.json" ) || echo "::warning::$p tarayıcı katmanında hata (ayrıntı tarayici.json)"
-  echo "::endgroup::"
+  if [ "$p" != "$HEDEF" ]; then KOMSU_KAYIT+=("$p"); continue; fi
+  echo "::group::tarayıcı kaydı $p"; kaydet "$p" "$KAYIT_KULLANICI"; echo "::endgroup::"
+done
+for ((i = 0; i < ${#KOMSU_KAYIT[@]}; i += ${KAYIT_PARALEL:-4})); do
+  kp=()
+  for p in "${KOMSU_KAYIT[@]:i:${KAYIT_PARALEL:-4}}"; do kaydet "$p" 0 > "$SONUC/$p/kayit.txt" 2>&1 & kp+=($!); done
+  for pid in "${kp[@]}"; do wait "$pid" || true; done
+  for p in "${KOMSU_KAYIT[@]:i:${KAYIT_PARALEL:-4}}"; do echo "::group::tarayıcı kaydı $p (komşu, rol başına bir tarayıcı)"; cat "$SONUC/$p/kayit.txt"; echo "::endgroup::"; done
 done
 
 # Kaynak kaydı

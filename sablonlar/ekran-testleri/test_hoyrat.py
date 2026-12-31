@@ -6,6 +6,7 @@ import signal
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -72,6 +73,14 @@ def kos(bozuk, duzen=None, sayfa=None, *ek):
 
 
 class HoyratTesti(unittest.TestCase):
+    def test_kapali_alan_beklenmez(self):
+        """29 Aralık 2026, Termin: fill() kapalı alanın açılmasını 4 sn bekliyordu; 13 kapalı alan her metinde 52 sn sürüyordu."""
+        sayfa = "<!doctype html><main><h1>Kapalı alanlı deneme sayfası</h1><input id=a>" + "<input disabled><input readonly value=1>" * 4 + "<p id=s></p></main><script>a.oninput = () => s.textContent = a.value.slice(0, 5)</script>"
+        bas = time.time()
+        kod, cikti = kos(False, None, sayfa, "--yalniz", "yazi")
+        self.assertEqual(kod, 0, cikti)
+        self.assertLess(time.time() - bas, 40, "kapalı alanlar bekleniyor")
+
     def test_bozuk_sayfada_hepsini_bulur(self):
         kod, c = kos(True)
         self.assertEqual(kod, 1, c)
@@ -121,6 +130,22 @@ class HoyratTesti(unittest.TestCase):
         """Kesit Power BI, 22 Aralık 2026: yazısı birden çok satır olan düğme bulunamıyor, 2 dk beklenip sessizce atlanıyordu."""
         sayfa = "<main><h1>Çok satırlı düğmesi olan sayfa</h1><button onclick='throw new Error(`coksatir`)'><b>1</b><div>Hiç bilmiyorum</div><small>Başla</small></button></main>"
         self.assertIn("coksatir", kos(False, None, sayfa, "--yalniz", "seri")[1])
+
+    def test_yenilenen_sayfanin_govdesi_yokken_bulgu_yazmaz(self):
+        """Emanet ve Bütçe, 29 Aralık 2026: dil düğmesi sayfayı yeniler; o an bakılınca document.body boştu, "ekran yanıt vermiyor" yazılıyordu."""
+        sayfa, arac = mock.Mock(), mock.Mock()
+        sayfa.evaluate.side_effect = lambda js, *_: None if "document.body &&" in js else self.fail(js)
+        hoyrat.Hoyrat.saglam(arac, sayfa, "ekran", "maymun")
+        arac.not_et.assert_not_called()
+        sayfa.wait_for_load_state.assert_called_once()
+
+    def test_kendiliginden_kayit_dugmenin_cift_kaydi_sayilmaz(self):
+        """İvme Tanımlar, 29 Aralık 2026: test alanları doldurunca iki ayrı kendiliğinden kayıt gidiyor, basılan "Menüyü aç" suçlanıyordu."""
+        sayfa = ("<main><h1>Kendiliğinden kaydeden ekran</h1><input id=a><input id=b><button>Menüyü aç</button></main><script>let t; for (const x of ['a', 'b'])"
+                 "document.getElementById(x).addEventListener('input', () => setTimeout(() => fetch('kayit', {method: 'POST', body: x}), 500 + 200 * (x === 'b')))</script>")
+        self.assertNotIn("birden çok kayıt", kos(True, None, sayfa, "--yalniz", "seri")[1])
+        cift = "<main><h1>Çift kaydeden ekran</h1><button onclick='fetch(`kayit`, {method: `POST`, body: `x`})'>Kaydet</button></main>"
+        self.assertIn("birden çok kayıt", kos(True, None, cift, "--yalniz", "seri")[1])
 
     def test_canli_adreste_kosmaz(self):
         with mock.patch.object(sys, "argv", ["hoyrat.py", "--adres", "https://kalkan.ysfdurak.com/", "--ayar", "yok.json"]), contextlib.redirect_stdout(io.StringIO()):

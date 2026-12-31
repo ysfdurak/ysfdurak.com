@@ -25,7 +25,7 @@ const oncekiGun = (gun) => new Date(Date.parse(gun + 'T00:00:00Z') - 86400e3).to
 const virgullu = (n) => String(Math.round(n * 10) / 10).replace('.', ',');
 
 /** Dünün sayıları: proje başına dünkü ziyaretçi ve önceki 7 günün günlük ortalaması. */
-export async function gunlukVeri(db, projeler, disOku = async () => null) {
+export async function gunlukVeri(db) {
   // $1 = 2: dün 00:00; bugünün başı = bir gün sonrası. $2 = ORT_GUN + 2: dünden önceki 7 günün başı.
   const dun = `at >= ${donemBasi(1)} AND at < ${donemBasi(1)} + interval '1 day'`;
   const { rows } = await db.query(
@@ -42,17 +42,6 @@ export async function gunlukVeri(db, projeler, disOku = async () => null) {
   };
   for (const r of rows) ekle(r.proje, r.gun, r.kisi);
 
-  // Kendi ölçümü olan proje (Pusula): özetindeki günlük diziden aynı günler alınır; bugün sayılmaz.
-  const ulasilamayan = [];
-  const ilkGun = new Date(Date.parse(dunGun + 'T00:00:00Z') - ORT_GUN * 86400e3).toISOString().slice(0, 10);
-  for (const [k, ayar] of Object.entries(projeler)) {
-    if (k.startsWith('_') || !ayar.dis) continue;
-    sayilar.delete(k);
-    const s = await disOku(ayar, ORT_GUN + 2);
-    if (!Array.isArray(s?.gunluk)) { ulasilamayan.push(k); continue; }
-    for (const d of s.gunluk) if (d.gun >= ilkGun && d.gun <= dunGun) ekle(k, d.gun, Number(d.ziyaretci) || 0);
-  }
-
   const tek = async (sql) => (await db.query(sql, ['2'])).rows[0];
   const sayfa = await tek(`SELECT ekran, count(DISTINCT ziyaretci)::int AS kisi FROM olay
     WHERE proje = 'site' AND ad = 'ekran' AND ekran IS NOT NULL AND ${dun} GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 1`);
@@ -64,7 +53,6 @@ export async function gunlukVeri(db, projeler, disOku = async () => null) {
     sayfa: sayfa ? { ekran: sayfa.ekran, kisi: sayfa.kisi } : null,
     geriBildirim: gb,
     hata,
-    ulasilamayan,
     kesinti: !!(await bekciDurumu(db))?.kesinti,
   };
 }
@@ -83,7 +71,6 @@ export function ozetMetni(v, projeler) {
   } else satir.push('Uygulamalar: dün açan olmadı');
   const ek = [v.geriBildirim && `${v.geriBildirim} geri bildirim`, v.hata && `${v.hata} tür tarayıcı hatası`].filter(Boolean);
   if (ek.length) satir.push(ek.join(' · '));
-  if (v.ulasilamayan.length) satir.push(`Okunamadı: ${v.ulasilamayan.map(ad).join(', ')}`);
   if (v.kesinti) satir.push('DİKKAT: ölçüm testi gelmiyor, sayılar eksik olabilir');
   return satir.join('\n');
 }
@@ -92,7 +79,7 @@ export function ozetMetni(v, projeler) {
  * Birkaç dakikada bir çağrılır; sabah penceresinde o gün henüz gitmediyse gönderir. Gönderdiyse true.
  * Gün göndermeden önce ayrılır (iki süreç aynı anda çalışsa bile bir kez gider); hiçbir kanal almazsa geri bırakılır, sonraki turda yeniden denenir.
  */
-export async function gunlukTuru(db, projeler, { haberVer, disOku, an = new Date() }) {
+export async function gunlukTuru(db, projeler, { haberVer, an = new Date() }) {
   const { gun, saat } = trZaman(an);
   if (saat < BAS_SAAT || saat >= SON_SAAT) return false;
   const { rows } = await db.query(
@@ -101,7 +88,7 @@ export async function gunlukTuru(db, projeler, { haberVer, disOku, an = new Date
   if (!rows.length) return false;
   let gitti = 0;
   try {
-    gitti = await haberVer(ozetMetni(await gunlukVeri(db, projeler, disOku), projeler), { tikla: 'https://olcum.ysfdurak.com/yonetim?gun=7' });
+    gitti = await haberVer(ozetMetni(await gunlukVeri(db), projeler), { tikla: 'https://olcum.ysfdurak.com/yonetim?gun=7' });
   } finally {
     if (!gitti) await db.query("UPDATE ayar SET deger = $2 WHERE anahtar = 'gunluk_ozet' AND deger = $1", [gun, oncekiGun(gun)]);
   }

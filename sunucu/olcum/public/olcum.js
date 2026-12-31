@@ -169,8 +169,19 @@
 
   // --- Aktif süre: sekme görünürken ve kişi son 60 sn içinde etkileşimdeyken sayılır ---
   var ekranAdi = null, birikim = 0, sonTik = Date.now();
-  var insan = false;
+  var insan = false, imlec = null;
   var etkilesim = function (e) {
+    // Arkada ya da yanda açık duran pencerenin üstünden geçen fare kullanım değildir (olcum.js 15, 30 Aralık 2026): tarayıcı
+    // odakta olmayan pencereye de mousemove yollar, açık unutulan kurulu uygulama saatlerce "kullanılıyor" görünüyordu.
+    // Tıklama, kaydırma, dokunma ve tuş odaktan bağımsız sayılır.
+    // Sayfa duran imlecin altında açılınca ya da çizilince tarayıcı kendisi de mousemove üretir (olcum.js 16): hiç dokunmayan
+    // ziyaret ara sıra kişi sayılıyordu. İmlecin yeri değişmedikçe sayılmaz; ilk olay yalnız yeri öğretir.
+    if (e && e.type === 'mousemove') {
+      if (!e.clientX && !e.clientY) return;  // yeri henüz bilinmeyen imleç 0,0 gelir
+      var yer = e.screenX + ',' + e.screenY, ayni = imlec === null || imlec === yer;
+      imlec = yer;
+      if (ayni || !document.hasFocus()) return;
+    }
     sonHareket = Date.now();
     if (ziyaretci && izin()) yaz(oturumDepo, 'olcum_sh', String(sonHareket));
     // Yalnız güvenilir (kullanıcının ürettiği) olay ilk etkileşim sayılır; ilk etkileşimde bekleyen olaylar gönderilir.
@@ -577,8 +588,20 @@
   document.addEventListener('click', indirmeTikla, true);
   document.addEventListener('auxclick', indirmeTikla, true);
 
+  // --- Uygulamayı cihazına kuran kişi (olcum.js 16, 30 Aralık 2026) ---
+  // Kurulu uygulamanın açılışı "pwa" kaynağıyla görünüyordu, kurulum anı görünmüyordu. Chrome ve Edge kurulum bitince
+  // "appinstalled" üretir; Safari (iPhone, Mac) ve Firefox üretmez, oradaki kurulum yalnız sonraki açılışla görünür.
+  var kuruldu = false;
+  addEventListener('appinstalled', function (e) {
+    if (kuruldu) return;
+    kuruldu = true;
+    if (e.isTrusted) insan = true;  // kurulumu kişi onaylar: gerçek etkileşimdir
+    olay('pwa:kuruldu');
+    gonder(true);  // kurulum biter bitmez sekme uygulama penceresine taşınabilir
+  });
+
   window.olcum = {
-    surum: 14,
+    surum: 16,
     // Gizlilik sayfasındaki anahtar için: 'kapali' (kendi ayarı), 'dnt' (DNT/GPC), 'otomatik' (test/bot), 'acik'.
     durum: function () {
       if (kendiKapali()) return 'kapali';

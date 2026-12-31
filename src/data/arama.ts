@@ -96,6 +96,7 @@ export const ARAMA: Record<string, AramaMetni> = {
   '/en/guides/kim-pushing-pulling/': { title: 'KIM pushing and pulling: score carts and pallet trucks' },
   '/en/guides/monte-carlo-project-schedule/': { title: 'Monte Carlo schedule risk analysis: PERT vs simulation, example' },
   '/en/guides/niosh-lifting-equation/': { title: 'NIOSH lifting equation: free RWL and lifting index calculator' },
+  '/en/guides/8d-problem-solving/': { title: '8D problem solving: D0–D8 steps, example and free worksheet' },
   '/en/guides/noise-exposure-calculation/': { title: 'Daily noise exposure (LEX,8h): formula, example, Excel sheet' },
   '/en/guides/owas-method/': { title: 'OWAS method: posture codes, action categories, free worksheet' },
   '/en/guides/reba-assessment/': { title: 'REBA assessment: free calculator, score sheet and example' },

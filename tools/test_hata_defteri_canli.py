@@ -81,6 +81,16 @@ class Duzeltme(unittest.TestCase):
             ayk = denetle(metin, DEPOLAR, lambda a: [depo(d)], lambda *a, _d=durum: _d)[0]
             self.assertEqual(bool(ayk), kirmizi, durum)
 
+    def test_siradaki_surumde_bekleyen_duzeltmenin_korumasi_kirmizi_degil(self):
+        # 26 Aralık 2026: düzeltme Sıradaki sürüm PR'ındayken koruyan test de oradadır; "ana dalda yok" defter PR'ını durdurdu
+        metin = kayit('Sırada bekleyen', 'zimmet', '`tests/kip.test.js`', 'zimmet#80 ile.')
+        bos = {'.github/workflows/t.yml': 'run: node --test'}
+        self.assertEqual(denetle(metin, DEPOLAR, lambda a: [depo(bos)], lambda *a: 'sirada')[0], [])
+        # Aynı kayıt, PR birleşmiş ama test ana dalda yoksa kırmızı; düzeltme başka depodaysa da (koruyan depo sırada değil) kırmızı
+        self.assertIn('ana dalda yok', denetle(metin, DEPOLAR, lambda a: [depo(bos)], lambda *a: 'birlesti')[0][0][1])
+        baska = kayit('Başka depo sırada', 'zimmet', '`tests/kip.test.js`', 'emanet#102 ile.')
+        self.assertIn('ana dalda yok', denetle(baska, DEPOLAR, lambda a: [depo(bos)], lambda *a: 'sirada')[0][0][1])
+
     def test_pr_durumlari_tek_sorguda(self):
         # 23 Aralık 2026: PR başına ayrı istek deponun saatlik API sınırını doldurup CodeQL'i düşürdü
         sorgular, o = [], {}
@@ -104,6 +114,19 @@ class Duzeltme(unittest.TestCase):
         o = {}
         onden_doldur([('zimmet', 'pr', 33)], o, lambda q: None)
         self.assertEqual(o, {})
+
+
+class TurdesKanitiCanli(unittest.TestCase):
+    def test_olmayan_commit_kirmizi_okunamayan_depo_bakilamadi(self):
+        import datetime
+        from hata_defteri_canli import kanit_denetle
+        metin = '# D\n\n### K\n**Etiket:** proje=nabiz · tarih=2026-12-31 · x\n**Türdeş:** zimmet@aaaaaaa: 0 · emanet@bbbbbbb: 0 · gizli@ccccccc: 0\n'
+        veri = {'a0': {'object': {'__typename': 'Commit'}}, 'a1': {'object': None}, 'a2': None}
+        sorgular = []
+        ayk, yok, bakilan = kanit_denetle(metin, {'zimmet', 'emanet', 'gizli'}, datetime.date(2027, 1, 2), lambda q: sorgular.append(q) or {'data': veri})
+        self.assertEqual([i for _, i in ayk], ['K: Türdeş satırındaki commit o depoda yok: emanet@bbbbbbb'])
+        self.assertEqual((yok, bakilan, len(sorgular)), ({'gizli'}, 2, 1))
+        self.assertEqual(kanit_denetle(metin, {'zimmet'}, datetime.date(2027, 3, 1), lambda q: self.fail('eski kayıt sorulmaz')), ([], set(), 0))
 
 
 if __name__ == '__main__':

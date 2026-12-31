@@ -36,6 +36,21 @@ ivme/rapor-olusturucu.webp | Rapor oluşturucu: kazanç ve puan raporları, Exce
 **Ne işe yarar:** "Bölüm" kişinin departmanı değil önerinin gittiği iş alanı (Mal Kabul, Depolama) ve her bölümün tek sorumlusu var. Devir geri alınabilir. Vardiya alanı yok, yerine Lokasyon. Organizasyon müdürlük → direktörlük → genel müdürlük, üst seviyeler isteğe bağlı. Mağaza uygulaması yok, telefonda web yeterli.
 **Anahtar:** bölüm iş alanı, tek sorumlu, geri alınabilir devir, lokasyon
 
+### Kör testte aldığın kararlar
+**Nerede:** `docs/PROJE.md` → bölüm 5f; `lib/workflow.ts` → `correct`, `spread`, `gainEdit`
+**Ne işe yarar:** 29 Aralık 2026'da bütün rollerle denedin ve kuralları değiştirdin. Öneri tipini bölüm sorumlusu kabulde seçer. Yanlış bölüm doğrudan düzeltilir, yönlendirme hakkı harcanmaz. Müdür kazancı gerekçeyle değiştirir, girene haber gider. Parasal olmayan kazançta tutar sorulmaz. Anonim öneride departman da gizlidir.
+**Dikkat:** Puan tablosu, ödül ve organizasyon kendiliğinden kaydedilmez, "Uygula" ister: yarım tablo o sırada puanlanan öneriyi bozar. Öteki listeler alandan çıkınca kaydedilir. İkisi de geri alınır.
+**Senaryo:** Yeni bölüm açıldı, sorumlusu daha belli değil, bir öneri geldi. → Öneri havuzda bekler, yöneticinin ana sayfasında iş olarak görünür; sorumlu atanınca kendiliğinden ona geçer.
+**Anahtar:** öneri tipi, doğrudan düzeltme, müdür kazancı, havuz, Uygula
+
+### Ön değerlendirici karardan sonra neyi görür?
+**Nerede:** `lib/model.ts` → `canSee`; `lib/veri/arsiv.ts` → `gorur`
+**Ne işe yarar:** Kararını verdiği öneri listesinden çıkar. Kendi önerilerini ve ona iş düşenleri görür; öneri yeniden ona gelirse geri döner. 30 Aralık 2026'da sen karar verdin.
+**Dikkat:** Kural iki yerde yazılı: biri kodda, biri veritabanı sorgusunda. Yalnız biri değişirse küçük ve büyük kurulum farklı liste gösterir. `tests/buyuk-veri.integration.cjs` ikisini her rolde karşılaştırır. Bedeli: ön değerlendirici verdiği kararın sonucunu izleyemez.
+**Alternatifler:** Yönlendirme listesini müdürlüğe daraltmak da konuşuldu ve seçilmedi, çünkü geçici olarak vekâlet eden biri başka müdürlükten olabilir.
+**Senaryo:** Ön değerlendirici öneriyi kabul etti. → Öneri ekranından kalkar, bölüm sorumlusunun işlerine düşer.
+**Anahtar:** canSee, gorur, tek adımı yapan rol, vekâlet
+
 ### Yanlış girdim, geri alabilir miyim?
 **Nerede:** Öneri ayrıntısı → Düzelt, Geri çek; `lib/model.ts` → `ownerCanChange`
 **Ne işe yarar:** Değerlendirme başlamadıysa öneren metni düzeltir ya da öneriyi geri çeker. Kayıt silinmez, "İptal edildi" olur; eski metin geçmişte kalır.
@@ -60,9 +75,9 @@ ivme/rapor-olusturucu.webp | Rapor oluşturucu: kazanç ve puan raporları, Exce
 
 ### Benzer öneri ve puanlama
 **Nerede:** `lib/similar.ts`, `lib/rewards.ts`
-**Ne işe yarar:** Benzer öneri: küçük harf → dolgu kelimeleri at → ilk 5 harfle kök → eş anlamlılar → Jaccard, başlık 2 kat ağırlıklı. Ödül: puandan ve kazançtan kurala göre önerilir, İK onaylar; ödül kaydı kuralın o anki kopyasını saklar, sonradan yeniden hesaplanabilir. Paylar tam kuruşa yuvarlanır, toplam onaylanan tutara eşit.
+**Ne işe yarar:** Benzer öneri: küçük harf → dolgu kelimeleri at → çekim eklerini ayır → eş anlamlılar → az geçen kelimeye çok ağırlık (TF-IDF), başlık daha ağır. Ödül: puandan ve kazançtan kurala göre önerilir, İK onaylar; ödül kaydı kuralın o anki kopyasını saklar, sonradan yeniden hesaplanabilir. Paylar tam kuruşa yuvarlanır, toplam onaylanan tutara eşit.
 **Alternatifler:** Gömme (embedding) modeli: öneri içeriği dış servise gider, kurala aykırı; `lib/similarity.ts` şirket içi model eklenebilecek şekilde hazır.
-**Anahtar:** ilk 5 harf kök, Jaccard, kural kopyası, kuruş paylaştırma
+**Anahtar:** ek ayırma, TF-IDF, kural kopyası, kuruş paylaştırma
 
 ## Mimari ve teknoloji
 
@@ -84,6 +99,13 @@ ivme/rapor-olusturucu.webp | Rapor oluşturucu: kazanç ve puan raporları, Exce
 **Senin projelerinde:** İlk sürümde bütün veri tek satırda tek JSON'du ve ≈800 öneride doluyordu. 2.0.0'da (10 Aralık 2026) bölündü. 1000 kişilik testte çakışma 2.192'den 0'a indi.
 **Alternatifler:** Tek JSON: pilotu hızlı kurdurdu, ama her kayıtta bütün veri okunup yazılıyordu.
 **Anahtar:** satır başına öneri, tek JSON'dan geçiş, çakışma 0
+
+### Büyük veri: dar tablo, kelime dizini, sayfa sayfa eski kayıt
+**Nerede:** `lib/veri/arsiv.ts`, `lib/veri/benzer-dizin.ts`, `app/use-arsiv.tsx`; tablolar: `ws_liste`, `ws_kisi`, `ws_kelime`
+**Ne işe yarar:** Süzme ve sayım, öneri başına ~3 KB metni okumadan dar bir tablodan cevaplanır. Tabloyu uygulama değil, veritabanı tetikleyicileri doldurur; unutulan yazma yolu olmaz. Benzer öneri, kitabın arkasındaki dizin gibi önceden yazılmış kelime listesinden bulunur. Açılışta açık işler ve en yeni 1.000 kapanmış öneri gelir, eskiler istendikçe iner; toplamlar özet sorgusundan geldiği için baştan doğrudur.
+**Senin projelerinde:** 100.000 öneride müdürün ekranı 8,6 sn'den 0,5 sn'ye, yöneticininki 22 sn'den 0,9 sn'ye, benzer öneri araması 16 sn'den 0,06 sn'ye indi (27 Aralık 2026, yerel deneme).
+**Alternatifler:** PostgreSQL'e geçmek: yapı aynı kalsaydı bütün metni okumak orada da yavaş olurdu. Hesaplanan sütun: denendi, SQLite onu dizinden okuyamadığı için sayım yine metne gidiyordu.
+**Anahtar:** ws_liste, tetikleyici, kelime dizini, sayfa sayfa yükleme, 100.000 öneri
 
 ### Kimlik ve oturum
 **Ne işe yarar:** Kullanıcı adı ve parola; parola PBKDF2 (Web Crypto, 100.000 tur) ile özetleniyor. Oturum çerezi HttpOnly + Secure + SameSite=Strict, belirteç veritabanında özetle. Demoda rol seçerek şifresiz giriş.

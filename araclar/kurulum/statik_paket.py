@@ -203,6 +203,26 @@ server {{
 ''')
 
 
+IDDIA = re.compile(r'\(PWA\)|telefona kurulabilir|uygulama olarak yükle|çevrimdışı çalış|install-to-phone|installable|offline use|works offline', re.I)
+
+
+def cevrimdisi_iddiasi(kurulum, hedef):
+    """Kurulum belgesi "kurulabilir / çevrimdışı çalışır" diyorsa pakette sw.js ve .webmanifest olmalı; yoksa hata metni döner."""
+    if not kurulum or not os.path.exists(kurulum):
+        return None
+    satirlar = [(i + 1, x.strip()) for i, x in enumerate(open(kurulum, encoding='utf-8').read().split('\n')) if IDDIA.search(x)]
+    if not satirlar:
+        return None
+    adlar = [d for _, _, ds in os.walk(hedef) for d in ds]
+    eksik = [ad for ad, var in (('sw.js (service worker)', any(d in ('sw.js', 'service-worker.js') for d in adlar)),
+                                ('.webmanifest (uygulama bildirimi)', any(d.endswith('.webmanifest') for d in adlar))) if not var]
+    if not eksik:
+        return None
+    no, metin = satirlar[0]
+    return (f'{kurulum}:{no} "kurulabilir / çevrimdışı çalışır" diyor ama pakette {" ve ".join(eksik)} yok: "{metin[:110]}". '
+            'Ya özelliği ekle ya cümleyi belgeden çıkar; paket olmayan özelliği vaat ederek çıkmaz.')
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument('kaynak')
@@ -238,6 +258,12 @@ def main():
     else:
         satir.append('**Dış adres yok.**')
     open(os.path.join(g.hedef, 'DIS-BAGLANTILAR.md'), 'w', encoding='utf-8').write('\n'.join(satir) + '\n')
+    # Kurulum belgesi pakette olmayan özelliği vaat etmesin (26 Aralık 2026): şablondaki "telefona kurulabilir (PWA) ve
+    # çevrimdışı çalışır" cümlesi, service worker'ı ve uygulama bildirimi olmayan dört projenin belgesinde de duruyordu.
+    sorun = cevrimdisi_iddiasi(g.kurulum, g.hedef)
+    if sorun:
+        print(sorun, file=sys.stderr)
+        return 1
     lisanslar = [g.lisans] if g.lisans else [f for f in ('LICENSE.md', 'LICENSE') if os.path.exists(f)]
     if not lisanslar or not all(os.path.exists(f) for f in lisanslar):
         print('Lisans dosyası bulunamadı (LICENSE.md ya da LICENSE): paket lisanssız çıkmaz.', file=sys.stderr)
