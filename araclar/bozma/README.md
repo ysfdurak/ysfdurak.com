@@ -44,7 +44,8 @@ Rastgele bölümde `AÇIK` çıkan satır gerçek bir kuralsa testi yazılır ve
    - `komut`: testleri koşar; temiz kodda yeşil olmalı, yoksa sonuç "denetlenemedi" (çıkış 2) olur.
    - `hizli` (isteğe bağlı): önce bu koşar; yakalarsa bütün takım koşmaz.
    - `eski`: dosyada **tam bir kez** geçen metin. Kod değişip uymazsa kural `BAYAT` olur ve güncellenir, silinmez.
-   - `test` (kural başına, isteğe bağlı): yalnız o komut koşar.
+   - `test` (kural başına, isteğe bağlı): yalnız o komut koşar. Takım yavaşsa her kurala onu yakalayan dosyayı yaz: Emanet'te 200 sn süren kural 10-30 sn'ye indi, dört dilim
+     20 dakikayı aşarken üç dilim yetti.
    - `denk` (kural başına): bozmak davranışı değiştirmiyorsa gerekçesi. Aynı kural iki yerde yazılıysa olur.
 3. Yerelde koş: `python3 ../ysfdurak.com/araclar/bozma/bozma.py`. `AÇIK` çıkanlara test yaz, yeniden koş.
 4. Çağıran iş akışını ekle (örneği `.github/workflows/bozma.yml` başında), iş akışı ana dala girince
