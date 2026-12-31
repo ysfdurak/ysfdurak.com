@@ -1,6 +1,6 @@
 <!-- bolum: Ürün ve iş mantığı -->
 ### Uyarıların yarıya yakını doğru ama işe yaramazdı
-**Etiket:** proje=sorgu-haritasi · tarih=2026-12-31 · ciddiyet=orta · bulan=test · uygulanir=sorgu-haritasi
+**Etiket:** proje=sorgu-haritasi · tarih=2026-12-31 · ciddiyet=orta · bulan=claude · uygulanir=statik
 **Nerede:** sorgu-haritasi `web/js/rules.js`, `web/js/fanout.js`
 **Ne oldu:** 110 gerçek SQL Server dosyasında verilen 233 orta ve yüksek uyarının yaklaşık 103'ü okununca işe yaramaz çıktı: sistem görünümünde NOLOCK (53), tabloyu kendisi kuran sorguda SELECT * (13), sayı üreten TOP. Uyarının dayandığı bilgi doğruydu, o yerde zararı yoktu.
 **Kök neden:** Kural "bu yazım var mı" diye soruyordu, "bu yazım burada neyi bozar" diye sormuyordu. Önceki ölçüm yalnız yüksek uyarıları okumuştu; orta düzey hiç tek tek okunmamıştı.
