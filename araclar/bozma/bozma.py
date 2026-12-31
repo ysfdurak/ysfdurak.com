@@ -41,7 +41,7 @@ class AyarHatasi(Exception):
 def maskele(metin, uzanti):
     """Yorum ve tırnak içi boşlukla örtülür (uzunluk aynı kalır): yanlış yalnız koda yazılır, iletiye değil."""
     if uzanti == '.py':
-        d = r'("""|\'\'\')(?:\\.|(?!\1)[\s\S])*\1|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|#[^\n]*'
+        d = r'("""|\'\'\')(?:\\[\s\S]|(?!\1)[^\\])*\1|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|#[^\n]*'
     else:
         d = r'`(?:\\.|[^`\\])*`|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|/\*[\s\S]*?\*/|(?<![:\\])//[^\n]*'
     return re.sub(d, lambda m: re.sub(r'[^\n]', ' ', m.group(0)), metin)

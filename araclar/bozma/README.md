@@ -20,6 +20,7 @@ Rastgele bölümde `AÇIK` çıkan satır gerçek bir kuralsa testi yazılır ve
 ## Ne zaman koşar
 
 - **Haftalık:** projedeki `.github/workflows/bozma.yml`, bu depodaki ortak `bozma.yml`'ı çağırır (saat: `sunucu/tetik/takvim.txt`).
+- **Kural listesi değişince:** aynı iş akışı o PR'da da koşar.
 - **Her PR'da:** `portfoy-kurallari.yml` yalnız `--bayat` bakar (test koşmaz): kod değişince listede kalan eski metin o PR'da görünür.
 - Projeye araç **kopyalanmaz**; yalnız kural listesi ve çağıran iş akışı durur.
 
@@ -46,7 +47,8 @@ Rastgele bölümde `AÇIK` çıkan satır gerçek bir kuralsa testi yazılır ve
    - `test` (kural başına, isteğe bağlı): yalnız o komut koşar.
    - `denk` (kural başına): bozmak davranışı değiştirmiyorsa gerekçesi. Aynı kural iki yerde yazılıysa olur.
 3. Yerelde koş: `python3 ../ysfdurak.com/araclar/bozma/bozma.py`. `AÇIK` çıkanlara test yaz, yeniden koş.
-4. Çağıran iş akışını ekle (örneği `.github/workflows/bozma.yml` başında), `takvim.txt`'ye satır yaz. Her dilim 20 dakikaya sığmalı.
+4. Çağıran iş akışını ekle (örneği `.github/workflows/bozma.yml` başında), iş akışı ana dala girince
+   `takvim.txt`'ye satır yaz (ana dalda olmayan iş tetiklenemez). Her dilim 20 dakikaya sığmalı.
 
 ## Açık çıkan kurala test yazarken
 

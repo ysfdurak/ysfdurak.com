@@ -4,6 +4,7 @@
 #   name: Bozma testi
 #   on:
 #     workflow_dispatch:
+#     pull_request: { paths: [tests/bozma.json, .github/workflows/bozma.yml] }   # kural listesi değişince PR'da da koşar
 #     schedule:
 #       - cron: '…'   # ysfdurak.com/sunucu/tetik/takvim.txt asıl zamanlayıcıdır, bu yedektir
 #   permissions: { contents: read }
