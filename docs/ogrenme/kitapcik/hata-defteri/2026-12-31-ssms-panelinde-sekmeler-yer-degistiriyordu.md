@@ -8,5 +8,5 @@
 **Düzeltme:** sorgu-haritasi#95: ifade listesi sekmelerin altında, harita en az %85 boyda açılıyor (kaydırılır, Sığdır hepsini gösterir), açıklama "sabit, parametre ya da işlev".
 **Kural:** Başka programın içine giren panel, o programın verdiği varsayılan genişlikte denenir. Dar ekran testi taşmanın yanında yazı boyuna ve düğmelerin yerinde kaldığına da bakar.
 **Koruma:** sorgu-haritasi `tests/ekran/panel_testi.py` PNL-10 (CI): 230 pikselde sekmenin yeri, haritanın boyu ve parametre açıklaması.
-**Türdeş:** Başka programın içinde açılan öteki yüz VS Code paneli (sorgu-haritasi `vscode/`): haritayı editör alanında tam genişlikte açar, dar panel değil. Measure Sieve düğmesi ayrı pencerede açılır.
+**Türdeş:** `git grep -iE "webview|panel" -- vscode`: 0 dosya; VS Code eklentisi panel açmaz, bulguyu satırın üstünde gösterir. Measure Sieve düğmesi dar panelde değil ayrı pencerede açılır.
 **Anahtar:** SSMS, dar panel, sekme kayması, harita ölçeği, sabit değer
