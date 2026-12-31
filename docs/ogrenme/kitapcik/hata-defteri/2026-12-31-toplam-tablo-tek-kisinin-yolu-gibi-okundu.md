@@ -1,5 +1,5 @@
 <!-- bolum: Ürün ve iş mantığı -->
-### Ölçüm panelindeki toplam tablo tek kişinin yolu gibi okundu, kırka yakın ekranın adı yoktu
+### Ölçüm panelindeki toplam tablo tek kişinin yolu gibi okundu, 28 ekranın adı yoktu
 **Etiket:** proje=ysfdurak.com,kesit-python,kesit-powerbi,kesit-istatistik,kesit-excel · tarih=2026-12-31 · ciddiyet=orta · bulan=kullanici · uygulanir=vps
 **Nerede:** `sunucu/olcum/src/depo.js` (`projeOzeti`), `sunucu/olcum/src/yonetim.js` (`projeSayfasi`), `sunucu/olcum/projeler.json`
 **Ne oldu:** Kesit Python'a bir günde iki kişi girdi. "Ekranlar" tablosu ikisinin toplamıydı; Claude bunu tek bir öğrencinin yolu gibi yorumladı, kullanıcı gezilen yerlerden emin olamadı. Kontrolde menüde olmayan ekranların (Arena sorusu, öğrenme yolu içi, laboratuvar…) okunur adı olmadığı da görüldü.
