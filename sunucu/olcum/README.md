@@ -1,6 +1,6 @@
 # Ortak ölçüm ve geri bildirim (olcum.ysfdurak.com)
 
-Tüm uygulamalar için tek bir servis: kaç kişinin denediği, hangi ekranlarda ne kadar vakit geçirildiği, hangi işlemlerin yapıldığı, nereden gelindiği ve kullanıcıların geri bildirimleri. Pusula'daki ölçüm yapısının (pusula-is-takip → `server/analytics.js`) bütün projeler için ortak hâlidir.
+Tüm uygulamalar için tek bir servis: kaç kişinin denediği, hangi ekranlarda ne kadar vakit geçirildiği, hangi işlemlerin yapıldığı, nereden gelindiği ve kullanıcıların geri bildirimleri. Pusula'daki ilk ölçümden doğdu; 31 Aralık 2026'dan beri Pusula'nın web kullanımı da buradadır.
 
 ## Nasıl çalışır?
 
@@ -76,6 +76,13 @@ olabilir: uygulamadaki ders (`ders:<kimlik>`) ve Google'dan gelinen okuma sayfas
   masaüstü ziyaretlerinin küçük bir kısmı (denemede 130'da 4) kişi olarak kaydedilebiliyordu.
 - **Testler:** `test/tutarli-panel.test.js`, `test/tarayici_acilis_test.py`, `sablonlar/olcum-ders/uret.test.mjs`.
 
+## Pusula ortak ölçümde (31 Aralık 2026)
+
+Pusula ziyaretçiyi kendi sunucusunda sayıyordu: demo isteği ulaşınca kişi yazılıyordu. Panelde "3 ziyaretçi" göründü ama hiçbir ekran, işlem ya da
+süre yoktu; sayfayı çalıştırmayan robot da aynı kaydı bırakıyor. Artık web kullanımı öteki uygulamalarla aynı kuralla (ilk gerçek etkileşim) sayılır.
+Ortak servis tarayıcıdan geçmeyen Claude (MCP) kullanımını göremez; o ve geri bildirim `ek` ile okunur (`src/ek.js`), ziyaretçi sayısına katılmaz.
+31 Aralık öncesi Pusula ziyaretleri panelde yoktur.
+
 ## Ziyaretler: kim nereyi gezdi? (31 Aralık 2026)
 
 Ekranlar tablosu herkesin toplamıdır; iki kişinin gezdiği yerler tek kişinin yolu gibi okunabiliyordu. Proje sayfasındaki **Ziyaretler** bölümü
@@ -147,7 +154,7 @@ Kullanıcının ekranında patlayan JavaScript hatası artık sessiz kalmıyor. 
 - **İleti temizliği (`depo.hataMetni`):** tırnak içindeki metin yalnız kod adına benziyorsa kalır (`'kayitlar'`), değilse `"…"` olur (JSON.parse hatası girilen metni gösterir); e-posta, adres ve 3+ basamaklı sayı silinir; 160 karakter.
 - **Haber:** bir projede daha önce görülmemiş hata (aynı ileti + dosya:satır) ilk kez gelince `KURULUM_HABER_URL` (ntfy) ve e-posta kanalına kısa haber gider; günde en çok 10.
 - **Panel:** ana tabloda "Hata" sütunu (farklı ileti sayısı), proje sayfasında "Tarayıcı hataları" bölümü.
-- **Kapsamayanlar:** kendi ölçümü olan projeler (Pusula) ve ölçümsüz "söz" projeleri (Duruş, Sırdaş, Measure Sieve, ShiftFlow); `olcum.js` yüklenmeden önce olan hata.
+- **Kapsamayanlar:** ölçümsüz "söz" projeleri (Duruş, Sırdaş, Measure Sieve, ShiftFlow); `olcum.js` yüklenmeden önce olan hata.
 - **Testler:** `test/hata.test.js` (temizlik, saklama, haber, panel) ve `test/tarayici_hata_test.py` (gerçek Chromium: kendi hatası gider; eklenti, başka site ve ağ gürültüsü gitmez; 5 sınırı).
 
 ## Gizlilik kararları (neden böyle?)
@@ -236,9 +243,9 @@ Testler gerçek PostgreSQL yerine aynı SQL'i çalıştıran PGlite kullanır: k
 | Nabız (TPM) | nabiz.ysfdurak.com | `web/app.js`; ekran = adresin ilk parçası (`#/e/F-03` → `e`), işlem = POST yolunun sabit parçaları (`islem:etiket_kapat`); kimlik ve ekipman kodu gitmez |
 | Bütçe Sapması (tarayıcı demosu) | butce.ysfdurak.com/demo | `demo/olcum.js`, yalnız resmî demo adresinde; `data-page` tıklamaları ekran, rapor üretimi `islem:rapor_uret`. Masaüstü arayüz dosyasına dokunulmadı |
 | İngilizce Atölyesi | ingilizce-atolyesi.ysfdurak.com | `olcum.js` (eski GA sarmalayıcısının yerine), yalnız bu adreste; `dkScreen(bölüm)` ile yalnız bölüm adı. Çerez ve izin penceresi yok |
-| Pusula | pusula.ysfdurak.com | Ölçüm Pusula'nın kendi sunucusunda; panel özeti iç ağdan okur (`projeler.json` → `dis`, `GET http://pusula:8080/ic/istatistik.json`, anahtar `PUSULA_ISTATISTIK_ANAHTARI` ↔ Pusula `ISTATISTIK_OKUMA_ANAHTARI`, `kurulum-olcum.sh` üretir). Caddy `/ic/*` yolunu dışarıya kapatır |
+| Pusula | pusula.ysfdurak.com | Sunucu, yalnız bu adreste ve demo kipinde sayfaya `<meta name="olcum">` yazar ve CSP'yi açar; `src/lib/olcum.js` yükler. Ekran = giriş ekranı (`giris`) ya da uygulamanın ekranı, işlem = sunucunun kayıt yanıtında döndürdüğü tür (`is:created`). Yönetici alanı ve şirket kurulumu ölçülmez. **Ek özet:** Claude kullanımı ve geri bildirim Pusula'da durur, panel iç ağdan okur (`projeler.json` → `ek`, `GET http://pusula:8080/ic/istatistik.json`, anahtar `PUSULA_ISTATISTIK_ANAHTARI` ↔ Pusula `ISTATISTIK_OKUMA_ANAHTARI`, `kurulum-olcum.sh` üretir). Caddy `/ic/*` yolunu dışarıya kapatır |
 
-Bilerek bağlanmayanlar: **Sırdaş**, **Duruş**, **Measure Sieve** ve **ShiftFlow** "dosya/veri cihazından çıkmaz" sözü verir (Measure Sieve ve ShiftFlow ayrıca "analitik yok", "dış adrese istek yok" der; ShiftFlow'un uçtan uca testi dış isteği hata sayar); dış adrese bağlantı bu sözü zayıflatır. **Pusula** ölçümü kendi sunucusunda yapar; panel yalnız okur (yukarıdaki tablo). **İngilizce Atölyesi**'nin kendi izinli ölçümü var. Kesit uygulamaları "dış bağımlılık yok" ilkesiyle yayımlanıyor; eklenmesi ayrı karar.
+Bilerek bağlanmayanlar: **Sırdaş**, **Duruş**, **Measure Sieve** ve **ShiftFlow** "dosya/veri cihazından çıkmaz" sözü verir (Measure Sieve ve ShiftFlow ayrıca "analitik yok", "dış adrese istek yok" der; ShiftFlow'un uçtan uca testi dış isteği hata sayar); dış adrese bağlantı bu sözü zayıflatır. **İngilizce Atölyesi**'nin kendi izinli ölçümü var. Kesit uygulamaları "dış bağımlılık yok" ilkesiyle yayımlanıyor; eklenmesi ayrı karar.
 
 Yeni bir proje bağlamak: `projeler.json`'a ad ve adres ekle; projede yalnız resmî adreste çalışan küçük bir yükleyici koy (`location.hostname` denetimi), CSP'de `script-src` ve `connect-src`'ye `https://olcum.ysfdurak.com` ekle. Betik stillerini `adoptedStyleSheets` ile verdiği için `style-src 'unsafe-inline'` gerekmez.
 

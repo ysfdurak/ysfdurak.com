@@ -18,7 +18,7 @@ before(async () => {
   const tuz = await kur(db);
   sunucu = createServer(uygulamaOlustur({
     db, tuz, projeler, kokenler: ['https://ysfdurak.com', 'https://*.ysfdurak.com'],
-    yonetim: { kullanici: 'yusuf', sifre: SIFRE }, dakikaSiniri: 1000, disOku: async () => null,
+    yonetim: { kullanici: 'yusuf', sifre: SIFRE }, dakikaSiniri: 1000,
   }));
   await new Promise((r) => sunucu.listen(0, r));
   adres = `http://127.0.0.1:${sunucu.address().port}`;

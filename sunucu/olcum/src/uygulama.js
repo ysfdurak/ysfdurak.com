@@ -3,8 +3,8 @@
 import { readFile } from 'node:fs/promises';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import * as depo from './depo.js';
-import { anaSayfa, projeSayfasi, disProjeSayfasi, DONEMLER } from './yonetim.js';
-import { disSatir } from './dis.js';
+import { anaSayfa, projeSayfasi, DONEMLER } from './yonetim.js';
+import { ekSatir } from './ek.js';
 import * as kurulum from './kurulum.js';
 import * as sentetik from './sentetik.js';
 
@@ -55,7 +55,7 @@ async function govdeOku(req, sinir = 16 * 1024) {
  * @param {number} [o.dakikaSiniri]      IP başına dakikada en çok olay isteği (IP saklanmaz, yalnızca bellekte sayılır)
  * @param {number} [o.geriBildirimSiniri] IP başına 10 dakikada en çok geri bildirim
  * @param {number} [o.girisDenemeSiniri]  IP başına 15 dakikada en çok hatalı yönetim girişi; aşılınca o IP 15 dakika bekler
- * @param {(ayar: object, gun: number) => Promise<object|null>} [o.disOku]  kendi ölçümü olan projelerin özetini okur (dis.js)
+ * @param {(ayar: object, gun: number) => Promise<object|null>} [o.ekOku]  ortak ölçümün göremediği ek özeti okur: Pusula'da Claude kullanımı ve geri bildirim (ek.js)
  * @param {object} [o.surumler]          surumler.json içeriği (kurum kurulumlarının sürüm kontrolü)
  * @param {(metin: string) => Promise<void>} [o.haberVer]  yeni kurulum bildiriminde kısa bildirim (ör. ntfy); kurum adı dışında kişisel veri göndermez
  * @param {(ayar: object) => string} [o.icAnahtar]  kendi geri bildirimini tutan projenin iç ağ anahtarı (Pusula); boşsa uç kapalı
@@ -63,7 +63,7 @@ async function govdeOku(req, sinir = 16 * 1024) {
  * @param {number} [o.kurulumSiniri]      IP başına saatte en çok kurulum bildirimi
  * @param {string} [o.sentetikAnahtar]    ölçüm sağlığı testinin anahtarı (OLCUM_SENTETIK_ANAHTARI); 32 karakterden kısaysa uç kapalı
  */
-export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = true, yonetim, dakikaSiniri = 120, geriBildirimSiniri = 10, girisDenemeSiniri = 10, disOku = async () => null, surumler = {}, haberVer = async () => {}, icAnahtar = () => '', gbHaberSiniri = 20, kurulumSiniri = 10, sentetikAnahtar = '' }) {
+export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = true, yonetim, dakikaSiniri = 120, geriBildirimSiniri = 10, girisDenemeSiniri = 10, ekOku = async () => null, surumler = {}, haberVer = async () => {}, icAnahtar = () => '', gbHaberSiniri = 20, kurulumSiniri = 10, sentetikAnahtar = '' }) {
   let istemciKodu = null;
 
   /** Bellekte kayan pencere sayacı: anahtar başına `sure` ms içinde en çok `sinir` sayım. */
@@ -183,7 +183,7 @@ export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = t
           return yanit(res, 404, { hata: 'Bulunamadı.' });
         }
         const ayar = typeof b?.p === 'string' && Object.hasOwn(projeler, b.p) ? projeAyari(projeler, b.p) : null;
-        const anahtar = ayar?.dis ? String(icAnahtar(ayar)) : '';
+        const anahtar = ayar?.ek ? String(icAnahtar(ayar)) : '';
         const ozet = (s) => createHash('sha256').update(s).digest();
         const gelen = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
         if (anahtar.length < 32 || !timingSafeEqual(ozet(gelen), ozet(anahtar))) return yanit(res, 404, { hata: 'Bulunamadı.' });
@@ -249,7 +249,6 @@ export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = t
         }
         const ayar = typeof b?.p === 'string' ? projeAyari(projeler, b.p) : null;
         if (!ayar) return yanit(res, 400, { hata: 'Tanınmayan proje.' }, cors);
-        if (ayar.dis) return yanit(res, 400, { hata: 'Bu proje kendi ölçümünü kullanır.' }, cors);
         if (adresDenetimi && ayar.adres && new URL(ayar.adres).origin !== koken) return yanit(res, 403, { hata: 'Proje bu adresten ölçülmez.' }, cors);
         // Ölçüm sağlığı testi: kimlik yok, olay tablosuna yazılmaz. Otomatik tarayıcıdan gelmesi beklenir (OTOMASYON'a takılmaz).
         // Açık bir çalışmaya bağlı değilse kaydedilmez; yanıt yine 200 (deneme yapan neyin tuttuğunu öğrenemesin).
@@ -322,11 +321,11 @@ export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = t
         }
         if (req.method !== 'GET') return yanit(res, 405, 'Desteklenmiyor.', ozelBaslik);
 
-        // Ana tablo: kendi olaylarımız + kendi ölçümü olan projelerin iç ağdan okunan özeti (paralel, 3 sn sınırlı).
+        // Ana tablo: olaylar + geri bildirimi uygulamada duran projelerin iç ağdan okunan özeti (paralel, 3 sn sınırlı).
         const genel = async () => {
-          const disler = Object.keys(projeler).filter((k) => !k.startsWith('_') && projeler[k].dis);
-          const [ic, ...dis] = await Promise.all([depo.genelOzet(db, gun), ...disler.map((k) => disOku(projeler[k], gun))]);
-          return [...ic.filter((r) => !disler.includes(r.proje)), ...disler.map((k, i) => disSatir(k, dis[i]))];
+          const ekli = Object.keys(projeler).filter((k) => !k.startsWith('_') && projeler[k].ek);
+          const [ic, ...ek] = await Promise.all([depo.genelOzet(db, gun), ...ekli.map((k) => ekOku(projeler[k], gun))]);
+          return [...ic.filter((r) => !ekli.includes(r.proje)), ...ekli.map((k, i) => ekSatir(k, ic.find((r) => r.proje === k), ek[i]))];
         };
         if (yol === '/yonetim' || yol === '/yonetim/') return yanit(res, 200, anaSayfa(projeler, await genel(), gun, { kurulumlar: await kurulum.kurulumlar(db), surumler: await kurulum.surumOzeti(db, gun), botTemizligi: await depo.botTemizligi(db), saglik: { son: await sentetik.sonBasarilar(db), bekci: await sentetik.bekciDurumu(db) }, indirme: await depo.indirmeOzeti(db, gun) }), ozelBaslik);
         if (yol === '/yonetim/kurulumlar.json') return yanit(res, 200, await kurulum.kurulumlar(db), ozelBaslik);
@@ -336,11 +335,8 @@ export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = t
         if (p) {
           const ayar = projeAyari(projeler, p[1]);
           if (!ayar) return yanit(res, 404, 'Proje yok.', ozelBaslik);
-          if (ayar.dis) {
-            const s = await disOku(ayar, gun);
-            return p[2] ? yanit(res, s ? 200 : 502, s || { hata: 'Ulaşılamadı.' }, ozelBaslik) : yanit(res, 200, disProjeSayfasi(ayar, p[1], s, gun), ozelBaslik);
-          }
-          const s = await depo.projeOzeti(db, p[1], gun, ayar);
+          const [s, ek] = await Promise.all([depo.projeOzeti(db, p[1], gun, ayar), ayar.ek ? ekOku(ayar, gun) : null]);
+          if (ayar.ek) s.ek = { sayfa: ayar.ek.sayfa, okundu: !!ek, claudeKullanan: ek?.claudeKullanan ?? 0, ozellikler: (ek?.ozellikler ?? []).filter((o) => o.kanal === 'claude'), geriBildirim: { adet: ek?.geriBildirim?.adet ?? 0, ortalamaPuan: ek?.geriBildirim?.ortalamaPuan ?? null, son: (ek?.geriBildirim?.son ?? []).map((f) => ({ ...f, ekran: depo.ekranAdiBul(ayar.ekranlar, f.ekran) ?? f.ekran })) } };
           if (ayar.site || ayar.yolculuk) s.site = { ...(await depo.siteOzeti(db, p[1], gun, ayar)), tam: !!ayar.site };
           return p[2] ? yanit(res, 200, s, ozelBaslik) : yanit(res, 200, projeSayfasi(ayar.ad || p[1], s), ozelBaslik);
         }
