@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import pg from 'pg';
 import { kur, temizle, dersAdlariniEkle } from './depo.js';
 import { uygulamaOlustur } from './uygulama.js';
-import { disOkuyucu } from './dis.js';
+import { ekOkuyucu } from './ek.js';
 import { haberci } from './haber.js';
 import { bekci } from './sentetik.js';
 import { gunlukTuru } from './gunluk.js';
@@ -29,12 +29,12 @@ const isle = uygulamaOlustur({
   kokenler: (ortam.IZINLI_KOKENLER || 'https://ysfdurak.com,https://*.ysfdurak.com').split(',').map((s) => s.trim()).filter(Boolean),
   adresDenetimi: ortam.ADRES_DENETIMI !== '0',
   yonetim: { kullanici: ortam.YONETIM_KULLANICI || 'yusuf', sifre: ortam.YONETIM_SIFRE },
-  disOku: disOkuyucu(ortam),
+  ekOku: ekOkuyucu(ortam),
   surumler,
   // Yeni kurulum, tarayıcı hatası ve geri bildirim gelince isteğe bağlı haber: ntfy ve/veya e-posta (src/haber.js).
   haberVer: haber.haberVer,
   // Kendi geri bildirimini tutan uygulama (Pusula) iç ağdan bu anahtarla haber ister.
-  icAnahtar: (ayar) => ortam[ayar?.dis?.anahtar] || '',
+  icAnahtar: (ayar) => ortam[ayar?.ek?.anahtar] || '',
   // Ölçüm sağlığı testi (.github/workflows/olcum-saglik.yml); boşsa uç kapalı.
   sentetikAnahtar: ortam.OLCUM_SENTETIK_ANAHTARI || '',
 });
@@ -51,8 +51,7 @@ setInterval(bekciTuru, 3600e3).unref();
 
 // Sabah özeti: dünün sayıları 08:00 TR'den sonraki ilk turda telefona (src/gunluk.js). GUNLUK_OZET=0 kapatır.
 if (ortam.GUNLUK_OZET !== '0' && haber.kanallar.length) {
-  const disOku = disOkuyucu(ortam);
-  const ozetTuru = () => gunlukTuru(db, projeler, { haberVer: haber.haberVer, disOku }).catch((e) => console.error('Sabah özeti hatası:', e.message));
+  const ozetTuru = () => gunlukTuru(db, projeler, { haberVer: haber.haberVer }).catch((e) => console.error('Sabah özeti hatası:', e.message));
   ozetTuru();
   setInterval(ozetTuru, 5 * 60e3).unref();
 }

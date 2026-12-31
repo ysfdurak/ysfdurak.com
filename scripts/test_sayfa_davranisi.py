@@ -68,7 +68,7 @@ class Sayfa(unittest.TestCase):
             self.p.select_option('[name=gunes]', '1'); self.p.fill('[name=ta]', ''); self.assertIn(hata, self.sonuc())
             self.p.select_option('[name=gunes]', '0'); self.assertIn('WBGT = 26', self.sonuc())
         self.p.select_option('[name=M]', '415')
-        for tg in ('32,7', '32,6'):
+        for tg in ('30,7', '30,6'):
             self.p.fill('[name=tg]', tg); self.assertNotRegex(self.sonuc(), r'[+-]0,0 °C')
         self.p.fill('[name=tnw]', '40'); self.p.fill('[name=tg]', '20'); self.assertIn('ölçümü kontrol et', self.sonuc())
 
@@ -96,6 +96,18 @@ class Sayfa(unittest.TestCase):
         self.assertEqual(len(self.onay), 1); self.assertIn('Kendi satırım', self.p.locator('.ka-tablo').inner_text())
         self.git('/tr/rehber/zaman-etudu-nasil-yapilir/'); self.onay.clear(); self.dugme('Rehberdeki örneği yükle'); self.assertEqual(self.onay, [])
         self.p.fill('[name=gozlem]', '9 9 9'); self.dugme('Rehberdeki örneği yükle'); self.assertEqual(len(self.onay), 1); self.assertEqual(self.p.input_value('[name=gozlem]'), '9 9 9')
+
+    def test_ingilizce_8d_formu(self):
+        # 8D formu İngilizce sayfada İngilizce çalışır: örnek, uyarılar ve sayaç; taslak Türkçe formla karışmaz.
+        self.git('/tr/rehber/8d-nedir/'); self.p.locator('.ka input[type=text]').first.fill('Türkçe taslak')
+        self.git('/en/guides/8d-problem-solving/'); ka = self.p.locator('.ka'); self.assertEqual(ka.locator('input[type=text]').first.input_value(), '')
+        self.assertIn('0 / 9 steps filled in', ka.inner_text()); self.dugme('Fill in the example')
+        m = ka.inner_text(); self.assertIn('9 / 9 steps filled in', m); self.assertIn('All steps are filled in.', m)
+        self.assertNotRegex(m, '[ığşİĞŞçÇöÖüÜ]', 'İngilizce formda Türkçe metin')
+        self.assertIn('drop test', ka.locator('textarea').nth(4).input_value())
+        ka.locator('textarea').nth(4).fill('human error'); m = ka.inner_text(); self.assertIn('stops at "human error"', m); self.assertIn('why was it not detected', m)
+        ka.locator('textarea').nth(3).fill(''); self.assertIn('D3 is empty', ka.inner_text())
+        self.git('/tr/rehber/8d-nedir/'); self.assertEqual(self.p.locator('.ka input[type=text]').first.input_value(), 'Türkçe taslak')
 
     def test_ingilizce_5_neden_araci(self):
         """Araç İngilizce sayfada bütünüyle İngilizce: yazılar, örnek, uyarılar ve CSV; Türkçe sayfanın kaydına karışmaz."""

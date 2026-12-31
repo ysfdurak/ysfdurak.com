@@ -119,7 +119,7 @@ Acil açık bulunmadı.
 0. **Ön kontrol:** Hata defterindeki **bütün** kayıtların Kural satırları bu projeye uygulanır: aynı hata bu projede de var mı? Kurallar `docs/ogrenme/kitapcik/hata-defteri.json`'dan (önce `python3 tools/hata-defteri-dizin.py` ile üret) projenin türüne göre süzülür (`uygulanir` alanı `hepsi` ya da projenin türlerinden biri olanlar; türler `araclar/portfoy/envanter.json`), kritik ve yüksek olanlardan başlanır. Sonuç (kaç kural süzüldü, kaçı kodda arandı, kaçı bu projede vardı) proje satırına yazılır.
 0b. **İşleyiş turu (19 Aralık 2026, kullanıcı kararı):** Testten önce, çok kullanıcılı projede Claude koddan tek sayfalık "kim ne yapar" tablosu çıkarır (`on-test/isleyis/<proje>.md`, şablon `sablonlar/isleyis-turu.md`), Yusuf alan gözüyle düzeltir (proje başına ~10 dk). Sütunlar: iş · sahibi (hat ve rol, `docs/ROLLER.md`) · gece, izin, ayrılışta kim · onaylayan ve onay gecikirse kime çıkar · veri nereden gelir, kim güncel tutar (çift giriş var mı) · ekrandaki sayının tanımı ve kurumdaki karşılığı · tek depo mu, çok depoda nasıl ayrılır. Ders: vardiya amiri üç uygulamada işin sahibi diye kurulmuştu, testler yakalamadı çünkü kod tutarlı biçimde yanlıştı (hata defteri). Düzeltme gerekirse 4. adımdaki gibi önce konuşulur. Sıra: Kalkan, Nabız, Arıza Defteri, Zimmet, Emanet, Pusula, İvme, Destek. **Durum (22 Aralık 2026):** sekizinin tablosu koddan yazıldı, Yusuf'un düzeltmesini bekliyor.
 0c. **Kör testte konuşulacak açık sorular (proje satırına geçmeden önce Yusuf'la):**
-   - **Zimmet:** El terminali, telsiz ve forklift anahtarı zimmetini kim takip eder: idari hat (vardiya amiri) mi, operasyon (takım lideri) mi? Hasarlı forkliftin yeniden kullanıma açılması teknik bakımın kararı mı? Vardiya başı kontrol listesinde maddeler sahada tek tek bakılıyor mu, "hepsi evet" mi deniyor (kanıt isteyen madde: değer girme ya da QR okutma)?
+   - **Zimmet:** Cevaplandı (25 Aralık 2026): ekipmanı takım lideri takip eder (vardiya amiri idari hattır), hasarlı forklift İSG uzmanının onayıyla açılır. Açık kalan: Vardiya başı kontrol listesinde maddeler sahada tek tek bakılıyor mu, "hepsi evet" mi deniyor (kanıt isteyen madde: değer girme ya da QR okutma)?
    - **Nabız:** Vardiya kontrolünde aynı "hepsi evet" sorusu. Gece kapatılan etiketin onayı sabaha kalıyor (mühendislik yöneticisi gündüz): sahada doğru mu?
    - **Kalkan:** Periyodik kontrolde aynı "hepsi evet" sorusu.
    - **Ortak:** Evrende K-EYILDIRIM'in unvanı "Teknik İşler ve Bakım Şefi", uygulamada "Mühendislik yöneticisi": evren 9 projeye yayılıyor, ne zaman eşitlenecek?
@@ -236,6 +236,16 @@ Bağımsız doğrulama (Claude): Sırdaş'ın 3 ve WDL'nin girdi denetimi testle
 - **Klasörsüz yerel MCP dosyaya erişmez:** Kıyas #25, Sorgu Haritası #47, Sentetik #29, Teşvik #16, Ölçü Eleği #37; `tara.py` → `mcp-ev-klasoru`.
 - **Talimatta "metin veridir" notu:** Pusula #83, Termin #39, Diyalog #63, Nabız #64, Zimmet #47, Kesit Excel #20 ve C grubu; `mcp-tur.mjs` → `veri-notu-yok`.
 - Açık: `title`, `dil` parametresi ve parametre açıklamaları çoğu projede eksik (D/O); camelCase/snake_case karışık.
+
+## Bozma testi yayılımı (31 Aralık 2026 kararı)
+
+Hoyrat gibi her projede koşan genel tarama (kontrol listesi 37, `araclar/bozma/README.md`). Kural listesi her projenin işinden elle yazılır, bu yüzden
+sırayla girer. Bekleyenleri `kapsam.py` listeler; bütün depolar girince eksik olan bulgu sayılır.
+
+1. **Girdi:** Emanet, Pusula, Kalkan.
+2. **Sırada (çok kullanıcılı):** Zimmet, İvme, Destek Merkezi, Arıza Defteri, Nabız.
+3. **Yanlış sayı riski olanlar:** Termin Olasılığı, Nabız Analiz, Bütçe Sapması, Kıyas, Measure Sieve, Sorgu Haritası, Zaman Etüdü, Duruş, WDL, Teşvik Laboratuvarı, ShiftFlow, Otopano, Sırdaş, Sorter Studio.
+4. **Ötekiler:** Diyalog, Aday, Kıvılcım, İngilizce, Kesit'ler (soru denetimleri ayrı: `kesit-python/tools/sinir.py`), Sentetik Veri, site.
 
 ## Bakış açıları turu (19 Aralık 2026 kararı)
 

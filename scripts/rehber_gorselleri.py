@@ -913,7 +913,7 @@ def wbgt():
     for v in (20, 22, 24, 26, 28, 30):
         g.append(L(x0, Y(v), 660, Y(v), GRID if v > 20 else LINE, 1))
         g.append(T(x0 - 8, Y(v) + 5, f'{v}°', 12, SOFT, None, 'end'))
-    gruplar = [('Önce · ağır iş', 29.6, 26.6, RED), ('Sonra · orta iş', 27.8, 28.2, TEAL)]
+    gruplar = [('Önce · ağır iş', 29.6, 26.0, RED), ('Sonra · orta iş', 27.8, 28.0, TEAL)]
     for i, (ad, w_, ref, renk) in enumerate(gruplar):
         x = x0 + 30 + i * 180
         g.append(R(x, Y(w_), 60, taban - Y(w_), renk, rx=4))
@@ -928,8 +928,8 @@ def wbgt():
     g.append(T(x0, 78, 'Önlem: ışınım perdesi + fan, transpalet ve konveyör', 13, SOFT))
     g.append(T(24, 396, 'Isıya alışık olmayan yeni çalışan için ağır işte referans 23,0 °C: aşım 6,6 °C\'ye çıkar.', 13, RED, 600))
     yaz('isi-stresi', 'wbgt-karsilastirma', W, H, 'WBGT hesabı ve referans değerle karşılaştırma',
-        'WBGT iç ortamda yaş termometre yüzde 70, glob termometre yüzde 30 ağırlıkla hesaplanır. Önce WBGT 29,6, ağır iş referansı 26,6: 3 derece aşım. '
-        'Önlemlerden sonra WBGT 27,8, orta iş referansı 28,2: referansın 0,4 derece altında.', g)
+        'WBGT iç ortamda yaş termometre yüzde 70, glob termometre yüzde 30 ağırlıkla hesaplanır. Önce WBGT 29,6, ağır iş referansı 26,0: 3,6 derece aşım. '
+        'Önlemlerden sonra WBGT 27,8, orta iş referansı 28,0: referansın 0,2 derece altında.', g)
 
 
 if __name__ == '__main__':

@@ -38,6 +38,7 @@ EN = [
     (r'noise exposure|LEX,8h', 'noise-exposure-calculation'), (r'lux meter|lighting measurement', 'workplace-lighting-measurement'), (r'vibration', 'vibration-exposure-calculation'),
     (r'Fine[- ]Kinney', 'fine-kinney-risk-assessment'), (r'Yamazumi|line balancing', 'yamazumi-line-balancing'),
     (r'work sampling', 'work-sampling'), (r'time study', 'time-study'), (r'fishbone|5 Whys', 'fishbone-5-whys'),
+    (r'8D', '8d-problem-solving'),
 ]
 DIZIN = {'tr': ('src/pages/tr/rehber', '/tr/rehber/', TR), 'en': ('src/pages/en/guides', '/en/guides/', EN)}
 
@@ -134,6 +135,7 @@ ILISKI = {
     },
     'en': {
         'fine-kinney-risk-assessment': 'Back the likelihood and severity of physical hazards with measurements rather than guesses: [noise exposure]({noise-exposure-calculation}), [WBGT heat stress]({wbgt-heat-stress}) and [lighting measurement]({workplace-lighting-measurement}). For musculoskeletal risks, [REBA]({reba-assessment}) gives a more detailed answer.',
+        '8d-problem-solving': 'In D4, find the root cause with a [fishbone diagram and 5 Whys]({fishbone-5-whys}). When you promise a date for the permanent fix, work it out [as a probability with Monte Carlo]({monte-carlo-project-schedule}) rather than as a single date.',
         'fishbone-5-whys': 'To put numbers on a suspected cause, measure it: [time study]({time-study}) for step times, [work sampling]({work-sampling}) for how often waiting or searching happens.',
         'kim-lifting-holding-carrying': 'For a single, well-defined lift use the [NIOSH lifting equation]({niosh-lifting-equation}); for carts and pallet trucks use [KIM pushing and pulling]({kim-pushing-pulling}); score the posture during the lift with [REBA]({reba-assessment}).',
         'kim-pushing-pulling': 'If the load is lifted and carried by hand, use [KIM lifting, holding and carrying]({kim-lifting-holding-carrying}); for a single lift use the [NIOSH lifting equation]({niosh-lifting-equation}).',

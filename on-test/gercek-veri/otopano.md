@@ -22,4 +22,6 @@
 
 **Yönetici özeti 1.1.2 ve 1.1.3, gerçek Excel (24 Aralık 2026):** 84.711 satırlık Kasım 2011 verisinde 30 Kasım 59.151 ve adet 26.482, önceki sonuçla aynı. Kuruşlu 9.852 satırlık uydurma satış verisinde Kasım 2026 cirosu 2.937.421 ve adet 2.698 bağımsız hesapla aynı; 1.1.2'de adet başına ciro kartı çıkmadı, 1.1.3'te 1.088,74 (bağımsız hesapla aynı). Modül geçici dosyada denendi, kurulu eklenti değiştirilmedi.
 
+**Tarayıcı–eklenti eşitliği (24 Aralık 2026, uydurma örnek dosyalar):** girintili adlar 26.101, öğretim yılı 5.185, gösterge tablosu 93.862 ve saat biçimli süreler iki sürümde de beklenenle aynı (otopano#30, LibreOffice). **Açık kalan:** gerçek Excel.
+
 **Gerçek Excel, DÜŞEYARA ve ÇAPRAZARA (25 Aralık 2026, 1.2.0, uydurma veri):** 40.000 sipariş, 3.000 ürün. İki komut da tarihi tarih biçiminde getirdi; 40.000 satırın hepsi bağımsız hesapla aynı, listede olmayan 86 kod doğru bildirildi.

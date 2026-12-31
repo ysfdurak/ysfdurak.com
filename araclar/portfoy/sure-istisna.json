@@ -1,1 +1,87 @@
-{}
+{
+  "ysfdurak.com/ortak-yuk-testi.yml/yuk (kalkan, komsu)": {
+    "sinir_dk": 32,
+    "gerekce": "Ölçümün kendisi: 1000 kullanıcı 5 dakikaya yayılarak gelir, ajan tepe yükte 10 dakika dener; bütün projelerin imajı ve kaydı 10 dakika. Boş bekleme 29 Aralık 2026'da kaldırıldı (39 → 27 dk).",
+    "bitis": "2027-06-30"
+  },
+  "ysfdurak.com/ortak-yuk-testi.yml/yuk (zimmet, komsu)": {
+    "sinir_dk": 32,
+    "gerekce": "Ölçümün kendisi: 1000 kullanıcı 5 dakikaya yayılarak gelir, ajan tepe yükte 10 dakika dener; bütün projelerin imajı ve kaydı 10 dakika. Boş bekleme 29 Aralık 2026'da kaldırıldı (39 → 27 dk).",
+    "bitis": "2027-06-30"
+  },
+  "ysfdurak.com/ortak-yuk-testi.yml/yuk (nabiz, komsu)": {
+    "sinir_dk": 32,
+    "gerekce": "Ölçümün kendisi: 1000 kullanıcı 5 dakikaya yayılarak gelir, ajan tepe yükte 10 dakika dener; bütün projelerin imajı ve kaydı 10 dakika. Boş bekleme 29 Aralık 2026'da kaldırıldı (39 → 27 dk).",
+    "bitis": "2027-06-30"
+  },
+  "ysfdurak.com/ortak-yuk-testi.yml/yuk (emanet, komsu)": {
+    "sinir_dk": 32,
+    "gerekce": "Ölçümün kendisi: 1000 kullanıcı 5 dakikaya yayılarak gelir, ajan tepe yükte 10 dakika dener; bütün projelerin imajı ve kaydı 10 dakika. Boş bekleme 29 Aralık 2026'da kaldırıldı (39 → 27 dk).",
+    "bitis": "2027-06-30"
+  },
+  "ysfdurak.com/ortak-yuk-testi.yml/yuk (diyalog, komsu)": {
+    "sinir_dk": 32,
+    "gerekce": "Ölçümün kendisi: 1000 kullanıcı 5 dakikaya yayılarak gelir, ajan tepe yükte 10 dakika dener; bütün projelerin imajı ve kaydı 10 dakika. Boş bekleme 29 Aralık 2026'da kaldırıldı (39 → 27 dk).",
+    "bitis": "2027-06-30"
+  },
+  "ysfdurak.com/ortak-yuk-testi.yml/yuk (termin, komsu)": {
+    "sinir_dk": 32,
+    "gerekce": "Ölçümün kendisi: 1000 kullanıcı 5 dakikaya yayılarak gelir, ajan tepe yükte 10 dakika dener; bütün projelerin imajı ve kaydı 10 dakika. Boş bekleme 29 Aralık 2026'da kaldırıldı (39 → 27 dk).",
+    "bitis": "2027-06-30"
+  },
+  "ysfdurak.com/ortak-yuk-testi.yml/yuk (destek, komsu)": {
+    "sinir_dk": 32,
+    "gerekce": "Ölçümün kendisi: 1000 kullanıcı 5 dakikaya yayılarak gelir, ajan tepe yükte 10 dakika dener; bütün projelerin imajı ve kaydı 10 dakika. Boş bekleme 29 Aralık 2026'da kaldırıldı (39 → 27 dk).",
+    "bitis": "2027-06-30"
+  },
+  "ysfdurak.com/ortak-yuk-testi.yml/yuk (pusula, komsu)": {
+    "sinir_dk": 32,
+    "gerekce": "Ölçümün kendisi: 1000 kullanıcı 5 dakikaya yayılarak gelir, ajan tepe yükte 10 dakika dener; bütün projelerin imajı ve kaydı 10 dakika. Boş bekleme 29 Aralık 2026'da kaldırıldı (39 → 27 dk).",
+    "bitis": "2027-06-30"
+  },
+  "ysfdurak.com/ortak-yuk-testi.yml/yuk (ariza-defteri, komsu)": {
+    "sinir_dk": 32,
+    "gerekce": "Ölçümün kendisi: 1000 kullanıcı 5 dakikaya yayılarak gelir, ajan tepe yükte 10 dakika dener; bütün projelerin imajı ve kaydı 10 dakika. Boş bekleme 29 Aralık 2026'da kaldırıldı (39 → 27 dk).",
+    "bitis": "2027-06-30"
+  },
+  "ysfdurak.com/ortak-yuk-testi.yml/yuk (ivme, komsu)": {
+    "sinir_dk": 32,
+    "gerekce": "Ölçümün kendisi: 1000 kullanıcı 5 dakikaya yayılarak gelir, ajan tepe yükte 10 dakika dener; bütün projelerin imajı ve kaydı 10 dakika. Boş bekleme 29 Aralık 2026'da kaldırıldı (39 → 27 dk).",
+    "bitis": "2027-06-30"
+  },
+  "ysfdurak.com/ortak-yuk-testi.yml/yuk (ivme-kurum, komsu)": {
+    "sinir_dk": 32,
+    "gerekce": "Ölçümün kendisi: 1000 kullanıcı 5 dakikaya yayılarak gelir, ajan tepe yükte 10 dakika dener; bütün projelerin imajı ve kaydı 10 dakika. Boş bekleme 29 Aralık 2026'da kaldırıldı (39 → 27 dk).",
+    "bitis": "2027-06-30"
+  },
+  "ysfdurak.com/ortak-yuk-testi.yml/yuk (emanet-kurum, komsu)": {
+    "sinir_dk": 32,
+    "gerekce": "Ölçümün kendisi: 1000 kullanıcı 5 dakikaya yayılarak gelir, ajan tepe yükte 10 dakika dener; bütün projelerin imajı ve kaydı 10 dakika. Boş bekleme 29 Aralık 2026'da kaldırıldı (39 → 27 dk).",
+    "bitis": "2027-06-30"
+  },
+  "ysfdurak.com/ortak-yuk-testi.yml/yuk (nabiz-kurum, komsu)": {
+    "sinir_dk": 32,
+    "gerekce": "Ölçümün kendisi: 1000 kullanıcı 5 dakikaya yayılarak gelir, ajan tepe yükte 10 dakika dener; bütün projelerin imajı ve kaydı 10 dakika. Boş bekleme 29 Aralık 2026'da kaldırıldı (39 → 27 dk).",
+    "bitis": "2027-06-30"
+  },
+  "ysfdurak.com/ortak-yuk-testi.yml/yuk (kalkan-kurum, komsu)": {
+    "sinir_dk": 32,
+    "gerekce": "Ölçümün kendisi: 1000 kullanıcı 5 dakikaya yayılarak gelir, ajan tepe yükte 10 dakika dener; bütün projelerin imajı ve kaydı 10 dakika. Boş bekleme 29 Aralık 2026'da kaldırıldı (39 → 27 dk).",
+    "bitis": "2027-06-30"
+  },
+  "ysfdurak.com/ortak-yuk-testi.yml/yuk (zimmet-kurum, komsu)": {
+    "sinir_dk": 32,
+    "gerekce": "Ölçümün kendisi: 1000 kullanıcı 5 dakikaya yayılarak gelir, ajan tepe yükte 10 dakika dener; bütün projelerin imajı ve kaydı 10 dakika. Boş bekleme 29 Aralık 2026'da kaldırıldı (39 → 27 dk).",
+    "bitis": "2027-06-30"
+  },
+  "ysfdurak.com/ortak-yuk-testi.yml/yuk (olcum, komsu)": {
+    "sinir_dk": 32,
+    "gerekce": "Ölçümün kendisi: 1000 kullanıcı 5 dakikaya yayılarak gelir, ajan tepe yükte 10 dakika dener; bütün projelerin imajı ve kaydı 10 dakika. Boş bekleme 29 Aralık 2026'da kaldırıldı (39 → 27 dk).",
+    "bitis": "2027-06-30"
+  },
+  "ysfdurak.com/istemci-performans.yml/olc": {
+    "sinir_dk": 25,
+    "gerekce": "Ölçümün kendisi: bütün siteler aynı makinede sırayla üçer kez ölçülür; aynı anda koşarsa ölçümler birbirini bozar. Tam koşu 20-22 dk, yalnız Pazartesi ve kural değişince.",
+    "bitis": "2027-06-30"
+  }
+}

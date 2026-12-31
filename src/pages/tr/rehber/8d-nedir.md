@@ -3,6 +3,7 @@ layout: ../../../layouts/Guide.astro
 title: "8D nedir? 8D problem çözme adımları ve depo örneği"
 description: "8D yöntemi adım adım: D0 hazırlıktan D8 kapanışa; geçici önlem ile kalıcı çözüm farkı, kök neden, doğrulama, DÖF ile ilişkisi ve hasarlı koli şikâyeti örneği."
 updated: "2026-12-05"
+alt: "/en/guides/8d-problem-solving/"
 tool:
   name: "Kalkan – Yaşayan risk değerlendirmesi"
   cta: "Düzeltici faaliyeti \"yapıldı\" demekle kapatmayın: sonra fotoğrafı, uzman onayı ve 30. gün kalıcılık kontrolüyle doğrulayın."

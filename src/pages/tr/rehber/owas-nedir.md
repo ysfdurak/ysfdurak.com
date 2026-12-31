@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "OWAS nedir? Duruş kodları, eylem kategorileri ve Excel formu"
 description: "OWAS yöntemi: sırt, kol, bacak ve yük kodları, eylem kategorisi, örnekler ve vardiya dağılımını hesaplayan ücretsiz Excel ve PDF gözlem formu."
-updated: "2026-12-16"
+updated: "2026-12-26"
 image: "/img/durus/og.jpg"
 alt: "/en/guides/owas-method/"
 tool:
@@ -110,6 +110,16 @@ Böylece "bu iş genel olarak ne kadar zorlayıcı?" sorusu tek bir fotoğrafa d
 Ayrıntılı karşılaştırma için [RULA ve REBA farkı rehberine](/tr/rehber/rula-nedir-reba-farki/) bakabilirsiniz.
 
 **İlişkili yöntemler:** Tek bir duruşu ayrıntılı puanlamak için [REBA](/tr/rehber/reba-nasil-hesaplanir/) ve [RULA](/tr/rehber/rula-nedir-reba-farki/) kullanın; OWAS gözlemlerinin örneklem büyüklüğü [iş örneklemesi](/tr/rehber/is-orneklemesi-nedir/) ile aynı mantıkla hesaplanır.
+
+## Sık sorulanlar
+
+**OWAS kodu nasıl okunur?** Dört hane sırasıyla sırt, kollar, bacaklar ve yüktür. 2-1-4-2 kodu sırtın eğik, iki kolun omuz altında, iki dizin bükük ve yükün 10–20 kg arasında olduğunu söyler.
+
+**OWAS kategorisi kaç çıkarsa önlem gerekir?** 2 ve üzerinde. Kategori 2'de yakın gelecekte, 3'te en kısa sürede, 4'te hemen düzeltici önlem gerekir; yalnız kategori 1 önlem gerektirmez.
+
+**OWAS mı REBA mı?** Gün boyu çok sayıda duruşun dağılımı isteniyorsa OWAS, tek bir zorlayıcı duruş ayrıntılı puanlanacaksa REBA. OWAS açı ölçmez, bu yüzden hızlıdır ama kabadır.
+
+**OWAS için kaç gözlem gerekir?** Sayı, iş örneklemesindeki gibi istenen hata payına göre hesaplanır; yöntemi [iş örneklemesi rehberinde](/tr/rehber/is-orneklemesi-nedir/). Formdaki Excel 50 gözlemin dağılımını kendiliğinden çıkarır.
 
 ## Uygulamada OWAS
 

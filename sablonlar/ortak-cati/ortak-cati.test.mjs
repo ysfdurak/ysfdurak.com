@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import * as Z from './zaman.mjs';
+import * as S from './saat-dilimi.mjs';
 import * as M from './metin.mjs';
 import * as A from './arayuz.mjs';
 import * as K from './mcp-kapisi.mjs';
@@ -93,11 +94,53 @@ test('rol: deneme sayacı eşzamanlı yanlışlarla aşılmaz', async () => {
   await assert.rejects(dene('h', async () => { throw new Error('veritabanı'); })); assert.equal((await dene('h', bekle(false))).kalan, 4);
 });
 test('klasik betikler ve türler güncel (değilse: node sablonlar/ortak-cati/klasik-uret.mjs)', () => {
-  const iste = createRequire(import.meta.url), mod = { arayuz: A, zaman: Z, metin: M };
+  const iste = createRequire(import.meta.url), mod = { arayuz: A, zaman: Z, metin: M, 'saat-dilimi': S };
   for (const ad of Object.keys(KLASIK)) {
     assert.equal(oku(`./${ad}.klasik.cjs`), uret(ad, oku(`./${ad}.mjs`)));
     assert.deepEqual(Object.keys(iste(`./${ad}.klasik.cjs`)).sort(), Object.keys(mod[ad]).sort());
     assert.deepEqual([...oku(`./${ad}.d.mts`).matchAll(/^export (?:const|function|class) (\w+)/gm)].map(m => m[1]).sort(), Object.keys(mod[ad]).sort());
   }
   for (const ad of ['zaman', 'metin']) assert.ok(oku(`./${ad}.py`).includes(`SURUM = '${mod[ad].SURUM}'`), ad);
+});
+
+// Kurulumun saat dilimi: beklenen değerler Intl'in kendi çıktısıyla (bağımsız yol) ve elle yazılmış sınır anlarıyla karşılaştırılır.
+test('saat dilimi: varsayılan Türkiye, trGunu ile aynı', () => {
+  assert.equal(S.saatDilimiKur(''), true);
+  assert.equal(S.saatDilimi(), 'Europe/Istanbul');
+  for (const [an, gun] of V.trGunu) assert.equal(S.kurulumGunu(Date.parse(an)), gun);
+  assert.equal(S.kurulumAni('2026-11-24T14:05'), Date.parse('2026-11-24T14:05:00+03:00'));
+  assert.equal(S.gunSonu('2026-11-24'), Date.parse('2026-11-24T23:59:59.999+03:00'));
+});
+test('saat dilimi: tanınmayan ad ayarı bozmaz', () => {
+  S.saatDilimiKur('Europe/London');
+  assert.equal(S.saatDilimiKur('Londra'), false);
+  assert.equal(S.saatDilimi(), 'Europe/London');
+  S.saatDilimiKur('');
+});
+test('saat dilimi: yaz saati, gün sınırı, gidiş dönüş', () => {
+  S.saatDilimiKur('America/New_York');
+  assert.equal(S.kurulumGunu(Date.parse('2027-01-01T04:59:59Z')), '2026-12-31');
+  assert.equal(S.kurulumGunu(Date.parse('2027-01-01T05:00:00Z')), '2027-01-01');
+  assert.equal(S.kurulumGunu(Date.parse('2027-07-01T04:00:00Z')), '2027-07-01');      // yazın -4
+  assert.equal(S.kurulumGunu(Date.parse('2027-07-01T03:59:59Z')), '2027-06-30');
+  const saat = g => { const [a, b] = S.gunAraligi(g); return (b - a) / 3_600_000; };
+  assert.deepEqual(['2027-03-14', '2027-11-07', '2027-06-01'].map(saat), [23, 25, 24]);
+  assert.equal(S.kurulumAni('2027-03-14T02:30'), Date.parse('2027-03-14T07:30:00Z'), 'atlanan saat 03:30 olur');
+  assert.equal(S.kurulumAni('2027-11-07T01:30'), Date.parse('2027-11-07T05:30:00Z'), 'iki kez yaşanan saatin ilki');
+  for (const d of ['America/New_York', 'Europe/London', 'Asia/Kolkata', 'Australia/Lord_Howe', 'Pacific/Auckland', 'UTC']) {
+    assert.ok(S.saatDilimiKur(d));
+    const b = new Intl.DateTimeFormat('sv-SE', { timeZone: d, dateStyle: 'short', timeStyle: 'short' });
+    for (let t = Date.UTC(2026, 11, 20), i = 0; i < 4000; i++, t += 8_100_000) {
+      assert.equal(S.kurulumYerel(t).replace('T', ' '), b.format(t), `${d} ${new Date(t).toISOString()}`);
+      const y = S.kurulumYerel(t), geri = S.kurulumAni(y);
+      assert.equal(S.kurulumYerel(geri), y, `${d} gidiş dönüş ${y}`);
+      assert.ok(geri <= t, 'ilk olan seçilir');
+    }
+  }
+  S.saatDilimiKur('');
+  assert.ok(Number.isNaN(S.kurulumAni('bozuk')) && Number.isNaN(S.gunSonu('bozuk')));
+  assert.equal(S.gunSonu('2027-11-07'), Date.parse('2027-11-07T23:59:59.999+03:00'), 'dilim değişince önbellek de değişir');
+});
+test('saat dilimi: tür dosyası güncel', () => {
+  assert.deepEqual([...oku('./saat-dilimi.d.mts').matchAll(/^export (?:const|function) (\w+)/gm)].map(m => m[1]).sort(), Object.keys(S).sort());
 });

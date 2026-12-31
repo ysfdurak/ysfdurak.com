@@ -39,9 +39,10 @@ test('Fine-Kinney: örnekler ve sınıf sınırları', () => {
 
 test('WBGT: rampa örneği ve referans değerler', () => {
   const r = H.wbgt({ gunes: 0, tnw: 26, tg: 38, ta: 33, M: 415, alisik: 1 });
-  yakin(r.wbgt, 29.6, 0.001); yakin(r.ref, 26.6, 0.05); assert.equal(r.duzey, 4);
+  yakin(r.wbgt, 29.6, 0.001); yakin(r.ref, 26, 0.001); assert.equal(r.duzey, 4);
   yakin(H.wbgt({ gunes: 1, tnw: 26, tg: 38, ta: 33, M: 300, alisik: 0 }).wbgt, 29.1, 0.001);
   yakin(H.wbgt({ gunes: 0, tnw: 26, tg: 38, ta: 33, M: 300, alisik: 0 }).ref, 25.0, 0.05);
+  yakin(H.wbgt({ gunes: 0, tnw: 26, tg: 38, ta: 33, M: 520, alisik: 0 }).ref, 20, 0.001);   // denklem 21,6; tablo 20: düşük olan
 });
 
 test('Takt: 14 sn, 4 kişi; tam bölünen iş bir kişi fazla göstermez', () => {
@@ -111,7 +112,7 @@ test('Yuvarlama: ekrandaki sayı sınırın doğru tarafında görünür', () =>
   const li = (kg) => H.niosh({ kg, H: 40, V: 15, D: 60, A: 30, F: 4, sure: 1, kavrama: 1 });
   for (const [kg, s] of [[6.54, 1], [13.06, 2]]) { const r = li(kg); assert.ok(Number(r.li.toFixed(H.basamak(r.li, [1, 2, 3], 2))) > s, String(r.li)); }
   assert.equal(H.basamak(1.84, [1, 2, 3], 2), 2);
-  const w = H.wbgt({ gunes: 0, tnw: 24, tg: 32.7, ta: 0, M: 415, alisik: 1 }); assert.equal(w.duzey, 3);
+  const w = H.wbgt({ gunes: 0, tnw: 24, tg: 30.7, ta: 0, M: 415, alisik: 1 }); assert.equal(w.duzey, 3);
   assert.ok(Number(w.fark.toFixed(H.basamak(w.fark, [0, -2, 2], 1))) > 0);
   assert.equal(H.basamak(99.86, [100], 0), 1);
 });
@@ -121,6 +122,17 @@ test('WBGT: yaş termometre glob değerinin üstündeyse ölçüm şüphelidir; 
   assert.ok(H.wbgt({ ...t, gunes: 0, tnw: 40, tg: 20, ta: 30 }).supheli);
   assert.ok(!H.wbgt({ ...t, gunes: 0, tnw: 26, tg: 38, ta: 0 }).supheli);
   assert.ok(H.wbgt({ ...t, gunes: 1, tnw: 31, tg: 38, ta: 30 }).supheli);
+});
+
+test('NIOSH: ikinci örnek (üst rafa yerleştirme) başlangıç 0,52, varış 1,09, önlem sonrası 0,61; iki dilde aynı sayılar', () => {
+  const ortak = { kg: 8, A: 0, F: 2, sure: 0, kavrama: 0 };
+  const bas = H.niosh({ ...ortak, H: 30, V: 75, D: 70 }), varis = H.niosh({ ...ortak, H: 50, V: 145, D: 70 }), sonra = H.niosh({ ...ortak, H: 35, V: 105, D: 30 });
+  const iki = (x) => x.toFixed(2), bir = (x) => x.toFixed(1);
+  assert.deepEqual([bir(bas.rwl), iki(bas.li), bir(varis.rwl), iki(varis.li), bir(sonra.rwl), iki(sonra.li)], ['15.4', '0.52', '7.3', '1.09', '13.2', '0.61']);
+  assert.deepEqual([iki(bas.m.HM), iki(bas.m.DM), iki(varis.m.VM), iki(sonra.m.HM), iki(sonra.m.VM), iki(sonra.m.DM), iki(bas.m.FM)], ['0.83', '0.88', '0.79', '0.71', '0.91', '0.97', '0.91']);
+  const tr = readFileSync('src/pages/tr/rehber/niosh-kaldirma-denklemi.md', 'utf8'), en = readFileSync('src/pages/en/guides/niosh-lifting-equation.md', 'utf8');
+  for (const s of ['**15,4 kg**', '**7,3 kg**', '**0,52**', '**1,09**', 'RWL 13,2 kg', '**LI 0,61**']) assert.ok(tr.includes(s), `TR: ${s}`);
+  for (const s of ['**15.4 kg**', '**7.3 kg**', '**0.52**', '**1.09**', 'RWL rises to 13.2 kg', 'LI falls to 0.61']) assert.ok(en.includes(s), `EN: ${s}`);
 });
 
 test('NIOSH: D sınırı 175 cm; dört NIOSH metni sınırı ve toparlanmayı yazar', () => {
@@ -162,13 +174,13 @@ test('Standart iş örneği: makine çalışırken paletin yanında iş yok, çe
 });
 
 test('Aydınlatma: rehber örneği %88 ve U₀ 0,73; önlem sonrası yeterli; düzgünlük ve sınırlar', () => {
-  const r = H.isik({ alan: 7, ort: 660, enaz: 480 });
+  const r = H.isik({ alan: 9, ort: 660, enaz: 480 });
   assert.equal(r.ref, 750); yakin(r.oran, 0.88, 0.001); yakin(r.u, 0.727, 0.001); assert.equal(r.uDusuk, false); assert.equal(r.duzey, 2);
-  const s = H.isik({ alan: 7, ort: 790, enaz: 590 }); assert.equal(s.duzey, 1); yakin(s.u, 0.747, 0.001);
-  assert.equal(H.isik({ alan: 7, ort: 750, enaz: 525 }).duzey, 1);         // tam sınır: %100 ve U₀ 0,70
-  assert.equal(H.isik({ alan: 7, ort: 800, enaz: 400 }).duzey, 2);         // düzey yeterli, düzgünlük düşük
-  assert.equal(H.isik({ alan: 2, ort: 140, enaz: 0 }).duzey, 4);          // 300 lx'in %47'si, en düşük girilmedi
-  assert.equal(H.isik({ alan: 2, ort: 140, enaz: 0 }).u, null);
-  assert.ok(H.isik({ alan: 6, ort: 400, enaz: 450 }).supheli);
-  assert.equal(JSON.stringify(H.ISIK), "[[100,0.4],[100,0.4],[300,0.6],[150,0.4],[200,0.6],[300,0.6],[500,0.6],[750,0.7],[1000,0.7]]");
+  const s = H.isik({ alan: 9, ort: 790, enaz: 590 }); assert.equal(s.duzey, 1); yakin(s.u, 0.747, 0.001);
+  assert.equal(H.isik({ alan: 9, ort: 750, enaz: 525 }).duzey, 1);         // tam sınır: %100 ve U₀ 0,70
+  assert.equal(H.isik({ alan: 9, ort: 800, enaz: 400 }).duzey, 2);         // düzey yeterli, düzgünlük düşük
+  assert.equal(H.isik({ alan: 4, ort: 140, enaz: 0 }).duzey, 4);          // 300 lx'in %47'si, en düşük girilmedi
+  assert.equal(H.isik({ alan: 4, ort: 140, enaz: 0 }).u, null);
+  assert.ok(H.isik({ alan: 8, ort: 400, enaz: 450 }).supheli);
+  assert.equal(JSON.stringify(H.ISIK), "[[100,0.4],[100,0.4],[150,0.5],[200,0.4],[300,0.5],[200,0.4],[200,0.6],[300,0.6],[500,0.6],[750,0.7],[1000,0.7]]");
 });

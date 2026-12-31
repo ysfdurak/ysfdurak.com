@@ -23,7 +23,8 @@ Bu tablonun hazır kodu: [`sablonlar/ortak-cati/rol-yetki.mjs`](../sablonlar/ort
 | Kalkan | DÖF'ü yürütür (yalnız kendine atanan) | Operasyon yöneticisi | `amir` (geriye uyum; ekranda "Operasyon yöneticisi") |
 | Nabız, Arıza Defteri | Kırmızı etikete sorumlu atar, kapanışı onaylar, tanımları yönetir | Mühendislik yöneticisi | `sef` (geriye uyum; ekranda "Mühendislik yöneticisi") |
 | Nabız | Gece kırmızı etiketi üstlenir | Vardiyadaki teknisyen (çağrıyla) | `teknisyen` |
-| Zimmet | Zimmet, kayıp kararı, PIN kilidi, yeniden kullanıma açma | Karar bekliyor | `amir` |
+| Zimmet | El terminali, telsiz, forklift anahtarı takibi; kayıp kararı, PIN kilidi | Takım lideri (karar 25 Aralık 2026; kodda hâlâ "Vardiya amiri") | `amir` |
+| Zimmet | Kullanım dışı aracı yeniden kullanıma açar | İSG uzmanı (karar 25 Aralık 2026; Kalkan'da da böyle) | `isg` |
 
 ## Kural
 

@@ -43,6 +43,8 @@ jobs:
         run: node scripts/eposta-kontrolu.mjs
       - name: İç bağlantılar
         run: node scripts/baglanti-kontrolu.mjs
+      - name: Ana sayfadan her rehbere bağlantı, gezinti yolu, SSS işaretlemesi, eski adres yönlendirmeleri (Search Console)
+        run: node --test scripts/ic-baglanti.test.mjs
       - name: Sağlık kontrolü hedef listesi (her canlı projede sayfa işareti var mı)
         run: node scripts/saglik-kontrolu.mjs --liste
       - name: Hata defteri soru bankasını üret (depoda tutulmaz)
@@ -73,8 +75,8 @@ jobs:
           pip install --quiet pyyaml openpyxl
           python3 -m unittest scripts/test_rehber_formlari.py scripts/test_risk_matrisi.py
           command -v nginx >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq nginx-light; }   # kurum paketinin nginx örneği gerçekten çalıştırılır
-          python3 -m unittest araclar/guvenlik/test_tara.py araclar/guvenlik/test_pr_tara.py araclar/guvenlik/test_eski_karar.py araclar/windows/test_excel_hazirla.py araclar/portfoy/test_kapsam.py araclar/portfoy/test_sure.py araclar/portfoy/test_sayilar.py araclar/portfoy/test_taban.py sablonlar/ekran-testleri/test_ekran_testleri.py araclar/kurulum/test_statik_paket.py araclar/kurulum/test_is_akisi_kabuk.py araclar/kurulum/test_sunucu_kit.py araclar/i18n/test_i18n_kontrol.py araclar/i18n/test_i18n_py.py araclar/i18n/test_donustur_py.py sunucu/tetik/test_tetik.py sunucu/guncelle/test_guncelle.py sablonlar/kurum-paketi/yuk/ortak/test_ayar_kontrol.py sablonlar/kurum-paketi/yuk/ortak/test_kayit_denetim.py sablonlar/kurum-paketi/yuk/test_ajan_hazirlik.py sablonlar/kurum-paketi/yuk/test_rol_ekran.py tools/test_kitapcik_iddia.py tools/test_hata_defteri.py tools/test_hata_defteri_canli.py araclar/istatistik/test_arsiv.py araclar/istemci/test_sec.py sablonlar/ice-aktarma/test_ice_aktarma.py sablonlar/ortak-cati/test_ortak_cati.py sablonlar/sorgu-butcesi/test_sorgu_butcesi.py
-          node --test araclar/i18n/i18n.test.mjs tools/komut-notlari-kontrol.test.mjs scripts/is-izleme.test.mjs scripts/yapilacaklar-kural.test.mjs scripts/portfoy-otomasyon-kural.test.mjs sablonlar/olcum-ders/uret.test.mjs sablonlar/ice-aktarma/ice-aktarma.test.mjs sablonlar/ortak-cati/ortak-cati.test.mjs sablonlar/kesit-cekirdek/kesit-cekirdek.test.mjs sablonlar/sorgu-butcesi/sorgu-butcesi.test.mjs
+          python3 -m unittest araclar/bozma/test_bozma.py araclar/guvenlik/test_tara.py araclar/guvenlik/test_pr_tara.py araclar/guvenlik/test_eski_karar.py araclar/windows/test_excel_hazirla.py araclar/portfoy/test_kapsam.py araclar/portfoy/test_canli.py araclar/portfoy/test_sure.py araclar/portfoy/test_kit_geride.py araclar/portfoy/test_kopya_yay.py araclar/portfoy/test_sayilar.py araclar/portfoy/test_taban.py sablonlar/ekran-testleri/test_ekran_testleri.py araclar/kurulum/test_statik_paket.py araclar/kurulum/test_is_akisi_kabuk.py araclar/kurulum/test_sunucu_kit.py araclar/i18n/test_i18n_kontrol.py araclar/i18n/test_i18n_py.py araclar/i18n/test_donustur_py.py sunucu/tetik/test_tetik.py sunucu/guncelle/test_guncelle.py sablonlar/kurum-paketi/yuk/ortak/test_ayar_kontrol.py sablonlar/kurum-paketi/yuk/ortak/test_kayit_denetim.py sablonlar/kurum-paketi/yuk/test_ajan_hazirlik.py sablonlar/kurum-paketi/yuk/test_rol_ekran.py tools/test_kitapcik_iddia.py tools/test_hata_defteri.py tools/test_hata_defteri_canli.py araclar/istatistik/test_arsiv.py araclar/istemci/test_sec.py araclar/istemci/test_ozet.py sablonlar/ice-aktarma/test_ice_aktarma.py sablonlar/ortak-cati/test_ortak_cati.py sablonlar/sorgu-butcesi/test_sorgu_butcesi.py
+          node --test araclar/i18n/i18n.test.mjs tools/komut-notlari-kontrol.test.mjs scripts/is-izleme.test.mjs scripts/ana-dal-kirmizi.test.mjs scripts/yapilacaklar-kural.test.mjs scripts/portfoy-otomasyon-kural.test.mjs sablonlar/olcum-ders/uret.test.mjs sablonlar/ice-aktarma/ice-aktarma.test.mjs sablonlar/ortak-cati/ortak-cati.test.mjs sablonlar/kesit-cekirdek/kesit-cekirdek.test.mjs sablonlar/sorgu-butcesi/sorgu-butcesi.test.mjs
           (cd araclar/i18n && npm ci --silent) && node --test araclar/i18n/donustur.test.mjs
           (cd araclar/mcp && npm ci --silent) && node --test araclar/mcp/mcp-tur.test.mjs
           bash sunucu/test/proje-kaldir.test.sh
@@ -96,8 +98,8 @@ jobs:
         env:
           LIBREOFFICE_SART: '1'
         run: |
-          pip install --quiet openpyxl
-          python3 -m unittest -v scripts/test_rehber_formlari.py
+          pip install --quiet openpyxl pypdf
+          python3 -m unittest -v scripts/test_rehber_formlari.py scripts/test_form_pdf.py
 
   defter-depolar:
     # Hata defterinin depolar arası denetimi (19 Aralık 2026): korumadaki test projenin CI'ında koşuyor mu, düzeltmeyi
@@ -111,6 +113,34 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+  araclar:
+    # Ortak test araçlarının kendi sınavları. altyapi ile yan yana koşar: tek işte arka arkaya 12 dakikayı geçiyordu,
+    # yarısı bu adımlardı (30 Aralık 2026).
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Playwright ve Pillow
+        run: |
+          pip install --quiet playwright pillow
+          python -m playwright install chromium
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - name: Görsel fark testi (yerel sayfalarla)
+        run: python3 araclar/gorsel/test_gorsel.py
+      - name: Güvenilir tıklama yardımcısı (gerçek Chromium)
+        run: python3 -m unittest araclar/onizleme/test_tikla.py
+      - name: Ekran testleri aracı, bozuk ve düzgün sayfada (gerçek Chromium; kayma sınavı test_ekran_testleri.py'de)
+        run: python3 -m unittest sablonlar/ekran-testleri/test_ekran_testleri.py sablonlar/ekran-testleri/test_duzen.py sablonlar/ekran-testleri/test_hoyrat.py sablonlar/ekran-testleri/test_iki_sekme.py sablonlar/ekran-testleri/test_turkce.py sablonlar/ekran-testleri/test_zaman_matrisi.py
+      - name: İngilizce demo adları (Python ve Node aynı sonucu verir)
+        run: python3 -m unittest sablonlar/evren/test_adlar_en.py
+      - name: Görünen Türkçe yardımcısı (gerçek Chromium)
+        run: python3 -m unittest araclar/i18n/test_gorunen_turkce.py
   altyapi:
     # Ortak altyapının gerçek tarayıcı ve gerçek PostgreSQL isteyen testleri (ayrı iş: site kontrolünü yavaşlatmasın)
     runs-on: ubuntu-latest
@@ -123,7 +153,7 @@ jobs:
       - name: Playwright ve Pillow
         run: |
           pip install --quiet playwright pillow
-          python -m playwright install --with-deps chromium
+          python -m playwright install chromium
       - uses: actions/setup-node@v7
         with:
           node-version: 26
@@ -153,16 +183,6 @@ jobs:
           python3 sunucu/olcum/test/tarayici_dil_test.py
           python3 sunucu/olcum/test/tarayici_alt_cubuk_test.py
           python3 sablonlar/geri-bildirim/test_geri_bildirim.py
-      - name: Görsel fark testi (yerel sayfalarla)
-        run: python3 araclar/gorsel/test_gorsel.py
-      - name: Güvenilir tıklama yardımcısı (gerçek Chromium)
-        run: python3 -m unittest araclar/onizleme/test_tikla.py
-      - name: Ekran testleri aracı, bozuk ve düzgün sayfada (gerçek Chromium; kayma sınavı test_ekran_testleri.py'de)
-        run: python3 -m unittest sablonlar/ekran-testleri/test_ekran_testleri.py sablonlar/ekran-testleri/test_duzen.py sablonlar/ekran-testleri/test_hoyrat.py sablonlar/ekran-testleri/test_iki_sekme.py sablonlar/ekran-testleri/test_turkce.py sablonlar/ekran-testleri/test_zaman_matrisi.py
-      - name: İngilizce demo adları (Python ve Node aynı sonucu verir)
-        run: python3 -m unittest sablonlar/evren/test_adlar_en.py
-      - name: Görünen Türkçe yardımcısı (gerçek Chromium)
-        run: python3 -m unittest araclar/i18n/test_gorunen_turkce.py
       - name: Geri yükleme provası (gerçek PostgreSQL)
         run: bash sunucu/test/geri-yukleme-provasi.test.sh
       - name: Nöbetçi yedek, prova tazeliği ve kalp atışı

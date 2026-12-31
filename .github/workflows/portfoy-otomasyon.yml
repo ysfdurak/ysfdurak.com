@@ -1,5 +1,7 @@
 # Portföy otomasyon denetimi: bütün depolarda yalnız elle çalışan yayın iş akışı (kurulum kiti, kurum paketi, sürüm,
 # MCP kaydı), server.json değişince gitmeyen MCP kaydı, eksik/eski proje dokümanı ve Hâkimiyet kitapçığı aranır.
+# Yayın ve paket de burada: ana dal canlıda mı, canlı çekirdek altın sorulara doğru cevap veriyor mu, sonuç düzeltmesi pakette mi
+# (araclar/portfoy/canli.py). Kırmızı yalnız canlı sürüm sınırı aşacak kadar gerideyse ya da canlı soru yanlışsa.
 # Bulgular "otomasyon-denetimi" etiketli tek issue'da tutulur. Neden ve kurallar: scripts/portfoy-otomasyon-kural.mjs
 name: Portföy otomasyon denetimi
 
@@ -7,6 +9,11 @@ on:
   schedule:
     - cron: '29 5 * * *'   # yedek: 08:29 TR (asıl tetik sunucudan)
   workflow_dispatch:
+    inputs:
+      issue_ac:
+        description: 'Bulgular issue''ya yazılsın mı? (deneme için false)'
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -15,13 +22,26 @@ permissions:
 jobs:
   denetle:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 26
       - run: node --test scripts/portfoy-otomasyon-kural.test.mjs
+      - name: Yayın ve paket
+        id: canli
+        continue-on-error: true   # rapor her durumda yazılsın; kırmızı son adımda
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 araclar/portfoy/canli.py --rapor "$RUNNER_TEMP/canli-rapor.json"
       - run: node scripts/portfoy-otomasyon.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_AC: ${{ github.event_name != 'workflow_dispatch' || inputs.issue_ac }}
+          CANLI_RAPOR: ${{ runner.temp }}/canli-rapor.json
+      - name: Canlı sürüm geride ya da canlı soru yanlış
+        if: always() && steps.canli.outcome == 'failure'
+        run: |
+          echo "::error::Canlı sürüm geride ya da canlı soru yanlış; ayrıntı 'Yayın ve paket' adımında."
+          exit 1

@@ -897,6 +897,31 @@
       "kurum": {
         "durum": "hazir"
       }
+    },
+    "yapilacaklar": {
+      "tur": [
+        "gizli"
+      ],
+      "muaf": {
+        "guvenlik": {
+          "gerekce": "Gizli depo: yalnız açık işler listesi (YAPILACAKLAR.md) ve iki issue; kod yok. Listeyi okuyup yazan betik bu depoda (scripts/yapilacaklar-esitle.mjs) ve burada taranır"
+        }
+      },
+      "surumler": [
+        "liste (uygulama yok)"
+      ],
+      "ingilizce": {
+        "durum": "gerekmez",
+        "degerlendirme": "Arayüzü yok"
+      },
+      "kurum": {
+        "durum": "gerekmez",
+        "eksik": "Kişisel yapılacaklar listesi"
+      },
+      "site_karti": {
+        "durum": "gerekmez",
+        "gerekce": "Portföy projesi değil"
+      }
     }
   }
 }

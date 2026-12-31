@@ -55,6 +55,7 @@ Kurumlara kurulum paketi (Docker, sürüm, yedek, kurulum rehberi, onaylı kurul
 | Beklenmeyen hatada kullanıcıya genel ileti, ayrıntı yalnız sunucu kaydında | Bilgi sızıntısı |
 | Kimlik sağlayıcıdan dönen `error_description` gibi adres metinleri sayfaya yazılmaz; sabit ileti ve biçimi denetlenmiş kod gösterilir | Uygulamanın adresinde sahte uyarı (içerik sahteciliği) |
 | Herkesçe bilinen başlangıç parolası yalnız demoda; şirket kurulumunda ilk yönetici parolası gizli değerden (ör. `wrangler secret put`), tanımsızsa uygulama açılmaz | Varsayılan parolayla ilk giren yönetimi ele geçirir |
+| Demo/kurum kipini seçen ayarın **varsayılanı yok**: yazılmadıysa ya da tanınmıyorsa sunucu başlamaz ve iki seçeneği söyler. Portföy sunucusunun kipi `deploy/docker-compose.ortak.yml` → `environment` altında (`.env`'in üstüne geçer), ilk kez deneyen için `npm run demo` / `--demo`. Yük kaydı (`projeler.json`) ve iş akışları da kipi yazar | Unutulan ayar uygulamayı girişsiz açar ya da gerçek kayıtlara örnek veri karıştırır; hata vermediği için fark edilmez (26 Aralık 2026: Kalkan, Zimmet, Nabız, Emanet, Arıza Defteri) |
 | Her HTML yanıtında CSP ve güvenlik başlıkları; API yanıtlarında `Cache-Control: no-store` | Tarayıcı korumaları |
 | OAuth/MCP: PKCE zorunlu, kodlar tek kullanımlık, anahtarlar özetle saklanır, yenilemede eski anahtar kapanır, kaldırılan bağlantı hemen geçersiz; istemci kaydı sınırı kalıcı doldurulamaz | Anahtar çalınması, kötüye kullanım |
 | Yapay zekâ çağıran uygulama: ziyaretçi, site ve kanal başına günlük sınır; harcama tavanı (Anthropic konsolu) | Maliyet saldırısı |
@@ -110,7 +111,7 @@ Kural: **"veri dışarı gitmez" sözü vermeyen her projede ortak ölçüm baş
 - `sunucu/olcum/projeler.json`'a kayıt (adres, huni, ekran ve işlem adları); gizlilik sayfasında (TR/EN) ölçülen uygulamalar listesine ad.
 - Betik geç yüklenebilir: olaylar `window.olcumKuyruk` dizisine itilir, betik gelince gönderir.
 - Claude ve otomatik ziyaretler (30 Kasım 2026): ortak betik `navigator.webdriver` ya da tarayıcı kimliği (HeadlessChrome, Playwright, Claude, Anthropic, bot…) eşleşirse hiç göndermez; sunucu da `/v1/olay`'da aynı `OTOMASYON` kalıbıyla yok sayar. `?olcum=kapat` üst alan adına (`domain=ysfdurak.com`) `olcum_kapali=1` çerezi yazar; tek sefer bütün alt alanlarda geçerlidir. Ortak betiği kullanan yeni proje bunları kendiliğinden alır, ek iş yok.
-- **Kendi sunucu ölçümü olan proje** (Pusula gibi): ortak betik yerine kendi kaydını tutuyorsa aynı iki kuralı sunucuda uygular: `OTOMASYON` kalıbına uyan `User-Agent` ya da `olcum_kapali=1` çerezi gelen hesabı ölçme (örnek: `pusula-is-takip` → `server/analytics.js` `isAutomated`).
+- **Sunucuda kullanım kaydı tutan proje** (Pusula'nın Claude kullanımı gibi; web kullanımı her projede ortak betikle ölçülür, sunucuya gelen istek kişi sayılmaz) aynı iki kuralı sunucuda uygular: `OTOMASYON` kalıbına uyan `User-Agent` ya da `olcum_kapali=1` çerezi gelen hesabı ölçme (örnek: `pusula-is-takip` → `server/analytics.js` `isAutomated`).
 - Tarama: `olcum-karar` (kapsam.json'da yok), `olcum-eksik` (yükleyici yok), `olcum-kimlik`, `olcum-kayit` (projeler.json'da yok), `olcum-soz` (söz veren projede ölçüm adresi: YÜKSEK).
 
 ## Yeni projede sıra

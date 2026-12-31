@@ -33,7 +33,7 @@
       "kap": "kalkan",
       "port": 8080,
       "mem": "384m",
-      "env": {
+      "env": {"DEMO_MODE": "true", 
         "DEMO_MAX": "5000",
         "DEMO_PER_IP_HOUR": "100",
         "NODE_OPTIONS": "--max-old-space-size=249"
@@ -79,7 +79,7 @@
       "kap": "zimmet",
       "port": 8080,
       "mem": "384m",
-      "env": {
+      "env": {"DEMO_MODE": "true", 
         "DEMO_MAX": "5000",
         "DEMO_PER_IP_HOUR": "100",
         "NODE_OPTIONS": "--max-old-space-size=249"
@@ -126,7 +126,7 @@
       "kap": "nabiz",
       "port": 8080,
       "mem": "320m",
-      "env": {
+      "env": {"MOD": "demo", 
         "DEMO_AZAMI_ALAN": "5000",
         "IP_GUNLUK_ALAN": "1000",
         "ARIZA_DEFTERI_URL": "http://ariza-defteri:8080",
@@ -180,7 +180,7 @@
       "kap": "emanet",
       "port": 8000,
       "mem": "768m",
-      "env": {
+      "env": {"EMANET_ZIYARETCI": "1", 
         "EMANET_ZIYARETCI_EN_FAZLA": "5000"
       },
       "anahtar_env": "EMANET_YUK_TESTI_ANAHTARI",
@@ -212,7 +212,7 @@
       "kap": "ariza-defteri",
       "port": 8080,
       "mem": "256m",
-      "env": {
+      "env": {"SENTETIK": "true", 
         "NODE_OPTIONS": "--max-old-space-size=166"
       },
       "senaryo": "tests/yuk/senaryo.py",
@@ -460,9 +460,9 @@
         "YUK_PIN": "482913"
       },
       "kurum_tohum": "node tools/yuk-kurum-tohum.mjs",
-      "_not": "Kurum kipi: her teslim ve iadede sicil + PIN (scrypt), 614 çalışan, tek veritabanı. kisi: her sanal kullanıcı tohumdaki 600 çalışandan birinin siciliyle (kayıt tek kişiyle alınır).",
+      "_not": "Kurum kipi: her teslim ve iadede sicil + PIN (scrypt), 1014 çalışan, tek veritabanı. kisi: her sanal kullanıcı tohumdaki 1000 çalışandan ayrı birinin siciliyle (kayıt tek kişiyle alınır; tohum aralığı YUK_KISI olarak alır). 26 Aralık 2026: 600 sicil 1000 sanal kullanıcıya dağıtılınca aynı teslim iki kez iade edildi (409/403).",
       "ret_alani": "/api/teslim/on>gecti,/api/teslim>tamam",
-      "kisi": "sicil=20001-20600"
+      "kisi": "sicil=20001-21000"
     },
     "olcum": {
       "depo": "ysfdurak/ysfdurak.com",

@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "NIOSH kaldırma denklemi: hesaplayıcı, tablolar ve Excel formu"
 description: "NIOSH kaldırma denklemi hesaplayıcı: önerilen ağırlık sınırı (RWL), kaldırma indeksi (LI), altı çarpan, sıklık tablosu, ücretsiz Excel ve PDF form, depo örneği."
-updated: "2026-12-16"
+updated: "2026-12-26"
 image: "/img/durus/og.jpg"
 alt: "/en/guides/niosh-lifting-equation/"
 tool:
@@ -146,6 +146,27 @@ Tek bir önlemle iş "kabul edilebilir" sınırın altına iner. Tutamaklı kasa
   <figcaption>Aynı iş, palet yükseltici ve yaklaşma ile Duruş'un senaryo ekranında: kaldırma indeksi 1,84'ten 0,92'ye iniyor. Kaydedilmeden önce farklı önlemler yan yana denenebilir.</figcaption>
 </figure>
 
+## İkinci örnek: üst rafa yerleştirme
+
+İlk örnekte zorluk kaldırmanın başındaydı. Rafa yerleştirmede zorluk çoğu zaman sonundadır: çalışan yükü rafa oturturken uzanır ve yükü denetleyerek bırakır. Bu durumda hesap **hem başlangıç hem varış için** yapılır ve büyük olan LI geçerli sayılır.
+
+Senaryo: çalışan 75 cm yükseklikteki arabadan 8 kg'lık tutamaklı kasayı alıp 145 cm'deki rafa koyuyor. Arabada kasa gövdeye 30 cm, rafta 50 cm uzakta. Dönme yok, dakikada 2 kaldırma, toplam süre 1 saatten kısa.
+
+| | Başlangıç (araba) | Varış (raf) |
+| --- | --- | --- |
+| HM | 25 ÷ 30 = 0,83 | 25 ÷ 50 = 0,50 |
+| VM | V = 75 → 1,00 | 1 − 0,003 × \|145 − 75\| = 0,79 |
+| DM | 0,82 + 4,5 ÷ 70 = 0,88 | 0,88 |
+| AM | 1,00 | 1,00 |
+| FM | 2/dk, 1 saatten kısa → 0,91 | 0,91 |
+| CM | İyi kavrama → 1,00 | 1,00 |
+| **RWL** | **15,4 kg** | **7,3 kg** |
+| **LI** | 8 ÷ 15,4 = **0,52** | 8 ÷ 7,3 = **1,09** |
+
+Yalnız başlangıca bakılsaydı iş güvenli görünürdü. Varışta sınır 7,3 kg'a düşüyor, çünkü kasa hem omuz hizasının üstüne çıkıyor hem gövdeden uzaklaşıyor.
+
+Önlem: kasanın konduğu göz 105 cm'ye indirilir ve rafın önü boşaltılarak çalışan 35 cm'ye yaklaşır. Varışta HM 0,71, VM 0,91, DM 0,97 olur; RWL 13,2 kg'a çıkar ve **LI 0,61**'e iner.
+
 **İlişkili yöntemler:** Vardiya boyunca çok sayıda kaldırma ve taşıma varsa [KIM kaldırma ve taşıma](/tr/rehber/kim-yontemi-kaldirma-tasima/), araba ve transpalet için [KIM itme-çekme](/tr/rehber/kim-itme-cekme/) daha uygundur; kaldırma anındaki duruşu [REBA](/tr/rehber/reba-nasil-hesaplanir/) ile puanlayın.
 
 ## Sık yapılan hatalar
@@ -154,11 +175,34 @@ Tek bir önlemle iş "kabul edilebilir" sınırın altına iner. Tutamaklı kasa
 - **Farklı ağırlık ve yükseklikleri tek hesaba sıkıştırmak.** Bir kişi farklı yükleri farklı yüksekliklerden alıyorsa her görev ayrı hesaplanıp bileşik indeks (CLI) bulunur.
 - **LI'yı "kişi bu yükü kaldıramaz" diye okumak.** LI bir risk göstergesidir. LI 1'in üstündeki işlerde zaman içinde bel yaralanması riski artar.
 
+## Sık sorulanlar
+
+**Kaldırma indeksi (LI) kaç olmalı?** 1 ya da altında olmalı. LI 1'in altındaysa iş çoğu çalışan için güvenli kabul edilir; 1'in üstünde risk artar. Yaygın pratik okumada 3'ün üstü yüksek risk sayılır ve iş yeniden tasarlanır.
+
+**NIOSH'a göre en fazla kaç kilo kaldırılabilir?** En iyi koşullarda 23 kg: yük gövdeye yakın, bel hizasında, dönmeden, seyrek ve iyi tutamakla kaldırılıyorsa. Koşullar kötüleştikçe sınır düşer; yukarıdaki örnekte 12 kg'lık koli için önerilen sınır 6,5 kg çıktı.
+
+**RWL ile LI arasındaki fark nedir?** RWL o koşullarda önerilen ağırlık sınırıdır ve kilogramla ifade edilir. LI, kaldırılan yükün RWL'ye oranıdır ve birimi yoktur. RWL "bu işte en fazla ne kaldırılmalı" sorusuna, LI "mevcut yük sınırın kaç katı" sorusuna cevap verir.
+
+**LI 1'in üstündeyse önce neyi düzeltmeli?** En küçük çarpanı; riski en çok o koşul artırır. Örnekte bu yatay mesafeydi (HM 0,63): palet yükseltici çalışanı yüke yaklaştırıp koliyi bel hizasına getirince LI 1,84'ten 0,92'ye indi.
+
+**NIOSH denklemi hangi işlerde kullanılmaz?** Tek elle ya da oturarak kaldırmada, itme-çekmede ve yükün yürüyerek uzun mesafe taşındığı işlerde. Bunlar için [KIM](/tr/rehber/kim-yontemi-kaldirma-tasima/) ya da Liberty Mutual (Snook) tabloları kullanılır.
+
 ## Hesabı uygulamada yapmak
 
 [Duruş](https://durus.ysfdurak.com/) NIOSH kaldırma denklemini ve karışık görevler için bileşik indeksi (CLI) hesaplar. Yük, mesafe ve sıklık adım adım girilir; her ölçünün nereden alınacağı çizimle gösterilir. En düşük çarpanları sıralayıp her biri için önlem önerir, sonucu tek sayfalık Excel ya da PDF form olarak verir. Bu yazıdaki örnek, Duruş'un NIOSH hesabıyla doğrulandı.
+
+## Mevzuat ne istiyor?
+
+Türkiye'de elle kaldırma ve taşıma işlerini **Elle Taşıma İşleri Yönetmeliği** düzenler (Resmî Gazete 24.07.2013, sayı 28717). Yönetmelik kilogram cinsinden bir ağırlık sınırı vermez; yükün "çok ağır" olmasını risk etkeni sayar ama sayı yazmaz. İşverenden istedikleri:
+
+- **Madde 5:** Önce yükün elle taşınmasına gerek kalmayacak düzeni kurmak, yükü mekanik sistemlerle taşımak.
+- **Madde 6:** Elle taşıma kaçınılmazsa işi ve çalışma yerini düzenlerken yükün özelliklerini ve Ek-1'deki risk etkenlerini göz önüne almak. Ek-1 dört başlıkta toplar: yükün özellikleri, fiziksel güç gereksinimi, çalışma ortamının özellikleri, işin gerekleri.
+- **Madde 8:** Çalışanı yükün ağırlığı, ağırlık merkezi ve doğru taşıma yöntemi konusunda bilgilendirmek ve eğitmek.
+
+NIOSH denklemi yönetmelikte adıyla geçmez. Ek-1'de sözle sayılan etkenleri (uzaklık, yükseklik, dönme, sıklık, kavrama) sayıya döken yöntemlerden biridir; "bu iş için hangi önlem öncelikli?" sorusuna gerekçe üretir. Bu bölüm bilgilendirme içindir, hukuki görüş değildir; yönetmeliğin güncel metnine mevzuat.gov.tr üzerinden bakın.
 
 ## Kaynaklar
 
 - Waters, T. R., Putz-Anderson, V. ve Garg, A. (1994). *Applications Manual for the Revised NIOSH Lifting Equation*. DHHS (NIOSH) Yayın No. 94-110.
 - Waters, T. R. ve ark. (1993). Revised NIOSH equation for the design and evaluation of manual lifting tasks. *Ergonomics*, 36(7), 749–776.
+- Elle Taşıma İşleri Yönetmeliği. *Resmî Gazete*, 24 Temmuz 2013, sayı 28717.

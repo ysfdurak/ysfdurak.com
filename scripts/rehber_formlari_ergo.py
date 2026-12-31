@@ -81,6 +81,6 @@ def pdfler(liste):
         b = pw.chromium.launch(); s = b.new_page()
         for yol, h, dil in liste:
             baslik = h.split('<h1>')[1].split('</h1>')[0]
-            s.set_content(f"<!doctype html><html lang='{dil}'><head><title>{baslik} | Yusuf Durak</title><style>{CSS}{EK}</style></head><body>{h}</body></html>")
+            s.set_content(f"<!doctype html><html lang='{dil}'><head><title>{baslik}</title><style>{CSS}{EK}</style></head><body>{h}</body></html>")
             s.pdf(path=str(yol), prefer_css_page_size=True, print_background=True, tagged=True)
         b.close()

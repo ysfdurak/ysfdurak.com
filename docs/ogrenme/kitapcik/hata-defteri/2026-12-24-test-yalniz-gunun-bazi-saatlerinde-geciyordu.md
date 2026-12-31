@@ -8,5 +8,5 @@
 **Düzeltme:** Destek yarının tarihine yazılır. Bütün paket saati kaydırılarak günün sekiz ayrı saatinde koşuldu.
 **Kural:** Saate bağlı kuralı olan üründe testin tarihi o kuraldan bağımsız seçilir; testler yayından önce günün başka saatlerinde de koşulur. Testin hazırlık adımındaki yazma isteğinin sonucu da denetlenir.
 **Koruma:** `tests/talep-ve-eszamanli.test.mjs`: değişmeyen durum yeniden gitmez
-**Türdeş:** Portföydeki npm testi olan depolar saat 6 ve 11 saat ileri alınarak koşuldu (sonuç aşağıda).
+**Türdeş:** npm testi olan öteki depolar saat 6 ve 11 saat ileri alınarak koşuldu; yalnız ileri saatte kırılan test çıkmadı. Python testli depolar bu yolla denenmedi.
 **Anahtar:** saate bağlı test, vardiya bitişi, bitişi geçmiş destek, kırılgan test, tarih kaydırma

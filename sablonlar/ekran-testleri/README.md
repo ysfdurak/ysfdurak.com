@@ -24,6 +24,9 @@ içeriği örtmesi. Bilerek yana kayan tablo, üç noktayla kısaltılan yazı v
 ve (19 Aralık 2026'dan beri) ekranda kalmış artık için geçerlidir: veri aracının SQL `NULL`'u gösteren önizlemesi gibi bilerek gösterilen değer
 o alanla dışarıda bırakılır. İçerikte konu adı olarak geçen sözcük (Python dersinde pandas `NaN`) `"artik_izin": ["NaN"]` ile gerekçesiyle izinlidir.
 
+**Dosya seçici (27 Aralık 2026):** seçici açan düğme `dosya_secici(sayfa, eylem)` ile denenir; `expect_file_chooser` yakalamanın kurulmasını beklemediği
+için yüklü makinede olay kaçıyordu. Tıklanamayan "fotoğraf çek/seç" düğmesi artık "denetlenemedi" bulgusudur; kendi kamera ekranını açan düğme bulgu değildir.
+
 **Hata kutusu (24 Aralık 2026):** ekran açılır açılmaz (ayardaki adımlardan sonra, test başka bir şeye dokunmadan) hata kutusu görünüyorsa bulgudur.
 Kutu: yazısı görünen `role="alert"`, adı `hata`/`error` ile biten sınıf ya da kimlik (`form-hata`, `error-banner`), `.alert.danger`; ayrıca hangi öğede
 olursa olsun tarayıcının hata cümlesi (`X is not defined`, `Failed to fetch`; kod örneği `pre`/`code` hariç). Gizli ve boş kutu sayılmaz. Arıza Defteri'nin
@@ -48,6 +51,8 @@ açar; ağ 150 ms gecikme, 1,6 Mbit/s indirme, ~96 KB/s yükleme, işlemci 4× y
 son LCP zamanı ölçülür; `bekle` seçicisi görünene kadar (yoksa sayfa yüklenene kadar) beklenir, sonra 1,5 sn daha dinlenir. `hazirla`
 koşmaz: ölçülen ilk açılıştır. Aşımda en büyük kaymanın kaynak öğeleri (`footer.alt y 227→558`) ve LCP öğesi yazılır; her ölçüm
 yeşilken de `KAYMA` satırıyla basılır (sınıra yakınlık görünsün). LCP sınırı yalnız telefonda uygulanır.
+
+> **Beklemeden tıklama yok:** adımda `document.querySelector('…').click()` yazılmaz; menüsü geç çizilen uygulamada öğe `null` gelir ve test sağlam kodda kırmızı olur (İvme, 26 Aralık 2026). `{"tikla": "…"}` adımı öğeyi bekler.
 
 ```json
 "kayma": {"bekle": "#sonuc .kpi", "cls": 0.15, "lcp": 3000, "gerekce": "harita kutusu boyunu sunucudan alıyor; düzeltme #123"}

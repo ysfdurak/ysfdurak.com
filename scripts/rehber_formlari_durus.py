@@ -35,7 +35,7 @@ EK = {
     'heat': (('wbgt-formu', 'wbgt-worksheet'), ('isi-stresi-wbgt', 'wbgt-heat-stress'), ('Kapalı rampada elle yükleme', 'Manual loading at an enclosed dock'), {'g': {'tnw': 26, 'tg': 38}, 'm': [['env', 0], ['M', 3], ['acc', 0]]}, {'g': {'tnw': 26, 'tg': 32}, 'm': [['env', 0], ['M', 2], ['acc', 0]]}),
     'light': (('aydinlatma-formu', 'lighting-worksheet'), ('aydinlatma-olcumu-nasil-yapilir', 'workplace-lighting-measurement'), ('Dikiş atölyesi, akşam vardiyası', 'Sewing workshop, evening shift'), [820, 760, 690, 540, 610, 720, 480, 660], [860, 820, 780, 740, 800, 840, 590, 890])}
 # Aydınlatma örneğinde alan satırı: İnce montaj, dikiş, kalite kontrol (Duruş LUX sırasında 'fine')
-ISIK_SATIR = 7
+ISIK_SATIR = 9
 ORTAM = {'ist': ('Şişe yerleştirme istasyonu', 'Bottle placing station'), 'kase': ('Titreşimli kasenin yanı', 'Next to the vibratory bowl'),
          'hava': ('Basınçlı havayla kurutma', 'Drying with compressed air'), 'mola': ('Mola, yalnız konveyör', 'Breaks, conveyor only')}
 
@@ -81,4 +81,5 @@ def _uret(p, s, g, hedef, sayfalar):
 
 if __name__ == '__main__':
     uret(Path(sys.argv[1]).resolve())
+    import pdf_baglanti; pdf_baglanti.hepsi()   # rehber adresi tıklanır, belge bilgisi tek biçim (scripts/pdf_baglanti.py)
     for f in sorted(CIKTI.iterdir()): print(f.name, f.stat().st_size)

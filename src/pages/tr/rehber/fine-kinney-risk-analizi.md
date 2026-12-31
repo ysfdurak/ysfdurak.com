@@ -2,7 +2,7 @@
 layout: ../../../layouts/Guide.astro
 title: "Fine-Kinney risk analizi: hesaplayıcı, puan tabloları ve Excel örneği"
 description: "Fine-Kinney risk analizi nasıl yapılır? Hesaplayıcı, puan tabloları, ücretsiz Excel ve PDF form, altı satırlık risk analizi örneği ve L tipi (5×5) matris."
-updated: "2026-12-22"
+updated: "2026-12-26"
 image: "/img/durus/og.jpg"
 alt: "/en/guides/fine-kinney-risk-assessment/"
 tool:
@@ -185,6 +185,16 @@ Aynı tehlikeler için önlemler ve önlem sonrası Fine-Kinney puanı:
 - **Şiddeti düşürmeye çalışmak.** Önlemlerin çoğu olasılığı ve frekansı düşürür. Şiddet ancak tehlikenin kendisi değişirse düşer (ör. daha hafif yük, daha düşük hız).
 - **Puanları tek kişinin seçmesi.** Risk değerlendirmesi, işi yapan çalışanların da katıldığı bir ekip işidir.
 - **Tabloyu bir kez yapıp bırakmak.** Süreç, ekipman veya yerleşim değiştiğinde değerlendirme güncellenmelidir.
+
+## Sık sorulanlar
+
+**Fine-Kinney'de risk puanı kaç olursa önlem şart?** 70 ve üzerinde planlı önlem, 200 ve üzerinde kısa sürede önlem, 400 ve üzerinde hemen önlem gerekir ve iş durdurulabilir. 20 ile 70 arası gözetim altında tutulur.
+
+**Fine-Kinney ile L tipi matris arasındaki fark nedir?** Fine-Kinney üç puanı çarpar: olasılık, frekans ve şiddet. L tipi matris frekansı ayrı saymaz, yalnız olasılık ile şiddeti çarpar. Bu yüzden Fine-Kinney sık ve nadir maruziyeti ayırır, L tipi matris daha hızlıdır.
+
+**Önlemden sonra hangi puan düşer?** Çoğunlukla olasılık ve frekans. Şiddet ancak tehlikenin kendisi değişirse düşer: daha hafif yük, daha düşük hız gibi.
+
+**Risk değerlendirmesi ne zaman yenilenir?** Süreç, ekipman ya da yerleşim değiştiğinde. Önlem sonrası puan da önlem uygulanıp etkisi kontrol edildikten sonra yazılır.
 
 ## Ergonomik riskleri tabloya dönüştürmek
 
