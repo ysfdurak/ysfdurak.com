@@ -1,0 +1,12 @@
+<!-- bolum: Ürün ve iş mantığı -->
+### Ölçüm panelindeki toplam tablo tek kişinin yolu gibi okundu, 28 ekranın adı yoktu
+**Etiket:** proje=ysfdurak.com,kesit-python,kesit-powerbi,kesit-istatistik,kesit-excel · tarih=2026-12-31 · ciddiyet=orta · bulan=kullanici · uygulanir=vps
+**Nerede:** `sunucu/olcum/src/depo.js` (`projeOzeti`), `sunucu/olcum/src/yonetim.js` (`projeSayfasi`), `sunucu/olcum/projeler.json`
+**Ne oldu:** Kesit Python'a bir günde iki kişi girdi. "Ekranlar" tablosu ikisinin toplamıydı; Claude bunu tek bir öğrencinin yolu gibi yorumladı, kullanıcı gezilen yerlerden emin olamadı. Kontrolde menüde olmayan ekranların (Arena sorusu, öğrenme yolu içi, laboratuvar…) okunur adı olmadığı da görüldü.
+**Kök neden:** Panel hangi ekranın hangi ziyarette açıldığını göstermiyordu. Adlar yalnız menüden üretiliyordu; menüden değil sayfa içinden açılan ekranlar listeye girmiyordu.
+**Nasıl yakalandı:** Kullanıcı "gezdiği alanlar doğru mu emin olamadım" dedi. Uygulama gerçek tarayıcıda rastgele gezildi: 848 dersin adı ekrandakiyle aynı çıktı, 167 ekranın 165'i doğru sırayla yazıldı (kalan ikisi hiç dokunulmadan kapanan sayfa).
+**Düzeltme:** "Ziyaretler" bölümü her ziyareti ayrı satırda, açılan ekranların sırası ve süresiyle verir. Eksik adlar eklendi; kimliği adreste değişen ekranlar (`lab-*`) tek satırda toplanır. Tablonun başlığı "herkesin toplamı" der.
+**Kural:** Toplam gösteren tablo toplam olduğunu başlığında yazar; "kim ne yaptı" sorusu toplamdan okunmaz. Birden çok kişinin kaydı tek kişinin hikâyesi gibi anlatılmaz.
+**Koruma:** `sunucu/olcum/test/ziyaretler.test.js` (site kontrolü iş akışı); yeni eklenen adsız ekranı `araclar/portfoy/ders_adlari.py` haftalık taramada bulgu yapar
+**Türdeş:** Ortak panel bütün projeleri gösterir, hepsinde birlikte düzelir. Kendi panelinde ekran toplamı gösteren başka proje arandı: `git grep -E "goruntulenme|kayıtta adı yok|ekran:.*(kisi|kişi)"`: pusula-is-takip@31356fbed8: 0 dosya eşleşti · destek-merkezi@ceb8222382: 0 dosya eşleşti · diyalog-atolyesi@45a9ae4613: 0 dosya eşleşti · termin-olasiligi@f51e0f175f: 0 dosya eşleşti · nabiz@bd8db1296a: 0 dosya eşleşti · zimmet@ef13bda4b8: 0 dosya eşleşti · kalkan@e3d5bde1db: 0 dosya eşleşti · emanet@3dddd0b3cd: 0 dosya eşleşti · ariza-defteri@ac057e93a0: 0 dosya eşleşti · nabiz-analiz@03f1f142f3: 0 dosya eşleşti
+**Anahtar:** ziyaret, oturum, ekran sırası, toplam, kayıtta adı yok, önekli ad, ekranAdiBul
