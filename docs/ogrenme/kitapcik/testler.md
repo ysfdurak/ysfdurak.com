@@ -151,6 +151,14 @@ bash sunucu/test/geri-yukleme-provasi.test.sh # betiğin testi: gerçek PostgreS
 **Senin projelerinde:** Projeler kitabındaki her soru, kart ve dosya eşleştirmesi bu denetimden geçiyor.
 **Anahtar:** alıntı aynen, eskiyen soru, CI kırmızı
 
+### Bozma testi (testlerin testi)
+**Nerede:** `araclar/bozma/`, projelerde `tests/bozma.json`; her hafta `bozma.yml`
+**Ne işe yarar:** Koda bilerek tek bir yanlış yazar ve bütün testleri koşar. Testler kırmızı oluyorsa kural korunuyordur, hepsi yeşilse o kuralı kimse beklemiyordur. Yangın alarmını sınamak gibi: ışığına bakmazsın, duman verirsin. Alandaki adı mutasyon testidir.
+**Akış:** Kuralı seç (iznin son günü de izinlidir) → kodda bir kez boz (`<=` yerine `<`) → testleri koş → yeşil kaldıysa tam sınırı deneyen test yaz → kodu geri al
+**Senin projelerinde:** Emanet'in 506 testi yeşildi; 50 kural bozulunca 19'unu hiçbir test görmedi (emanet#117, 31 Aralık 2026). Uygulama doğru çalışıyordu, bozulsa haber veren yoktu.
+**Dikkat:** Test sayısı güvence değildir. Boşlukların çoğunda test işlevi çağırıyordu ama verisi kuralı zorlamıyordu: "çağrı gönderene dönmez" örneğinde gönderen zaten öteki ekipte değildi.
+**Anahtar:** mutasyon testi, kuralı boz, kırmızı bekle, tam sınır değeri, kuralı zorlayan veri
+
 ### Örneklem testi
 **Nerede:** Proje rehberlerinin test tabloları
 **Ne işe yarar:** Her değişiklikte baştan sona tüm senaryoları tekrarlamak yerine riskli noktalardan seçilmiş kısa bir örneklem denenir; otomatik testler geri kalanı korur.

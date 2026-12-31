@@ -1,0 +1,96 @@
+# Bozma testi (31 Aralık 2026): projenin iş kurallarını tek tek bilerek bozar, testler kırmızı oluyor mu diye bakar.
+# Hoyrat testinin eşi: hoyrat uygulamayı kötü kullanır, bozma testi testlerin kendisini sınar. Araç: araclar/bozma (README.md).
+# Projede yalnız tests/bozma.json ve haftalık çağıran iş akışı (.github/workflows/bozma.yml) durur:
+#   name: Bozma testi
+#   on:
+#     workflow_dispatch:
+#     pull_request: { paths: [tests/bozma.json, .github/workflows/bozma.yml] }   # kural listesi değişince PR'da da koşar
+#     schedule:
+#       - cron: '…'   # ysfdurak.com/sunucu/tetik/takvim.txt asıl zamanlayıcıdır, bu yedektir
+#   permissions: { contents: read }
+#   concurrency: { group: "bozma-${{ github.ref }}", cancel-in-progress: true }
+#   jobs:
+#     bozma:
+#       uses: ysfdurak/ysfdurak.com/.github/workflows/bozma.yml@main
+#       with: { kur: "npm ci", dilimler: '["1/2", "2/2"]' }
+name: Bozma testi (ortak)
+
+on:
+  workflow_call:
+    inputs:
+      kur: { type: string, required: true, description: Bağımlılıkları kuran komut }
+      dilimler: { type: string, default: '["1/1"]', description: 'Her biri 20 dakikaya sığacak parçalar' }
+      python: { type: string, default: '3.13' }
+      node: { type: string, default: '26' }
+      adet: { type: number, default: 15, description: Rastgele bölümde yazılacak yanlış sayısı }
+
+permissions:
+  contents: read
+
+jobs:
+  kural:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        dilim: ${{ fromJSON(inputs.dilimler) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: proje
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: ysfdurak/ysfdurak.com
+          sparse-checkout: araclar/bozma
+          path: _ortak
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ inputs.python }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ inputs.node }}
+      - name: Kur
+        working-directory: proje
+        env:
+          KUR: ${{ inputs.kur }}
+        run: bash -euo pipefail -c "$KUR"
+      - name: Kuralları boz, testleri koş
+        working-directory: proje
+        env:
+          DILIM: ${{ matrix.dilim }}
+          PYTHONUNBUFFERED: '1'
+        run: python3 ../_ortak/araclar/bozma/bozma.py --dilim "$DILIM"
+  rastgele:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: proje
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: ysfdurak/ysfdurak.com
+          sparse-checkout: araclar/bozma
+          path: _ortak
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ inputs.python }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ inputs.node }}
+      - name: Kur
+        working-directory: proje
+        env:
+          KUR: ${{ inputs.kur }}
+        run: bash -euo pipefail -c "$KUR"
+      - name: Koda rastgele yanlış yaz (rapor; her hafta başka yer)
+        working-directory: proje
+        env:
+          ADET: ${{ inputs.adet }}
+          PYTHONUNBUFFERED: '1'
+        run: python3 ../_ortak/araclar/bozma/bozma.py --yalniz rastgele --adet "$ADET"
