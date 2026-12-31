@@ -1,4 +1,7 @@
 fastapi==0.165.0
 uvicorn==0.54.0
+# Hızlı HTTP ayrıştırıcı ve olay döngüsü (uvicorn kendiliğinden kullanır; Emanet 1.3.4, 31 Aralık 2026). uvloop Windows'ta yok.
+httptools==0.9.0
+uvloop==0.24.0 ; sys_platform != "win32"
 httpx==0.28.1
 mcp==2.3.0
