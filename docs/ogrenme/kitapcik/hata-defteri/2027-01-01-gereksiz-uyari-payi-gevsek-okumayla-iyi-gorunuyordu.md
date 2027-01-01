@@ -1,0 +1,12 @@
+<!-- bolum: Belge ve içerik doğruluğu -->
+### Gereksiz uyarı payı gevşek okumayla iyi görünüyordu
+**Etiket:** proje=sorgu-haritasi · tarih=2027-01-01 · ciddiyet=orta · bulan=claude · uygulanir=statik
+**Nerede:** `RELEASE_NOTES.md` taslağı, rakip envanteri
+**Ne oldu:** 0.14.0 taslağında gereksiz uyarı payı "%27'den %17'ye indi" yazıyordu. Yeni 83 depoda yüksek ve orta uyarılar tek tek okununca 60'ın 34'ü gereksiz çıktı.
+**Kök neden:** İki sayı aynı şeyi ölçmüyordu: ilk okuma daha önce çalışılmış kalıplara yakın bir örnekti ve "teknik olarak doğru ama iş görmez" uyarı gereksiz sayılmamıştı.
+**Nasıl yakalandı:** Aynı ölçü yeni depolarda yinelenince.
+**Düzeltme:** Pay iddiası silindi; yerine sayılabilen değer (563 → 365) ve 26/60 okuma sonucu sınırlarıyla `docs/DESTEK_MATRISI.md`'ye yazıldı.
+**Kural:** Elle okunan oran, kimin okuduğu, kaç örnek ve neyin gereksiz sayıldığı yazılmadan sürüm notuna girmez; her sürümde görülmemiş örnekle yinelenir.
+**Koruma:** Otomatik koruma yok: uyarının işe yarayıp yaramadığına insan karar verir; ölçüm yöntemi `docs/DESTEK_MATRISI.md`'de yazılı. ortak: yok: elle okuma
+**Türdeş:** `git grep -E "gereksiz uyarı"`: ysfdurak.com@ba21887738: 2 dosya eşleşti (docs/ogrenme/kitapcik/hata-defteri/2026-12-31-uyarilarin-yarisi-dogru-ama-gereksizdi.md, docs/ogrenme/kitapcik/hata-defteri/2026-12-27-ariza-defteri-dusen-alan-hatali-adet-oldu.md) · ysfdurak.github.io@883aef4f56: 0 dosya eşleşti · kiyas@32c1064ab0: 0 dosya eşleşti · sentetik-veri-atolyesi@3ee50c6831: 0 dosya eşleşti · tesvik-laboratuvari@2ad70545bb: 0 dosya eşleşti · measure-sieve@15931d2789: 1 dosya eşleşti (RELEASE_NOTES.md) · sirdas@e257551d69: 0 dosya eşleşti · durus-ergonomi@3642e67bc4: 0 dosya eşleşti · video-zaman-etudu@670abf1337: 0 dosya eşleşti · butce-sapmasi-rapor-otomasyonu@6287cbe2aa: 0 dosya eşleşti · kivilcim-zihin-oyunlari@01015d3717: 0 dosya eşleşti · kesit-sql@0e0b413a72: 0 dosya eşleşti · kesit-python@6178d0cbdf: 0 dosya eşleşti · kesit-powerbi@682cdc6630: 0 dosya eşleşti · kesit-istatistik@13f094d0c8: 0 dosya eşleşti · kesit-excel@7e82240139: 0 dosya eşleşti · ingilizce-ogrenme-atolyesi@4ec583b88c: 0 dosya eşleşti · ShiftFlow@d670d94b41: 1 dosya eşleşti (CHANGELOG.md) · warehouse-decision-lab@29b74115b5: 0 dosya eşleşti · otopano@6b708fd5f6: 0 dosya eşleşti · Değerlendirme: measure-sieve ve ShiftFlow notlarında oran iddiası yok; defterdeki iki eşleşme geçmiş kayıttır
+**Anahtar:** gereksiz uyarı, ölçüm, sürüm notu, iddia
