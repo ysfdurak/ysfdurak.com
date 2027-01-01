@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { birlestir, dosyaMetni, oku, supheli } from './proje-sayilari.mjs';
+import { aciklamaFarki, birlestir, dosyaMetni, oku, supheli } from './proje-sayilari.mjs';
 import { PROJE_SAYILARI } from '../src/data/proje-sayilari.mjs';
 import { PROJECTS } from '../src/data/projects.ts';
 
@@ -38,4 +38,10 @@ test('dosya üretilmiş biçimde; sitedeki metin sayıyı buradan alıyor, elle 
   assert.ok(sh.tr.solution.some((s) => s.startsWith(`${n} risk kuralı:`)));
   assert.ok(sh.en.solution.some((s) => s.startsWith(`${n} risk rules:`)));
   assert.doesNotMatch(readFileSync(new URL('../src/data/projects.ts', import.meta.url), 'utf8'), /\d+ risk (kuralı|rules):/);
+});
+
+test('GitHub açıklamasındaki eski ya da kaybolan sayı söylenir', () => {
+  assert.equal(aciklamaFarki('sorgu-haritasi', 'lineage, 109 risk rules.', { sqlKural: 109 }), null);
+  assert.match(aciklamaFarki('sorgu-haritasi', 'lineage, 38 risk rules.', { sqlKural: 109 }), /38 yazıyor, doğrusu 109/);
+  assert.match(aciklamaFarki('sorgu-haritasi', null, { sqlKural: 109 }), /bulunamadı/);
 });

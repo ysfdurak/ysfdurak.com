@@ -14,6 +14,7 @@ projenin kodu ──► sayilar.json ──► site (derlenirken okur) ──►
 3. **Yeniden derleme:** Site her değişiklikte zaten derlenir. Değişiklik olmayan günler için `site-sayilari.yml` her sabah canlı
    `https://ysfdurak.com/sayilar.json` ile kaynağı karşılaştırır, gerideyse derleme adresini (gizli değer `SITE_DERLEME_ADRESI`) çağırır.
 4. **Profilde:** `ysfdurak/ysfdurak` deposunun günlük işi `<!-- sayi:depo.alan -->…<!-- /sayi -->` arasını yazar.
+5. **Depo açıklaması (About):** depo ayarıdır, iş akışı yazamaz. Günlük iş eskidiğini görürse kırmızı olur; Claude ya da Yusuf düzeltir.
 
 **Emniyet:** Sayı düşerse ya da %20'den çok artarsa yayınlanmaz, günlük iş kırmızı olur. Doğruysa
 `node scripts/proje-sayilari.mjs --yaz --onayla` çalıştırılıp PR açılır; profilde iş elle `onayla` seçilerek koşulur.

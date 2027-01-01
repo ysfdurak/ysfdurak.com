@@ -55,6 +55,14 @@ export const dosyaMetni = (s) => `// ÜRETİLİR: node scripts/proje-sayilari.mj
 export const PROJE_SAYILARI = ${JSON.stringify(s, null, 2)};
 `;
 
+// Deponun GitHub'daki kısa açıklaması dosya değil ayardır: iş akışı yazamaz, yalnız eskidiğini söyler (2 Ocak 2027: 109 iken 38 yazıyordu).
+export const ACIKLAMA = { 'sorgu-haritasi': { desen: /(\d+) risk rules/, alan: 'sqlKural' } };
+export function aciklamaFarki(depo, metin, sayilar) {
+  const { desen, alan } = ACIKLAMA[depo], m = desen.exec(metin ?? '');
+  if (!m) return `${depo}: GitHub açıklamasında sayı bulunamadı`;
+  return Number(m[1]) === sayilar[alan] ? null : `${depo}: GitHub açıklamasında ${m[1]} yazıyor, doğrusu ${sayilar[alan]} (depo sayfası → About → dişli)`;
+}
+
 async function calistir(kip) {
   const { sonuc, uyarilar, degisen } = birlestir(PROJE_SAYILARI, await oku(Object.keys(PROJE_SAYILARI)), { onayla: process.argv.includes('--onayla') });
   for (const d of degisen) console.log(`proje sayısı: ${d}`);
@@ -66,6 +74,12 @@ async function calistir(kip) {
     const geride = JSON.stringify(canli) !== JSON.stringify(sonuc);
     console.log(geride ? 'Canlı site geride: yeniden derlenmeli.' : 'Canlı site güncel.');
     if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `geride=${geride}\n`);
+    for (const depo of Object.keys(ACIKLAMA)) {
+      const headers = process.env.GITHUB_TOKEN ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {};
+      const d = await fetch(`https://api.github.com/repos/ysfdurak/${depo}`, { headers, signal: AbortSignal.timeout(15_000) }).then((x) => (x.ok ? x.json() : null)).catch(() => null);
+      const fark = d ? aciklamaFarki(depo, d.description, sonuc[depo]) : `${depo}: GitHub açıklaması okunamadı`;
+      if (fark) { console.log(`::error::${fark}`); process.exitCode = 1; }
+    }
     if (uyarilar.length) process.exitCode = 1;
   } else if (degisen.length) writeFileSync(DOSYA, dosyaMetni(sonuc));
 }

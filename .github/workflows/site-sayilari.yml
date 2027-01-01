@@ -21,6 +21,8 @@ jobs:
           node-version: 26
       - name: Canlı site geride mi
         id: bak
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/proje-sayilari.mjs --denetle
       - name: Cloudflare'e yeniden derlet
         if: always() && steps.bak.outputs.geride == 'true'
