@@ -1,0 +1,12 @@
+<!-- bolum: Ürün ve iş mantığı -->
+### Uzun seri 61'e düşüyor, iki sekmede XP ve plan son yazanınkine dönüyordu (tekrar)
+**Etiket:** proje=unite-atolyesi · tarih=2027-01-01 · ciddiyet=yuksek · bulan=hoyrat-test · uygulanir=statik
+**Nerede:** gizli unite-atolyesi deposunda ilerleme kaydı
+**Ne oldu:** 100 günlük seri soru çözünce 61 oldu, eski günler silindi. İki sekmede XP 10 iken 2 oldu, iki sınav planından biri kayboldu.
+**Kök neden:** Gün kayıtları 60 günle kırpılıyor, seri aynı listeden sayılıyordu (Kıvılcım'daki 27 Aralık hatasının türdeşi). 19 Aralık'ın iki sekme düzeltmesi yalnız dört kaydı kapsıyordu; oyun, plan ve kartlar dışarıda kalmıştı.
+**Nasıl yakalandı:** İleri hoyrat turu (31 Aralık 2026); testi yapmayan ikinci ajan yeniden üretti.
+**Düzeltme:** unite-atolyesi#26: günler silinmez; üç kayıt yazılmadan önce depodan alınır, öteki sekme yazınca yenilenir.
+**Kural:** Serinin sayıldığı kayıt kırpılmaz. İki sekme düzeltmesi, uygulamanın yazdığı bütün depo kayıtları sayılarak yapılır.
+**Koruma:** `unite-atolyesi/testler/iki_sekme_test.py` (CI)
+**Türdeş:** Çalışılan günleri kırpan ya da silen kod arandı. `git grep -E "([dD]ays|[gG]unler?|[gG]unluk)[^;]{0,60}\.slice\(-|delete [A-Za-z.]*([dD]ays|[gG]un(ler)?)\["`: ysfdurak.com@49b5b15511: 0 dosya eşleşti · ysfdurak.github.io@883aef4f56: 0 dosya eşleşti · kiyas@32c1064ab0: 0 dosya eşleşti · sorgu-haritasi@bd1347fc2e: 0 dosya eşleşti · sentetik-veri-atolyesi@3ee50c6831: 0 dosya eşleşti · tesvik-laboratuvari@2ad70545bb: 0 dosya eşleşti · measure-sieve@15931d2789: 0 dosya eşleşti · sirdas@e257551d69: 0 dosya eşleşti · durus-ergonomi@3642e67bc4: 0 dosya eşleşti · video-zaman-etudu@670abf1337: 0 dosya eşleşti · butce-sapmasi-rapor-otomasyonu@6287cbe2aa: 0 dosya eşleşti · kivilcim-zihin-oyunlari@01015d3717: 0 dosya eşleşti · kesit-sql@0e0b413a72: 0 dosya eşleşti · kesit-python@6178d0cbdf: 0 dosya eşleşti · kesit-powerbi@682cdc6630: 1 dosya eşleşti (deneme betiği, yayına girmez) · kesit-istatistik@13f094d0c8: 0 dosya eşleşti · kesit-excel@7e82240139: 0 dosya eşleşti · ingilizce-ogrenme-atolyesi@4ec583b88c: 0 dosya eşleşti · ShiftFlow@d670d94b41: 0 dosya eşleşti · warehouse-decision-lab@29b74115b5: 0 dosya eşleşti · otopano@6b708fd5f6: 0 dosya eşleşti. İki sekme yarısı bütün depolarda aynı günkü "Aynı kayıt iki sekmede açıkken" kaydında sayıldı
+**Anahtar:** seri, 60 gün, kırpma, XP, sınav planı, iki sekme, tekrar
