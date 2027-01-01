@@ -1,5 +1,5 @@
 {
- "_aciklama": "Taban borcu (araclar/portfoy/taban.py): kural sıkılaşınca taban koşusunda çıkan, sahibi belli bilinen bulgular. Gece özeti bunları 'BORÇ (bilinen)' diye ayrı yazar, işi kırmızı yapmaz; son_tarih geçince yine kırmızıdır. son_tarih kayıt tarihinden en çok 7 gün sonradır. Alanlar: proje (projeler.json adı ya da site adı), kip (hepsi|tek|komsu), isaret (yuk|gecersiz|mcp|ajan|statik-ajan|gorsel), desen (bulgu parçasına uyan düzenli ifade), kural (bulguyu görünür yapan kural/PR), bulgu, tarih, son_tarih, sahip (düzeltecek PR ya da issue). Düzeltme birleşince kayıt silinir.",
+ "_aciklama": "Taban borcu (araclar/portfoy/taban.py): kural sıkılaşınca taban koşusunda çıkan, sahibi belli bilinen bulgular. Gece özeti bunları 'BORÇ (bilinen)' diye ayrı yazar, işi kırmızı yapmaz; son_tarih geçince yine kırmızıdır. son_tarih kayıt tarihinden en çok 7 gün sonradır. Alanlar: proje (projeler.json adı ya da site adı), kip (hepsi|tek|komsu), isaret (yuk|gecersiz|mcp|ajan|statik-ajan|gorsel|istemci), desen (bulgu parçasına uyan düzenli ifade), kural (bulguyu görünür yapan kural/PR), bulgu, tarih, son_tarih, sahip (düzeltecek PR ya da issue). Düzeltme birleşince kayıt silinir.",
  "borclar": [
   {
    "proje": "emanet-kurum",
@@ -11,6 +11,28 @@
    "tarih": "2026-12-25",
    "son_tarih": "2027-01-01",
    "sahip": "ysfdurak/emanet#102"
+  },
+  {
+   "proje": "zimmet",
+   "kip": "hepsi",
+   "isaret": "istemci",
+   "desen": "^LCP$",
+   "kural": "istemci-performans.yml gece ölçümü yalnız gerçek kısıtlamayla (ysfdurak.com#891, 1 Ocak 2027)",
+   "bulgu": "Telefonda LCP 5088 ms, bütçe 4000 ms (taban koşusu https://github.com/ysfdurak/ysfdurak.com/actions/runs/53122441698); düzeltme Sıradaki sürüm PR'ında, yerelde LCP 5,2 → 2,8 sn",
+   "tarih": "2027-01-01",
+   "son_tarih": "2027-01-08",
+   "sahip": "ysfdurak/zimmet#96"
+  },
+  {
+   "proje": "ariza",
+   "kip": "hepsi",
+   "isaret": "istemci",
+   "desen": "^LCP$",
+   "kural": "istemci-performans.yml gece ölçümü yalnız gerçek kısıtlamayla (ysfdurak.com#891, 1 Ocak 2027)",
+   "bulgu": "Telefonda LCP 4372 ms, bütçe 4000 ms (taban koşusu https://github.com/ysfdurak/ysfdurak.com/actions/runs/53122441698); düzeltme Sıradaki sürüm PR'ında, yerelde LCP 4,8 → 1,5 sn",
+   "tarih": "2027-01-01",
+   "son_tarih": "2027-01-08",
+   "sahip": "ysfdurak/ariza-defteri#86"
   }
  ]
 }
