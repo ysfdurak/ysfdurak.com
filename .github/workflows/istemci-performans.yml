@@ -5,6 +5,8 @@
 # ya da biri düşerse 3. ölçüm. Puanı ortanca olan yazılır. Neden tahmin değil (1 Ocak 2027): Lighthouse'un tahmin modeli betikleri
 # paralel iner sayar; Zimmet'te CSP meta satırı yüzünden sırayla inen beş betik gerçekte LCP'yi 5,1 sn yaptı, tahmin günlerce
 # 2,9 sn dedi. Tahmin ters yönde de yanılıyordu (İvme 1,9–3,9 sn oynadı, gerçekte 1,9 sn). Gerçek ölçüm aynı yayında ±%1.
+# İş bölünür (1 Ocak 2027): tek işte 30 site 29 dk 43 sn sürdü, sınır 30 dk idi. plan siteleri seçer, en çok 3 makine kendi payını
+# sırayla ölçer (aynı makinede aynı anda iki ölçüm koşmaz), olc sonuçları toplayıp özeti yazar.
 # Bulgu kuralı: araclar/istemci/ozet.py başı. Adresler ve bütçe: araclar/istemci/siteler.json. Sonucu sabah kontrolü günlükten okur.
 name: istemci-performans
 
@@ -57,25 +59,17 @@ jobs:
             echo "::notice::Sunucu bu iş akışını $son'da başlattı; geciken zamanlanmış koşu atlandı."
           fi
 
-  olc:
+  incele:
     needs: zaman
-    if: needs.zaman.outputs.atla != '1'
+    if: needs.zaman.outputs.atla != '1' && inputs.site != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 30   # neden: bütün siteler tek işte ölçülür, en uzun koşu 20 dk
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '26'
-      # Site başına son yayın izi ve son değerler. Önbellek 7 gün kullanılmazsa silinir; o zaman ilk koşu hepsini ölçer.
-      - name: Durumu geri yükle
-        uses: actions/cache/restore@v6
-        with:
-          path: durum.json
-          key: istemci-durum-${{ github.run_id }}
-          restore-keys: istemci-durum-
       - name: Tek siteyi incele
-        if: inputs.site != ''
         env:
           SITE: ${{ inputs.site }}
           TEKRAR: ${{ inputs.tekrar }}
@@ -95,18 +89,68 @@ jobs:
           done
           python3 araclar/istemci/ayrinti.py araclar/istemci/siteler.json sonuc --hepsi
           python3 araclar/istemci/ayrinti.py araclar/istemci/siteler.json sonuc/gercek --hepsi
+
+  plan:
+    needs: zaman
+    if: needs.zaman.outputs.atla != '1' && inputs.site == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      toplam: ${{ steps.sec.outputs.toplam }}
+      parcalar: ${{ steps.sec.outputs.parcalar }}
+    steps:
+      - uses: actions/checkout@v4
+      # Site başına son yayın izi ve son değerler. Önbellek 7 gün kullanılmazsa silinir; o zaman ilk koşu hepsini ölçer.
+      - name: Durumu geri yükle
+        uses: actions/cache/restore@v6
+        with:
+          path: durum.json
+          key: istemci-durum-${{ github.run_id }}
+          restore-keys: istemci-durum-
       - name: Ölçülecek siteleri seç
-        if: inputs.site == ''
+        id: sec
         env:
           # Pazartesi, elle "hepsi" ve push koşusunda tüm siteler; diğer günler yalnız yayını değişenler
           HEPSI: ${{ (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.hepsi)) && '1' || '' }}
         run: |
-          mkdir -p sonuc/gercek
+          mkdir -p sonuc
           [ -n "$HEPSI" ] || HEPSI=$([ "$(TZ=Europe/Istanbul date +%u)" = 1 ] && echo 1 || echo 0)
           python3 araclar/istemci/sec.py araclar/istemci/siteler.json durum.json "$HEPSI" > sonuc/secilen.txt
           cat sonuc/secilen.txt
+          n=$(grep -c . sonuc/secilen.txt || true)
+          toplam=$(( (n + 9) / 10 )); [ "$toplam" -le 3 ] || toplam=3   # her 10 site için bir makine, en çok 3
+          echo "toplam=$toplam" >> "$GITHUB_OUTPUT"
+          echo "parcalar=$(jq -nc --argjson t "$toplam" '[range($t)]')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: istemci-plan
+          path: |
+            sonuc/secilen.txt
+            sonuc/izler.json
+          retention-days: 1
+
+  olcum:
+    needs: plan
+    if: needs.plan.outputs.toplam != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20   # makine başına ~10 site, ~10 dk
+    strategy:
+      fail-fast: false
+      matrix:
+        parca: ${{ fromJSON(needs.plan.outputs.parcalar) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - uses: actions/download-artifact@v8
+        with:
+          name: istemci-plan
+          path: sonuc
       - name: Lighthouse (site başına 2 ölçüm, gerçek kısıtlama)
-        if: inputs.site == ''
+        env:
+          PARCA: ${{ matrix.parca }}
+          TOPLAM: ${{ needs.plan.outputs.toplam }}
         run: |
           olc() {   # $1 ad, $2 adres, $3 sıra. Tek seferlik iz hatası (NO_NAVSTART vb.) olursa bir kez daha dene
             for deneme in 1 2; do
@@ -125,21 +169,52 @@ jobs:
             fi
             ls sonuc/"$ad"-*.json >/dev/null 2>&1 || echo "::warning::$ad ölçülemedi"
             echo "::endgroup::"
-          done < sonuc/secilen.txt
+          done < <(awk -v t="$TOPLAM" -v p="$PARCA" 'NF && n++ % t == p' sonuc/secilen.txt)
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: istemci-olcum-${{ matrix.parca }}
+          path: sonuc/*-[0-9]*.json
+          if-no-files-found: warn
+          retention-days: 1
+
+  # Sabah kontrolü özeti bu işin günlüğünden okur; adı değişmesin.
+  olc:
+    needs: [plan, olcum]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      # Site başına son yayın izi ve son değerler. Önbellek 7 gün kullanılmazsa silinir; o zaman ilk koşu hepsini ölçer.
+      - name: Durumu geri yükle
+        uses: actions/cache/restore@v6
+        with:
+          path: durum.json
+          key: istemci-durum-${{ github.run_id }}
+          restore-keys: istemci-durum-
+      - uses: actions/download-artifact@v8
+        with:
+          name: istemci-plan
+          path: sonuc
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: istemci-olcum-*
+          path: sonuc
+          merge-multiple: true
       - name: Özet
-        if: always() && inputs.site == ''
         run: |
           set -o pipefail   # özet betiği düşerse adım kırmızı (tee çıkış kodunu yutmasın)
           python3 araclar/istemci/ozet.py araclar/istemci/siteler.json sonuc durum.json | tee -a "$GITHUB_STEP_SUMMARY"
           python3 araclar/istemci/ayrinti.py araclar/istemci/siteler.json sonuc
       - name: Durumu kaydet
-        if: always() && inputs.site == ''
+        if: always()
         uses: actions/cache/save@v6
         with:
           path: durum.json
           key: istemci-durum-${{ github.run_id }}
       - uses: actions/upload-artifact@v7
-        if: always() && inputs.site == ''
+        if: always()
         with:
           name: istemci-performans
           path: |
