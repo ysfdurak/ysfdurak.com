@@ -790,8 +790,8 @@
       "yayinda": true,
       "son_guncelleme": "2026-12-30",
       "durum_notu": {
-        "tr": "Yayında (0.15.0). SQL Server, PostgreSQL gibi sekiz veritabanının SQL yazımını tanıyor; sorguda sık yapılan hataları 109 SQL kuralıyla, Power BI modelindekileri 8 kuralla arıyor. Okuyamadığı bir sorgu için \"sorun yok\" demiyor, okuyamadığını söylüyor. Çok uzun betikler de hızlı açılıyor. VS Code eklentisi var.",
-        "en": "Live (0.15.0). It understands the SQL of eight databases, such as SQL Server and PostgreSQL, and looks for common mistakes with 109 rules for SQL and 8 for Power BI models. If it cannot read a query, it says so instead of reporting no problems. Very long scripts also open quickly. A VS Code extension is available."
+        "tr": "Yayında (0.16.0). SQL Server, PostgreSQL gibi sekiz veritabanının SQL yazımını tanıyor; sorguda sık yapılan hataları 116 SQL kuralıyla, Power BI modelindekileri 8 kuralla arıyor. Okuyamadığı bir sorgu için \"sorun yok\" demiyor, okuyamadığını söylüyor. Çok uzun betikler de hızlı açılıyor. VS Code eklentisi var.",
+        "en": "Live (0.16.0). It understands the SQL of eight databases, such as SQL Server and PostgreSQL, and looks for common mistakes with 116 rules for SQL and 8 for Power BI models. If it cannot read a query, it says so instead of reporting no problems. Very long scripts also open quickly. A VS Code extension is available."
       },
       "proje": "sorgu-haritasi",
       "canli_url": "https://sorgu-haritasi.ysfdurak.com/",
