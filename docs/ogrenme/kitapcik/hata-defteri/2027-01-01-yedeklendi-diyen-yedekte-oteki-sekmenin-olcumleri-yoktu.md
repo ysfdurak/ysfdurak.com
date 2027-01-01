@@ -1,0 +1,12 @@
+<!-- bolum: Ürün ve iş mantığı -->
+### "Yedeklendi" diyen yedekte öteki sekmenin ölçümleri yoktu
+**Etiket:** proje=video-zaman-etudu · tarih=2027-01-01 · ciddiyet=orta · bulan=hoyrat-test · uygulanir=statik,masaustu
+**Nerede:** video-zaman-etudu `Web/js/app.js` › downloadBackup
+**Ne oldu:** Depoda 5 kayıt varken zip'te 3 kayıt çıktı. İki sekmede de değişen etüdün yedeğinde yalnız bir hâli vardı, ileti "yedeklendi" diyordu.
+**Kök neden:** Yedek açılışta okunan listeden alınıyor, açık etüt kayıtlı olanın yerine konuyordu.
+**Nasıl yakalandı:** İleri hoyrat turu (31 Aralık 2026); testi yapmayan ikinci ajan yeniden üretti.
+**Düzeltme:** video-zaman-etudu#98: yedek ve dışa aktarma önce depoyu okur; çözülmemiş çakışmada iki hâl de girer ve ileti bunu söyler.
+**Kural:** Yedek bellekteki kopyadan değil depodan alınır. Çözülmemiş çakışmada yedek iki tarafı da içerir.
+**Koruma:** `video-zaman-etudu/Web/tests/e2e_chrome.py`
+**Türdeş:** Kullanıcının kaydını yedek dosyasına yazan kod arandı, listenin nereden geldiğine bakıldı. `git grep -E "downloadBackup|yedekIndir|backupJSON|yedekMetni|exportProgress"`: ysfdurak.com@49b5b15511: 0 dosya eşleşti · ysfdurak.github.io@883aef4f56: 0 dosya eşleşti · destek-merkezi@335e708afc: 0 dosya eşleşti · kiyas@32c1064ab0: 0 dosya eşleşti · sorgu-haritasi@bd1347fc2e: 0 dosya eşleşti · sentetik-veri-atolyesi@3ee50c6831: 0 dosya eşleşti · tesvik-laboratuvari@2ad70545bb: 0 dosya eşleşti · measure-sieve@15931d2789: 0 dosya eşleşti · sirdas@e257551d69: 0 dosya eşleşti · durus-ergonomi@3642e67bc4: 2 dosya eşleşti (öteki sekmenin kaydı olayla belleğe alınır, yedek ondan yazılır) · butce-sapmasi-rapor-otomasyonu@6287cbe2aa: 0 dosya eşleşti · kivilcim-zihin-oyunlari@01015d3717: 1 dosya eşleşti (öteki sekmenin kaydı belleğe birleşir, yedek ondan yazılır) · kesit-sql@0e0b413a72: 1 dosya eşleşti (öteki sekmenin kaydı belleğe birleşir) · kesit-python@6178d0cbdf: 2 dosya eşleşti (öteki sekmenin kaydı belleğe birleşir) · kesit-powerbi@682cdc6630: 2 dosya eşleşti (öteki sekmenin kaydı belleğe birleşir) · kesit-istatistik@13f094d0c8: 1 dosya eşleşti (öteki sekmenin kaydı belleğe birleşir) · kesit-excel@7e82240139: 2 dosya eşleşti (öteki sekmenin kaydı belleğe birleşir) · ingilizce-ogrenme-atolyesi@4ec583b88c: 0 dosya eşleşti · ShiftFlow@d670d94b41: 0 dosya eşleşti · warehouse-decision-lab@29b74115b5: 0 dosya eşleşti · otopano@6b708fd5f6: 0 dosya eşleşti
+**Anahtar:** yedek, zip, iki sekme, bellekteki liste, eksik kayıt
