@@ -63,7 +63,7 @@ jobs:
     needs: zaman
     if: needs.zaman.outputs.atla != '1' && inputs.site != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 30   # neden: tek site, elle; tekrar en çok 99 tahmini (~11 sn) + 3 gerçek ölçüm (~30 sn) ≈ 20 dk
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
