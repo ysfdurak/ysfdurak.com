@@ -192,3 +192,12 @@ Denetim: 35 depo, 223 bulgu (22 kritik). Düzeltmeler yedi pakette (A–G).
 - **Bulundu:** dört projenin kurulum belgesi olmayan çevrimdışı çalışmayı vaat ediyordu; hata defterinde "Kurulum belgesi uygulamada olmayan çevrimdışı çalışmayı vaat ediyordu". Düzeltmeler: measure-sieve #58 (özellik eklendi), kiyas #53, tesvik-laboratuvari #39, sentetik-veri-atolyesi #51 (belge düzeltildi).
 - **Bedel:** İki sürümü eşit tutmak her değişiklikte çift iş. Windows kapısında uyarı kalır. Çevrimdışı çalışan her projede önbellek adını güncelleme yükü gelir (CI denetler).
 - **Koruma:** `araclar/kurulum/statik_paket.py` (`cevrimdisi_iddiasi`); depolarda `tools/sw-liste.mjs`, `tools/sw-kontrol.mjs`, `tests/ekran/cevrimdisi_testi.py`.
+
+## Portföy turu kararları (1 Ocak 2027)
+- **Karar (kullanıcı):** "Her şeyi sıfırlama" düğmesinin ortak adı **Sıfırla** (EN: *Reset*); `araclar/portfoy/sozluk.json`. "Baştan başla" diyen Kesit Power BI ve Otopano bu ada geçer.
+- **Karar (kullanıcı):** 19 tanıtım videosu (15–43 gün eski, sonrasında 40–191 commit) kör testler bitince toplu yeniden çekilir; o zamana kadar tek tek çekilmez.
+- **Karar (kullanıcı):** Başarı ölçütü: her yayındaki projeye ortak başlangıç ölçütü "ayda ≥ 3 arama motoru yönlendirmesi"; ayrıntı `docs/BASARI_OLCUTLERI.md`, Nisan 2027'de proje bazında ayrılması sorulur.
+- **Karar (kullanıcı):** Ünite Atölyesi gizli depo olduğu için PR'da ortak kural iş akışı eklenmez (Actions dakikası); bulguları elle `tara.py` ile düzeltilir. Envanterde `kurallar` muafiyeti.
+- **Karar (kullanıcı):** İngilizce Atölyesi ortak tura girer (`klon` muafiyeti kalktı); Otopano yayında sayılır, istemci ve ajan listelerine girdi.
+- **Karar (kullanıcı):** Ocak önceliği: kurum kipi PR testleri (Aday, İvme, Destek, Diyalog, Termin, Arıza Defteri) ve zaman matrisi (İvme, Nabız).
+

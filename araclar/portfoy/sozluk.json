@@ -6,7 +6,7 @@
     {"kavram": "Tabloyu dosyaya alma", "kanon": ["Excel'e aktar", "Excel'e aktar (CSV)", "CSV indir", "PDF indir", "Tümünü Excel'e aktar"], "adlar": ["Excel'e aktar", "Excel'e aktar (CSV)", "CSV indir", "PDF indir", "Tümünü Excel'e aktar", "Excel indir", "Excel olarak indir", "Tümü tek Excel"], "karar": "Kullanıcı, 9 Aralık 2026: düğme dosyanın gerçek türünü söyler. Gerçek .xlsx → Excel'e aktar; Excel'e hazır CSV (UTF-8 BOM + noktalı virgül) → Excel'e aktar (CSV); başka araç için ham veri → CSV indir; rapor → PDF indir. Birden çok biçim sunan menünün üst düğmesi 'Dışa aktar' olabilir, alt kalemler bu kurala uyar."},
     {"kavram": "Yardım sayfası", "kanon": "Nasıl çalışır?", "adlar": ["Nasıl çalışır?", "Kılavuz"], "karar": "Kullanıcı, 9 Aralık 2026. Masaüstü uygulamanın işletim sistemi menüsündeki 'Yardım' platform alışkanlığıdır, sayılmaz; 'Nasıl çalışır' başlığı (soru işaretsiz) bölüm başlığıdır."},
     {"kavram": "Örnek veriyle başlama", "kanon": "Örnek veriyle dene", "adlar": ["Örnek veriyle dene", "Örnekle dene", "Örnek veri yükle", "Demo verisi"], "karar": "Kullanıcı, 9 Aralık 2026"},
-    {"kavram": "Her şeyi sıfırlama", "kanon": null, "adlar": ["Sıfırla", "Baştan başla"]},
+    {"kavram": "Her şeyi sıfırlama", "kanon": "Sıfırla", "kanon_en": "Reset", "adlar": ["Sıfırla", "Baştan başla"], "karar": "Kullanıcı, 1 Ocak 2027 portföy turu (10 projede Sıfırla, 2'sinde Baştan başla)"},
     {"kavram": "Kaynak kod bağlantısı", "kanon": "Kaynak kod", "adlar": ["Kaynak kod", "Kaynak kodu", "Kaynak Kod"]}
   ]
 }
