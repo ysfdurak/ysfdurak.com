@@ -28,7 +28,7 @@ jobs:
       - name: Rehber hesaplayıcıları (rehberdeki örnekler, REBA tabloları, form dosyaları)
         run: node --test scripts/hesaplayicilar.test.mjs
       - name: Sitedeki iddialar tek kaynaktan (test sayısı, yük testi, ölçüm listesi, küme, renk karşıtlığı)
-        run: node --test scripts/iddialar.test.mjs scripts/proje-iddialari.test.mjs   # proje sayıları projenin README'sinden (Sentetik)
+        run: node --test scripts/iddialar.test.mjs scripts/proje-iddialari.test.mjs scripts/proje-sayilari.test.mjs   # proje sayıları projenin README'sinden (Sentetik)
       - name: Derle
         run: npm run build
       - name: Arama sonucu başlık/açıklama uzunluğu, tekrar ve site haritası tarihi (hata defteri)
