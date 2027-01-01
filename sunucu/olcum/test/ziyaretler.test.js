@@ -124,6 +124,21 @@ test('uzun yol katlanır, ziyaret sayısı sınırlıdır, dönemden önce açı
   await db.close();
 });
 
+test('öğrenme sonucu: alıştırma ve ders bitişi huniye girer, ders adıyla görünür', async () => {
+  const db = new PGlite();
+  await kur(db);
+  await ekle(db, 'z', 'o', 5, 'oturum:basla');
+  await ekle(db, 'z', 'o', 5, 'ekran', { ekran: 'ders:python-nedir' });
+  await ekle(db, 'z', 'o', 4, 'alistirma-cozdu');
+  await ekle(db, 'z', 'o', 4, 'alistirma-cozdu');
+  await ekle(db, 'z', 'o', 3, 'ders-bitti:python-nedir');
+  const s = await projeOzeti(db, P, 7, AYAR);
+  const huni = Object.fromEntries(s.huni.map((h) => [h.adim, h.kisi]));
+  assert.deepEqual([huni['Bir alıştırma çözdü'], huni['Bir dersi bitirdi']], [1, 1]);
+  assert.deepEqual(s.olaylar.map((o) => [o.ad, o.kisi, o.adet]), [['Alıştırma çözdü', 1, 2], ['Dersi bitirdi: Python nedir, nerede kullanılır?', 1, 1]]);
+  await db.close();
+});
+
 test('kimliği adreste değişen ekran panelde tek satırdır', async () => {
   const db = new PGlite();
   await kur(db);

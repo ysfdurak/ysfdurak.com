@@ -225,7 +225,7 @@ export function projeSayfasi(ad, s) {
 <div class="grid">${kart(s.ziyaretci, 'ziyaretçi')}${kart(s.oturum, 'oturum')}${kart(s.geriDonen, 'farklı günde geri dönen')}${kart(sureYaz(s.ortOturumSn), 'ortalama aktif süre / oturum')}${s.ek ? kart(s.ek.geriBildirim.ortalamaPuan ?? '–', `ortalama puan (${s.ek.geriBildirim.adet} geri bildirim)`) : kart(s.geriBildirim.ortPuan ?? '–', `ortalama puan (${s.geriBildirim.adet} geri bildirim)`)}</div>
 ${kaynakCihazBolumu(s.site?.kaynakCihaz)}
 <h2>Günlük ziyaretçi</h2><div class="kart" style="display:flex;gap:2px;align-items:flex-end">${cubuklar}</div>
-<h2>Huni: ziyaretçiler nereye kadar geldi?</h2><table>${huni}</table>${yanYol}
+<h2>Huni: ziyaretçiler nereye kadar geldi?</h2><table>${huni}</table>${s.huniNotu ? `<p class="alt">${kac(s.huniNotu)}</p>` : ''}${yanYol}
 <h2>Ekranlar: nerede vakit geçirildi? (herkesin toplamı)</h2><div class="tablo-kaydir"><table><tr><th>Ekran</th><th class="sag">Kişi</th><th class="sag">Görüntülenme</th><th class="sag">Ort. süre</th><th class="sag">Toplam dk</th></tr>${ekranlar}</table></div>
 <p class="alt">Süre yalnızca sekme açıkken ve kişi son 60 saniyede sayfayla etkileşimdeyken sayılır. 30 Aralık 2026'ya kadar yanda açık duran pencerenin üstünden geçen fare de süre yazdırıyordu; o güne kadarki masaüstü süreleri fazla olabilir. Sayfayı açıp hiç kaydırmadan ya da dokunmadan çıkan ziyaretler (çoğunlukla botlar) 6 Aralık 2026'dan beri sayılmıyor.</p>
 ${ziyaretBolumu(s.ziyaretler)}

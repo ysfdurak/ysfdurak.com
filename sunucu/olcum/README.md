@@ -96,6 +96,14 @@ Proje sayfasının başındaki tablo "nereden, hangi cihazla geldiler, kaldılar
 uzun süren ziyaret (`depo.siteOzeti` → `kaynakCihaz`). Kişi **ilk** geldiği kaynağa yazılır; uygulamayı kuranın sonraki `pwa` ziyaretleri onu getiren
 kaynaktan düşmez. Dönemin bütün ziyaretlerini kapsar (Ziyaretler listesi son 40'tır). Ekran geçişlerinde **Kişi** sütunu, tek kişinin gidip gelmesini ayırır.
 
+## Sonuç kayıtları (1 Ocak 2027)
+
+Süre tek başına öğrenme ya da iş demek değildir (açık unutulan sekme de süre yazar). Bu yüzden sonuç da sayılır, içerik gitmez:
+
+- **Kesit (beş uygulama):** `alistirma-cozdu` ve `ders-bitti:<ders>`. Uygulama `kesit-ilerleme` olayını yayar, `olcum-ders.js` dinler; SQL kendi bağlayıcısıyla gönderir.
+- **Kalkan, Zimmet:** istek başarıyla bitince `islem:<ad>`; yol listesi `web/app.js` → `OLCUM_ISLEM`, sunucudaki uçlarla testte karşılaştırılır.
+- **Arıza Defteri:** pano süzgeci, ekipman inceleme, bulgu, tanım. Arıza açma ve kapatma arayüzde yoktur; Nabız'dan gelir ve orada sayılır.
+
 ## Uygulamayı kuranlar (olcum.js 16, 30 Aralık 2026)
 
 Kurulabilen uygulamada (PWA) kişi kurulumu bitirince `pwa:kuruldu` olayı gider (tarayıcının `appinstalled` olayı, sayfada bir kez).
