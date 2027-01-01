@@ -233,6 +233,11 @@ ortak = sum(1 for b in BANKALAR if b[3])
 kitap = {"id": "projeler", "tur": "proje", "baslik": "Projeler", "altbaslik": f"{ortak} ortak konu · {len(projeler_uniteler) - ortak} proje · {toplam} soru",
          "kaynak": "Hâkimiyet Atölyesi: ilk dört ünite genel el kitapları (sunucu ve altyapı, geliştirme araçları, uygulama mimarisi, kalite ve tasarım), sonrakiler projeler: ne yapar, hangi sorunu nasıl çözer, alternatifler ve neden seçilmedikleri. Cevaplar depodaki belgelere ve koda dayanır; kaynak bağlantıları ilgili satıra gider. Yeni proje = en alta yeni ünite.",
          "surum": "2026-12-05", "uniteler": projeler_uniteler}
+# İlerleme soru kimliğiyle saklanır: aynı soru hep aynı kimliği taşır (docs/ogrenme/kitap/kimlik.json)
+import kitap_kimlik
+defter = kitap_kimlik.defter_oku()
+print(kitap_kimlik.sabitle(kitap, defter), "yeni soru kimliği")
+kitap_kimlik.defter_yaz(defter)
 # Kitapçıklarda kullanılan görseller kitabın yanına kopyalanır (kitaplar/gorsel/...)
 import shutil
 GORSEL = D / "gorsel"
