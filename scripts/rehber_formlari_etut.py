@@ -58,8 +58,8 @@ def zaman_xlsx():
             for k in range(20): yaz(ws, f'{H(3 + k)}{r}', a and a['olcum'][k], girdi=True, orta=True, boy=9)
             yaz(ws, f'AC{r}', 1.08 if a else None, girdi=True, orta=True, bicim='0%')
             for h, f, b in (('W', f'=IF(COUNT({g})=0,"",COUNT({g}))', '0'), ('X', f'=IF(COUNT({g})=0,"",AVERAGE({g}))', '0.0'), ('Y', f'=IF(COUNT({g})<2,"",STDEV({g}))', '0.0'),
-                            ('Z', f'=IF(COUNT({g})<2,"",TINV(1-$J$3,W{r}-1)*Y{r}/SQRT(W{r})/X{r})', '0.0%'),
-                            ('AA', f'=IF(COUNT({g})<2,"",IF(Y{r}=0,2,SUMPRODUCT(--(Hesap!$B$4:$B$502*Y{r}/X{r}>$F$3))+2))', '0'),
+                            ('Z', f'=IF(OR(COUNT({g})<2,N(X{r})=0),"",TINV(1-$J$3,W{r}-1)*Y{r}/SQRT(W{r})/X{r})', '0.0%'),
+                            ('AA', f'=IF(OR(COUNT({g})<2,N(X{r})=0),"",IF(Y{r}=0,2,SUMPRODUCT(--(Hesap!$B$4:$B$502*Y{r}/X{r}>$F$3))+2))', '0'),
                             ('AB', f'=IF(AA{r}="","",IF(Z{r}<=$F$3,"Evet","Hayır"))', None),
                             ('AD', f'=IF(OR(X{r}="",AC{r}="",$N$3=""),"",IF(LEFT($T$3,8)="Normal ÷",X{r}*AC{r}/(1-$N$3),X{r}*AC{r}*(1+$N$3)))', '0.0')):
                 yaz(ws, f'{h}{r}', f, h == 'AD', ACIK, bicim=b, orta=True, boy=10)
@@ -75,6 +75,7 @@ def zaman_xlsx():
 
 
 # ---------- İş örneklemesi ----------
+EN_AZ = 30   # daha az gözlemde pay rastlantıdır: gereken sayı p = 0,5 ile (en kötü durum) hesaplanır, aralık yazılmaz
 def ornekleme_xlsx():
     wb = Workbook(); D = ['Çalışıyor', 'Ayar', 'Operatör yok', 'Malzeme yok', 'Tamir']
     def sayfa(ws, dolu):
@@ -88,13 +89,14 @@ def ornekleme_xlsx():
             p, t = f'H{r}', '$G$13'
             yaz(ws, f'G{r}', f'=IF(F{r}="","",COUNTIF($C$5:$C${son},F{r}))', dolgu=ACIK, orta=True)
             yaz(ws, p, f'=IF(OR(F{r}="",{t}=0),"",G{r}/{t})', True, ACIK, bicim='0.0%', orta=True)
-            for h, s in (('I', '-'), ('J', '+')): yaz(ws, f'{h}{r}', f'=IF({p}="","",M{"AX" if s == "-" else "IN"}({0 if s == "-" else 1},{p}{s}1.96*SQRT({p}*(1-{p})/{t})))', dolgu=ACIK, bicim='0.0%', orta=True)
+            # İlk 30 gözlemde aralık yazılmaz; pay %0 ya da %100 iken üçler kuralı (3 ÷ n), yoksa aralık sıfır genişlikte çıkar
+            for h, s, uc in (('I', '-', f'IF({p}=1,1-3/{t},0)'), ('J', '+', f'IF({p}=0,3/{t},1)')): yaz(ws, f'{h}{r}', f'=IF({p}="","",IF({t}<{EN_AZ},"",IF({p}*(1-{p})=0,{uc},M{"AX" if s == "-" else "IN"}({0 if s == "-" else 1},{p}{s}1.96*SQRT({p}*(1-{p})/{t})))))', dolgu=ACIK, bicim='0.0%', orta=True)
         yaz(ws, 'F13', 'Toplam gözlem', True, ACIK); yaz(ws, 'G13', '=SUM(G5:G12)', True, ACIK, orta=True)
-        yaz(ws, 'F14', 'Gereken gözlem', True, ACIK); yaz(ws, 'G14', '=IF(OR(G13=0,G3=""),"",ROUNDUP(1.96^2*I14/G3^2,0))', True, ACIK, orta=True)
+        yaz(ws, 'F14', 'Gereken gözlem', True, ACIK); yaz(ws, 'G14', f'=IF(OR(G13=0,N(G3)<=0),"",ROUNDUP(1.96^2*IF(OR(G13<{EN_AZ},I14=0),0.25,I14)/G3^2,0))', True, ACIK, orta=True)
         yaz(ws, 'H14', 'En geniş p×(1−p)', dolgu=ACIK, boy=9); yaz(ws, 'I14', '=IF(G13=0,"",MAX(K5:K12))', dolgu=ACIK, bicim='0.000', orta=True)
         for r in range(5, 13): ws[f'K{r}'] = f'=IF(H{r}="",0,H{r}*(1-H{r}))'
         ws.column_dimensions['K'].hidden = True
-        yaz(ws, 'F15', 'Durum', True, ACIK); yaz(ws, 'G15', '=IF(G14="","",IF(G13>=G14,"Gözlem yeterli",(G14-G13)&" gözlem daha gerekli"))', True, ACIK, orta=True); ws.merge_cells('G15:J15')
+        yaz(ws, 'F15', 'Durum', True, ACIK); yaz(ws, 'G15', f'=IF(G14="","",IF(G13<{EN_AZ},"Henüz erken: en az {EN_AZ} gözlem topla",IF(G13>=G14,"Gözlem yeterli",(G14-G13)&" gözlem daha gerekli")))', True, ACIK, orta=True); ws.merge_cells('G15:J15')
         yaz(ws, 'F16', 'Okunamayan', True, ACIK); yaz(ws, 'G16', f'=IF(COUNTA(C5:C{son})=G13,"Yok",(COUNTA(C5:C{son})-G13)&" gözlemin kategorisi listede yok")', dolgu=ACIK, orta=True); ws.merge_cells('G16:J16')
         renk(ws, 'G15:J15', 'LEFT($G$15,6)="Gözlem"', 'd'); renk(ws, 'G15:J15', '$G$15<>""', 'o')
         liste(ws, f'C5:C{son}', '$F$5:$F$12', 'Kategoriyi sağdaki listeden seç.')

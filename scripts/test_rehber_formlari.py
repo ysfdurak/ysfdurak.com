@@ -147,6 +147,32 @@ class YarimForm(unittest.TestCase):
             subprocess.run(['soffice', f'-env:UserInstallation=file://{g}/p', '--headless', '--convert-to', 'xlsx', '--outdir', f'{g}/c', f'{g}/a.xlsx'], check=True, capture_output=True, timeout=180)
             return load_workbook(f'{g}/c/a.xlsx', data_only=True)
 
+    def test_ilk_gozlemler_ve_sifir(self):
+        """1 Ocak 2027: tek gözlemde "gereken gözlem 0" ve %100-%100 aralık; 0 yazılan ölçüm ve sürede #SAYI/0! çıkıyordu. Üç kitap tek seferde hesaplanır."""
+        gor = lambda ws, kat: [ws.__setitem__(f'C{5 + i}', k) for i, k in enumerate(kat)]
+        for ad, calis, dur, erken, yeter in (('is-orneklemesi-formu.xlsx', 'Çalışıyor', 'Bekliyor', 'Henüz erken: en az 30 gözlem topla', 'Gözlem yeterli'), ('work-sampling-worksheet.xlsx', 'Running', 'Waiting', 'Too early: collect at least 30 observations', 'Enough observations')):
+            wb = ac(ad); ana = wb.worksheets[0]; adlar = []
+            for n, kat in enumerate(([calis], [calis] * 3, [calis] * 29, [calis] * 40, [calis] * 20 + [dur] * 20, [])):   # aynı kitapta altı deneme: sayfa kopyalanır
+                ws = wb.copy_worksheet(ana); ws.title = f'D{n}'; adlar.append(ws.title); ws['F5'], ws['F6'] = calis, dur; gor(ws, kat)
+            w = self.ac_hesapla(wb); oku = lambda d, h: [w[d][x].value or '' for x in h.split()]
+            for d in adlar[:3]: self.assertEqual(oku(d, 'H5 I5 J5 G14 G15'), [1, '', '', 385, erken], f'{ad} {d}')
+            self.assertEqual(oku('D3', 'G14 G15'), [385, erken.replace(erken, '345' + (' gözlem daha gerekli' if ad[0] == 'i' else ' more observations needed'))])
+            self.assertAlmostEqual(w['D3']['I5'].value, 1 - 3 / 40); self.assertEqual(w['D3']['J5'].value, 1); self.assertEqual(w['D3']['I6'].value, 0); self.assertAlmostEqual(w['D3']['J6'].value, 3 / 40)   # üçler kuralı
+            self.assertEqual(oku('D4', 'G14'), [385]); self.assertAlmostEqual(w['D4']['I5'].value, .5 - 1.96 * math.sqrt(.25 / 40), 6); self.assertEqual(oku('D5', 'G14 G15 I5'), ['', '', ''])
+        for ad in ('zaman-etudu-formu.xlsx', 'time-study-worksheet.xlsx'):
+            wb = ac(ad); ws = wb.worksheets[0]; ws['N3'] = .12
+            for r, olcum in enumerate(([0, 0], [0], [0, 5], [10, 10], [10, 12])):
+                ws[f'AC{5 + r}'] = 1
+                for i, x in enumerate(olcum): ws.cell(5 + r, 3 + i).value = x
+            w = self.ac_hesapla(wb).worksheets[0]; self.assertEqual([[w[f'{h}{r}'].value or '' for h in ('Z', 'AA', 'AB')] for r in (5, 6)], [['', '', '']] * 2, ad)
+            self.assertEqual([w['AA8'].value, w['AB8'].value], [2, 'Evet' if ad[0] == 'z' else 'Yes']); self.assertTrue(w['Z9'].value > 0)
+            self.assertFalse([c.coordinate for r in w.iter_rows() for c in r if isinstance(c.value, str) and c.value.startswith('#')], ad)
+        for ad in ('gurultu-formu.xlsx', 'noise-worksheet.xlsx'):
+            c = HUCRE[ad]['c']
+            for satir, pay in (([(85, 0)], ['']), ([(85, 4), (85, 4)], [.5, .5]), ([(85, 0), (85, 4)], ['', 1])):
+                w = self.hesapla(ad, ac(ad).sheetnames[0], {c[q + str(i)]: v for i, s in enumerate(satir) for q, v in zip(('gL', 'gT'), s)})
+                self.assertEqual([w[c[f'cp{i}']].value or '' for i in range(len(satir))], pay, f'{ad} {satir}')
+
     def test_eksik_hucre_soylenir(self):
         H = HUCRE['niosh-worksheet.xlsx']; w = self.hesapla('niosh-worksheet.xlsx', 'Before', {H['c']['g' + q]: v for q, v in zip('kg H V D A F'.split(), (12, 40, 15, 60, 30, 4))} | {H['m']['dur'][1]: 'x'})   # kavrama işaretlenmedi
         self.assertEqual(w[H['c']['cLI']].value, 'missing: 1')

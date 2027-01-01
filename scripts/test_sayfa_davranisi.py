@@ -196,6 +196,30 @@ class Sayfa(unittest.TestCase):
                     self.assertIn(once, q.locator('.ka-not').inner_text())
                 q.close()
 
+    def test_kalite_araclari_ayni_anda_yazinca_harf_dusmez(self):
+        """1 Ocak 2027: öteki sekme son harfi daha görmeden yazarsa depodaki eski metin geri geliyordu. Gecikmiş kayıt elle yazılır."""
+        yol, A = '/tr/rehber/8d-nedir/', 'ka-8d-v1'; hatalar = []; self.git(yol); gecikmis = lambda v: self.p.evaluate("([a, v]) => { const o = JSON.parse(localStorage.getItem(a) || '{}'); localStorage.setItem(a, JSON.stringify(Object.assign(o, v))); }", [A, v])
+        kayit = lambda: self.p.evaluate("a => JSON.parse(localStorage.getItem(a))", A)
+        q = self.c.new_page(); q.on('pageerror', lambda e: hatalar.append(str(e))); q.goto(self.kok + yol, wait_until='load'); d0, d1, d8 = (q.locator('.ka textarea').nth(i) for i in (0, 1, 8))
+        # self.p aynı sayfayı açık tutar ve kendi formu boştur; gecikmiş kaydı o bağlamdan yazmak öteki sekmenin yazmasıdır
+        d0.press_sequentially('abc'); d1.press_sequentially('xy'); gecikmis({'D0': 'ab', 'D1': '', 'D8': 'öte'}); q.wait_for_timeout(100)
+        self.assertEqual([d0.input_value(), d1.input_value(), d8.input_value()], ['abc', 'xy', 'öte'])
+        gecikmis({'D8': 'öteki'}); q.wait_for_timeout(100); self.assertEqual(d8.input_value(), 'öteki')   # ötekinin yazmayı sürdürdüğü alan da gelir
+        q.wait_for_timeout(1700); self.assertEqual([kayit()[k] for k in ('D0', 'D1', 'D8')], ['abc', 'xy', 'öteki'])
+        gecikmis({'D0': 'ab'}); q.wait_for_timeout(100); self.assertEqual(d0.input_value(), 'ab')   # sonradan bilerek değiştirilen alan alınır
+        d0.fill('son'); gecikmis({'D0': 'ab'}); q.wait_for_timeout(100); q.goto('about:blank'); self.assertEqual(kayit()['D0'], 'son')   # sekme kapanırken de kaybolmaz
+        # FMEA satırı: önlem yazılırken gelen gecikmiş kayıt yazıyı geri almaz, satır sayısı değişmez
+        q.goto(self.kok + '/tr/rehber/fmea-nedir/', wait_until='load'); q.fill('.ka [name=hata]', 'A'); q.locator('.ka').get_by_role('button', name='Satırı tabloya ekle', exact=True).click(); q.wait_for_timeout(1700)
+        q.locator('.ka-onlem summary').click(); o = q.locator('[name=onlem]').first; o.press_sequentially('barko'); eski = self.p.evaluate("localStorage.getItem('ka-rpn-v1')"); o.press_sequentially('d')
+        self.p.evaluate("v => localStorage.setItem('ka-rpn-v1', v)", eski); q.wait_for_timeout(1900); self.assertEqual(q.locator('[name=onlem]').first.input_value(), 'barkod')
+        self.assertEqual(self.p.evaluate("JSON.parse(localStorage.getItem('ka-rpn-v1')).map(r => [r.hata, r.onlem])"), [['A', 'barkod']]); self.assertEqual(hatalar, [])
+
+    def test_aydinlatma_sinirin_altini_gosterir(self):
+        self.git('/tr/rehber/aydinlatma-olcumu-nasil-yapilir/'); k = lambda d: self.p.locator(f'[data-hesap=isik] {d}').inner_text()
+        for ort, enaz, ana, oran in (('749,99', '0', '749,99 lx', '%99,999'), ('750', '525', '750 lx', '%100'), ('599,9', '0', '599,9 lx', '%79,99'), ('660', '480', '660 lx', '%88')):
+            self.p.select_option('[data-hesap=isik] [name=alan]', '9'); self.p.fill('[data-hesap=isik] [name=ort]', ort); self.p.fill('[data-hesap=isik] [name=enaz]', enaz)
+            self.assertIn('Ortalama = ' + ana, k('.ka-sonuc')); self.assertIn(oran, k('.ka-dokum'))
+
     def test_kalite_araclari_iki_sekme(self):
         """31 Aralık 2026: ikinci sekmede eklenen tek satır, birincinin bütün FMEA tablosunu siliyordu. storage olayı gelmeyen (dondurulmuş) sekme de denenir."""
         hatalar = []; self.cevap = True

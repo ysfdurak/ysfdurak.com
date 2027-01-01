@@ -57,20 +57,50 @@
     }
     return benim;
   }
+  // Az önce burada yazılan alanların ÖNCEKİ hâlini, ötekilerin depodaki hâlini verir. İki sekmede aynı anda yazılırken öteki sekme
+  // bizim son harfimizi daha görmemiş bir kayıt yazabilir; bu tabanla birleşince eski hâl "öteki değiştirdi" sayılmaz, harf düşmez.
+  function tabanla(eski, benim, depo) {
+    if (iz(benim) === iz(eski)) return depo;
+    var nesne = function (v) { return v && typeof v === 'object'; }, d3 = [eski, benim, depo];
+    if (d3.some(Array.isArray)) {
+      d3 = d3.map(function (v) { return Array.isArray(v) ? v : []; });
+      if (!d3.some(function (l) { return l.some(nesne); })) return Array.from({ length: Math.max(d3[0].length, d3[1].length, d3[2].length) }, function (_, i) { return tabanla(d3[0][i], d3[1][i], d3[2][i]) || ''; });
+      var ara = d3.map(function (l) { var m = {}; l.forEach(function (r) { m[r._k] = r; }); return m; });
+      // satır eklemek ve silmek hemen kesindir (öteki sekme yeni satırı silerse geri gelmesin); yalnız alanların eski hâli tutulur
+      return d3[2].map(function (r) { var e = ara[0][r._k], b = ara[1][r._k]; return !e ? r : b ? tabanla(e, b, r) : e; }).concat(d3[1].filter(function (r) { return !ara[0][r._k] && !ara[2][r._k]; }));
+    }
+    if (nesne(benim) && nesne(depo)) {
+      var y = {}; Object.keys(Object.assign({}, eski, depo, benim)).forEach(function (k) { var v = tabanla((eski || {})[k], benim[k], depo[k]); if (v !== undefined) y[k] = v; });
+      return y;
+    }
+    return eski;
+  }
   // al: ekrandaki veri; koy(veri): öteki sekmeden gelenle birleşmiş veriyi ekrana koyar.
   function ortakKayit(anahtar, al, koy) {
     // Okunamayan depo (gizli mod) undefined döner: silinmiş sayılmaz, ekrandaki veri durur.
     function depodan() { var m; try { m = localStorage.getItem(anahtar); } catch (e) { return undefined; } try { return satirlari(JSON.parse(m || 'null')); } catch (e) { return null; } }
-    var baz = kopya(depodan());
+    var baz = kopya(depodan()), eski = null, pencere = 0;   // pencere: son yazıştan sonraki 1,5 sn; eski: o sırada kullanılan taban
     window.addEventListener('storage', function (e) {
       if (e.key !== null && e.key !== anahtar) return;
-      var d = depodan(); if (d === undefined) return;
-      var y = birlestir(baz, satirlari(al()), kopya(d)); baz = d; koy(y);
+      var d = depodan(), v = satirlari(al()); if (d === undefined) return;
+      if (d === null) pencere = clearTimeout(pencere) || 0;   // tarayıcı verisi silindi: eskiler geri yazılmaz
+      var y = birlestir(pencere ? eski : baz, kopya(v), kopya(d)); if (pencere) eski = kopya(tabanla(eski, v, d));
+      baz = d; koy(y);
     });
+    // Pencere kapanınca depoda öteki sekmenin gecikmiş kaydı kaldıysa ekrandaki hâl yazılır.
+    function kapat() {
+      if (!pencere) return; clearTimeout(pencere); pencere = 0;
+      var d = depodan(); if (!d) return;
+      var y = birlestir(baz, kopya(satirlari(al())), kopya(d)); if (iz(y) === iz(d)) return;
+      try { localStorage.setItem(anahtar, JSON.stringify(y)); baz = y; } catch (e) { saklanmaNotu(false); }
+    }
+    window.addEventListener('pagehide', kapat);
     return {
       ilk: kopya(baz),
       yaz: function () {
-        var v = satirlari(al()), once = iz(v), d = depodan(), y = d === undefined ? v : birlestir(baz, v, kopya(d));
+        var v = satirlari(al()), once = iz(v), d = depodan();
+        if (d !== undefined) { eski = kopya(tabanla(pencere ? eski : baz, v, d)); clearTimeout(pencere); pencere = setTimeout(kapat, 1500); }
+        var y = d === undefined ? v : birlestir(baz, v, kopya(d));
         try { localStorage.setItem(anahtar, JSON.stringify(y)); baz = kopya(y); saklanmaNotu(true); } catch (e) { if (d !== undefined) baz = d; saklanmaNotu(false); /* gizli mod ya da dolu depo */ }
         if (iz(y) !== once) koy(y);
       }
