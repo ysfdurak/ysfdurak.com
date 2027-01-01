@@ -1,0 +1,12 @@
+<!-- bolum: Güvenlik ve gizlilik -->
+### Anonim önerinin bölümü ve yazanı türetilmiş kayıtlardan anlaşılıyordu
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2027-01-01 · ciddiyet=orta · bulan=hoyrat-test · uygulanir=vps,worker
+**Nerede:** ivme-oneri-kaizen `lib/recognition.ts`, `lib/outbox.ts`, `lib/model.ts`, `lib/veri/arsiv.ts`
+**Ne oldu:** Anonim öneri gelince departmanın katkı veren sayısı 1'den 2'ye çıktı; ekran bütün çalışanlara açık. Yöneticinin son e-postalar listesinde öneri numarası ile yazanın adresi yan yanaydı; tek departmanlı müdürlükte müdürlük adı bölümü söyledi.
+**Kök neden:** Gizleme yalnız önerinin alanlarında yapılmıştı; ondan türeyen sayaç, giden e-posta kaydı ve üst birim akla gelmemişti.
+**Nasıl yakalandı:** İleri hoyrat turu (31 Aralık 2026); testi yapmayan ikinci ajan yeniden üretti.
+**Düzeltme:** ivme-oneri-kaizen#159: anonim öneri departman kırılımına girmez, yalnız genel toplamda sayılır; listede alıcı, kayıtta müdürlük gizlenir. Yetki gerçek kayıtla hesaplanır.
+**Kural:** Gizlenen alan yalnız kayıtta değil, ondan türeyen her kırılım, sayaç, yan kayıt (e-posta, ödül, devir, günlük) ve üst birimde aranır. Test, gizli kayıt eklenmeden önceki ve sonraki çıktıyı karşılaştırır.
+**Koruma:** `ivme-oneri-kaizen/tests/anonimlik.test.ts`, `ivme-oneri-kaizen/tests/round5.integration.cjs`
+**Türdeş:** Anonim kişi kaydı tutan kod arandı. `git grep -E "[Aa]nonim"`: ysfdurak.com@49b5b15511: 6 dosya eşleşti (ölçüm metni ve proje tanıtımı) · aday_atolyesi@46b9f9460d: 8 dosya eşleşti (kişisel veri taşımayan pilot dökümü ve vaka metni) · pusula-is-takip@31cee8fae0: 0 dosya eşleşti · destek-merkezi@335e708afc: 1 dosya eşleşti (ölçüm betiğinin açıklaması) · diyalog-atolyesi@2ecc7c54a6: 4 dosya eşleşti (oturum özeti; kişi bilgisi hiç alınmaz) · termin-olasiligi@ed9e8c8cc9: 1 dosya eşleşti (ölçüm betiğinin açıklaması) · nabiz@f7d902c549: 1 dosya eşleşti (ölçüm betiğinin açıklaması) · zimmet@6404e5b0d4: 1 dosya eşleşti (ölçüm betiğinin açıklaması) · kalkan@32759aa76d: 8 dosya eşleşti (anonim ramak kala var: bildiren telefonda ve sunucuda tutulmaz, kanca 15 dakikalık dilimle gider, numara dizisi ayrı (19 Aralık kararları, kod okundu)) · emanet@e890263feb: 1 dosya eşleşti (ölçüm betiğinin açıklaması) · ariza-defteri@a643a6732e: 2 dosya eşleşti (ölçüm betiğinin açıklaması) · nabiz-analiz@4d4fe7c132: 0 dosya eşleşti
+**Anahtar:** anonim öneri, katılım sayısı, giden kutusu, müdürlük, türetilmiş veri, kimlik sızması

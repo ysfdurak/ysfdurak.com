@@ -1,0 +1,12 @@
+<!-- bolum: Ürün ve iş mantığı -->
+### İki sekmede ikinci açıklama birincisini sildi, aynı anda kaydedilen görünüm kayboldu
+**Etiket:** proje=butce-sapmasi-rapor-otomasyonu · tarih=2027-01-01 · ciddiyet=yuksek · bulan=hoyrat-test · uygulanir=statik,masaustu
+**Nerede:** butce-sapmasi-rapor-otomasyonu `python/notes.py`, `python/app.py` (/api/views), `python/web/app.js`
+**Ne oldu:** İkinci sekmede yazılan açıklama birincisini uyarısız sildi. "Tamam" denen görünümlerin bir kısmı listede yoktu.
+**Kök neden:** Kayıt, kullanıcının gördüğü hâlin hâlâ geçerli olduğuna bakmıyordu; dosyadaki oku, değiştir, yaz adımları kilitsizdi.
+**Nasıl yakalandı:** İleri hoyrat turu (31 Aralık 2026); testi yapmayan ikinci ajan yeniden üretti.
+**Düzeltme:** butce-sapmasi-rapor-otomasyonu#86: beklenen eski metin gönderilir, uymazsa kayıt durur, güncel metin ve yazılan taslak birlikte gösterilir; kayıtlar tek kilitten geçer.
+**Kural:** Üzerine yazan her kayıt, kullanıcının gördüğü hâlin hâlâ geçerli olduğunu denetler. Dosyada oku, değiştir, yaz kilit altında yapılır.
+**Koruma:** `butce-sapmasi-rapor-otomasyonu/python/tests/test_dashboard.py`, `butce-sapmasi-rapor-otomasyonu/python/tests/ekran/iki_sekme_aciklama_testi.py`
+**Türdeş:** Çok kişinin yazabildiği ortak bir JSON dosyasını yazan kod arandı. `git grep -E "json\.dump\(|write_text\(json"`: ysfdurak.com@49b5b15511: 17 dosya eşleşti (tarama ve üretim betikleri, tek çalıştırma) · ysfdurak.github.io@883aef4f56: 2 dosya eşleşti (vaka üretim betikleri) · destek-merkezi@335e708afc: 0 dosya eşleşti · kiyas@32c1064ab0: 0 dosya eşleşti · sorgu-haritasi@bd1347fc2e: 0 dosya eşleşti · sentetik-veri-atolyesi@3ee50c6831: 0 dosya eşleşti · tesvik-laboratuvari@2ad70545bb: 0 dosya eşleşti · measure-sieve@15931d2789: 0 dosya eşleşti · sirdas@e257551d69: 0 dosya eşleşti · durus-ergonomi@3642e67bc4: 0 dosya eşleşti · video-zaman-etudu@670abf1337: 0 dosya eşleşti · kivilcim-zihin-oyunlari@01015d3717: 0 dosya eşleşti · kesit-sql@0e0b413a72: 8 dosya eşleşti (denetim betikleri) · kesit-python@6178d0cbdf: 0 dosya eşleşti · kesit-powerbi@682cdc6630: 0 dosya eşleşti · kesit-istatistik@13f094d0c8: 6 dosya eşleşti (içerik üretim betikleri) · kesit-excel@7e82240139: 0 dosya eşleşti · ingilizce-ogrenme-atolyesi@4ec583b88c: 0 dosya eşleşti · ShiftFlow@d670d94b41: 1 dosya eşleşti (derleme betiği) · warehouse-decision-lab@29b74115b5: 0 dosya eşleşti · otopano@6b708fd5f6: 3 dosya eşleşti (sözlük üretim betikleri)
+**Anahtar:** iki sekme, açıklama ezildi, kayıtlı görünüm, kilit, eş zamanlı yazma
