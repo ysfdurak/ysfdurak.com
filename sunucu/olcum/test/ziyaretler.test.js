@@ -3,8 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
-import { kur, projeOzeti, dersAdlariniEkle, ekranAdiBul, ZIYARET_SAYISI } from '../src/depo.js';
-import { projeSayfasi, ziyaretBolumu } from '../src/yonetim.js';
+import { kur, projeOzeti, siteOzeti, dersAdlariniEkle, ekranAdiBul, ZIYARET_SAYISI } from '../src/depo.js';
+import { projeSayfasi, ziyaretBolumu, kaynakCihazBolumu } from '../src/yonetim.js';
 
 const oku = (ad) => JSON.parse(readFileSync(new URL('../' + ad, import.meta.url), 'utf8'));
 const projeler = dersAdlariniEkle(oku('projeler.json'), oku('ders-adlari.json'));
@@ -72,6 +72,41 @@ test('her ziyaretin kaynağı kendi satırında, toplamı Kaynak tablosuyla ayn�
   assert.match(html, /&lt;b&gt;x/);
   const sutun = (html.match(/<th[ >]/g) || []).length;
   for (const tr of html.split('<tr>').slice(2)) assert.equal((tr.match(/<td[ >]/g) || []).length, sutun);
+  await db.close();
+});
+
+test('özet: kişi ilk kaynağına yazılır, kişi ve ziyaret ayrı sayılır, toplam oturum sayısıyla aynı', async () => {
+  const db = new PGlite();
+  await kur(db);
+  const gez = async (z, o, dk, kaynak, cihaz, ekranlar, sn = 1) => {
+    await ekle(db, z, o, dk, 'oturum:basla', { kaynak, cihaz });
+    for (const e of ekranlar) await ekle(db, z, o, dk, 'ekran', { ekran: e, cihaz });
+    await ekle(db, z, o, dk, 'sure', { ekran: ekranlar.at(-1), sn, cihaz });
+  };
+  await gez('kuran', 'k0', 60 * 24 * 20, 'chatgpt_com', 'masaustu', ['ana']);   // dönemden önce: ilk kaynak buradan okunur
+  await gez('kuran', 'k1', 90, 'pwa', 'masaustu', ['ana', 'lessons', 'ana', 'lessons'], 200);
+  await gez('kuran', 'k2', 80, 'pwa', 'masaustu', ['ana', 'lessons'], 179);
+  await gez('tel', 't1', 70, 'chatgpt_com', 'mobil', ['ana', 'home']);           // ana = home: ikinci ekran değil
+  await gez('tel', 't2', 60, 'chatgpt_com', 'mobil', ['ana']);
+  await gez('iphone', 'i1', 50, 'pwa', 'mobil', ['lessons']);
+  await gez('duz', 'd1', 40, '', 'masaustu', ['ana', 'lessons']);
+  await ekle(db, 'kayip', 'x1', 30, 'ekran', { ekran: 'ana' });                  // açılış kaydı yok
+  const [s, y] = [await projeOzeti(db, P, 7, AYAR), await siteOzeti(db, P, 7, AYAR)];
+  const satir = (k) => [k.kaynak, k.cihaz, k.kisi, k.oturum, k.ikinciEkran, k.uzun];
+  assert.deepEqual(y.kaynakCihaz.map(satir), [
+    ['chatgpt_com', 'masaustu', 1, 2, 2, 1],
+    ['chatgpt_com', 'mobil', 1, 2, 0, 0],
+    ['bilinmiyor', 'masaustu', 1, 1, 0, 0],
+    ['doğrudan', 'masaustu', 1, 1, 1, 0],
+    ['pwa', 'mobil', 1, 1, 0, 0],
+  ]);
+  assert.equal(y.kaynakCihaz.reduce((t, k) => t + k.oturum, 0), s.oturum);
+  const g = y.gecisler.find((x) => x.neredenAd === 'Ana sayfa' && x.nereye === 'lessons');
+  assert.deepEqual([g.adet, g.kisi], [4, 2], 'aynı kişinin geçişleri tek kişi sayılır');
+  assert.doesNotMatch(JSON.stringify(y), /kuran|kayip/, 'kimlik dışarı verilmez');
+  const html = kaynakCihazBolumu([{ kaynak: '<b>', cihaz: 'mobil', kisi: 1, oturum: 1, ikinciEkran: 0, uzun: 0 }]);
+  assert.match(html, /&lt;b&gt;/);
+  assert.equal(kaynakCihazBolumu([]), '');
   await db.close();
 });
 

@@ -1,0 +1,12 @@
+<!-- bolum: Ürün ve iş mantığı -->
+### Kişi sayısı ziyaret sayısına bölündü, kaynağı kayıp ziyarete yanlış neden yazıldı
+**Etiket:** proje=ysfdurak.com · tarih=2027-01-01 · ciddiyet=orta · bulan=claude · uygulanir=vps
+**Nerede:** `sunucu/olcum/src/yonetim.js` (`ziyaretBolumu`, `projeSayfasi`), `sunucu/olcum/src/depo.js` (`siteOzeti`)
+**Ne oldu:** Kesit Python için "19 ziyaretin 13'ü ChatGPT'den" cümlesinden %68 hesaplandı. 19 kişi, 13 ziyaret sayısıydı; doğrusu 22 ziyaretin 13'ü (%59). Aynı gün eklenen panel notu da kaynağı "bilinmiyor" olan ziyareti "bu dönemden önce başladı" diye açıkladı; bütün zamanlar seçiliyken bu neden olamaz.
+**Kök neden:** Panelde kişi ve ziyaret ayrı kartlarda duruyor, kaynak ise yalnız ziyaret sayıyordu; aynı birimle yan yana duran tablo yoktu. Notta tek neden yazıldı, 24 Aralık'a kadarki açılış kaydı kaybı hesaba katılmadı.
+**Nasıl yakalandı:** Kullanıcı 180 günlük ziyaret listesini gönderdi; satırlar tek tek sayılınca 19 kişi, 22 ziyaret çıktı ve iki ziyaret "bilinmiyor" yazıyordu.
+**Düzeltme:** Sayfanın başına kaynak × cihaz özeti geldi: kişi, ziyaret, 2. ekrana geçen, 3 dakikadan uzun. Kişi ilk geldiği kaynağa yazılır. Not iki nedeni de söyler. Ekran geçişlerine Kişi sütunu eklendi.
+**Kural:** Oran yazmadan önce pay ile paydanın birimi aynı mı diye bakılır (kişi/kişi, ziyaret/ziyaret). "Bilinmiyor" için tek neden yazılmaz; seçili dönemde mümkün olan bütün nedenler söylenir.
+**Koruma:** `sunucu/olcum/test/ziyaretler.test.js`: özet satırlarının ziyaret toplamı oturum sayısıyla aynı, kişi ilk kaynağında (site kontrolü iş akışı). Sohbette yazılan oranın birimi otomatik denetlenemez; özet tablosu iki sayıyı yan yana verir.
+**Türdeş:** Kişi ile ziyareti birbirine bölen ya da kaynağı bilinmeyeni döneme bağlayan kod arandı: `git grep -E "(kisi|ziyaretci)[a-zA-Z.]* ?/ ?[a-zA-Z.]*(oturum|ziyaret)|(oturum|ziyaret)[a-zA-Z.]* ?/ ?[a-zA-Z.]*(kisi|ziyaretci)|bilinmiyor.{0,60}dönem"`: pusula-is-takip@31cee8fae0: 0 dosya eşleşti · destek-merkezi@95b5b77901: 0 dosya eşleşti · diyalog-atolyesi@2ecc7c54a6: 0 dosya eşleşti · termin-olasiligi@ed9e8c8cc9: 0 dosya eşleşti · nabiz@f7d902c549: 0 dosya eşleşti · zimmet@6404e5b0d4: 0 dosya eşleşti · kalkan@32759aa76d: 0 dosya eşleşti · emanet@e890263feb: 0 dosya eşleşti · ariza-defteri@e4fb5140e0: 0 dosya eşleşti · nabiz-analiz@4d4fe7c132: 0 dosya eşleşti
+**Anahtar:** kişi, ziyaret, oturum, oran, kaynak, bilinmiyor, kaynakCihaz, pwa

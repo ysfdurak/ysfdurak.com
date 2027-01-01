@@ -115,7 +115,14 @@ export function ziyaretBolumu(liste = []) {
   };
   const satir = (z) => `<tr><td style="white-space:nowrap">${saatYaz(z.basla)}</td><td style="white-space:nowrap">Kişi ${z.kisi}</td><td>${KANAL_ADI[z.cihaz] ?? 'Bilinmiyor'}${z.kurulu ? '<br><span class="alt">kurulu uygulama</span>' : ''}${z.kurdu ? '<br><span class="alt">cihazına kurdu</span>' : ''}</td><td>${kac(z.kaynak ?? 'bilinmiyor')}</td><td class="sag" style="white-space:nowrap">${sureYaz(z.sn)}</td><td>${z.adimlar.length ? yol(z.adimlar) : '<span class="alt">Ekran kaydı yok</span>'}</td></tr>`;
   return `<h2>Ziyaretler: kim nereyi gezdi?</h2><div class="tablo-kaydir"><table><tr><th>Başladı</th><th>Kişi</th><th>Cihaz</th><th>Kaynak</th><th class="sag">Süre</th><th>Sırayla açtığı ekranlar</th></tr>${liste.map(satir).join('')}</table></div>
-<p class="alt">Bu dönemin son ${liste.length} ziyareti, en yenisi üstte. "Kişi 1" yalnız bu sayfadaki sıradır, kim olduğu bilinmez; aynı numara aynı tarayıcıdır. Başka tarayıcı ya da cihaz ayrı kişi sayılır. Ekranın yanındaki süre, o açılışta etkin geçen süredir. Kaynak o ziyaretin geldiği yerdir; kurulu uygulamayı açan kişinin ilk nereden geldiği, listedeyse kendi eski satırında görünür. "bilinmiyor": ziyaretin başlangıcı bu dönemden önce.</p>`;
+<p class="alt">Bu dönemin son ${liste.length} ziyareti, en yenisi üstte. "Kişi 1" yalnız bu sayfadaki sıradır, kim olduğu bilinmez; aynı numara aynı tarayıcıdır. Başka tarayıcı ya da cihaz ayrı kişi sayılır. Ekranın yanındaki süre, o açılışta etkin geçen süredir. Kaynak o ziyaretin geldiği yerdir; kurulu uygulamayı açan kişinin ilk nereden geldiği, listedeyse kendi eski satırında görünür. "bilinmiyor": ziyaretin açılış kaydı yok; ya bu dönemden önce başladı ya da 24 Aralık 2026'ya kadarki kayıt hatasında silindi.</p>`;
+}
+
+/** Kim nereden, hangi cihazla geldi ve kaldı mı? Kişi ve ziyaret yan yana: ikisi birbirine bölünüp yanlış oran çıkarılmasın. */
+export function kaynakCihazBolumu(liste = []) {
+  if (!liste.length) return '';
+  return `<h2>Özet: nereden, hangi cihazla geldiler, kaldılar mı?</h2><div class="tablo-kaydir"><table><tr><th>İlk kaynak</th><th>Cihaz</th><th class="sag">Kişi</th><th class="sag">Ziyaret</th><th class="sag">2. ekrana geçen ziyaret</th><th class="sag">3 dk'dan uzun ziyaret</th></tr>${liste.map((x) => `<tr><td>${kac(x.kaynak)}</td><td>${KANAL_ADI[x.cihaz] ?? 'Bilinmiyor'}</td><td class="sag">${x.kisi}</td><td class="sag">${x.oturum}</td><td class="sag">${x.ikinciEkran}</td><td class="sag">${x.uzun}</td></tr>`).join('')}</table></div>
+<p class="alt">Kaynak, kişiyi ilk getiren yerdir: uygulamayı kurup sonra oradan açan kişi "pwa" değil ilk geldiği kaynakta sayılır (iPhone'da kurulu uygulama ayrı kişi göründüğü için "pwa" kalır). Bir kişi birden çok ziyaret yapabilir; oran çıkarırken kişiyi kişiye, ziyareti ziyarete böl.</p>`;
 }
 
 /** Çok sayfalı site için ek bölümler: giriş sayfaları, sayfa geçişleri, çıkışlar, uygulamaya geçiş, arama. */
@@ -126,8 +133,8 @@ export function siteBolumu(t) {
     ? t.girisler.map((g) => `<tr><td>${kac(g.ad)}</td><td class="sag">${g.oturum}</td><td class="sag">%${g.tekSayfaYuzde}</td><td class="sag">%${g.uygulamaYuzde}</td><td class="alt">${kaynak(g)}</td></tr>`).join('')
     : bos(5, 'Henüz veri yok.');
   const gecisler = t.gecisler.length
-    ? t.gecisler.map((g) => `<tr><td>${kac(g.neredenAd)}</td><td>→ ${kac(g.nereyeAd)}</td><td class="sag">${g.adet}</td></tr>`).join('')
-    : bos(3, 'Henüz iki sayfa gezen oturum yok.');
+    ? t.gecisler.map((g) => `<tr><td>${kac(g.neredenAd)}</td><td>→ ${kac(g.nereyeAd)}</td><td class="sag">${g.kisi}</td><td class="sag">${g.adet}</td></tr>`).join('')
+    : bos(4, 'Henüz iki sayfa gezen oturum yok.');
   const cikislar = t.cikislar.length
     ? t.cikislar.map((c) => `<tr><td>${kac(c.ad)}</td><td class="sag">${c.oturum}</td></tr>`).join('')
     : bos(2, 'Henüz veri yok.');
@@ -138,16 +145,16 @@ export function siteBolumu(t) {
     ? arr.map((a) => `<tr><td>${kac(a.terim)}</td><td class="sag">${a.adet}</td>${sonucVar ? `<td class="sag">${a.sonuc}</td>` : ''}</tr>`).join('')
     : bos(sonucVar ? 3 : 2, 'Henüz arama yok.');
   if (t.tam === false) {
-    // Uygulama yolculuğu (projeler.json "yolculuk": true): site arama ve uygulamaya geçiş bölümleri yok.
+    // Uygulama yolculuğu (site olmayan her proje): site arama ve uygulamaya geçiş bölümleri yok.
     return `<h2>Giriş ekranları: uygulamaya nereden girdiler?</h2>
 <div class="tablo-kaydir"><table><tr><th>İlk ekran</th><th class="sag">Oturum</th><th class="sag">Tek ekranda çıkan</th><th>En sık kaynak</th></tr>${t.girisler.length
     ? t.girisler.map((g) => `<tr><td>${kac(g.ad)}</td><td class="sag">${g.oturum}</td><td class="sag">%${g.tekSayfaYuzde}</td><td class="alt">${kaynak(g)}</td></tr>`).join('')
     : bos(4, 'Henüz veri yok.')}</table></div>
 <h2>Ekran geçişleri: hangi yolu izlediler?</h2>
-<div class="tablo-kaydir"><table><tr><th>Nereden</th><th>Nereye</th><th class="sag">Adet</th></tr>${gecisler}</table></div>
+<div class="tablo-kaydir"><table><tr><th>Nereden</th><th>Nereye</th><th class="sag">Kişi</th><th class="sag">Adet</th></tr>${gecisler}</table></div>
 <h2>Nerede bıraktılar? Oturumun son ekranı</h2>
 <table><tr><th>Son ekran</th><th class="sag">Oturum</th></tr>${cikislar}</table>
-<p class="alt">Bir derste çok bırakılma varsa ders zor, uzun ya da kafa karıştırıcı olabilir; o dersin süresine de bak.</p>${t.uygulamaya.length ? `
+<p class="alt">Bir ekranda çok bırakılma varsa orası zor, uzun ya da kafa karıştırıcı olabilir; o ekranın süresine de bak. Tek ekranlı ziyaretin son ekranı giriş ekranıdır.</p>${t.uygulamaya.length ? `
 <h2>Başka bir uygulamaya geçiş</h2>
 <div class="tablo-kaydir"><table><tr><th>Ekran</th><th>Uygulama</th><th class="sag">Kişi</th><th class="sag">Oturum</th></tr>${uyg}</table></div>` : ''}`;
   }
@@ -155,7 +162,7 @@ export function siteBolumu(t) {
 <div class="tablo-kaydir"><table><tr><th>İlk sayfa</th><th class="sag">Oturum</th><th class="sag">Tek sayfada çıkan</th><th class="sag">Uygulamaya geçen</th><th>En sık kaynak</th></tr>${girisler}</table></div>
 <p class="alt">"Tek sayfada çıkan": yalnız o sayfayı görüp ayrılan oturumların oranı. "Uygulamaya geçen": aynı oturumda bir uygulamaya tıklayanların oranı.</p>
 <h2>Sayfa geçişleri: hangi yolu izlediler?</h2>
-<div class="tablo-kaydir"><table><tr><th>Nereden</th><th>Nereye</th><th class="sag">Adet</th></tr>${gecisler}</table></div>
+<div class="tablo-kaydir"><table><tr><th>Nereden</th><th>Nereye</th><th class="sag">Kişi</th><th class="sag">Adet</th></tr>${gecisler}</table></div>
 <h2>Rehber ve proje sayfasından uygulamaya geçiş</h2>
 <div class="tablo-kaydir"><table><tr><th>Sayfa</th><th>Uygulama</th><th class="sag">Kişi</th><th class="sag">Oturum</th></tr>${uyg}</table></div>
 <h2>Çıkış sayfaları: siteden nerede ayrıldılar?</h2>
@@ -216,12 +223,13 @@ export function projeSayfasi(ad, s) {
     ad,
     `<p class="alt"><a href="/yonetim?gun=${s.gun}">← Projeler</a></p><h1>${kac(ad)}</h1>${donemSec(yol, s.gun)}
 <div class="grid">${kart(s.ziyaretci, 'ziyaretçi')}${kart(s.oturum, 'oturum')}${kart(s.geriDonen, 'farklı günde geri dönen')}${kart(sureYaz(s.ortOturumSn), 'ortalama aktif süre / oturum')}${s.ek ? kart(s.ek.geriBildirim.ortalamaPuan ?? '–', `ortalama puan (${s.ek.geriBildirim.adet} geri bildirim)`) : kart(s.geriBildirim.ortPuan ?? '–', `ortalama puan (${s.geriBildirim.adet} geri bildirim)`)}</div>
+${kaynakCihazBolumu(s.site?.kaynakCihaz)}
 <h2>Günlük ziyaretçi</h2><div class="kart" style="display:flex;gap:2px;align-items:flex-end">${cubuklar}</div>
 <h2>Huni: ziyaretçiler nereye kadar geldi?</h2><table>${huni}</table>${yanYol}
 <h2>Ekranlar: nerede vakit geçirildi? (herkesin toplamı)</h2><div class="tablo-kaydir"><table><tr><th>Ekran</th><th class="sag">Kişi</th><th class="sag">Görüntülenme</th><th class="sag">Ort. süre</th><th class="sag">Toplam dk</th></tr>${ekranlar}</table></div>
 <p class="alt">Süre yalnızca sekme açıkken ve kişi son 60 saniyede sayfayla etkileşimdeyken sayılır. 30 Aralık 2026'ya kadar yanda açık duran pencerenin üstünden geçen fare de süre yazdırıyordu; o güne kadarki masaüstü süreleri fazla olabilir. Sayfayı açıp hiç kaydırmadan ya da dokunmadan çıkan ziyaretler (çoğunlukla botlar) 6 Aralık 2026'dan beri sayılmıyor.</p>
 ${ziyaretBolumu(s.ziyaretler)}
-<h2>Cihaz: mobil mi, masaüstü mü?</h2><table><tr><th>Cihaz</th><th class="sag">Kişi</th><th class="sag">Oturum</th><th class="sag">Pay</th><th class="sag">Ort. süre / oturum</th><th class="sag">Toplam dk</th></tr>${kanalSatirlari(s.kanallar)}</table>
+<h2>Cihaz: mobil mi, masaüstü mü?</h2><div class="tablo-kaydir"><table><tr><th>Cihaz</th><th class="sag">Kişi</th><th class="sag">Oturum</th><th class="sag">Pay</th><th class="sag">Ort. süre / oturum</th><th class="sag">Toplam dk</th></tr>${kanalSatirlari(s.kanallar)}</table></div>
 <p class="alt">Her oturum mobil ya da masaüstüdür (ekran genişliğine göre, 760 px ve altı mobil); paylar 100'e tamamlanır. Kurulu uygulama, o cihazın içinden uygulama penceresinde açılan oturumlardır (kaynak "pwa"), ayrıca toplanmaz. Kurulum anı aşağıda "Uygulamayı cihazına kurdu" işlemidir (31 Aralık 2026'dan beri; Chrome ve Edge bildirir, iPhone ve Safari bildirmez).</p>
 ${s.site ? siteBolumu(s.site) : ''}
 <h2>İşlemler: neleri denediler?</h2><table><tr><th>İşlem</th><th class="sag">Kişi</th><th class="sag">Adet</th></tr>${olaylar}</table>

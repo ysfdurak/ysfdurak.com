@@ -433,6 +433,8 @@ const onekKalibi = (onek) => onek.replace(/[\\%_]/g, '\\$&') + '%';
  * Burada her ziyaret ayrı satırdır. Kişi yalnız sayfadaki sırasıyla anılır ("Kişi 1"); karıştırılmış kimlik bile dışarı verilmez.
  */
 export const ZIYARET_SAYISI = 40;
+/** Özet tablosunda "uzun kalan" sayılan ziyaretin etkin süresi: 3 dakika. */
+export const UZUN_ZIYARET_MS = 180_000;
 export function ziyaretler(yeniden, ayar = {}, es = ekranEsleri(ayar.ekranlar)) {
   const kisiNo = new Map(), m = new Map();
   for (const r of [...yeniden].reverse()) {
@@ -627,7 +629,7 @@ export async function siteOzeti(db, proje, gun, ayar = {}) {
 
   // Oturum başına sayfa dizisi (art arda aynı sayfa tek sayılır).
   const sayfaRows = await q(
-    `SELECT oturum, ekran FROM olay WHERE ${aralik} AND ad IN ('ekran', 'sure') AND ekran IS NOT NULL ORDER BY oturum, at, id`,
+    `SELECT oturum, ziyaretci, ekran FROM olay WHERE ${aralik} AND ad IN ('ekran', 'sure') AND ekran IS NOT NULL ORDER BY oturum, at, id`,
   );
   const kaynakRows = await q(
     `SELECT oturum, COALESCE(NULLIF(kaynak, ''), 'doğrudan') AS kaynak FROM olay WHERE ${aralik} AND ad = 'oturum:basla'`,
@@ -638,12 +640,27 @@ export async function siteOzeti(db, proje, gun, ayar = {}) {
   const kaynakMap = new Map(kaynakRows.map((r) => [r.oturum, r.kaynak]));
   const gecenOturum = new Set(gecisRows.map((r) => r.oturum));
 
+  // Kaynak × cihaz özeti (1 Ocak 2027): kişi İLK geldiği kaynağa yazılır. Uygulamayı kuran kişinin sonraki ziyaretleri "pwa"dır;
+  // öyle sayılınca onu getiren kaynak görünmez. İlk kaynak dönemden önceki ziyaretinden de okunur.
+  const oturumRows = await q(
+    `SELECT oturum, min(ziyaretci) AS ziyaretci, COALESCE(max(cihaz), 'bilinmiyor') AS cihaz, COALESCE(sum(sure_ms) FILTER (WHERE ad = 'sure'), 0) AS sure
+     FROM olay WHERE ${aralik} AND ad <> 'geri_bildirim' GROUP BY oturum`,
+  );
+  const ilkRows = await q(
+    `SELECT DISTINCT ON (ziyaretci) ziyaretci, COALESCE(NULLIF(kaynak, ''), 'doğrudan') AS kaynak FROM olay
+     WHERE proje = $1 AND ad = 'oturum:basla' AND ziyaretci IN (SELECT ziyaretci FROM olay WHERE ${aralik})
+     ORDER BY ziyaretci, (kaynak IS NOT DISTINCT FROM 'pwa'), at, id`,
+  );
+  const ilkKaynak = new Map(ilkRows.map((r) => [r.ziyaretci, r.kaynak]));
+  const kisiler = new Map();
+
   const diziler = new Map();
   for (const r of sayfaRows) {
     const d = diziler.get(r.oturum) ?? [];
     const e = tek(r.ekran);
     if (d[d.length - 1] !== e) d.push(e);
     diziler.set(r.oturum, d);
+    kisiler.set(r.oturum, r.ziyaretci);
   }
 
   const giris = new Map(), cikis = new Map(), adim = new Map();
@@ -659,8 +676,21 @@ export async function siteOzeti(db, proje, gun, ayar = {}) {
     cikis.set(son, (cikis.get(son) ?? 0) + 1);
     for (let i = 1; i < d.length; i++) {
       const anahtar = d[i - 1] + '\u0000' + d[i];
-      adim.set(anahtar, (adim.get(anahtar) ?? 0) + 1);
+      const a = adim.get(anahtar) ?? { adet: 0, kisi: new Set() };
+      a.adet++;
+      a.kisi.add(kisiler.get(oturum));
+      adim.set(anahtar, a);
     }
+  }
+  const ozet = new Map();
+  for (const r of oturumRows) {
+    const kaynak = ilkKaynak.get(r.ziyaretci) ?? 'bilinmiyor', anahtar = kaynak + '\u0000' + r.cihaz;
+    const x = ozet.get(anahtar) ?? { kaynak, cihaz: r.cihaz, kisi: new Set(), oturum: 0, ikinciEkran: 0, uzun: 0 };
+    x.kisi.add(r.ziyaretci);
+    x.oturum++;
+    if ((diziler.get(r.oturum)?.length ?? 0) > 1) x.ikinciEkran++;
+    if (sayi(r.sure) >= UZUN_ZIYARET_MS) x.uzun++;
+    ozet.set(anahtar, x);
   }
   const sirala = (a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]));
 
@@ -669,11 +699,13 @@ export async function siteOzeti(db, proje, gun, ayar = {}) {
      WHERE ${aralik} AND ad LIKE 'gecis:%' GROUP BY 1, 2 ORDER BY 3 DESC, 4 DESC LIMIT 30`,
     [...p, JSON.stringify(es)],
   )).rows;
-  const aramaRows = await q(
+  const aramaRows = !ayar.site ? [] : await q(  // arama yalnız çok sayfalı sitede var
     `SELECT terim, count(*) AS adet, max(sonuc) AS en_cok_sonuc FROM arama WHERE ${aralik} GROUP BY terim ORDER BY 2 DESC, 1 LIMIT 200`,
   );
 
   return {
+    kaynakCihaz: [...ozet.values()].map((x) => ({ ...x, kisi: x.kisi.size }))
+      .sort((a, b) => b.oturum - a.oturum || a.kaynak.localeCompare(b.kaynak) || a.cihaz.localeCompare(b.cihaz)).slice(0, 20),
     oturum: diziler.size,
     girisler: [...giris.entries()]
       .sort((a, b) => b[1].oturum - a[1].oturum || String(a[0]).localeCompare(String(b[0])))
@@ -686,9 +718,9 @@ export async function siteOzeti(db, proje, gun, ayar = {}) {
         uygulamaYuzde: Math.round((g.uygulama / g.oturum) * 100),
         kaynaklar: [...g.kaynak.entries()].sort(sirala).slice(0, 3).map(([k, n]) => ({ kaynak: k, oturum: n })),
       })),
-    gecisler: [...adim.entries()].sort(sirala).slice(0, 20).map(([k, n]) => {
+    gecisler: [...adim.entries()].sort((a, b) => b[1].adet - a[1].adet || b[1].kisi.size - a[1].kisi.size || a[0].localeCompare(b[0])).slice(0, 20).map(([k, n]) => {
       const [nereden, nereye] = k.split('\u0000');
-      return { nereden, neredenAd: ad(nereden), nereye, nereyeAd: ad(nereye), adet: n };
+      return { nereden, neredenAd: ad(nereden), nereye, nereyeAd: ad(nereye), adet: n.adet, kisi: n.kisi.size };
     }),
     cikislar: [...cikis.entries()].sort(sirala).slice(0, 15).map(([e, n]) => ({ ekran: e, ad: ad(e), oturum: n })),
     uygulamaya: uygulamaRows.map((r) => ({
