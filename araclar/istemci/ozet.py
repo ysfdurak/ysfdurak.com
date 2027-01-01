@@ -2,8 +2,8 @@
 
 Kullanım: python3 ozet.py siteler.json sonuc/ durum.json
   sonuc/secilen.txt : bugün ölçülen siteler ("ad adres" satırları; sec.py yazar)
-  sonuc/<ad>-<n>.json : aynı sitenin tekrar ölçümleri; puanı ortanca olan ölçüm alınır
-  sonuc/gercek/<ad>-<n>.json : tahmini LCP bütçenin %90'ına ulaşan sitenin, bağlantı gerçekten yavaşlatılarak ölçümü
+  sonuc/<ad>-<n>.json : aynı sitenin tekrar ölçümleri (gece: gerçek kısıtlama, 2 ya da 3); puanı ortanca olan ölçüm alınır
+  sonuc/gercek/<ad>-<n>.json : (isteğe bağlı) tahmini ölçümlerin yanında gerçek kısıtlamalı ölçüm; varsa LCP ve puan kararını o verir
   sonuc/izler.json : sitelerin bugünkü yayın izi (sec.py yazar)
   durum.json : site başına son iz, son değerler ve üst üste aşım sayısı (önbellekte saklanır; burada güncellenir)
 Çıktı: sonuc/ozet.md, sonuc/ozet.json. Çıkış kodu hep 0 (bulgu sabah kontrolünde okunur).
@@ -12,12 +12,19 @@ Bulgu kuralı (tek ölçümün oynaklığı yüzünden):
   - yeni yayından sonraki ortanca ölçüm bütçeyi aşıyorsa bulgu ("yeni yayın");
   - yayın değişmediği hâlde aşım üst üste iki ölçümde sürüyorsa bulgu ("üst üste N");
   - değişmemiş sitede tek seferlik aşım yalnız izlenir ("izleniyor");
-  - tahmin sınıra yaklaşınca LCP ve puan kararını gerçek kısıtlamalı ölçüm verir. Lighthouse'un varsayılan LCP'si tahmindir:
+  - gece ölçümü 1 Ocak 2027'den beri yalnız gerçek kısıtlamalıdır (istemci-performans.yml başı: tahmin, CSP meta satırı yüzünden
+    sırayla inen betikleri paralel saydı, Zimmet 5,1 sn iken 2,9 sn dedi). sonuc/gercek/ yalnız eski ve elle koşulardadır;
+  - gercek/ varsa LCP ve puan kararını gerçek kısıtlamalı ölçüm verir. Lighthouse'un varsayılan LCP'si tahmindir:
     ilk çizimden önce inmeyi bitirmiş, çizimi hiç bekletmeyen betikleri de sayar. İvme aynı yayınla 1890–3914 ms arasında
     oynadı (30 Aralık 2026), gerçek kısıtlamada üç ölçüm de 1885–1888 ms çıktı;
+  - bulgunun her ölçüsü süresi dolmamış taban borcuysa (araclar/portfoy/taban-borcu.json, isaret istemci) "BORÇ (bilinen)" yazılır,
+    bulgu sayılmaz; son tarih geçince yine bulgudur;
   - önceki kaydı olmayan sitedeki aşım bildirilmez ("ilk ölçüm"); bir sonraki ölçümde sürerse "üst üste 2" olur.
 """
 import datetime, json, pathlib, sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "portfoy"))
+import taban  # noqa: E402
 
 ayar = json.load(open(sys.argv[1]))
 dizin = pathlib.Path(sys.argv[2])
@@ -70,9 +77,10 @@ def asimlar(o):
 
 satir = ["## İstemci performansı (telefon, yavaş 4G)", "",
          f"Bütçe: LCP ≤ {b['ms']['lcp']} ms, TBT ≤ {b['ms']['tbt']} ms, aktarım ≤ {b['kb']} KB, CLS ≤ {b['cls']}, puan ≥ {b['puan']}",
-         f"Ölçülen: {len(secilen) if secilen is not None else len(ayar['siteler'])}/{len(ayar['siteler'])} site (her site 3 ölçüm, ortanca)", "",
+         f"Ölçülen: {len(secilen) if secilen is not None else len(ayar['siteler'])}/{len(ayar['siteler'])} site (her site 2–3 ölçüm, gerçek kısıtlama, ortanca)", "",
          "| Site | Tür | Puan | LCP | TBT | CLS | Aktarım | İstek | Durum |", "|---|---|---|---|---|---|---|---|---|"]
 kayit = []
+borclar = taban.borc_oku()
 for ad, adres, tur, *_ in ayar["siteler"]:
     eski = durum.get(ad, {})
     if secilen is not None and ad not in secilen:
@@ -107,15 +115,23 @@ for ad, adres, tur, *_ in ayar["siteler"]:
         dz, bulgu = f"BULGU aşım: {', '.join(asim)} (üst üste {ardisik})", True
     else:
         dz, bulgu = f"aşım: {', '.join(asim)} (tek ölçüm, izleniyor)", False
+    borc = []
+    if bulgu:
+        borc, dolan, yeni_asim = taban.ayir(ad, "istemci", "hepsi", asim, borclar)
+        if borc and not dolan and not yeni_asim:
+            k = borc[0][1]
+            dz, bulgu = f"BORÇ (bilinen) aşım: {', '.join(asim)} (sahip {k['sahip']}, son tarih {k['son_tarih']})", False
+        elif dolan:
+            dz += f" · BORÇ SÜRESİ DOLDU ({dolan[0][1]['son_tarih']}, sahip {dolan[0][1]['sahip']})"
     if "lcp_gercek_ms" in o:
         dz += f" · gerçek kısıtlamada LCP {o['lcp_gercek_ms']} ms, puan {o['puan_gercek']}"
     if n < 3:
         dz += f" · {n} ölçüm"
     satir.append(f"| [{ad}]({adres}) | {tur} | {o['puan']} | {o['lcp_ms']} ms | {o['tbt_ms']} ms | {o['cls']} | {o['kb']} KB | {o['istek']} | {dz} |")
-    kayit.append({"ad": ad, "tur": tur, **o, "asim": asim, "bulgu": bulgu, "yeni_yayin": yeni_yayin, "ardisik": ardisik, "olcum": n})
+    kayit.append({"ad": ad, "tur": tur, **o, "asim": asim, "bulgu": bulgu, "borc": bool(borc), "yeni_yayin": yeni_yayin, "ardisik": ardisik, "olcum": n})
     durum[ad] = {"iz": yeni_iz, "tarih": bugun, **o, "asim": asim, "ardisik": ardisik}
 
-satir += ["", "Not: Her site 3 kez ölçülür, puanı ortanca olan ölçüm yazılır. \"değişmedi\" satırları son ölçümün değerleridir;",
+satir += ["", "Not: Bağlantı gerçekten yavaşlatılarak her site 2 kez (ayrışırsa 3) ölçülür, puanı ortanca olan ölçüm yazılır. \"değişmedi\" satırları son ölçümün değerleridir;",
           "yayın izi (HTML + aynı kökenli JS/CSS) değişmeyen site Pazartesi tam taramasına kadar yeniden ölçülmez."]
 (dizin / "ozet.md").write_text("\n".join(satir) + "\n", encoding="utf-8")
 json.dump(kayit, open(dizin / "ozet.json", "w"), ensure_ascii=False, indent=1)

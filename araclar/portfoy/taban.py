@@ -34,7 +34,7 @@ from pathlib import Path
 KOK = Path(__file__).resolve().parents[2]
 BORC_DOSYASI = KOK / "araclar" / "portfoy" / "taban-borcu.json"
 BORC_EN_UZUN = 7  # gün
-ISARETLER = {"yuk", "gecersiz", "mcp", "ajan", "statik-ajan", "gorsel"}
+ISARETLER = {"yuk", "gecersiz", "mcp", "ajan", "statik-ajan", "gorsel", "istemci"}
 ALANLAR = ("proje", "isaret", "desen", "kural", "bulgu", "tarih", "son_tarih", "sahip")
 SAHIP = re.compile(r"^[\w.-]+/[\w.-]+#\d+$|^https://github\.com/")
 

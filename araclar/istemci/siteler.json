@@ -1,5 +1,5 @@
 {
-  "_aciklama": "İstemci performans testi (istemci-performans.yml) adresleri. Telefon taklidi + yavaş 4G (Lighthouse varsayılanı). Her gün yalnız yayın izi değişen siteler, Pazartesi hepsi ölçülür (araclar/istemci/sec.py); her site 3 ölçüm, ortanca. tur: statik (Cloudflare/Pages), worker (arka ucu Cloudflare'de), vps. Yeni canlı proje buraya eklenir.",
+  "_aciklama": "İstemci performans testi (istemci-performans.yml) adresleri. Telefon taklidi + yavaş 4G (Lighthouse varsayılanı). Her gün yalnız yayın izi değişen siteler, Pazartesi hepsi ölçülür (araclar/istemci/sec.py); her site 2 ölçüm (gerçek kısıtlama, --throttling-method=devtools; ayrışırsa 3), ortanca. tur: statik (Cloudflare/Pages), worker (arka ucu Cloudflare'de), vps. Yeni canlı proje buraya eklenir.",
   "butce": { "ms": { "lcp": 4000, "tbt": 600 }, "kb": 2500, "puan": 70, "cls": 0.25 },
   "siteler": [
     ["ysfdurak.com", "https://ysfdurak.com/tr/", "statik"],

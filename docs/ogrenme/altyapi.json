@@ -847,7 +847,7 @@
       "unite": "u6",
       "tur": "yaz",
       "soru": "Cloudflare'de ya da Pages'te duran sitelerin 'yük testi' nedir?",
-      "cevap": "Bu sitelerde asıl yük kullanıcının telefonunda: indirilen boyut ve açılış süresi. istemci-performans iş akışı canlı sitelerde telefon taklidi ve yavaş 4G ile Lighthouse ölçer; her site 3 kez ölçülür, ortanca yazılır. Her gün 04:41'de yalnız değişen siteler, Pazartesi hepsi. Ölçüm servisi Lighthouse'u saymaz.",
+      "cevap": "Bu sitelerde asıl yük kullanıcının telefonunda: indirilen boyut ve açılış süresi. istemci-performans iş akışı canlı sitelerde telefon taklidi ve yavaş 4G ile Lighthouse ölçer; bağlantı gerçekten yavaşlatılır (tahmin değil: tahmin sırayla inen betikleri paralel sayar), her site 2 kez ölçülür, ayrışırsa 3; ortanca yazılır. Her gün 04:41'de yalnız değişen siteler, Pazartesi hepsi. Ölçüm servisi Lighthouse'u saymaz.",
       "anahtar": [
         "telefon",
         "Lighthouse",

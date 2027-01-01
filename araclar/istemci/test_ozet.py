@@ -4,6 +4,7 @@ Neden (30 Aralık 2026): İvme'nin tahmini LCP'si aynı yayınla 1,9–3,9 sn ar
 Çalıştırma: python3 -m unittest araclar/istemci/test_ozet.py
 """
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -23,7 +24,7 @@ def lh(lcp, puan=0.9):
 
 
 class Ozet(unittest.TestCase):
-    def kos(self, tahmin, gercek=(), puan=0.9, puan_gercek=0.9, onceki=None):
+    def kos(self, tahmin, gercek=(), puan=0.9, puan_gercek=0.9, onceki=None, borc=()):
         with tempfile.TemporaryDirectory() as t:
             t = pathlib.Path(t)
             (t / "s/gercek").mkdir(parents=True)
@@ -36,7 +37,9 @@ class Ozet(unittest.TestCase):
             for i, v in enumerate(gercek, 1):
                 (t / f"s/gercek/a-{i}.json").write_text(json.dumps(lh(v, puan_gercek)))
             (t / "s/a-iki-1.json").write_text(json.dumps(lh(9999, 0.1)))  # adı "a-" ile başlayan öteki site karışmasın
-            subprocess.run([sys.executable, KLASOR / "ozet.py", t / "ayar.json", t / "s", t / "durum.json"], check=True, capture_output=True)
+            (t / "borc.json").write_text(json.dumps({"borclar": list(borc)}))
+            subprocess.run([sys.executable, KLASOR / "ozet.py", t / "ayar.json", t / "s", t / "durum.json"], check=True, capture_output=True,
+                           env={**os.environ, "TABAN_BORCU": str(t / "borc.json"), "TABAN_BUGUN": "2027-01-05"})
             yakin = subprocess.run([sys.executable, KLASOR / "ayrinti.py", t / "ayar.json", t / "s", "--yakin", "a"]).returncode == 0
             return json.loads((t / "s/ozet.json").read_text())[0], (t / "s/ozet.md").read_text(), yakin
 
@@ -65,7 +68,59 @@ class Ozet(unittest.TestCase):
         k, md, yakin = self.kos([1900, 2000, 2100])
         self.assertFalse(yakin)
         self.assertEqual(k["olcum"], 3)
-        self.assertNotIn("gerçek", md)
+        self.assertNotIn("gerçek kısıtlamada LCP", md)
+
+
+class Borc(unittest.TestCase):
+    """Sahibi ve son tarihi belli aşım bulgu sayılmaz; süresi dolunca ya da yeni ölçü de aşınca yine bulgudur."""
+    def kos(self, lcp, puan=0.9, **alan):
+        b = {"proje": "a", "isaret": "istemci", "desen": "^LCP$", "kural": "k", "bulgu": "b", "tarih": "2027-01-01",
+             "son_tarih": "2027-01-08", "sahip": "ysfdurak/a#1", **alan}
+        return Ozet().kos([lcp, lcp], puan=puan, borc=[b])[:2]
+
+    def test_gecerli_borc_bulgu_degil(self):
+        k, md = self.kos(5100)
+        self.assertFalse(k["bulgu"])
+        self.assertTrue(k["borc"])
+        self.assertIn("BORÇ (bilinen) aşım: LCP (sahip ysfdurak/a#1, son tarih 2027-01-08)", md)
+        self.assertNotIn("BULGU", md)
+
+    def test_suresi_dolan_yeni_olcu_ya_da_baska_site_bulgu(self):
+        k, md = self.kos(5100, son_tarih="2027-01-04")
+        self.assertTrue(k["bulgu"])
+        self.assertIn("BORÇ SÜRESİ DOLDU", md)
+        self.assertTrue(self.kos(5100, puan=0.5)[0]["bulgu"])
+        self.assertTrue(self.kos(5100, proje="b")[0]["bulgu"])
+        self.assertTrue(self.kos(5100, isaret="yuk")[0]["bulgu"])
+
+
+class Ucuncu(unittest.TestCase):
+    """Gece ölçümü (1 Ocak 2027): gerçek kısıtlamayla 2 ölçüm; LCP'ler %10'dan fazla ayrışırsa ya da biri düştüyse 3. ölçüm."""
+    def gerekli(self, lcpler, bozuk=0):
+        with tempfile.TemporaryDirectory() as t:
+            t = pathlib.Path(t)
+            (t / "ayar.json").write_text(json.dumps(AYAR))
+            for i, v in enumerate(lcpler, 1):
+                (t / f"a-{i}.json").write_text(json.dumps(lh(v)))
+            for i in range(bozuk):
+                (t / f"a-{len(lcpler) + i + 1}.json").write_text("{yarım")
+            (t / "a-iki-1.json").write_text(json.dumps(lh(9999)))  # adı "a-" ile başlayan öteki site karışmasın
+            return subprocess.run([sys.executable, KLASOR / "ayrinti.py", t / "ayar.json", t, "--ucuncu", "a"]).returncode == 0
+
+    def test_kararli_iki_olcum_yeter(self):
+        self.assertFalse(self.gerekli([5102, 5120]))
+        self.assertFalse(self.gerekli([2000, 2200]))
+
+    def test_ayrisan_ya_da_eksik_olcumde_ucuncu(self):
+        self.assertTrue(self.gerekli([2000, 2300]))
+        self.assertTrue(self.gerekli([2000]))
+        self.assertTrue(self.gerekli([2000], bozuk=1))
+        self.assertTrue(self.gerekli([]))
+
+    def test_iki_olcumde_ortanca_puani_yuksek_olan(self):
+        k, md, _ = Ozet().kos([5102, 5120])
+        self.assertEqual(k["olcum"], 2)
+        self.assertIn("gerçek kısıtlama", md)
 
 
 if __name__ == "__main__":
