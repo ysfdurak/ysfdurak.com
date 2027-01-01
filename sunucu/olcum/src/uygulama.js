@@ -337,7 +337,7 @@ export function uygulamaOlustur({ db, tuz, projeler, kokenler, adresDenetimi = t
           if (!ayar) return yanit(res, 404, 'Proje yok.', ozelBaslik);
           const [s, ek] = await Promise.all([depo.projeOzeti(db, p[1], gun, ayar), ayar.ek ? ekOku(ayar, gun) : null]);
           if (ayar.ek) s.ek = { sayfa: ayar.ek.sayfa, okundu: !!ek, claudeKullanan: ek?.claudeKullanan ?? 0, ozellikler: (ek?.ozellikler ?? []).filter((o) => o.kanal === 'claude'), geriBildirim: { adet: ek?.geriBildirim?.adet ?? 0, ortalamaPuan: ek?.geriBildirim?.ortalamaPuan ?? null, son: (ek?.geriBildirim?.son ?? []).map((f) => ({ ...f, ekran: depo.ekranAdiBul(ayar.ekranlar, f.ekran) ?? f.ekran })) } };
-          if (ayar.site || ayar.yolculuk) s.site = { ...(await depo.siteOzeti(db, p[1], gun, ayar)), tam: !!ayar.site };
+          s.site = { ...(await depo.siteOzeti(db, p[1], gun, ayar)), tam: !!ayar.site };
           return p[2] ? yanit(res, 200, s, ozelBaslik) : yanit(res, 200, projeSayfasi(ayar.ad || p[1], s), ozelBaslik);
         }
         return yanit(res, 404, 'Bulunamadı.', ozelBaslik);

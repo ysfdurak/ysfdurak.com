@@ -39,7 +39,7 @@ test('ana + home tek satır, eski ders süresi ayrı satır, toplam süre korunu
   assert.deepEqual(site.gecisler.map((g) => [g.neredenAd, g.nereyeAd]), [['Ana sayfa', 'Python nedir, nerede kullanılır?']], 'Ana sayfa → Ana sayfa geçişi yazılmaz');
 
   // Huni: doğrudan gelen kişide sıfırlar huninin ortasında değil, ayrı yolda.
-  assert.deepEqual(s.huni.filter((h) => !h.yan).map((h) => h.kisi), [2, 2]);
+  assert.deepEqual(s.huni.filter((h) => !h.yan).map((h) => h.kisi), [2, 2, 0, 0]);
   assert.deepEqual(s.huni.filter((h) => h.yan).map((h) => h.kisi), [0, 0]);
   const html = projeSayfasi('Kesit Python', s);
   assert.ok(html.indexOf('Uygulamada bir ders açtı') < html.indexOf('Ayrı giriş yolu'));

@@ -123,5 +123,30 @@ class Ucuncu(unittest.TestCase):
         self.assertIn("gerçek kısıtlama", md)
 
 
+class Olculdu(unittest.TestCase):
+    """Lighthouse kurulamayınca iş hiçbir şey ölçmeden yeşil bitiyordu (1 Ocak 2027)."""
+    def kod(self, dosyalar, *adlar):
+        with tempfile.TemporaryDirectory() as t:
+            t = pathlib.Path(t)
+            (t / "ayar.json").write_text(json.dumps(AYAR))
+            for ad, icerik in dosyalar.items():
+                (t / ad).write_text(icerik)
+            return subprocess.run([sys.executable, KLASOR / "ayrinti.py", t / "ayar.json", t, "--olculdu", *adlar]).returncode
+
+    def test_bos_ya_da_yarim_olcum_kirmizi(self):
+        self.assertEqual(self.kod({}, "a"), 1)
+        self.assertEqual(self.kod({"a-1.json": "{yarım"}, "a"), 1)
+        self.assertEqual(self.kod({"a-iki-1.json": json.dumps(lh(1900))}, "a"), 1)  # başka sitenin ölçümü sayılmaz
+
+    def test_bir_site_acilmazsa_is_surer(self):
+        self.assertEqual(self.kod({"a-iki-1.json": json.dumps(lh(1900))}, "a", "a-iki"), 0)
+
+    def test_surum_kilitli(self):
+        is_akisi = (KLASOR.parents[1] / ".github/workflows/istemci-performans.yml").read_text(encoding="utf-8")
+        self.assertNotIn("npx -y", is_akisi.replace("`npx", ""))
+        self.assertEqual(json.loads((KLASOR / "package-lock.json").read_text())["packages"]["node_modules/lighthouse"]["version"],
+                         json.loads((KLASOR / "package.json").read_text())["dependencies"]["lighthouse"])
+
+
 if __name__ == "__main__":
     unittest.main()

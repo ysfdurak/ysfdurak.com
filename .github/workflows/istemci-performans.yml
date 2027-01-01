@@ -69,6 +69,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '26'
+      # Sürüm ve alt paketler kilitli (1 Ocak 2027): `npx lighthouse@12` her seferinde en yeni alt paketi arıyordu; üç dakika önce
+      # çıkmış netmask 2.1.4'ün dosyası npm'de henüz yokken hiçbir ölçüm yapılamadı, iş yine yeşil bitti.
+      - name: Lighthouse kur
+        run: |
+          cd araclar/istemci
+          npm ci --no-audit --no-fund || { sleep 60; npm ci --no-audit --no-fund; }
+          echo "LH=$PWD/node_modules/.bin/lighthouse" >> "$GITHUB_ENV"
       - name: Tek siteyi incele
         env:
           SITE: ${{ inputs.site }}
@@ -79,14 +86,16 @@ jobs:
           [ -n "$url" ] || { echo "::error::$SITE siteler.json'da yok"; exit 1; }
           mkdir -p sonuc
           for n in $(seq -w 1 "$TEKRAR"); do
-            npx -y lighthouse@12 "$url" --only-categories=performance --output=json --output-path="sonuc/$SITE-$n.json" \
+            "$LH" "$url" --only-categories=performance --output=json --output-path="sonuc/$SITE-$n.json" \
               --chrome-flags="--headless=new --no-sandbox" --quiet || echo "::warning::$n. ölçüm düştü"
           done
           mkdir -p sonuc/gercek   # aynı site, bağlantı gerçekten yavaşlatılarak (tahmin yok)
           for n in 1 2 3; do
-            npx -y lighthouse@12 "$url" --only-categories=performance --throttling-method=devtools --output=json \
+            "$LH" "$url" --only-categories=performance --throttling-method=devtools --output=json \
               --output-path="sonuc/gercek/$SITE-$n.json" --chrome-flags="--headless=new --no-sandbox" --quiet || echo "::warning::gerçek $n düştü"
           done
+          python3 araclar/istemci/ayrinti.py araclar/istemci/siteler.json sonuc --olculdu "$SITE" || { echo "::error::$SITE: hiçbir tahmini ölçüm yapılamadı"; exit 1; }
+          python3 araclar/istemci/ayrinti.py araclar/istemci/siteler.json sonuc/gercek --olculdu "$SITE" || { echo "::error::$SITE: hiçbir gerçek ölçüm yapılamadı"; exit 1; }
           python3 araclar/istemci/ayrinti.py araclar/istemci/siteler.json sonuc --hepsi
           python3 araclar/istemci/ayrinti.py araclar/istemci/siteler.json sonuc/gercek --hepsi
 
@@ -147,6 +156,11 @@ jobs:
         with:
           name: istemci-plan
           path: sonuc
+      - name: Lighthouse kur
+        run: |
+          cd araclar/istemci
+          npm ci --no-audit --no-fund || { sleep 60; npm ci --no-audit --no-fund; }
+          echo "LH=$PWD/node_modules/.bin/lighthouse" >> "$GITHUB_ENV"
       - name: Lighthouse (site başına 2 ölçüm, gerçek kısıtlama)
         env:
           PARCA: ${{ matrix.parca }}
@@ -154,7 +168,7 @@ jobs:
         run: |
           olc() {   # $1 ad, $2 adres, $3 sıra. Tek seferlik iz hatası (NO_NAVSTART vb.) olursa bir kez daha dene
             for deneme in 1 2; do
-              npx -y lighthouse@12 "$2" --only-categories=performance --throttling-method=devtools --output=json \
+              "$LH" "$2" --only-categories=performance --throttling-method=devtools --output=json \
                 --output-path="sonuc/$1-$3.json" --chrome-flags="--headless=new --no-sandbox" --quiet && return 0
               rm -f "sonuc/$1-$3.json"
             done
@@ -170,6 +184,9 @@ jobs:
             ls sonuc/"$ad"-*.json >/dev/null 2>&1 || echo "::warning::$ad ölçülemedi"
             echo "::endgroup::"
           done < <(awk -v t="$TOPLAM" -v p="$PARCA" 'NF && n++ % t == p' sonuc/secilen.txt)
+          # Bir site açılmayabilir (özet "ölçülemedi" yazar); bu makinenin hiçbir sitesi ölçülemediyse ölçüm aracı bozuktur, iş kırmızı.
+          python3 araclar/istemci/ayrinti.py araclar/istemci/siteler.json sonuc --olculdu \
+            $(awk -v t="$TOPLAM" -v p="$PARCA" 'NF && n++ % t == p {print $1}' sonuc/secilen.txt) || { echo "::error::Hiçbir site ölçülemedi"; exit 1; }
       - uses: actions/upload-artifact@v7
         if: always()
         with:

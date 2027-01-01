@@ -102,3 +102,13 @@ test('pushState ve replaceState ile değişen ders de sayılır', () => {
 test('öğrenme yolundan açılan ders aynı ders sayılır (#ders-x@yol)', () => {
   assert.deepEqual(calistir({ yol: '/powerbi/', hash: '#ders-arayuz@veri-analisti/2', uygulama: true, proje: 'kesit-powerbi' }).ekranlar(), ['ders:arayuz']);
 });
+
+test('ilerleme: alıştırma ve ders bitişi sayılır, içerik geçmez (1 Ocak 2027)', () => {
+  const r = calistir({ yol: '/python/', uygulama: true, proje: 'kesit-python' });
+  const yay = (detail) => r.dinleyici['kesit-ilerleme']({ detail });
+  yay({ tur: 'alistirma', ders: 'python-nedir', kod: 'print(1)' });
+  yay({ tur: 'ders', ders: 'python-nedir' });
+  yay({ tur: 'ders' }); yay(null); yay({ tur: 'baska' });
+  const olaylar = JSON.parse(JSON.stringify(r.w.olcumKuyruk.filter((c) => c[0] === 'olay')));
+  assert.deepEqual(olaylar, [['olay', 'alistirma-cozdu'], ['olay', 'ders-bitti:python-nedir']]);
+});
