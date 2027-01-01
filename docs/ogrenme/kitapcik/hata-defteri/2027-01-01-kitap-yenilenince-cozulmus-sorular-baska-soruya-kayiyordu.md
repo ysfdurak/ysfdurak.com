@@ -1,0 +1,12 @@
+<!-- bolum: Ürün ve iş mantığı -->
+### Kitap yenilenince çözülmüş sorular başka soruya kayıyordu
+**Etiket:** proje=unite-atolyesi · tarih=2027-01-01 · ciddiyet=orta · bulan=on-kontrol · uygulanir=statik
+**Nerede:** `tools/ogrenme-kitap.py` → Ünite Atölyesi'nin Projeler kitabı
+**Ne oldu:** Yayındaki kitapla yenisi karşılaştırılınca aynı kimlik 2.007 soruda başka soruya düşüyordu. Kitap yenilenseydi "çözüldü" ve "yanlış yaptın" bilgisi hiç görülmemiş sorulara geçecekti. Yayına çıkmadan bulundu.
+**Kök neden:** Soru kimliği sıra numarasıydı; araya yeni kayıt ya da konu girince sonrakiler kayıyordu. İlerleme ise kimlikle saklanıyor.
+**Nasıl yakalandı:** Yayından önce canlı kitap indirildi, aynı kimlikteki soru metinleri yenisiyle karşılaştırıldı.
+**Düzeltme:** Kimlik defteri (`docs/ogrenme/kitap/kimlik.json`): aynı ünitedeki aynı soru hep aynı kimliği taşır, yeni soru eski kimliği alamaz. Canlıdaki 3.171 sorunun 3.166'sı kimliğini korudu, 5'i kitaptan çıkmıştı.
+**Kural:** Kullanıcı kaydı bir kimliğe bağlıysa o kimlik sıra numarası olmaz. İçerik yenilenmeden önce canlıdakiyle aynı kimliğin aynı şeyi gösterdiği denetlenir.
+**Koruma:** `tools/kitap_kimlik.py` CI'da: kitap deftere uymuyorsa ya da araya soru girince kimlik kayıyorsa durur.
+**Türdeş:** unite-atolyesi@d4440cc0: beş ders kitabının canlı dosyaları depodakiyle birebir aynı, kimlikler sabit · ysfdurak.com@7496f45b13: düzeltildi · kesit-sql@0e0b413a72, kesit-python@6178d0cbdf, kesit-powerbi@682cdc6630, kesit-excel@7e82240139, kesit-istatistik@13f094d0c8: alıştırma kaydı "ders + sıra" ile tutuluyor; Aralık soru turlarında soru eklenip çıkarılmadı, kayma yok. Yeni alıştırma dersin sonuna eklenir · ingilizce-ogrenme-atolyesi@4ec583b88c: kayıt kelime ve ders kimliğiyle · kivilcim-zihin-oyunlari@01015d3717: eşleşme yalnız çeviri dosyasında; soru ilerlemesi yok · kiyas@32c1064ab0, tesvik-laboratuvari@aeb73dcbfb, sirdas@f8f7d3b13a, otopano@b85532bfac: eşleşme veri alma ekranının seçenek listesinde; soru ilerlemesi yok · video-zaman-etudu@670abf1337, warehouse-decision-lab@29b74115b5: eşleşme arayüz kodunda; soru ilerlemesi yok · ysfdurak.github.io@883aef4f56, sorgu-haritasi@14bc6340b4, sentetik-veri-atolyesi@3ee50c6831, measure-sieve@881f591799, durus-ergonomi@3642e67bc4, butce-sapmasi-rapor-otomasyonu@d24af936c0, ShiftFlow@e66db303b4: 0 dosya eşleşti
+**Anahtar:** kimlik, ilerleme, sıra numarası, içerik yenileme, Ünite Atölyesi
