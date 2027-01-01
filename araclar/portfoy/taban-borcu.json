@@ -22,17 +22,6 @@
    "tarih": "2027-01-01",
    "son_tarih": "2027-01-08",
    "sahip": "ysfdurak/zimmet#96"
-  },
-  {
-   "proje": "ariza",
-   "kip": "hepsi",
-   "isaret": "istemci",
-   "desen": "^LCP$",
-   "kural": "istemci-performans.yml gece ölçümü yalnız gerçek kısıtlamayla (ysfdurak.com#891, 1 Ocak 2027)",
-   "bulgu": "Telefonda LCP 4372 ms, bütçe 4000 ms (taban koşusu https://github.com/ysfdurak/ysfdurak.com/actions/runs/53122441698); düzeltme Sıradaki sürüm PR'ında, yerelde LCP 4,8 → 1,5 sn",
-   "tarih": "2027-01-01",
-   "son_tarih": "2027-01-08",
-   "sahip": "ysfdurak/ariza-defteri#86"
   }
  ]
 }
