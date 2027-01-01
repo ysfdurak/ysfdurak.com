@@ -41,7 +41,7 @@ Her oturum **mobil** (ekran 760 px ve altı) ya da **masaüstü** sayılır, pay
 - **Uygulamaya geçiş:** sitede bir uygulamaya, GitHub'a ya da LinkedIn'e tıklanınca `gecis:<hedef>` olayı; olayın ekranı tıklanan sayfadır. Huni adımı `*gecis` bütün geçişleri sayar.
 - **Site içi arama:** `olcum.ara(kelime, sonuçSayısı)`. Kelime ayrı `arama` tablosuna yazılır; tabloda ziyaretçi ya da oturum kolonu **yoktur**. E-posta, web adresi, 6 ve üzeri rakam içeren metin hiç yazılmaz; kalan kelime küçük harfe çevrilip 40 karakterle sınırlanır (`depo.aramaTerimi`). "Aranıp bulunamayanlar" (en çok 0 sonuç) yeni rehber konusu için kullanılır. 180 gün sonra silinir.
 
-`"yolculuk": true` olan uygulamada (Kesit SQL) yalnız ilk üç bölüm çıkar, ekran adlarıyla: giriş ekranları, ekran geçişleri ve **"Nerede bıraktılar?"** (oturumun son ekranı; örn. `ders:join`). Site arama ve uygulamaya geçiş bölümleri çıkmaz.
+Site dışındaki **bütün projelerde** (1 Ocak 2027'den beri; önce yalnız Kesit) ilk üç bölüm çıkar, ekran adlarıyla: giriş ekranları, ekran geçişleri ve **"Nerede bıraktılar?"** (oturumun son ekranı; örn. `ders:join`). Site arama ve uygulamaya geçiş bölümleri çıkmaz.
 
 Sayfa adları sitede üretilir (`src/layouts/Base.astro`, `olcumSayfa`): rehber `r:<ad>`, İngilizce rehber `g:<ad>`, proje `p:<ad>` / `ep:<ad>`, diğerleri `<dil>:<bölüm>`. Sayfa sırası, sunucunun olayı kaydettiği zamana göredir; ölçüm ilk gerçek etkileşimden sonra başladığı için hiç etkileşim olmadan geçilen sayfa yola girmez.
 
@@ -53,7 +53,7 @@ CSP adresini, etiketi ve alt bilgideki gizlilik bağlantısını ekler). Yalnız
 
 - **Ders okuma sayfası** (`/ders/<ders>/`, Google'dan gelenin indiği yer): `sayfa:<ders>`; "Uygulamada aç" tıklaması `uygulamaya-gecti`.
 - **Uygulama** (etikette `data-uygulama`): adresin `#` kısmından `ders:<ders>` ya da ekranın adı; başka Kesit uygulamasına giden bağlantı `gecis:<uygulama>`.
-- Proje kayıtlarında `"yolculuk": true`; huni ders sayfası → uygulamaya geçiş → uygulamada ders. Kurum paketinde bağlayıcı boşaltılır (`statik_paket.py`).
+- Huni ders sayfası → uygulamaya geçiş → uygulamada ders. Kurum paketinde bağlayıcı boşaltılır (`statik_paket.py`).
 
 ## Hangi derste vakit geçirildi? (24 Aralık 2026)
 
@@ -86,9 +86,23 @@ Ortak servis tarayıcıdan geçmeyen Claude (MCP) kullanımını göremez; o ve 
 ## Ziyaretler: kim nereyi gezdi? (31 Aralık 2026)
 
 Ekranlar tablosu herkesin toplamıdır; iki kişinin gezdiği yerler tek kişinin yolu gibi okunabiliyordu. Proje sayfasındaki **Ziyaretler** bölümü
-dönemin son 40 oturumunu ayrı satırda verir: başlama saati, "Kişi N", cihaz, kurulu uygulama mı, süre ve sırayla açılan ekranlar (`depo.ziyaretler`).
+dönemin son 40 oturumunu ayrı satırda verir: başlama saati, "Kişi N", cihaz, kurulu uygulama mı, kaynak (1 Ocak 2027; "Nereden geldiler" tablosuyla aynı adlar), süre ve sırayla açılan ekranlar (`depo.ziyaretler`).
 "Kişi N" yalnız o sayfadaki sıradır; ziyaretçi ve oturum kimliği HTML'e de JSON'a da yazılmaz. Yeni veri toplanmaz, var olan kayıt oturuma göre dizilir.
 Kimliği adreste değişen ekran (`lab-toplam`) `projeler.json`'da `"lab-*"` ile adlandırılır ve tek satırda toplanır. Testler: `test/ziyaretler.test.js`.
+
+## Özet: kaynak × cihaz (1 Ocak 2027)
+
+Proje sayfasının başındaki tablo "nereden, hangi cihazla geldiler, kaldılar mı?" sorusunu cevaplar: kişi, ziyaret, 2. ekrana geçen ve 3 dakikadan
+uzun süren ziyaret (`depo.siteOzeti` → `kaynakCihaz`). Kişi **ilk** geldiği kaynağa yazılır; uygulamayı kuranın sonraki `pwa` ziyaretleri onu getiren
+kaynaktan düşmez. Dönemin bütün ziyaretlerini kapsar (Ziyaretler listesi son 40'tır). Ekran geçişlerinde **Kişi** sütunu, tek kişinin gidip gelmesini ayırır.
+
+## Sonuç kayıtları (1 Ocak 2027)
+
+Süre tek başına öğrenme ya da iş demek değildir (açık unutulan sekme de süre yazar). Bu yüzden sonuç da sayılır, içerik gitmez:
+
+- **Kesit (beş uygulama):** `alistirma-cozdu` ve `ders-bitti:<ders>`. Uygulama `kesit-ilerleme` olayını yayar, `olcum-ders.js` dinler; SQL kendi bağlayıcısıyla gönderir.
+- **Kalkan, Zimmet:** istek başarıyla bitince `islem:<ad>`; yol listesi `web/app.js` → `OLCUM_ISLEM`, sunucudaki uçlarla testte karşılaştırılır.
+- **Arıza Defteri:** pano süzgeci, ekipman inceleme, bulgu, tanım. Arıza açma ve kapatma arayüzde yoktur; Nabız'dan gelir ve orada sayılır.
 
 ## Uygulamayı kuranlar (olcum.js 16, 30 Aralık 2026)
 

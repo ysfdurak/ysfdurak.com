@@ -365,7 +365,7 @@ test('site özeti: giriş sayfası, geçişler, çıkış, uygulamaya geçiş ve
     ekran: 'r:reba-nasil-hesaplanir', ad: 'r:reba-nasil-hesaplanir', oturum: 2, tekSayfaYuzde: 50, uygulamaYuzde: 50,
     kaynaklar: [{ kaynak: 'doğrudan', oturum: 1 }, { kaynak: 'google.com', oturum: 1 }],
   });
-  assert.deepEqual(s.site.gecisler, [{ nereden: 'r:reba-nasil-hesaplanir', neredenAd: 'r:reba-nasil-hesaplanir', nereye: 'p:durus-ergonomi-analizi', nereyeAd: 'p:durus-ergonomi-analizi', adet: 1 }]);
+  assert.deepEqual(s.site.gecisler, [{ nereden: 'r:reba-nasil-hesaplanir', neredenAd: 'r:reba-nasil-hesaplanir', nereye: 'p:durus-ergonomi-analizi', nereyeAd: 'p:durus-ergonomi-analizi', adet: 1, kisi: 1 }]);
   assert.deepEqual(s.site.uygulamaya, [{ ekran: 'p:durus-ergonomi-analizi', ad: 'p:durus-ergonomi-analizi', uygulama: 'durus', oturum: 1, kisi: 1 }]);
   assert.deepEqual(s.site.bulunamayan, [{ terim: 'forklift', adet: 1 }]);
   assert.deepEqual(s.site.aramalar.map((a) => a.terim).sort(), ['forklift', 'reba']);

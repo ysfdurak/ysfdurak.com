@@ -1,0 +1,12 @@
+<!-- bolum: Ürün ve iş mantığı -->
+### Yanıtı yolda kaybolan istek yeniden gönderilince iki kez işleniyordu
+**Etiket:** proje=diyalog-atolyesi,kalkan · tarih=2027-01-01 · ciddiyet=orta · bulan=hoyrat-test · uygulanir=vps,worker
+**Nerede:** diyalog-atolyesi `src/cekirdek/oturum.js` › soruSor; kalkan `server/servis.js` ve `web/app.js` › DÖF, risk ve kontrol kaydı
+**Ne oldu:** Diyalog'da bağlantı cevap gelirken kopunca aynı soru yeniden gönderildi; 5 haktan ikisi gitti, puan 56 yerine 52 çıktı. Kalkan'da ekran "kaydedilmedi" dedi, kullanıcı yeniden bastı, D-009 ve D-010 aynı içerikle açıldı.
+**Kök neden:** Yeniden gönderilen isteğin aynı istek olduğunu gösteren kimlik yoktu (Kalkan'da yalnız bildirimde vardı). Ağ hatası iletisi bilinmeyeni kesin söylüyordu.
+**Nasıl yakalandı:** İleri hoyrat turu (31 Aralık 2026); testi yapmayan ikinci ajan yeniden üretti.
+**Düzeltme:** diyalog-atolyesi#97: her soru numara taşır; aynı numarada ilk cevap ya da süren işin sonucu döner, hata verdiyse numara silinir. kalkan#93: DÖF, risk ve kontrolde istemci kimliği ve benzersiz dizin; ileti "kaydedilip kaydedilmediği bilinmiyor" der.
+**Kural:** Kayıt açan ya da hak düşüren her istek istemci kimliği taşır, aynı kimlik ikinci kez işlenmez. Ağ hatası iletisi sonucu bilmediğini söyler. Bir uçta konan koruma, kayıt açan öteki uçlarda da aranır.
+**Koruma:** `diyalog-atolyesi/tests/cekirdek.test.js`, `diyalog-atolyesi/tests/tarayici/yarim_test.py`; `kalkan/tests/kayit-guvencesi.test.js`, `kalkan/tests/tarayici/kayit_guvencesi_test.py`
+**Türdeş:** Yeniden gönderilen isteği tanıyan kimlik arandı. `git grep -E "istemciId|istemci_id|idempotency-key"`: ysfdurak.com@49b5b15511: 0 dosya eşleşti · aday_atolyesi@46b9f9460d: 0 dosya eşleşti · ivme-oneri-kaizen@bf89bbe4b1: 0 dosya eşleşti · pusula-is-takip@31cee8fae0: 0 dosya eşleşti · destek-merkezi@335e708afc: 0 dosya eşleşti · termin-olasiligi@ed9e8c8cc9: 0 dosya eşleşti · nabiz@f7d902c549: 4 dosya eşleşti (kontrol ve etikette kimlik var, doğru) · zimmet@6404e5b0d4: 0 dosya eşleşti · emanet@e890263feb: 4 dosya eşleşti (çağrı açmada web ve MCP kimliği var, doğru) · ariza-defteri@a643a6732e: 1 dosya eşleşti (`idempotency-key` başlığı var, doğru) · nabiz-analiz@4d4fe7c132: 0 dosya eşleşti. Başka yoldan korunanlar (kod okundu): Zimmet zimmetli ekipmanı ikinci kez vermez, Destek Merkezi aynı kişi ve günü durdurur, İvme yinelenen öneri gönderimini tanır, Aday bir teslimi ikinci kez değerlendirtmez
+**Anahtar:** yanıt kayboldu, yeniden gönderme, çift kayıt, istemci kimliği, idempotent, hak düştü, D-009 D-010

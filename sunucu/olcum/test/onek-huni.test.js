@@ -62,6 +62,15 @@ test('Kesit yolculuk özeti: son ekran "nerede bıraktı" olarak sayılır, site
   assert.doesNotMatch(html, /Site içi arama/);
 });
 
+test('özet, giriş, geçiş ve bırakma bölümleri her projede açık (1 Ocak 2027)', async () => {
+  for (const p of Object.keys(projeler).filter((k) => !k.startsWith('_'))) {
+    const r = await fetch(adres + '/yonetim/p/' + p, { headers: { Authorization: 'Basic ' + Buffer.from('yusuf:test-sifresi-uzun-12').toString('base64') } });
+    assert.equal(r.status, 200, p);
+    const html = await r.text();
+    for (const b of [/Giriş (ekranları|sayfaları)/, /(Ekran|Sayfa) geçişleri/, /Nerede bıraktılar|Çıkış sayfaları/]) assert.match(html, b, p);
+  }
+});
+
 test('Kesit ana sayfası: uygulamaya geçiş yolculuk görünümünde tablo olarak çıkar', async () => {
   await gonder({ p: 'kesit', z: 'ziyaretci-bes-0005', o: 'oturum-bes-000005', e: [
     { a: 'oturum:basla' }, { a: 'ekran', s: 'ana' }, { a: 'gecis:sql', s: 'ana' },

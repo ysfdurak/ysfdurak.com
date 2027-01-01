@@ -5,6 +5,7 @@ import re
 import sys
 import tempfile
 import threading
+import time
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -53,6 +54,64 @@ class Calisma(unittest.TestCase):
                          'Roles assigned: Ali. 3 of the 15 most similar past calls were resolved by them.')
         self.assertEqual(i18n.desen_cevir('Serbest not. İkinci cümle.'), 'Serbest not. İkinci cümle.')
         i18n.dil_geri_al(j)
+
+    def test_sure_is_siniri_ve_cok_satir(self):
+        """i18n.test.mjs'teki süre, iş sınırı ve çok satır denemelerinin aynısı; metinler katalogdan üretilir."""
+        kat = {'{0}: {1} ara {2} bul {3} cam {4} dur {5} ek.': '{5}: {4} ara {3} bul {2} cam {1} dur {0} ek.', '{0}. satır: {1}': 'Row {0}: {1}',
+               '{0} saat': '{0} hours', 'Devir: {0}': 'Handover: {0}', '{0} ile {1} arasında olmalı.': '{0} must be between {1}.',
+               '{0} · {1} için {2} gün': '{2} days for {0} · {1}', 'Dosya okunamadı.': 'Could not read the file.',
+               'Hesap açıldı\nŞifre gönderildi': 'Account unlocked\nPassword sent', 'Kişi bekledi.\n    {0}': 'The person waited.\n    {0}', 'Şifre gönderildi': 'WRONG'}
+        onceki, cevir = dict(i18n._KATALOG), i18n.desen_cevir
+        j = i18n.dil_ayarla('en')
+
+        def katalog(k):
+            i18n._KATALOG.clear(), i18n._KATALOG.update(k), i18n._DESENLER.clear(), i18n._ONBELLEK.clear()
+
+        def uzun_metinler(n):
+            for k in kat:
+                p = re.split(r'\{\d+\}', k)
+                for u in {x for x in p if x.strip()} | {'5'.join(p)}:
+                    r = (u * (n // len(u) + 1))[:n]
+                    yield from (r, '5' + r, r + '5', p[0] + '5' + r + p[-1])
+
+        def ic(n):
+            return '7' + ''.join(' saat' for _ in range(n))
+
+        def satir(n, f):
+            return '\n'.join(f(i) for i in range(1, n + 1))
+        try:
+            katalog(kat)
+            self.assertEqual(cevir('bir: 2 ara 3 bul 4 cam 5 dur 6 ek.'), '6: 5 ara 4 bul 3 cam 2 dur bir ek.')
+            for n in (400, 1900, 100_000):
+                for m in uzun_metinler(n):
+                    for metin in (m, re.sub('(.{60})', r'\1\n', m)):
+                        t = time.monotonic()
+                        cevir(metin)
+                        self.assertLess(time.monotonic() - t, 0.25, f'{n} harf')
+            self.assertEqual(cevir(ic(2)), '7 hours hours')
+            self.assertEqual(cevir(ic(300)), ic(300))
+            cevir(ic(20))
+            self.assertEqual(cevir(ic(300)), ic(300))
+            self.assertEqual(i18n.__('{0}. satır: {1}', [3, ic(300)]), 'Row 3: ' + ic(300))
+            self.assertEqual(cevir(f'Dosya okunamadı.\n1. satır: {ic(300)}\n2. satır: {ic(1)}'), f'Could not read the file.\n1. satır: {ic(300)}\nRow 2: 7 hours')
+            for n in (1, 20, 50, 150):
+                self.assertEqual(cevir('Dosya okunamadı.\n' + satir(n, lambda i: f'{i}. satır: Ali ile {i} saat arasında olmalı.')),
+                                 'Could not read the file.\n' + satir(n, lambda i: f'Row {i}: Ali must be between {i} hours.'))
+            self.assertEqual(cevir('  Dosya okunamadı.\r\n\n\t5 saat\nserbest not'), '  Could not read the file.\r\n\n\t5 hours\nserbest not')
+            l = cevir(satir(260, lambda i: f'{i} saat')).split('\n')
+            self.assertEqual([len(l), l[0], l[199], l[200], l[259]], [260, '1 hours', '200 hours', '201 saat', '260 saat'])
+            agir = satir(150, lambda i: f'{i}. satır: {i}' + ' saat' * 10)
+            c = cevir(agir).split('\n')
+            self.assertTrue(c[0].startswith('Row 1: 1 hours'))
+            self.assertEqual([c[149], len(c)], [agir.split('\n')[149], 150])
+            self.assertEqual(cevir('Kişi bekledi.\n    5 saat'), 'The person waited.\n    5 hours')
+            self.assertEqual(cevir('Devir: Hesap açıldı\nŞifre gönderildi\n3. satır: 5 saat'), 'Handover: Account unlocked\nPassword sent\nRow 3: 5 hours')
+            for i in range(400):   # 400 × 1.900 harf: önbellek harf sınırında boşalır
+                cevir(f'not {i} ' + 'ş' * 1900)
+            self.assertLessEqual(sum(len(k) for k in i18n._ONBELLEK), 500_000)
+        finally:
+            katalog(onceki)
+            i18n.dil_geri_al(j)
 
     def test_satir_oneki_ad_sanilmaz(self):
         """i18n.test.mjs'teki ONEK denemeleri: iki çalışma zamanı aynı sonucu verir."""

@@ -1,0 +1,12 @@
+<!-- bolum: Ürün ve iş mantığı -->
+### Cihaz kaydı hesaptaki ilerlemeyi geriye götürüyordu
+**Etiket:** proje=unite-atolyesi · tarih=2027-01-01 · ciddiyet=yuksek · bulan=claude · uygulanir=statik,worker
+**Nerede:** gizli unite-atolyesi deposunda hesap eşitleme
+**Ne oldu:** Depo doluyken ve cihazda eski kayıt varken hesaptaki 5000 XP 3010'a, 100 gün 2'ye düştü. Hesap okunamadan açılan ya da ikinci cihazdan gelen kayıt da hesabı eziyordu. Yayımlanmadan bulundu.
+**Kök neden:** Hesaba bellekteki kaydın bütünü, hesap okunmadan yazılıyordu. Aynı düzeltmede dört yazma yeri, başarısızlığı işaretlemeyen eski işlevi kullanıyordu.
+**Nasıl yakalandı:** Düzeltmeyi yazmayan ikinci göz, yayına çıkmadan buldu.
+**Düzeltme:** unite-atolyesi#26: yazmadan önce hesap okunur ve birleşir, okunamazsa yazılmaz. Puan ve günlerde büyük, soruda yeni kalır; silinen plan, sıfırlama ve geri alma ayrıca taşınır.
+**Kural:** Uzak kaydın bütünü yazılıyorsa önce okunup birleştirilir; okuma başarısızsa yazılmaz. Dolu depo, eski kayıt, iki cihaz ve yanıt vermeyen hesap birlikte denenir.
+**Koruma:** `unite-atolyesi/testler/hesap_birlesme_test.py` (CI)
+**Türdeş:** İlerlemeyi hesaba yazan kod arandı. `git grep -E "op=save|[fF]irestore|bulutaYaz|hesaptan\("`: ysfdurak.com@49b5b15511: 0 dosya eşleşti · ysfdurak.github.io@883aef4f56: 0 dosya eşleşti · aday_atolyesi@46b9f9460d: 1 dosya eşleşti (kayıt sürümüyle gider; eski sürüm ve boş cihaz 409 alır, doğru (kod okundu)) · ivme-oneri-kaizen@9755b7d09f: 0 dosya eşleşti · kiyas@32c1064ab0: 0 dosya eşleşti · sorgu-haritasi@bd1347fc2e: 0 dosya eşleşti · sentetik-veri-atolyesi@3ee50c6831: 0 dosya eşleşti · tesvik-laboratuvari@2ad70545bb: 0 dosya eşleşti · measure-sieve@15931d2789: 0 dosya eşleşti · sirdas@e257551d69: 0 dosya eşleşti · durus-ergonomi@3642e67bc4: 0 dosya eşleşti · video-zaman-etudu@670abf1337: 0 dosya eşleşti · butce-sapmasi-rapor-otomasyonu@6287cbe2aa: 0 dosya eşleşti · kivilcim-zihin-oyunlari@01015d3717: 0 dosya eşleşti · kesit-sql@0e0b413a72: 0 dosya eşleşti · kesit-python@6178d0cbdf: 0 dosya eşleşti · kesit-powerbi@682cdc6630: 0 dosya eşleşti · kesit-istatistik@13f094d0c8: 0 dosya eşleşti · kesit-excel@7e82240139: 0 dosya eşleşti · ingilizce-ogrenme-atolyesi@4ec583b88c: 0 dosya eşleşti · ShiftFlow@d670d94b41: 0 dosya eşleşti · warehouse-decision-lab@29b74115b5: 0 dosya eşleşti · otopano@6b708fd5f6: 0 dosya eşleşti
+**Anahtar:** hesap eşitleme, XP düştü, ikinci cihaz, depo dolu, birleştirme, okunmadan yazma

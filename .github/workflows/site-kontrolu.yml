@@ -28,7 +28,7 @@ jobs:
       - name: Rehber hesaplayıcıları (rehberdeki örnekler, REBA tabloları, form dosyaları)
         run: node --test scripts/hesaplayicilar.test.mjs
       - name: Sitedeki iddialar tek kaynaktan (test sayısı, yük testi, ölçüm listesi, küme, renk karşıtlığı)
-        run: node --test scripts/iddialar.test.mjs scripts/proje-iddialari.test.mjs   # proje sayıları projenin README'sinden (Sentetik)
+        run: node --test scripts/iddialar.test.mjs scripts/proje-iddialari.test.mjs scripts/proje-sayilari.test.mjs   # proje sayıları projenin README'sinden (Sentetik)
       - name: Derle
         run: npm run build
       - name: Arama sonucu başlık/açıklama uzunluğu, tekrar ve site haritası tarihi (hata defteri)
@@ -139,6 +139,8 @@ jobs:
         run: python3 -m unittest sablonlar/ekran-testleri/test_ekran_testleri.py sablonlar/ekran-testleri/test_duzen.py sablonlar/ekran-testleri/test_hoyrat.py sablonlar/ekran-testleri/test_iki_sekme.py sablonlar/ekran-testleri/test_turkce.py sablonlar/ekran-testleri/test_zaman_matrisi.py
       - name: İngilizce demo adları (Python ve Node aynı sonucu verir)
         run: python3 -m unittest sablonlar/evren/test_adlar_en.py
+      - name: Kesit ders listesi, konu arama ve girişler (gerçek Chromium)
+        run: python3 sablonlar/ders-listesi/test_ders_listesi.py
       - name: Görünen Türkçe yardımcısı (gerçek Chromium)
         run: python3 -m unittest araclar/i18n/test_gorunen_turkce.py
   altyapi:

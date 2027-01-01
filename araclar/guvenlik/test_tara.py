@@ -234,6 +234,30 @@ class OrtakBetikEksik(unittest.TestCase):
         self.assertEqual(tara.eksik_ortak_betikler({'a.html': '<script src="a.js"></script>', 'a.js': "if (typeof OrtakMetin !== 'undefined') OrtakMetin.ara();"}), [])
 
 
+class SiraliEngelleyenBetik(unittest.TestCase):
+    """1 Ocak 2027 (Zimmet): CSP meta satırından sonraki beş engelleyen betik sırayla indi, telefonda LCP 5,1 sn."""
+    META = '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'">'
+
+    def dene(self, bas, yol='web/index.html'):
+        return tara.sirali_engelleyen_betikler({yol: f'<!doctype html><html><head>{bas}</head><body><script src="g.js"></script></body></html>'})
+
+    def test_iki_engelleyen_yakalanir(self):
+        self.assertEqual(self.dene(self.META + '<script src="i18n.js"></script><script src="ortak.js"></script><script src="app.js" defer></script>'),
+                         [('web/index.html', ['i18n.js', 'ortak.js'])])
+
+    def test_defer_async_module_ve_tek_betik_temiz(self):
+        self.assertEqual(self.dene(self.META + '<script src="yukle.js"></script><script src="i18n.js" defer></script>'
+                                   '<script src="b.js" async></script><script type="module" src="m.js"></script>'), [])
+
+    def test_meta_yoksa_ya_da_betikler_metadan_onceyse_temiz(self):
+        self.assertEqual(self.dene('<script src="a.js"></script><script src="b.js"></script>'), [])
+        self.assertEqual(self.dene('<script src="a.js"></script><script src="b.js"></script>' + self.META), [])
+
+    def test_satir_ici_betik_ve_govde_sayilmaz_test_sayfasi_atlanir(self):
+        self.assertEqual(self.dene(self.META + '<script>var x=1</script><script src="a.js"></script>'), [])
+        self.assertEqual(self.dene(self.META + '<script src="a.js"></script><script src="b.js"></script>', 'tests/ekran/x.html'), [])
+
+
 class KodOnbellegi(unittest.TestCase):
     """Hata defteri "Yayından sonra yeni sayfa eski kodla açıldı" (Kıyas 0.6.0, 23 Aralık 2026)."""
     def bul(self, icerik):

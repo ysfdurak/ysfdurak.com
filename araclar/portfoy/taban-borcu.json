@@ -1,5 +1,5 @@
 {
- "_aciklama": "Taban borcu (araclar/portfoy/taban.py): kural sıkılaşınca taban koşusunda çıkan, sahibi belli bilinen bulgular. Gece özeti bunları 'BORÇ (bilinen)' diye ayrı yazar, işi kırmızı yapmaz; son_tarih geçince yine kırmızıdır. son_tarih kayıt tarihinden en çok 7 gün sonradır. Alanlar: proje (projeler.json adı ya da site adı), kip (hepsi|tek|komsu), isaret (yuk|gecersiz|mcp|ajan|statik-ajan|gorsel), desen (bulgu parçasına uyan düzenli ifade), kural (bulguyu görünür yapan kural/PR), bulgu, tarih, son_tarih, sahip (düzeltecek PR ya da issue). Düzeltme birleşince kayıt silinir.",
+ "_aciklama": "Taban borcu (araclar/portfoy/taban.py): kural sıkılaşınca taban koşusunda çıkan, sahibi belli bilinen bulgular. Gece özeti bunları 'BORÇ (bilinen)' diye ayrı yazar, işi kırmızı yapmaz; son_tarih geçince yine kırmızıdır. son_tarih kayıt tarihinden en çok 7 gün sonradır. Alanlar: proje (projeler.json adı ya da site adı), kip (hepsi|tek|komsu), isaret (yuk|gecersiz|mcp|ajan|statik-ajan|gorsel|istemci), desen (bulgu parçasına uyan düzenli ifade), kural (bulguyu görünür yapan kural/PR), bulgu, tarih, son_tarih, sahip (düzeltecek PR ya da issue). Düzeltme birleşince kayıt silinir.",
  "borclar": [
   {
    "proje": "emanet-kurum",

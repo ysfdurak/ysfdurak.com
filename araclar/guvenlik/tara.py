@@ -585,6 +585,26 @@ SISTEM_YAZI = {'segoe ui', 'segoe ui emoji', 'segoe ui symbol', 'helvetica neue'
                'android emoji', 'emojione color', 'twemoji mozilla', 'blinkmacsystemfont', '-apple-system'}
 
 
+def sirali_engelleyen_betikler(metin):
+    """<head>'de CSP meta satırından sonra gelen engelleyen (defer/async/module olmayan, src'li) betikler: [(sayfa, [src…])],
+    yalnız iki ya da daha fazlası varsa. 1 Ocak 2027 (Zimmet): <meta http-equiv="Content-Security-Policy"> Chrome'un önden
+    tarayıcısını kapatır; ardından gelen her engelleyen betik bir öncekinin çalışması bitince istenir, yavaş 4G'de her biri
+    ~580 ms. Zimmet'te beş betik LCP'yi 5,1 sn'ye çıkarmıştı; tahmini Lighthouse ölçümü (paralel sayar) 2,9 sn gösteriyordu."""
+    out = []
+    for h, s in metin.items():
+        if not h.endswith('.html') or re.search(r'(^|/)(tests?|testler|node_modules)/', h):
+            continue
+        bas = s.split('</head>', 1)[0]
+        i = re.search(r'<meta\b[^>]*http-equiv=["\']?Content-Security-Policy', bas, re.I)
+        if not i:
+            continue
+        engel = [re.search(r'\bsrc=["\']([^"\']+)', a).group(1) for a in re.findall(r'<script\b[^>]*>', bas[i.start():], re.I)
+                 if re.search(r'\bsrc=', a) and not re.search(r'\b(defer|async)\b|type=["\']?module', a, re.I)]
+        if len(engel) >= 2:
+            out.append((h, engel))
+    return out
+
+
 def yuklenmeyen_yazi_tipleri(metin, ek=None):
     """CSS/HTML'de adıyla çağrılıp hiçbir @font-face kuralında ya da Google Fonts bağlantısında geçmeyen yazı tipleri: [(dosya, ad)].
     ek: taranmayan klasörlerdeki (vendor/, lib/) CSS; yazı tipi tanımı çoğu zaman oradadır, yalnız tanım için okunur."""
@@ -644,6 +664,9 @@ def tara(d, audit=False):
     metin = {f: oku(os.path.join(d, f)) for f in F if not f.startswith(ATLA) and not f.endswith(IKILI)}
     for h, y, ad in eksik_ortak_betikler(metin):
         b('orta', 'ortak-betik-eksik', f'Sayfa {ad} parçasını yüklemiyor ama {y} kullanıyor: sayfa açılmaz; <script> satırını ekle', h)
+    for h, engel in sirali_engelleyen_betikler(metin):
+        b('orta', 'sirali-engelleyen-betik', f'<head>de CSP meta satırından sonra {len(engel)} engelleyen betik ({", ".join(engel[:6])}) sırayla iner, '
+          'yavaş ağda her biri ~0,6 sn: defer yaz; ilk boyamadan önce çalışması gerekeni tek betikte topla, gerekçeyle istisna yaz', h)
     for f, s in metin.items():
         if f.startswith('.github/workflows/') or f in ('.nvmrc', '.node-version'):
             for m in re.finditer(r"node-version:\s*['\"]?(\d+)" if f.startswith('.github') else r'^v?(\d+)', s, re.M):

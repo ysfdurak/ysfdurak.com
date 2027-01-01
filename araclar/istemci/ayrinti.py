@@ -2,7 +2,10 @@
 
 Kullanım: python3 ayrinti.py siteler.json sonuc/ [--hepsi]
 Bayraksız: yalnız bir ölçümü LCP bütçesinin %90'ına ulaşan sitelerin satırları. --hepsi: bütün siteler (tek site incelemesi).
---yakin <ad>: site gerçek kısıtlamayla da ölçülmeli mi? Bir ölçüm %90'a ulaştıysa 0, yoksa 1 ile çıkar (satır yazmaz).
+--yakin <ad>: bir ölçüm LCP bütçesinin %90'ına ulaştıysa 0, yoksa 1 ile çıkar (satır yazmaz).
+--ucuncu <ad>: 3. ölçüm gerekli mi? Okunan ölçüm ikiden azsa ya da LCP'ler %10'dan fazla ayrışıyorsa 0, yoksa 1 (gece ölçümü,
+1 Ocak 2027: gerçek kısıtlamalı ölçüm aynı yayında ±%1 tutar; iki ölçüm yeter, ayrışırsa hakem ölçüm alınır).
+--olculdu <ad>...: verilen sitelerden en az birinin okunabilen bir ölçümü varsa 0, yoksa 1 (boş ölçüm yeşil görünmesin, 1 Ocak 2027).
 Neden (30 Aralık 2026): İvme'nin LCP'si aynı yayınla 1,8 ile 4 sn arasında oynuyordu; yalnız ortanca saklandığı için
 nedeni kayıttan okunamıyordu.
 """
@@ -43,8 +46,32 @@ def satirlar(ad, dizin, esik, hepsi=False):
     return s
 
 
+def olculdu(ad, dizin):
+    for f in pathlib.Path(dizin).glob(f"{ad}-[0-9]*.json"):
+        try:
+            oku(f)
+            return True
+        except Exception:
+            pass
+    return False
+
+
+def ucuncu_gerekli(ad, dizin, pay=0.10):
+    lcp = []
+    for f in sorted(pathlib.Path(dizin).glob(f"{ad}-[0-9]*.json")):
+        try:
+            lcp.append(oku(f)["lcp"])
+        except Exception:
+            pass
+    return len(lcp) < 2 or max(lcp) > (1 + pay) * min(lcp)
+
+
 if __name__ == "__main__":
     ayar, hepsi = json.load(open(sys.argv[1])), "--hepsi" in sys.argv
+    if "--olculdu" in sys.argv:
+        sys.exit(0 if any(olculdu(ad, sys.argv[2]) for ad in sys.argv[sys.argv.index("--olculdu") + 1:]) else 1)
+    if "--ucuncu" in sys.argv:
+        sys.exit(0 if ucuncu_gerekli(sys.argv[sys.argv.index("--ucuncu") + 1], sys.argv[2]) else 1)
     if "--yakin" in sys.argv:
         ad = sys.argv[sys.argv.index("--yakin") + 1]
         sys.exit(0 if satirlar(ad, sys.argv[2], 0.9 * ayar["butce"]["ms"]["lcp"]) else 1)
