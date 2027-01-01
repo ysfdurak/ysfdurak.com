@@ -1,0 +1,12 @@
+<!-- bolum: Ürün ve iş mantığı -->
+### 13 haneli sayı yazıya çevrilirken bozuluyordu, barkod eşleşmiyordu
+**Etiket:** proje=otopano · tarih=2026-12-26 · ciddiyet=yuksek · bulan=claude · uygulanir=statik
+**Nerede:** otopano tarayıcı sürümü · `html/src/fx.js` `excelStr` (eşleşme kontrolü ve formül ekranlarının sayıyı yazıya çeviren işlevi)
+**Ne oldu:** Eşleşme kontrolünde bir tarafta sonda boşluklu metin, öbür tarafta sayı olan 13 haneli barkodların 120'de 9'u “Listede yok” çıktı. `8690696831125` yazıya çevrilince `8690696831125.001`, `8690438248859` `8690438248858.999` oluyordu. Eklentide aynı 120 değerin hepsi bulunuyordu; iki sürüm ayrışıyordu.
+**Kök neden:** İşlev yuvarlamayı `Math.round(v*1e12)/1e12` ile yapıyordu. 9.000'in üstündeki sayıda `v*1e12` tam sayı sınırını (2^53) aşıyor, çarpma ve bölme sonucu son basamakta sapıyor. Sınama verileri hep küçük sayılardı; kod sütunu 13 haneli hiç denenmemişti.
+**Nasıl yakalandı:** Kullanıcının sahadan anlattığı durum (barkodun bir tarafta sonunda boşluk, öbür tarafta sayı) 13 haneli gerçekçi barkodlarla iki sürümde denenince tarayıcı 37/40, eklenti 40/40 verdi; kaçan üç değer tek tek yazıya çevrildi.
+**Düzeltme:** Taslak (otopano #33, birleşmedi). Tam sayı olduğu gibi yazılıyor; 9.000'in üstündeki ondalıklı sayı Excel gibi 15 anlamlı basamakla. Küçük sayılarda sonuç değişmiyor. Aynı işte eşleşme kontrolüne tarih yazımı, baştaki sıfır, şirket eki ve kısaltma kuralları iki sürümde birlikte eklendi.
+**Kural:** Sayıyı yazıya çeviren ya da yuvarlayan işlev, o alanda görülen en uzun sayıyla sınanır: barkod 13, IBAN ve fatura numarası daha uzun. Büyük sayıda çarpıp bölerek yuvarlama yapılmaz. Kod sütunu için sınama verisi gerçek uzunlukta üretilir.
+**Koruma:** otopano `html/test/eslesme.js` (derleme.yml, her PR'da: sorunlu üç barkod dahil 120 değer ve `excelStr`'in altı örneği; eklenti yarısı `excel/test/ar/eslesme.py` aynı durum dosyasıyla). ortak: yok: sayıyı yazıya çeviren işlev her projede ayrı; ortak tarama kuralı bu kalıbı (çarp, yuvarla, böl) güvenle ayırt edemiyor.
+**Türdeş:** `excelStr` otopano'da 42 yerde çağrılıyor; öteki çağrılar tek tek denenmedi, işlev düzeltildiği için hepsi aynı sonucu alıyor. Aynı kalıp (çarp, yuvarla, böl) Kıyas, Bütçe Sapması, ShiftFlow ve Ölçü Eleği'nde aranmadı; açık.
+**Anahtar:** barkod, 13 hane, yuvarlama, 2^53, sayı metin, eşleşme kontrolü, DÜŞEYARA, excelStr, tarayıcı ile eklenti farkı, Otopano
