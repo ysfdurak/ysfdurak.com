@@ -1,6 +1,6 @@
 <!-- bolum: Sunucu, yük ve yayın -->
 ### Sayfaya eklenen bağlantı tek dosyalık paketin derlemesini durdurdu
-**Etiket:** proje=sorgu-haritasi · tarih=2027-01-01 · ciddiyet=orta · bulan=ci · uygulanir=statik
+**Etiket:** proje=sorgu-haritasi · tarih=2027-01-01 · ciddiyet=orta · bulan=claude · uygulanir=statik
 **Nerede:** `ssms/build.mjs`, `web/index.html`
 **Ne oldu:** Alt bilgiye "Kurallar" bağlantısı eklenince SSMS'in tek dosyalık paketi derlenmedi; PR'ın test işi kırmızı kaldı ve bu hemen görülmedi.
 **Kök neden:** Paket, sayfada bilmediği bir yerel dosya görünce bilerek durur. Yeni bağlantı eklenirken bu paket yerelde yeniden derlenmedi.
