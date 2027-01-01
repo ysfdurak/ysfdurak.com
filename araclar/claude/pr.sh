@@ -18,6 +18,7 @@
 #   bash araclar/claude/pr.sh guncelle [taban=main]                         # sığsa derinleştirir, tabanı dala alır
 #   bash araclar/claude/pr.sh gonder <pr-no>                                # açık PR'a yeni commit: hızlı denetim, gönder, bekle
 #   bash araclar/claude/pr.sh bekle <pr-no>                                 # kontrolleri bekler; İLK kırmızıda durur
+#   bash araclar/claude/pr.sh hazir <pr-no>                                 # taslaktan çıkarır (kullanıcı onayından sonra)
 #   bash araclar/claude/pr.sh birlestir <pr-no> [squash]                    # beklenen testler bitmiş ve yeşilse birleştirir
 # Depo adı `git remote get-url origin`'den okunur; DEPO ortam değişkeni başka depo seçmez (farklıysa durur).
 set -euo pipefail
@@ -229,7 +230,7 @@ case $KOMUT in
     on_kontrol "$TABAN"
     git push -q -u origin "$DAL"   # gönderilmemiş dalla API "422 head invalid" verir; güncel dalda işlem yapmaz
     # TASLAK=1: taslak (draft) PR; projenin "Sıradaki sürüm" PR'ı böyle açılır (docs/YOL_HARITASI.md "Sürüm düzeni").
-    # Taslağa çevirme sonradan yalnız GraphQL'le yapılabiliyor (kapalı), bu yüzden açılışta verilir.
+    # Taslaktan çıkarmak için: hazir komutu (GraphQL kapalı, ama CCR'ın REST yolu var; 31 Aralık 2026).
     ACILAN=$(gh api "repos/$(depo)/pulls" -f title="$BASLIK" -f head="$DAL" -f base="$TABAN" -F body=@"$DOSYA" ${TASLAK:+-F draft=true} --jq '.number, .html_url')
     echo "$ACILAN"
     [[ -n ${TASLAK:-} ]] || yuk_baslat "$(head -1 <<<"$ACILAN")"
@@ -251,6 +252,10 @@ case $KOMUT in
       git commit -q --no-edit
     fi
     ;;
+  hazir)
+    # 31 Aralık 2026: taslak PR birleşmez (405). birlestir bunu kendiliğinden yapmaz: taslak, sırası gelmeyen sürümü korur.
+    NO=${2:?pr numarası}
+    gh api -X POST "repos/$(depo)/pulls/$NO/ccr/ready_for_review" --jq '"taslak: \(.draft)"' ;;
   birlestir)
     NO=${2:?pr numarası}; YOL=${3:-squash}
     # 23 Aralık 2026: otopano #17 için komut Bütçe klasöründe çalıştı; oradaki #17 bir ay önce birleşmişti, GitHub yine

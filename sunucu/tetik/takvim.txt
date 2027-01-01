@@ -76,6 +76,16 @@
 17 9 * * 1    ysfdurak.com      dis-baglanti.yml
 17 5 * * 1    nabiz             bakim-seti.yml
 
+# Salı: bozma testi (iş kuralı bilerek bozulur, testler kırmızı olmalı; araclar/bozma/README.md)
+13 3 * * 2    emanet            bozma.yml
+33 3 * * 2    pusula-is-takip   bozma.yml
+53 3 * * 2    kalkan            bozma.yml
+13 4 * * 2    zimmet            bozma.yml
+33 4 * * 2    ivme-oneri-kaizen bozma.yml
+53 4 * * 2    destek-merkezi    bozma.yml
+13 5 * * 2    ariza-defteri     bozma.yml
+33 5 * * 2    nabiz             bozma.yml
+
 # Her ayın 1'i
 29 8 1 * *    ysfdurak.com      portfoy-turu.yml
 23 9 1 * *    ysfdurak.com      durum.yml
