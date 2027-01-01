@@ -71,7 +71,7 @@
       ilk: kopya(baz),
       yaz: function () {
         var v = satirlari(al()), once = iz(v), d = depodan(), y = d === undefined ? v : birlestir(baz, v, kopya(d));
-        try { localStorage.setItem(anahtar, JSON.stringify(y)); baz = kopya(y); } catch (e) { if (d !== undefined) baz = d; /* gizli mod ya da dolu depo: sessizce geç */ }
+        try { localStorage.setItem(anahtar, JSON.stringify(y)); baz = kopya(y); saklanmaNotu(true); } catch (e) { if (d !== undefined) baz = d; saklanmaNotu(false); /* gizli mod ya da dolu depo */ }
         if (iz(y) !== once) koy(y);
       }
     };
@@ -96,12 +96,21 @@
   function alan(etiket, girdi, ipucu) {
     return el('label', { class: 'ka-alan' }, [el('span', { class: 'ka-etiket', text: etiket }), girdi, ipucu ? el('span', { class: 'ka-ipucu', text: ipucu }) : null]);
   }
+  var SAKLANIR = D('Girdiğin bilgiler yalnız bu tarayıcıda saklanır, hiçbir yere gönderilmez.', 'What you type stays in this browser and is never sent anywhere.');
+  var SAKLANAMADI = D('Kaydedilemedi: tarayıcının deposu dolu ya da kapalı. Sayfayı kapatırsan yazdıkların kaybolur; önce Excel\'e indir ya da yazdır.', 'Not saved: this browser\'s storage is full or switched off. What you typed is lost when you close the page; download it for Excel or print it first.');
   function kabuk(kok, baslik, aciklama) {
     kok.replaceChildren();
     kok.appendChild(el('div', { class: 'ka-baslik' }, [el('strong', { text: baslik }), el('span', { text: aciklama })]));
     var govde = el('div', { class: 'ka-govde' }); kok.appendChild(govde);
-    kok.appendChild(el('p', { class: 'ka-not', text: D('Girdiğin bilgiler yalnız bu tarayıcıda saklanır, hiçbir yere gönderilmez.', 'What you type stays in this browser and is never sent anywhere.') }));
+    kok.appendChild(el('p', { class: 'ka-not ka-saklama', role: 'status', text: SAKLANIR }));
     return govde;
+  }
+  // Yazılamayan kayıt için "bu tarayıcıda saklanır" denmez: yenileyince her şey gider, kullanıcı önce indirebilsin.
+  function saklanmaNotu(oldu) {
+    [].forEach.call(document.querySelectorAll('.ka-saklama'), function (p) {
+      var m = oldu ? SAKLANIR : SAKLANAMADI;
+      if (p.textContent !== m) { p.textContent = m; p.classList.toggle('ka-saklanamadi', !oldu); }
+    });
   }
   // Örnek, doldurulmuş formun üzerine sormadan yazılmaz (temizle düğmeleriyle aynı onay).
   function ornekOnayi(dolu) { return !dolu || window.confirm(D('Yazdıkların silinip yerine örnek gelsin mi?', 'Replace what you typed with the example?')); }
