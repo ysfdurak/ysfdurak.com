@@ -1,0 +1,12 @@
+<!-- bolum: Ürün ve iş mantığı -->
+### Join'in iki yanına aynı tablo yazılınca uzun sorguda üç hatadan biri kaçıyordu
+**Etiket:** proje=sorgu-haritasi · tarih=2027-01-01 · ciddiyet=yuksek · bulan=kullanici · uygulanir=statik
+**Nerede:** `web/js/rules.js` (`tekYan`)
+**Ne oldu:** `ON a.id = b.id` yerine `ON a.id = a.id` yazmak her satırı her satırla eşler. Bu hata en az 100 satırlık 140 gerçek sorguya 195 kez yerleştirildi; 0.15.0 yalnız 129'unu buldu. Kısa örneklerde hepsi bulunuyordu.
+**Kök neden:** Kural sistem tablolarında ve tablo başka bir koşulla bağlıyken susuyordu. Kısa testlerde bu iki durum hiç geçmiyordu; testler kuralın çalıştığı biçimden yazılmıştı.
+**Nasıl yakalandı:** Kullanıcı "testler hep kısa sorgularla yapılıyor" deyince yalnız en karmaşık sorgulardan ayrı bir sınav kuruldu.
+**Düzeltme:** Koşulun iki yanı aynı tabloysa her durumda söylenir; tablo başka yerde bağlıysa önemi ortadır (sorgu-haritasi PR #113). Aynı sınavda 193/195.
+**Kural:** Bir kuralın yakalama oranı kısa örnekle değil, uzun gerçek sorguya hata yerleştirilerek de ölçülür.
+**Koruma:** `sorgu-haritasi/tests/zor-sorgu.test.mjs` (300+ satırlık sorgu, sekiz lehçe, yerleştirilen her hata; her PR'da). ortak: yok: yalnız bu proje SQL join'i çözümler
+**Türdeş:** `git grep -E "cartesianJoin|selfCompare"`: ysfdurak.com@ad777a990e: 1 dosya eşleşti (docs/ogrenme/kitapcik/hata-defteri/2026-12-31-iki-semada-ayni-adli-tabloda-sutun-yanlis-tabloya-baglandi.md) · ysfdurak.github.io@883aef4f56: 0 dosya eşleşti · kiyas@38b6d2d79a: 0 dosya eşleşti · sentetik-veri-atolyesi@3ee50c6831: 0 dosya eşleşti · tesvik-laboratuvari@2ad70545bb: 0 dosya eşleşti · measure-sieve@15931d2789: 0 dosya eşleşti · sirdas@e257551d69: 0 dosya eşleşti · durus-ergonomi@3642e67bc4: 0 dosya eşleşti · video-zaman-etudu@670abf1337: 0 dosya eşleşti · butce-sapmasi-rapor-otomasyonu@6287cbe2aa: 0 dosya eşleşti · kivilcim-zihin-oyunlari@01015d3717: 0 dosya eşleşti · kesit-sql@0e0b413a72: 0 dosya eşleşti · kesit-python@6178d0cbdf: 0 dosya eşleşti · kesit-powerbi@682cdc6630: 0 dosya eşleşti · kesit-istatistik@13f094d0c8: 0 dosya eşleşti · kesit-excel@7e82240139: 0 dosya eşleşti · ingilizce-ogrenme-atolyesi@4ec583b88c: 0 dosya eşleşti · ShiftFlow@d670d94b41: 0 dosya eşleşti · warehouse-decision-lab@29b74115b5: 0 dosya eşleşti · otopano@04d41ebeee: 0 dosya eşleşti · Değerlendirme: eşleşen tek dosya eski bir defter kaydı; SQL join koşulu denetleyen başka proje yok
+**Anahtar:** join, kartezyen, zor sorgu, hata yerleştirme, cartesianJoin
