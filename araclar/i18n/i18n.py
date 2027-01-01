@@ -74,7 +74,7 @@ def _desen_kur():
         sira = [int(p[1:-1]) for p in parcalar if re.fullmatch(r'\{\d+\}', p)]
         desen = ''.join('([\\s\\S]+?)' if re.fullmatch(r'\{\d+\}', p) else re.escape(p) for p in parcalar)
         duz = [p for p in parcalar if not re.fullmatch(r'\{\d+\}', p)]
-        _DESENLER.append((len(''.join(duz)), max(duz, key=len), re.compile('^' + desen + '$'), sira, k))
+        _DESENLER.append((len(''.join(duz)), max(duz, key=len), re.compile('^' + desen + '$'), sira, k, parcalar[::2]))
     _DESENLER.sort(key=lambda d: -d[0])
 
 
@@ -86,55 +86,97 @@ def _ek_sil(v):
     return (m.group(2) + '%' if m.group(1) else m.group(2)) if m else v
 
 
+def _bolunusler(sabit, m):
+    """Kalıbın metne oturabildiği bölünüşler, regexle aynı sırada (önce kısa değer); adım sınırı uzun metinde işi kısa tutar."""
+    ust, out, adim = len(m) - len(sabit[-1]), [], [0]
+
+    def gez(i, bas, deg):
+        if i == len(sabit) - 1:
+            if ust > bas:
+                out.append(deg + [m[bas:ust]])
+            return
+        j = m.find(sabit[i], bas + 1)
+        while 0 <= j < ust and len(out) < 12 and adim[0] < 200:
+            adim[0] += 1
+            gez(i + 1, j + len(sabit[i]), deg + [m[bas:j]])
+            j = m.find(sabit[i], j + 1) if sabit[i] else -1
+    gez(1, len(sabit[0]), [])
+    return out
+
+
 def desen_cevir(metin):
     """Türkçe saklanmış metin (veritabanındaki otomasyon günlüğü, plan maddesi): katalogda aynısı ya da {0}'lı bir
     deseni varsa İngilizcesi; yoksa olduğu gibi (kullanıcının yazdığı metin). Tarayıcıdaki __d() ile aynı kurallar."""
-    if metin is None:
-        return ''
-    m = str(metin)
+    return '' if metin is None else _cevir(str(metin), [400])[0]
+
+
+def _cevir(m, kalan):
+    """(çeviri, açıklanan harf sayısı); kalan: bu çağrıdaki deneme hakkı. Seçim kuralı i18n.js'teki cevir() ile aynı: metnin en
+    çoğunu açıklayan kalıp ve bölünüş; eşitse sabit sözü en başta (ikisi de baştaysa daha uzun) olan ("7. satır: Q1. vardiya: …" satır önekidir)."""
     if _DIL.get() != 'en' or not m:
-        return m
+        return m, 0
     if m in _KATALOG:
-        return _KATALOG[m]
+        return _KATALOG[m], len(m)
     if not re.search(f'[{_HARF}]{{3,}}', m) or len(m) > 2000:
-        return m
-    if m in _ONBELLEK:
-        return _ONBELLEK[m]
+        return m, 0
+    onceki = _ONBELLEK.get(m)   # tek okuma: başka iş parçacığı o arada boşaltabilir
+    if onceki:
+        return onceki
     if not _DESENLER:
         _desen_kur()
-    out = m
-    for _, uzun, desen, sira, k in _DESENLER:
+    out, puan, en_bas = m, 0, 0
+
+    def parca(x):
+        nonlocal puan
+        c = _cevir(x, kalan)
+        puan += c[1]
+        return c[0]
+    for harf, uzun, desen, sira, k, sabit in _DESENLER:
         if uzun and uzun not in m:
             continue
         r = desen.match(m)
         if not r:
             continue
-        args = [None] * (max(sira) + 1)
-        for j, no in enumerate(sira):
-            args[no] = desen_cevir(_ek_sil(r.group(j + 1)))
-        out = bicimle(_KATALOG[k], args)
-        break
+        adaylar = [list(r.groups())]
+        if len(sira) > 1 and kalan[0] > 0:
+            adaylar += _bolunusler(sabit, m)[1:]
+        for b, deg in enumerate(adaylar):
+            if b and kalan[0] <= 0:
+                break
+            kalan[0] -= 1
+            args, n, yer = [None] * (max(sira) + 1), harf, -len(sabit[0]) if sabit[0] else len(deg[0])
+            for no, v in zip(sira, deg):
+                c = _cevir(_ek_sil(v), kalan)
+                args[no] = c[0]
+                # Öteki bölünüşte tek sözcüklü değerin çevirisi sayılmaz: "Hat 2: Konveyör" adı bölünmez
+                if not b or re.search(f'[{_HARF}]{{2}}.*\\s.*[{_HARF}]{{2}}', v):
+                    n += c[1]
+            # İlk uyandan belirgin ölçüde çok şey açıklamayan (≤ 5 harf) kalıp seçilmez; serbest not parçalanmasın
+            if not puan or n > puan + 5 or (n >= puan and yer < en_bas):
+                out, puan, en_bas = bicimle(_KATALOG[k], args), n, yer
+        if kalan[0] <= 0:
+            break
     if out == m:   # sona eklenmiş sayısal ek ("… (3/8)") ya da baştaki ayırıcı ("· …"): gövde ayrıca denenir
         ek = re.fullmatch(r'(·\s+)?([\s\S]*?\S)(\s*\([\d/., %]+\))?', m)
         if ek and (ek.group(1) or ek.group(3)) and ek.group(2) != m:
-            g = desen_cevir(ek.group(2))
+            g = parca(ek.group(2))
             if g != ek.group(2):
                 out = (ek.group(1) or '') + g + (ek.group(3) or '')
     if out == m and re.search(r'\s(→|·)\s', m):   # ayırıcıyla birleşmiş parçalar: "Atandı → Kapalı"
-        parca = re.split(r'(\s(?:→|·)\s)', m)
-        yeni = ''.join(p if i % 2 else desen_cevir(p) for i, p in enumerate(parca))
+        bolum = re.split(r'(\s(?:→|·)\s)', m)
+        yeni = ''.join(p if i % 2 else parca(p) for i, p in enumerate(bolum))
         if yeni != m:
             out = yeni
     if out == m and re.search(_CUMLE_SONU, m):   # art arda eklenmiş cümleler: her cümle ayrı (tarayıcıdaki __d ile aynı)
         cumle = re.split('(' + _CUMLE_SONU + ')', m)
-        yeni = ''.join(desen_cevir(cumle[c] + (cumle[c + 1].strip() if c + 1 < len(cumle) else ''))
+        yeni = ''.join(parca(cumle[c] + (cumle[c + 1].strip() if c + 1 < len(cumle) else ''))
                        + (' ' if c + 1 < len(cumle) else '') for c in range(0, len(cumle), 2))
         if yeni != m:
             out = yeni
     if len(_ONBELLEK) > 5000:
         _ONBELLEK.clear()
-    _ONBELLEK[m] = out
-    return out
+    sonuc = _ONBELLEK[m] = (out, puan if out != m else 0)
+    return sonuc
 
 
 def _sayi(v):
