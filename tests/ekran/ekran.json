@@ -12,9 +12,8 @@
  "ortak_oturum": true,
  "olcek_haric": "[name=F]",
  "yok": {
-  "taslak": "Hesaplayıcılar yazılanı anında hesaplar, saklanan kayıt yok; iletişim formu tek kısa ileti, e-posta programında açılır (mailto).",
+  "taslak": "Hesaplayıcılar yazılanı anında hesaplar, saklanan kayıt yok; iletişim formu tek kısa ileti, e-posta programında açılır (mailto). Yazılırken saklanan kalite araçlarının (FMEA, 8D, 5 neden, tutanak) yenileyince durduğu scripts/test_sayfa_davranisi.py'de (test_kalite_araclari_iki_sekme).",
   "rastgele": "Statik site: durum tutan iş akışı yok; ziyaretçinin değiştirebileceği bir kayıt bulunmuyor.",
-  "iki_sekme": "Site tarayıcıda yalnız tema tercihini (tek değer) tutar; ilerleme ya da kayıt yok.",
   "dil": "TR ve EN ana sayfa bilerek farklı içerik taşır (rehber sayısı, yenilikler listesi); iki dilde ortak sayı (canlı proje) esit bölümünde karşılaştırılır. Öteki sayfaların iki dili ayrı adreslerde."
  },
  "esit": [
@@ -74,6 +73,176 @@
    "diller": [
     "tr"
    ]
+  }
+ ],
+ "iki_sekme": [
+  {
+   "ad": "FMEA: iki sekmede eklenen satırlar",
+   "sayfa": "rehber/fmea-nedir/",
+   "a": [
+    {
+     "yaz": [
+      ".ka [name=hata]",
+      "A 1"
+     ]
+    },
+    {
+     "tikla": ".ka-dugmeler button >> nth=0"
+    },
+    {
+     "yaz": [
+      ".ka [name=hata]",
+      "A 2"
+     ]
+    },
+    {
+     "tikla": ".ka-dugmeler button >> nth=0"
+    }
+   ],
+   "b": [
+    {
+     "yaz": [
+      ".ka [name=hata]",
+      "B 1"
+     ]
+    },
+    {
+     "tikla": ".ka-dugmeler button >> nth=0"
+    }
+   ],
+   "kontrol": "() => { const l = JSON.parse(localStorage.getItem('ka-rpn-v1') || '[]').map(r => r.hata).sort().join(', '); return l === 'A 1, A 2, B 1' && document.querySelectorAll('.ka-onlem').length === 3 || 'kayıtta: ' + l }"
+  },
+  {
+   "ad": "Tutanak: iki sekmede eklenen aksiyonlar",
+   "sayfa": "rehber/toplanti-tutanagi-nasil-yazilir/",
+   "a": [
+    {
+     "yaz": [
+      ".ka-aksiyon-gir input >> nth=0",
+      "A işini müşteriye yaz"
+     ]
+    },
+    {
+     "tikla": ".ka-dugmeler button >> nth=0"
+    }
+   ],
+   "b": [
+    {
+     "yaz": [
+      ".ka-aksiyon-gir input >> nth=0",
+      "B işini depoya yaz"
+     ]
+    },
+    {
+     "tikla": ".ka-dugmeler button >> nth=0"
+    }
+   ],
+   "kontrol": "() => { const l = (JSON.parse(localStorage.getItem('ka-tutanak-v1') || '{}').aksiyonlar || []).map(r => r.is); return l.length === 2 || 'kayıtta: ' + l.join(', ') }"
+  },
+  {
+   "ad": "Tutanak: gündem ve toplantı adı",
+   "sayfa": "rehber/toplanti-tutanagi-nasil-yazilir/",
+   "a": [
+    {
+     "yaz": [
+      ".ka-govde :is(input[type=text], textarea) >> nth=7",
+      "A sekmesi"
+     ]
+    }
+   ],
+   "b": [
+    {
+     "yaz": [
+      ".ka-govde :is(input[type=text], textarea) >> nth=0",
+      "B sekmesi"
+     ]
+    }
+   ],
+   "kontrol": "() => { const v = JSON.parse(localStorage.getItem('ka-tutanak-v1') || '{}'); return v.gundem === 'A sekmesi' && v.ad === 'B sekmesi' || 'kayıtta: ' + JSON.stringify(v) }"
+  },
+  {
+   "ad": "8D: ayrı adımlar",
+   "sayfa": "rehber/8d-nedir/",
+   "a": [
+    {
+     "yaz": [
+      ".ka-govde :is(input[type=text], textarea) >> nth=3",
+      "A sekmesi"
+     ]
+    }
+   ],
+   "b": [
+    {
+     "yaz": [
+      ".ka-govde :is(input[type=text], textarea) >> nth=5",
+      "B sekmesi"
+     ]
+    }
+   ],
+   "kontrol": "() => { const v = JSON.parse(localStorage.getItem('ka-8d-v1') || '{}'); return v.D2 === 'A sekmesi' && v.D4 === 'B sekmesi' || 'kayıtta: ' + JSON.stringify(v) }"
+  },
+  {
+   "ad": "8D (EN)",
+   "sayfa": "../en/guides/8d-problem-solving/",
+   "a": [
+    {
+     "yaz": [
+      ".ka-govde :is(input[type=text], textarea) >> nth=3",
+      "A sekmesi"
+     ]
+    }
+   ],
+   "b": [
+    {
+     "yaz": [
+      ".ka-govde :is(input[type=text], textarea) >> nth=5",
+      "B sekmesi"
+     ]
+    }
+   ],
+   "kontrol": "() => { const v = JSON.parse(localStorage.getItem('ka-8d-en-v1') || '{}'); return v.D2 === 'A sekmesi' && v.D4 === 'B sekmesi' || 'kayıtta: ' + JSON.stringify(v) }"
+  },
+  {
+   "ad": "5 Neden: problem ve dal",
+   "sayfa": "rehber/5-neden-balik-kilcigi/",
+   "a": [
+    {
+     "yaz": [
+      ".ka-govde :is(input[type=text], textarea) >> nth=0",
+      "A sekmesi"
+     ]
+    }
+   ],
+   "b": [
+    {
+     "yaz": [
+      ".ka-govde :is(input[type=text], textarea) >> nth=2",
+      "B sekmesi"
+     ]
+    }
+   ],
+   "kontrol": "() => { const v = JSON.parse(localStorage.getItem('ka-5neden-v1') || '{}'); return v.problem === 'A sekmesi' && v.makine === 'B sekmesi' || 'kayıtta: ' + JSON.stringify(v) }"
+  },
+  {
+   "ad": "5 Neden (EN)",
+   "sayfa": "../en/guides/fishbone-5-whys/",
+   "a": [
+    {
+     "yaz": [
+      ".ka-govde :is(input[type=text], textarea) >> nth=0",
+      "A sekmesi"
+     ]
+    }
+   ],
+   "b": [
+    {
+     "yaz": [
+      ".ka-govde :is(input[type=text], textarea) >> nth=2",
+      "B sekmesi"
+     ]
+    }
+   ],
+   "kontrol": "() => { const v = JSON.parse(localStorage.getItem('ka-5neden-v1-en') || '{}'); return v.problem === 'A sekmesi' && v.makine === 'B sekmesi' || 'kayıtta: ' + JSON.stringify(v) }"
   }
  ],
  "duzen": [
