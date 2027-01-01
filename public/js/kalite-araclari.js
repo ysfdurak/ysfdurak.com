@@ -17,8 +17,66 @@
     return n;
   }
   var EN = /^en/i.test(document.documentElement.lang || ''), D = function (t, e) { return EN ? e : t; };   // İngilizcesi olan araçlar: 5neden, 8d
-  function oku(anahtar) { try { return JSON.parse(localStorage.getItem(anahtar) || 'null'); } catch (e) { return null; } }
-  function yaz(anahtar, v) { try { localStorage.setItem(anahtar, JSON.stringify(v)); } catch (e) { /* gizli mod: sessizce geç */ } }
+  // ---------- kayıt: aynı araç iki sekmede açıkken ikisinin yazdığı da kalır (31 Aralık 2026) ----------
+  // Araç kaydı yalnız açılışta okuyup sonra bütününü yazıyordu; ikinci sekmede eklenen tek satır birincinin bütün tablosunu siliyordu.
+  // Şimdi yazmadan önce depo okunur ve üç hâl birleştirilir: baz (son görülen depo), benim, depo. Yalnız burada değişen alan yazılır;
+  // satırlar kimlikle (_k) eşlenir. Burada ya da orada silinen satır bazda vardır, geri gelmez.
+  function kopya(v) { return v == null ? v : JSON.parse(JSON.stringify(v)); }
+  function iz(v) { return JSON.stringify(v == null || v === '' || v === false || (Array.isArray(v) && !v.length) ? '' : v); }
+  function yeniKimlik() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  // Kimliksiz eski satır kimliğini içeriğinden alır: iki sekme aynı eski kayda aynı kimliği verir.
+  function kimlikle(liste) {
+    var gorulen = {};
+    (liste || []).forEach(function (r) {
+      if (!r || typeof r !== 'object' || r._k) return;
+      var m = JSON.stringify(r), h = 7; for (var i = 0; i < m.length; i++) h = (h * 31 + m.charCodeAt(i)) >>> 0;
+      gorulen[h] = (gorulen[h] || 0) + 1; r._k = 'e' + h.toString(36) + '-' + gorulen[h];
+    });
+    return liste;
+  }
+  function satirlari(v) { if (Array.isArray(v)) kimlikle(v); else if (v && Array.isArray(v.aksiyonlar)) kimlikle(v.aksiyonlar); return v; }
+  function birlestir(baz, benim, depo) {
+    if (iz(benim) === iz(baz)) return depo;
+    if (iz(depo) === iz(baz) || iz(depo) === iz(benim)) return benim;
+    var d3 = [baz, benim, depo], nesne = function (v) { return v && typeof v === 'object'; };
+    if (d3.some(Array.isArray)) {
+      d3 = d3.map(function (v) { return Array.isArray(v) ? v : []; });
+      if (d3.some(function (l) { return l.some(nesne); })) {
+        var ara = d3.map(function (l) { var m = {}; l.forEach(function (r) { m[r._k] = r; }); return m; });
+        return d3[2].filter(function (r) { return ara[1][r._k] || !ara[0][r._k]; }).map(function (r) {
+          var b = ara[1][r._k]; if (!b) return r;
+          var y = birlestir(ara[0][r._k], b, r); Object.keys(b).forEach(function (k) { if (!(k in y)) delete b[k]; }); return Object.assign(b, y);   // ekrandaki satır nesnesi korunur
+        }).concat(d3[1].filter(function (r) { return !ara[0][r._k] && !ara[2][r._k]; }));
+      }
+      var u = []; for (var i = 0; i < Math.max(d3[1].length, d3[2].length); i++) u.push(birlestir(d3[0][i], d3[1][i], d3[2][i]) || '');
+      return u;
+    }
+    if (nesne(benim) && nesne(depo)) {
+      var y = {}; Object.keys(depo).concat(Object.keys(benim)).forEach(function (k) { if (!(k in y)) { var v = birlestir((baz || {})[k], benim[k], depo[k]); if (v !== undefined) y[k] = v; } });
+      return y;
+    }
+    return benim;
+  }
+  // al: ekrandaki veri; koy(veri): öteki sekmeden gelenle birleşmiş veriyi ekrana koyar.
+  function ortakKayit(anahtar, al, koy) {
+    // Okunamayan depo (gizli mod) undefined döner: silinmiş sayılmaz, ekrandaki veri durur.
+    function depodan() { var m; try { m = localStorage.getItem(anahtar); } catch (e) { return undefined; } try { return satirlari(JSON.parse(m || 'null')); } catch (e) { return null; } }
+    var baz = kopya(depodan());
+    window.addEventListener('storage', function (e) {
+      if (e.key !== null && e.key !== anahtar) return;
+      var d = depodan(); if (d === undefined) return;
+      var y = birlestir(baz, satirlari(al()), kopya(d)); baz = d; koy(y);
+    });
+    return {
+      ilk: kopya(baz),
+      yaz: function () {
+        var v = satirlari(al()), once = iz(v), d = depodan(), y = d === undefined ? v : birlestir(baz, v, kopya(d));
+        try { localStorage.setItem(anahtar, JSON.stringify(y)); baz = kopya(y); } catch (e) { if (d !== undefined) baz = d; /* gizli mod ya da dolu depo: sessizce geç */ }
+        if (iz(y) !== once) koy(y);
+      }
+    };
+  }
+  function degerKoy(girdi, v) { if (girdi.value !== v) girdi.value = v; }   // aynıysa dokunma: imleç yerinde kalsın
   function csvIndir(ad, satirlar) {
     var metin = '﻿' + satirlar.map(function (s) {
       return s.map(function (h) { h = String(h == null ? '' : h); if (/^[=+\-@\t\r]/.test(h)) h = "'" + h; /* Excel formül olarak çalıştırmasın */ return (EN ? /[,"\n]/ : /[;"\n]/).test(h) ? '"' + h.replace(/"/g, '""') + '"' : h; }).join(EN ? ',' : ';');
@@ -78,7 +136,7 @@
   }
   function rpnAraci(kok) {
     var ANAHTAR = 'ka-rpn-v1';
-    var satirlar = oku(ANAHTAR) || [];
+    var kayit = ortakKayit(ANAHTAR, function () { return satirlar; }, function (v) { satirlar = v || []; ciz(); }), satirlar = kayit.ilk || [];
     var govde = kabuk(kok, 'FMEA hesaplayıcı', 'Bir hata türünü puanla, RPN\'i ve önceliği gör, satırları tabloya ekle.');
     var g = {};
     function secim(ad) {
@@ -117,30 +175,40 @@
     function ekle() {
       if (!g.hata.value.trim()) { g.hata.focus(); g.hata.setAttribute('aria-invalid', 'true'); return; }
       g.hata.removeAttribute('aria-invalid');
-      satirlar.push({ adim: g.adim.value.trim(), hata: g.hata.value.trim(), etki: g.etki.value.trim(), s: +g.s.value, neden: g.neden.value.trim(), o: +g.o.value, kontrol: g.kontrol.value.trim(), d: +g.d.value });
+      satirlar.push({ _k: yeniKimlik(), adim: g.adim.value.trim(), hata: g.hata.value.trim(), etki: g.etki.value.trim(), s: +g.s.value, neden: g.neden.value.trim(), o: +g.o.value, kontrol: g.kontrol.value.trim(), d: +g.d.value });
       ['adim', 'hata', 'etki', 'neden', 'kontrol'].forEach(function (k) { g[k].value = ''; });
       kaydet(); g.adim.focus();
     }
     function sirali() { return satirlar.map(function (r, i) { return { r: r, i: i, rpn: r.s * r.o * r.d }; }).sort(function (a, b) { return b.rpn - a.rpn || b.r.s - a.r.s; }); }
-    function kaydet() { yaz(ANAHTAR, satirlar); ciz(); }
+    function kaydet() { kayit.yaz(); ciz(); }
     function yeniRpn(r) { return r.ys && r.yo && r.yd ? r.ys * r.yo * r.yd : ''; }
     function yeniPuan(r) { return r.ys || r.yo || r.yd ? [r.ys, r.yo, r.yd].map(function (p) { return p || '–'; }).join(' · ') : ''; }
     // Her satırın altında: önlem, sorumlu, termin ve önlem sonrası puanlar. Yazarken tablo yeniden çizilmez (odak kaybolmasın).
     function onlemSatiri(r) {
       var ozetEl = el('summary');
       function basla() { var n = yeniRpn(r); ozetEl.textContent = r.onlem ? 'Önlem: ' + r.onlem + ' · ' + (r.sorumlu || 'sorumlu yok') + ' · ' + (trTarih(r.termin) || 'termin yok') + (n ? ' · yeni RPN ' + n : '') : 'Önlem, sorumlu, termin ve yeni puan ekle'; }
-      function girdi(ad, tur, uz) { var i = el('input', { type: tur, name: ad, maxlength: String(uz || 160) }); i.value = r[ad] || ''; i.addEventListener('input', function () { r[ad] = i.value; yaz(ANAHTAR, satirlar); basla(); }); return i; }
+      function girdi(ad, tur, uz) { var i = el('input', { type: tur, name: ad, maxlength: String(uz || 160) }); i.value = r[ad] || ''; i.addEventListener('input', function () { r[ad] = i.value; kayit.yaz(); basla(); }); return i; }
       function puan(ad, kaynak) {
         var s = el('select', { name: ad }, [el('option', { value: '', text: 'Henüz yok' })].concat(OLCEK[kaynak].map(function (t, i) { return el('option', { value: String(i + 1), text: t }); })));
-        s.value = r[ad] ? String(r[ad]) : ''; s.addEventListener('change', function () { r[ad] = +s.value || ''; yaz(ANAHTAR, satirlar); basla(); }); return s;
+        s.value = r[ad] ? String(r[ad]) : ''; s.addEventListener('change', function () { r[ad] = +s.value || ''; kayit.yaz(); basla(); }); return s;
       }
       basla();
-      return el('tr', { class: 'ka-onlem' }, [el('td', { colspan: '6' }, [el('details', null, [ozetEl, el('div', { class: 'ka-izgara' }, [
+      return el('tr', { class: 'ka-onlem', 'data-k': r._k || '' }, [el('td', { colspan: '6' }, [el('details', null, [ozetEl, el('div', { class: 'ka-izgara' }, [
         alan('Önlem', girdi('onlem', 'text', 200)), alan('Sorumlu', girdi('sorumlu', 'text', 60)), alan('Termin', girdi('termin', 'date')),
         alan('Yeni şiddet (Ş)', puan('ys', 's')), alan('Yeni olasılık (O)', puan('yo', 'o')), alan('Yeni saptanabilirlik (S)', puan('yd', 'd'), 'Yeni puanları önlem uygulanıp etkisi görülünce gir.')
       ])])])]);
     }
+    // Öteki sekme yazınca tablo yeniden çizilir: açık önlem satırı ve yazılan alan yerinde kalır.
     function ciz() {
+      var acik = [].map.call(tabloKap.querySelectorAll('details[open]'), function (e) { return e.closest('tr').getAttribute('data-k'); });
+      var o = tabloKap.contains(document.activeElement) && document.activeElement.closest('.ka-onlem') ? document.activeElement : null, ok = o && [o.closest('tr').getAttribute('data-k'), o.name];
+      tabloyuCiz();
+      [].forEach.call(tabloKap.querySelectorAll('.ka-onlem'), function (tr) {
+        var k = tr.getAttribute('data-k'); if (acik.indexOf(k) >= 0) tr.querySelector('details').open = true;
+        if (ok && ok[0] === k && ok[1]) tr.querySelector('[name="' + ok[1] + '"]').focus();
+      });
+    }
+    function tabloyuCiz() {
       if (!satirlar.length) { tabloKap.replaceChildren(el('p', { class: 'ka-bos', text: 'Henüz satır yok. Yukarıdan bir hata türü ekle ya da örneği yükle.' })); return; }
       var tb = el('tbody');
       sirali().forEach(function (x) {
@@ -196,7 +264,8 @@
   if (EN) ADIMLAR = ADIMLAR_EN;
   function sekizDAraci(kok) {
     var ANAHTAR = D('ka-8d-v1', 'ka-8d-en-v1');   // iki dilin taslağı karışmasın
-    var veri = oku(ANAHTAR) || {};
+    var kayit = ortakKayit(ANAHTAR, function () { var v = { baslik: baslik.value }; ADIMLAR.forEach(function (a) { v[a[0]] = kutular[a[0]].value; }); return v; },
+      function (v) { v = v || {}; degerKoy(baslik, v.baslik || ''); ADIMLAR.forEach(function (a) { degerKoy(kutular[a[0]], v[a[0]] || ''); }); ciz(); }), veri = kayit.ilk || {};
     var govde = kabuk(kok, D('8D formu', '8D worksheet'), D('Kendi sorununla adımları doldur; eksik ya da riskli adımları form uyarır.', 'Fill in the steps for your own problem; the worksheet flags steps that are missing or risky.'));
     var baslik = el('input', { type: 'text', maxlength: '120', placeholder: D('ör. Cam ve seramikte hasarlı koli şikâyeti', 'e.g. Damaged-parcel complaints on glass and ceramics') });
     baslik.value = veri.baslik || '';
@@ -227,9 +296,7 @@
       if (dolu('D6') && !/\d/.test(kutular.D6.value)) u.push(D('D6\'da sayı yok: D2\'deki ölçüyle karşılaştırın.', 'D6 has no number: compare against the measure in D2.'));
       return u;
     }
-    function kaydet() {
-      var v = { baslik: baslik.value }; ADIMLAR.forEach(function (a) { v[a[0]] = kutular[a[0]].value; }); yaz(ANAHTAR, v); ciz();
-    }
+    function kaydet() { kayit.yaz(); ciz(); }
     function ciz() {
       var n = ADIMLAR.filter(function (a) { return dolu(a[0]); }).length, u = uyarilar();
       durum.replaceChildren(el('span', { class: 'ka-rpn', text: n + D(' / 9 adım dolu', ' / 9 steps filled in') }));
@@ -265,7 +332,7 @@
   };
   function besNedenAraci(kok) {
     var ANAHTAR = 'ka-5neden-v1' + D('', '-en'), BK = D('Balık kılçığı', 'Fishbone');
-    var veri = oku(ANAHTAR) || { zincir: [] };
+    var kayit = ortakKayit(ANAHTAR, function () { return veri; }, function (v) { veri = v || { zincir: [] }; doldur(true); }), veri = kayit.ilk || { zincir: [] };
     var govde = kabuk(kok, D('Balık kılçığı ve 5 Neden', 'Fishbone and 5 Whys'), D('Olası nedenleri altı dala yaz, en güçlü olandan "neden?" diye sorarak kök nedene in.', 'Write possible causes on six branches, then ask why from the strongest one down to the root cause.'));
     var g = {};
     g.problem = el('input', { type: 'text', maxlength: '140', placeholder: D('ör. 3 numaralı makine bu ay 4 kez durdu', 'e.g. Machine 3 stopped 4 times this month') });
@@ -309,9 +376,10 @@
     function etiketle() {
       sorular.forEach(function (q, i) { var once = i === 0 ? (g.problem.value.trim() || 'Problem') : (sorular[i - 1].inp.value.trim() || '…'); q.soru.textContent = D('Neden: ' + once + '?', 'Why: ' + once + '?'); });
     }
-    function zincirCiz() {
+    function zincirCiz(yerinde) {   // yerinde: öteki sekmeden geldi, yazılan kutu yeniden kurulmaz
+      var n = Math.max(5, veri.zincir.length, yerinde ? sorular.length : 0);
+      if (yerinde && n === sorular.length) { sorular.forEach(function (q, i) { degerKoy(q.inp, veri.zincir[i] || ''); }); etiketle(); return; }
       zincirKap.replaceChildren(); sorular = [];
-      var n = Math.max(5, veri.zincir.length);
       for (var i = 0; i < n; i++) yeniSoru(veri.zincir[i]);
       etiketle();
     }
@@ -340,16 +408,16 @@
       if (k && veri.dogrulandi && !veri.onlem) durum.appendChild(el('span', { class: 'ka-rozet orta', text: D('Önlem boş: kök nedeni ortadan kaldıracak önlemi yaz.', 'No countermeasure yet: write what will remove the root cause.') }));
       if (k && veri.dogrulandi && veri.onlem && n >= 3) durum.appendChild(el('span', { class: 'ka-rozet dusuk', text: D('Doğrulanmış kök neden ve önlem hazır. Önlemden sonra aynı ölçüye tekrar bak.', 'Verified root cause and countermeasure ready. Check the same measure again afterwards.') }));
     }
-    function doldur() {
-      ['problem', 'kanit', 'onlem'].concat(DALLAR.map(function (d) { return d[0]; })).forEach(function (k) { g[k].value = veri[k] || ''; });
+    function doldur(yerinde) {
+      ['problem', 'kanit', 'onlem'].concat(DALLAR.map(function (d) { return d[0]; })).forEach(function (k) { degerKoy(g[k], veri[k] || ''); });
       g.dogrulandi.checked = !!veri.dogrulandi; veri.zincir = veri.zincir || [];
-      zincirCiz(); semaCiz(); durumCiz();
+      zincirCiz(yerinde === true); semaCiz(); durumCiz();
     }
     function kaydet() {
       ['problem', 'kanit', 'onlem'].concat(DALLAR.map(function (d) { return d[0]; })).forEach(function (k) { veri[k] = g[k].value; });
       veri.dogrulandi = g.dogrulandi.checked;
       while (veri.zincir.length && !veri.zincir[veri.zincir.length - 1]) veri.zincir.pop();
-      yaz(ANAHTAR, veri); semaCiz(); durumCiz();
+      kayit.yaz(); semaCiz(); durumCiz();
     }
     Object.keys(g).forEach(function (k) { g[k].addEventListener(k === 'dogrulandi' ? 'change' : 'input', kaydet); });
     g.problem.addEventListener('input', function () { etiketle(); });
@@ -391,7 +459,7 @@
   function trTarih(iso) { if (!iso) return ''; var p = iso.split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : iso; }
   function tutanakAraci(kok) {
     var ANAHTAR = 'ka-tutanak-v1';
-    var veri = oku(ANAHTAR) || { aksiyonlar: [] };
+    var kayit = ortakKayit(ANAHTAR, function () { return veri; }, function (v) { veri = v || {}; veri.aksiyonlar = veri.aksiyonlar || []; doldur(); }), veri = kayit.ilk || { aksiyonlar: [] };
     veri.aksiyonlar = veri.aksiyonlar || [];
     var govde = kabuk(kok, 'Toplantı tutanağı', 'Bilgileri doldur, kararları ve aksiyonları yaz; tutanağı yazdır ya da e-posta metni olarak kopyala.');
     var g = {};
@@ -454,7 +522,7 @@
     }
     function bugun() { return yerelIso(new Date()); }
     function ekle() {
-      var x = { is: a.is.value.trim(), sorumlu: a.sorumlu.value.trim(), termin: a.termin.value, durum: 'Açık' };
+      var x = { _k: yeniKimlik(), is: a.is.value.trim(), sorumlu: a.sorumlu.value.trim(), termin: a.termin.value, durum: 'Açık' };
       var sorun = [isSorunu(x.is), sorumluSorunu(x.sorumlu), x.termin ? '' : 'Termin boş: "en kısa sürede" bir tarih değildir.'].filter(Boolean);
       if (!x.is) { uyari.replaceChildren(el('span', { class: 'ka-rozet orta', text: 'Önce işi yaz.' })); a.is.focus(); return; }
       veri.aksiyonlar.push(x);
@@ -496,12 +564,12 @@
     }
     // Aksiyonlar Pusula demosuna adresin # kısmında gider: # kısmı sunucuya gönderilmez, Pusula onay penceresi açar.
     function pusulaAdresi() {
-      var yuk = JSON.stringify({ ad: veri.ad || '', tarih: veri.tarih || '', aksiyonlar: veri.aksiyonlar.slice(0, 30) });
+      var yuk = JSON.stringify({ ad: veri.ad || '', tarih: veri.tarih || '', aksiyonlar: veri.aksiyonlar.slice(0, 30).map(function (x) { return { is: x.is, sorumlu: x.sorumlu, termin: x.termin, durum: x.durum }; }) });
       var b = ''; new TextEncoder().encode(yuk).forEach(function (x) { b += String.fromCharCode(x); });
       return 'https://ysfdurak.github.io/pusula-is-takip/#tutanak=' + btoa(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     }
-    function doldur() { ALANLAR.forEach(function (k) { g[k].value = veri[k] || ''; }); ciz(); }
-    function kaydet() { ALANLAR.forEach(function (k) { veri[k] = g[k].value; }); yaz(ANAHTAR, veri); ciz(); }
+    function doldur() { ALANLAR.forEach(function (k) { degerKoy(g[k], veri[k] || ''); }); ciz(); }
+    function kaydet() { ALANLAR.forEach(function (k) { veri[k] = g[k].value; }); kayit.yaz(); ciz(); }
     ALANLAR.forEach(function (k) { g[k].addEventListener('input', kaydet); });
     a.is.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); ekle(); } });
     function satirlar() { return (veri.gundem || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean); }
