@@ -1,0 +1,12 @@
+<!-- bolum: Claude'un çalışma ortamı -->
+### İşlev doğrudan çağrılarak ölçüldü, dosya yükleyen gerçek akışta sonuç başkaydı
+**Etiket:** proje=otopano · tarih=2026-12-26 · ciddiyet=orta · bulan=claude · uygulanir=claude-ortami
+**Nerede:** Otopano eşleşme kontrolünün tarayıcı ölçümü, 26 Aralık 2026
+**Ne oldu:** Claude tarayıcı sürümünün eşleşme işlevini sayfa içinden elle kurduğu sütunlarla çağırıp kullanıcıya “tarih yazımı farkını tarayıcı da bulamıyor, 150 durumda 0” ve “barkodda 120'de 111” diye bildirdi. Aynı durumlar iki dosya yüklenerek denenince tarayıcının bunları okurken zaten eşleştirdiği görüldü: metin yazılmış tarihi tarihe, metin yazılmış sayıyı sayıya kendisi çeviriyor, eşleşme ekranına fark gelmiyor. Bildirilen iki sayı gerçek kullanımda görülmeyecek bir durumu ölçmüştü.
+**Kök neden:** İşlev, dosya okuma adımı atlanarak çağrıldı; sütunların türü elle “metin” verildi. Eklenti hücreye dokunmadan çalıştığı için orada bu ölçüm doğruydu, aynı düzenek tarayıcıya da uygulandı. Ürünün iki sürümü aynı kuralı taşısa da girdiyi farklı yerden alıyor.
+**Nasıl yakalandı:** Düzeltmeye başlamadan önce aynı durumlar gerçek yükleme akışıyla (iki dosya, yüklenen modelden okuma) yinelendi; sütun türleri `date` ve `id` çıktı, eşleşmeyen satır kalmadı.
+**Düzeltme:** Kullanıcıya verilen sonuç düzeltildi. Otopano'nun eşleşme sınaması iki bölümlü yazıldı: işlev düzeyi (eklentiyle ortak durumlar) ve dosya yükleyen gerçek akış; ikisi ayrı ayrı raporlanıyor.
+**Kural:** Bir ekranın “buluyor” ya da “bulamıyor” sonucu kullanıcının geçtiği yoldan ölçülür: dosya yüklenir, sonuç yüklenen modelden ya da ekrandan okunur. İç işlevi doğrudan çağıran ölçüm yalnız “kural şunu yapıyor” diye yazılır ve gerçek akıştaki karşılığıyla birlikte verilir. İki sürümlü üründe her sürüm kendi girdisiyle ölçülür.
+**Koruma:** iş akışı: `docs/KONTROL_LISTESI.md` 32. madde (deneme kullanıcının geçtiği yoldan yapılır). Otomatikleşmiyor: hangi yolun ölçüldüğü rapor yazılırken verilen bir karar. ortak: yok: ölçümü yapan Claude oturumu, depo kodu değil.
+**Türdeş:** Aynı gün yapılan toplam denetimi ve eşleşme ölçümlerinin (194 ve 36 dosya) tarayıcı yarısı da işlev düzeyindeydi; ad ve kod sütunları okurken çevrilmediği için sonuç değişmiyor, tarih içeren durum o kümelerde yoktu. Öteki projelerde bakılmadı; açık.
+**Anahtar:** işlev düzeyi, gerçek akış, dosya yükleme, uçtan uca, ölçüm, tarayıcı, eklenti, okurken çevirme, tarih, Otopano
