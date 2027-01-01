@@ -1,0 +1,12 @@
+<!-- bolum: Ürün ve iş mantığı -->
+### Sırada bekleyen kayıt, öteki sekmede eklenen departmanı uyarısız sildi
+**Etiket:** proje=ivme-oneri-kaizen · tarih=2027-01-01 · ciddiyet=yuksek · bulan=ajan · uygulanir=vps,worker
+**Nerede:** ivme-oneri-kaizen `app/otomatik-kayit.tsx`, `lib/sirada.ts`
+**Ne oldu:** Lokasyon kaydı sürerken "Uygula"ya basıldı. O arada öteki sekme departman ekledi. Bekleyen eski organizasyon 200 ile yazıldı, departman gitti. "Uygula" için olanı yayına çıkmadan bulundu; 409 sonrası yeniden denemedeki aynı kalıp ana daldaydı.
+**Kök neden:** Bekleyen kayıt basıldığı andaki içerikle, ama gönderildiği andaki sürümle gidiyordu. Sürüm denetimi bu yüzden eski içeriği tanımadı.
+**Nasıl yakalandı:** "Uygula" sıraya alındıktan sonraki bağımsız denetimde, araya öteki sekmenin kaydı sokularak.
+**Düzeltme:** ivme-oneri-kaizen#161: beklerken kayıt değiştiyse "Uygula" gönderilmez; taslak yeni kayıtla birleşir, ekran söyler, kişi yeniden uygular. Kendiliğinden kaydedilen listeler birleşip gider.
+**Kural:** Bekletilen ya da yeniden denenen yazmada içerik ile sürüm aynı andan gelir. Beklerken kayıt değiştiyse gönderilmez ya da birleştirilir; yalnız sürüm yenilenmez.
+**Koruma:** `ivme-oneri-kaizen/tests/sirada.test.ts`, `ivme-oneri-kaizen/tests/ekran/kayit_kaybi_testi.py`, `ivme-oneri-kaizen/tests/bozma.json` › bekleyen-kayit
+**Türdeş:** Çakışma yanıtından (409) sonra yeniden yazan istemci kodu arandı; içerik ile sürümün aynı andan gelip gelmediğine bakıldı (kod okundu). `git grep -E "(durum|status) ?[!=]== ?409"`: ysfdurak.com@c460ad163e: 0 dosya eşleşti · aday_atolyesi@46b9f9460d: 2 dosya eşleşti (yalnız hesaptaki kayıt kendi gönderdiğiyse yeniden gönderir, başkasınınsa durup sorar; teslimde yeniden göndermez) · pusula-is-takip@31cee8fae0: 2 dosya eşleşti (güncel kaydı okur, değişikliği onunla birleştirir ve o kaydın sürümüyle gönderir; çakışan alanı kişiye sorar) · destek-merkezi@95b5b77901: 1 dosya eşleşti (yeniden göndermez, güncel kaydı gösterir ve kararı kişiye bırakır) · diyalog-atolyesi@2ecc7c54a6: 0 dosya eşleşti · termin-olasiligi@ed9e8c8cc9: 0 dosya eşleşti · nabiz@106ed62e71: 0 dosya eşleşti · zimmet@874989d73c: 0 dosya eşleşti · kalkan@45b3c1d7d6: 0 dosya eşleşti · emanet@dc4ada0188: 1 dosya eşleşti (yeniden göndermez, iki cevabı yan yana gösterir) · ariza-defteri@240ca2d531: 0 dosya eşleşti · nabiz-analiz@4d4fe7c132: 0 dosya eşleşti
+**Anahtar:** sıra, bekleyen kayıt, yeniden deneme, sürüm, 409, üzerine yazma, iki sekme
