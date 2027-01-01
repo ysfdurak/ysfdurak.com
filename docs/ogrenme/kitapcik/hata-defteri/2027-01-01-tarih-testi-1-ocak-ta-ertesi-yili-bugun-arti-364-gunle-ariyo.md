@@ -1,0 +1,12 @@
+<!-- bolum: Ürün ve iş mantığı -->
+### Tarih testi 1 Ocak'ta ertesi yılı bugün artı 364 günle arıyordu
+**Etiket:** proje=destek-merkezi · tarih=2027-01-01 · ciddiyet=orta · bulan=claude · uygulanir=vps
+**Nerede:** destek-merkezi `tests/yuk/test_senaryo.py` › `test_m11_m67_m80_m84_liste_yili_suresi_ve_tarih_bicimi`
+**Ne oldu:** Test "ertesi yılın kaydı listede yılıyla yazılır" kuralını bugün + 364 gün ileri tarihli kayıtla deniyordu. 1 Ocak 2027'de bu tarih aynı yılın 31 Aralık'ı oldu; test "2027" aradı, ekranda doğru olarak yılsız "31 Ara" vardı ve Ajan iş akışı kırmızıya döndü. Uygulama doğruydu, test yılın tek gününde yanlış şeyi bekliyordu.
+**Kök neden:** "Bir yıl ileri" 364 gün sayıldı; yılın ilk gününde 364 gün sonrası hâlâ aynı yıl. Test yazıldığı gün (Aralık) bu sınır görünmüyordu.
+**Nasıl yakalandı:** Ocak 2027 portföy turunda kurum kipi PR testi eklenirken (destek-merkezi PR'ı) CI'daki Ajan işi 1 Ocak'ta düştü.
+**Düzeltme:** 1 Ocak'ta 365 gün kullanılıyor (`FUTURE_DAYS` sınırı dahil); o gün ertesi yıla ulaşılamadığı için aynı yılın kaydının yılsız gösterildiği denetleniyor. Düzeltme destek-merkezi'nin kurum kipi test PR'ıyla gelir.
+**Kural:** "Bir yıl sonra" gibi takvim sınırına dayanan test tarihi gün sayısıyla değil takvimle kurulur; test tarihi sabitlenmiyorsa 31 Aralık, 1 Ocak ve 29 Şubat'ta da doğru beklenti kurduğu denenir (zaman matrisi aynı anları tarayıcıda dener).
+**Koruma:** `tests/yuk/test_senaryo.py`'deki test düzeltmesiyle birlikte kendisi koruma: her PR'da Ajan iş akışında koşar, yılın ilk günü dalı ayrı denetlenir. ortak: yok: testteki tarih aritmetiğinin hangi takvim varsayımını taşıdığı taramayla ayırt edilemiyor; ortak zaman matrisi (sablonlar/ekran-testleri/zaman_matrisi.py) yıl sonu ve yılbaşı anlarını her projede dener
+**Türdeş:** `git grep -E "(\+|timedelta\(days=|days: ?)36[45]\b|36[45] ?\* ?(24|86400)"`: ysfdurak.com@092a0d161a: 0 dosya eşleşti · pusula-is-takip@17ed1205a5: 0 dosya eşleşti · diyalog-atolyesi@45a9ae4613: 0 dosya eşleşti · termin-olasiligi@05051ea6ad: 0 dosya eşleşti · nabiz@23496a5cc7: 0 dosya eşleşti · zimmet@9dc31eab4f: 0 dosya eşleşti · kalkan@3f6cc98690: 1 dosya eşleşti (tests/yontem.test.js), uygun: 365 günlük termin yalnız veri kuruyor, yıl gösterimi beklemiyor · emanet@6e815a29b6: 0 dosya eşleşti · ariza-defteri@eea2d759de: 0 dosya eşleşti · nabiz-analiz@4d4fe7c132: 0 dosya eşleşti
+**Anahtar:** tarih, yıl sınırı, 1 Ocak, 364 gün, test tarihi, takvim
