@@ -73,12 +73,6 @@
       "yuk": [
         "ivme"
       ],
-      "muaf": {
-        "ajan": {
-          "gerekce": "İvme'nin tarayıcı senaryosu (tests/yuk/senaryo.py) henüz yok; k6 yükü var",
-          "bitis": "2027-01-31"
-        }
-      },
       "surumler": [
         "tarayıcı",
         "telefon (PWA)",
@@ -114,13 +108,7 @@
         "durum": "hazir",
         "not": "Release kurulum kiti (2026-12-09): KURULUM.md, kurum kipi, imaj/paket arşivi ve SHA256SUMS"
       },
-      "evren": true,
-      "muaf": {
-        "ekran": {
-          "gerekce": "Kendi Playwright duman testleri var (tests/e2e/smoke.mjs, preview.mjs; static-check.yml); ortak ekran testleri (sablonlar/ekran-testleri: taşma, dokunma, iki dil) henüz eklenmedi",
-          "bitis": "2027-01-31"
-        }
-      }
+      "evren": true
     },
     "destek-merkezi": {
       "tur": [
@@ -329,12 +317,6 @@
       ],
       "veri": true,
       "yedek_adi": "ariza-defteri",
-      "muaf": {
-        "ajan": {
-          "gerekce": "Tarayıcı testleri var (tests/tarayici) ama ortak ajan senaryosu (tests/yuk/senaryo.py) pilot yayından (16 Aralık) sonra yazılacak",
-          "bitis": "2027-01-15"
-        }
-      },
       "surumler": [
         "tarayıcı",
         "MCP"
@@ -696,12 +678,6 @@
       ],
       "istemci": "ingilizce",
       "ajan": "depo",
-      "muaf": {
-        "klon": {
-          "gerekce": "Bu oturumun erişimi yok; proje kendi sohbetinde yürüyor (kullanıcı Aralık 2026 turunda kapsam dışı tuttu). Haftalık tarama herkese açık klonlar",
-          "bitis": "2027-01-15"
-        }
-      },
       "surumler": [
         "tarayıcı"
       ],
@@ -746,6 +722,10 @@
         },
         "guvenlik": {
           "gerekce": "Gizli depo: haftalık tarama herkese açık klonlar; değişiklikte elle tara.py"
+        },
+        "kurallar": {
+          "gerekce": "Gizli depo: PR'da ortak kural iş akışı ücretli Actions dakikası harcar (kullanıcı kararı, 1 Ocak 2027). Değişiklikte elle tara.py; aylık turda taze klonla taranır",
+          "bitis": "2027-06-30"
         }
       },
       "surumler": [
@@ -843,18 +823,12 @@
         "statik",
         "masaustu"
       ],
+      "istemci": "otopano",
+      "ajan": "otopano",
       "muaf": {
-        "istemci": {
-          "gerekce": "Henüz yayında değil (otopano.ysfdurak.com planlı); depo 22 Aralık 2026'da açıldı",
-          "bitis": "2027-01-31"
-        },
-        "ajan": {
-          "gerekce": "Henüz yayında değil (otopano.ysfdurak.com planlı); depo 22 Aralık 2026'da açıldı. Deponun kendi tarayıcı testleri (html/test/rapor.js, hoyrat.js, sade.js) her PR'da koşuyor",
-          "bitis": "2027-01-31"
-        },
         "hoyrat": {
-          "gerekce": "Deponun kendi hoyrat testi (html/test/hoyrat.js) her PR'da koşuyor; yayına çıkınca ortak haftalık teste geçer",
-          "bitis": "2027-01-31"
+          "gerekce": "Yayında (1.3.4, otopano.ysfdurak.com); ortak hoyrat.yml henüz yok, deponun kendi hoyrat testi (html/test/hoyrat.js) her PR'da koşuyor. Ocak 2027 turunda depo Claude oturumunun erişiminde değildi; ekleme Otopano'nun kendi oturumunda",
+          "bitis": "2027-02-28"
         }
       },
       "surumler": [

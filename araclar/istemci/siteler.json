@@ -4,6 +4,7 @@
   "siteler": [
     ["ysfdurak.com", "https://ysfdurak.com/tr/", "statik"],
     ["kiyas", "https://kiyas.ysfdurak.com/", "statik"],
+    ["otopano", "https://otopano.ysfdurak.com/", "statik"],
     ["sorgu-haritasi", "https://sorgu-haritasi.ysfdurak.com/", "statik"],
     ["sentetik", "https://sentetik.ysfdurak.com/", "statik"],
     ["tesvik", "https://tesvik.ysfdurak.com/", "statik"],
