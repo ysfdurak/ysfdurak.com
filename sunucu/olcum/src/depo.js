@@ -568,7 +568,9 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
   });
 
   const ekranAdi = (e) => (e === ESKI_DERS ? ESKI_DERS_ADI : ekranAdiBul(ayar.ekranlar, e) ?? e);
-  const olayAdi = (a) => ayar.olaylar?.[a] ?? (a === 'pwa:kuruldu' ? 'Uygulamayı cihazına kurdu' : a);
+  // "ders-bitti:join" → "Dersi bitirdi: INNER JOIN" (1 Ocak 2027; önce ham kimlik görünüyordu)
+  const dersBitti = (a) => a.startsWith('ders-bitti:') ? `Dersi bitirdi: ${ekranAdiBul(ayar.ekranlar, 'ders:' + a.slice(11)) ?? a.slice(11)}` : null;
+  const olayAdi = (a) => ayar.olaylar?.[a] ?? dersBitti(a) ?? (a === 'pwa:kuruldu' ? 'Uygulamayı cihazına kurdu' : a);
   return {
     proje,
     gun,
@@ -603,6 +605,7 @@ export async function projeOzeti(db, proje, gun, ayar = {}) {
       liste: hataRows.map((r) => ({ mesaj: r.mesaj, yer: r.yer, adet: sayi(r.adet), mobil: sayi(r.mobil), ekran: r.ekran ? ekranAdi(r.ekran) : '', ilk: r.ilk, son: r.son })),
     },
     huni,
+    huniNotu: ayar.huniNotu ?? '',
     kaynaklar: kaynakRows.map((r) => ({ kaynak: r.kaynak, oturum: sayi(r.oturum) })),
     cihazlar: cihazRows.map((r) => ({ cihaz: r.cihaz, kisi: sayi(r.kisi) })),
     diller: dilRows.map((r) => ({ dil: r.dil, kisi: sayi(r.kisi) })),
