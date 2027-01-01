@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
 import { kur, projeOzeti, dersAdlariniEkle, ekranAdiBul, ZIYARET_SAYISI } from '../src/depo.js';
-import { projeSayfasi } from '../src/yonetim.js';
+import { projeSayfasi, ziyaretBolumu } from '../src/yonetim.js';
 
 const oku = (ad) => JSON.parse(readFileSync(new URL('../' + ad, import.meta.url), 'utf8'));
 const projeler = dersAdlariniEkle(oku('projeler.json'), oku('ders-adlari.json'));
@@ -44,6 +44,34 @@ test('iki kişinin gezdiği yerler karışmaz, sıra ve süre korunur', async ()
   assert.match(html, /Ziyaretler: kim nereyi gezdi/);
   assert.match(html, /kurulu uygulama/);
   assert.doesNotMatch(html, /gizli-/);
+  await db.close();
+});
+
+test('her ziyaretin kaynağı kendi satırında, toplamı Kaynak tablosuyla aynı', async () => {
+  const db = new PGlite();
+  await kur(db);
+  const KAYNAK = { a: 'chatgpt_com', b: 'pwa', c: null, d: '', e: '<b>x</b>' };
+  let dk = 50;
+  for (const [z, kaynak] of Object.entries(KAYNAK)) {
+    await ekle(db, z, 'o-' + z, dk, 'oturum:basla', { kaynak });
+    await ekle(db, z, 'o-' + z, (dk -= 5), 'ekran', { ekran: 'ana' });
+  }
+  const s = await projeOzeti(db, P, 7, AYAR);
+  assert.deepEqual(s.ziyaretler.map((z) => z.kaynak).reverse(), ['chatgpt_com', 'pwa', 'doğrudan', 'doğrudan', '<b>x</b>']);
+  const say = {};
+  for (const z of s.ziyaretler) say[z.kaynak] = (say[z.kaynak] ?? 0) + 1;
+  assert.deepEqual(say, Object.fromEntries(s.kaynaklar.map((k) => [k.kaynak, k.oturum])));
+  // Başlangıcı dönemden önce kalan ziyaret "doğrudan" sayılmaz.
+  await ekle(db, 'f', 'o-f', 1, 'ekran', { ekran: 'ana' });
+  const s2 = await projeOzeti(db, P, 7, AYAR);
+  assert.equal(s2.ziyaretler[0].kaynak, null);
+  const html = ziyaretBolumu(s2.ziyaretler);
+  assert.match(html, /<th>Cihaz<\/th><th>Kaynak<\/th>/);
+  assert.match(html, /<td>chatgpt_com<\/td>/);
+  assert.match(html, /<td>bilinmiyor<\/td>/);
+  assert.match(html, /&lt;b&gt;x/);
+  const sutun = (html.match(/<th[ >]/g) || []).length;
+  for (const tr of html.split('<tr>').slice(2)) assert.equal((tr.match(/<td[ >]/g) || []).length, sutun);
   await db.close();
 });
 

@@ -441,7 +441,7 @@ export function ziyaretler(yeniden, ayar = {}, es = ekranEsleri(ayar.ekranlar)) 
     const z = m.get(r.oturum);
     z.son = r.at;
     z.cihaz = r.cihaz ?? z.cihaz;
-    if (r.ad === 'oturum:basla') { z.kurulu = r.kaynak === 'pwa'; z.kaynak = r.kaynak ?? null; }
+    if (r.ad === 'oturum:basla') { z.kurulu = r.kaynak === 'pwa'; z.kaynak = r.kaynak || 'doğrudan'; }
     if (r.ad === 'pwa:kuruldu') z.kurdu = true;
     if (r.ekran == null || (r.ad !== 'ekran' && r.ad !== 'sure')) continue;
     const e = Object.hasOwn(es, r.ekran) ? es[r.ekran] : r.ekran, a = z.adimlar, ms = r.ad === 'sure' ? sayi(r.sure_ms) : 0;

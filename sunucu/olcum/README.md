@@ -86,7 +86,7 @@ Ortak servis tarayıcıdan geçmeyen Claude (MCP) kullanımını göremez; o ve 
 ## Ziyaretler: kim nereyi gezdi? (31 Aralık 2026)
 
 Ekranlar tablosu herkesin toplamıdır; iki kişinin gezdiği yerler tek kişinin yolu gibi okunabiliyordu. Proje sayfasındaki **Ziyaretler** bölümü
-dönemin son 40 oturumunu ayrı satırda verir: başlama saati, "Kişi N", cihaz, kurulu uygulama mı, süre ve sırayla açılan ekranlar (`depo.ziyaretler`).
+dönemin son 40 oturumunu ayrı satırda verir: başlama saati, "Kişi N", cihaz, kurulu uygulama mı, kaynak (1 Ocak 2027; "Nereden geldiler" tablosuyla aynı adlar), süre ve sırayla açılan ekranlar (`depo.ziyaretler`).
 "Kişi N" yalnız o sayfadaki sıradır; ziyaretçi ve oturum kimliği HTML'e de JSON'a da yazılmaz. Yeni veri toplanmaz, var olan kayıt oturuma göre dizilir.
 Kimliği adreste değişen ekran (`lab-toplam`) `projeler.json`'da `"lab-*"` ile adlandırılır ve tek satırda toplanır. Testler: `test/ziyaretler.test.js`.
 
