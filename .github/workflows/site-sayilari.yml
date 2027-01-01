@@ -1,0 +1,34 @@
+# Projelerin sayıları (sayilar.json) ile canlı site her gün karşılaştırılır; site gerideyse Cloudflare'e yeniden derletilir.
+# Düşen ya da %20'den çok artan sayı yayınlanmaz, iş kırmızı olur (sabah kontrolü görür). Ayrıntı: docs/SAYILAR.md
+name: Site sayıları
+
+on:
+  schedule:
+    - cron: '47 5 * * *'   # yedek: 08:47 TR (asıl tetik sunucudan)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  denetle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Canlı site geride mi
+        id: bak
+        run: node scripts/proje-sayilari.mjs --denetle
+      - name: Cloudflare'e yeniden derlet
+        if: always() && steps.bak.outputs.geride == 'true'
+        env:
+          SITE_DERLEME_ADRESI: ${{ secrets.SITE_DERLEME_ADRESI }}
+        run: |
+          if [ -z "$SITE_DERLEME_ADRESI" ]; then
+            echo "::warning::SITE_DERLEME_ADRESI tanımlı değil: yeni sayı, ana dala giren ilk değişiklikle yayınlanır."
+            exit 0
+          fi
+          curl -fsS --retry 2 -o /dev/null -X POST "$SITE_DERLEME_ADRESI" && echo "Derleme başlatıldı."
