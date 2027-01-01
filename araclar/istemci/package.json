@@ -3,6 +3,6 @@
   "private": true,
   "description": "Gece istemci ölçümünün Lighthouse'u; sürüm ve bütün alt paketleri package-lock.json'da sabit (istemci-performans.yml, npm ci)",
   "dependencies": {
-    "lighthouse": "12.8.2"
+    "lighthouse": "13.9.1"
   }
 }
