@@ -65,7 +65,36 @@ class Ozet(unittest.TestCase):
         k, md, yakin = self.kos([1900, 2000, 2100])
         self.assertFalse(yakin)
         self.assertEqual(k["olcum"], 3)
-        self.assertNotIn("gerçek", md)
+        self.assertNotIn("gerçek kısıtlamada LCP", md)
+
+
+class Ucuncu(unittest.TestCase):
+    """Gece ölçümü (1 Ocak 2027): gerçek kısıtlamayla 2 ölçüm; LCP'ler %10'dan fazla ayrışırsa ya da biri düştüyse 3. ölçüm."""
+    def gerekli(self, lcpler, bozuk=0):
+        with tempfile.TemporaryDirectory() as t:
+            t = pathlib.Path(t)
+            (t / "ayar.json").write_text(json.dumps(AYAR))
+            for i, v in enumerate(lcpler, 1):
+                (t / f"a-{i}.json").write_text(json.dumps(lh(v)))
+            for i in range(bozuk):
+                (t / f"a-{len(lcpler) + i + 1}.json").write_text("{yarım")
+            (t / "a-iki-1.json").write_text(json.dumps(lh(9999)))  # adı "a-" ile başlayan öteki site karışmasın
+            return subprocess.run([sys.executable, KLASOR / "ayrinti.py", t / "ayar.json", t, "--ucuncu", "a"]).returncode == 0
+
+    def test_kararli_iki_olcum_yeter(self):
+        self.assertFalse(self.gerekli([5102, 5120]))
+        self.assertFalse(self.gerekli([2000, 2200]))
+
+    def test_ayrisan_ya_da_eksik_olcumde_ucuncu(self):
+        self.assertTrue(self.gerekli([2000, 2300]))
+        self.assertTrue(self.gerekli([2000]))
+        self.assertTrue(self.gerekli([2000], bozuk=1))
+        self.assertTrue(self.gerekli([]))
+
+    def test_iki_olcumde_ortanca_puani_yuksek_olan(self):
+        k, md, _ = Ozet().kos([5102, 5120])
+        self.assertEqual(k["olcum"], 2)
+        self.assertIn("gerçek kısıtlama", md)
 
 
 if __name__ == "__main__":

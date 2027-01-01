@@ -125,6 +125,11 @@
       "kural": "pip-ozet",
       "yer": "^docs/(advanced|business|business-v7)/requirements\\.txt$",
       "neden": "Kesit İstatistik ders paketlerindeki örnek gereksinim dosyaları: öğrenci kendi bilgisayarında kurar, sunucuda çalışan uygulama yok. Doğrudan paketler sürümle sabit ve pip-audit'ten geçiyor; özet listesi (binlerce satır, platforma göre değişir) öğrenciyi zorlar."
+    },
+    {
+      "kural": "sirali-engelleyen-betik",
+      "yer": "^docs/index\\.html$",
+      "neden": "tasima.js (adres taşıma, eski adreste hemen yönlendirir) ve tema.js (koyu tema, ilk boyamadan önce uygulanmazsa ekran yanıp söner) bilerek engelleyendir; ikisi küçük."
     }
   ],
   "kesit-python": [
@@ -189,6 +194,13 @@
       "kural": "kopya-sapma",
       "yer": "^server/kanca\\.js$",
       "neden": "Kalkan eki: anonim bildirimde olay, içinde bulunulan 15 dakikanın sonunda gönderilir (19 Aralık 2026 kararı); şablona alınmaz."
+    }
+  ],
+  "kesit-excel": [
+    {
+      "kural": "sirali-engelleyen-betik",
+      "yer": "^index\\.html$",
+      "neden": "Kök sayfa yalnız yönlendirme: tasima.js (adres taşıma) ve yonlendir.js (docs/'a location.replace) çizimden önce çalışmak için engelleyendir; sayfada çizilecek içerik yok."
     }
   ]
 }

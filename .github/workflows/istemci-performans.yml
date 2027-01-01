@@ -1,9 +1,11 @@
 # İstemci performansı: sunucusu VPS'te olmayan (Cloudflare/Pages) siteler için asıl yük kullanıcının telefonundadır.
 # Canlı sitelerde telefon taklidi + yavaş 4G ile Lighthouse ölçümü (sunucuya ek yük yok; ölçüm servisi Lighthouse'u saymaz).
 # Her gün 04:41: yalnız yayın izi değişen siteler (araclar/istemci/sec.py). Pazartesi: tüm siteler (haftalık eğilim).
-# Her site 3 kez ölçülür, puanı ortanca olan ölçüm yazılır. Tahmini LCP sınırın %90'ına ulaşan site, bağlantı gerçekten
-# yavaşlatılarak (--throttling-method=devtools) 3 kez daha ölçülür ve karar ona göre verilir (neden: ozet.py başı). Bulgu kuralı: araclar/istemci/ozet.py başı.
-# Adresler ve bütçe: araclar/istemci/siteler.json. Sonucu sabah kontrolü günlükten okur.
+# Bağlantı gerçekten yavaşlatılarak ölçülür (--throttling-method=devtools), site başına 2 kez; iki LCP %10'dan fazla ayrışırsa
+# ya da biri düşerse 3. ölçüm. Puanı ortanca olan yazılır. Neden tahmin değil (1 Ocak 2027): Lighthouse'un tahmin modeli betikleri
+# paralel iner sayar; Zimmet'te CSP meta satırı yüzünden sırayla inen beş betik gerçekte LCP'yi 5,1 sn yaptı, tahmin günlerce
+# 2,9 sn dedi. Tahmin ters yönde de yanılıyordu (İvme 1,9–3,9 sn oynadı, gerçekte 1,9 sn). Gerçek ölçüm aynı yayında ±%1.
+# Bulgu kuralı: araclar/istemci/ozet.py başı. Adresler ve bütçe: araclar/istemci/siteler.json. Sonucu sabah kontrolü günlükten okur.
 name: istemci-performans
 
 on:
@@ -103,25 +105,23 @@ jobs:
           [ -n "$HEPSI" ] || HEPSI=$([ "$(TZ=Europe/Istanbul date +%u)" = 1 ] && echo 1 || echo 0)
           python3 araclar/istemci/sec.py araclar/istemci/siteler.json durum.json "$HEPSI" > sonuc/secilen.txt
           cat sonuc/secilen.txt
-      - name: Lighthouse (site başına 3 ölçüm)
+      - name: Lighthouse (site başına 2 ölçüm, gerçek kısıtlama)
         if: inputs.site == ''
         run: |
+          olc() {   # $1 ad, $2 adres, $3 sıra. Tek seferlik iz hatası (NO_NAVSTART vb.) olursa bir kez daha dene
+            for deneme in 1 2; do
+              npx -y lighthouse@12 "$2" --only-categories=performance --throttling-method=devtools --output=json \
+                --output-path="sonuc/$1-$3.json" --chrome-flags="--headless=new --no-sandbox" --quiet && return 0
+              rm -f "sonuc/$1-$3.json"
+            done
+          }
           while read -r ad url; do
             [ -n "$ad" ] || continue
             echo "::group::$ad"
-            for n in 1 2 3; do
-              # Tek seferlik iz hatası (NO_NAVSTART vb.) olursa bir kez daha dene
-              for deneme in 1 2; do
-                npx -y lighthouse@12 "$url" --only-categories=performance --output=json --output-path="sonuc/$ad-$n.json" \
-                  --chrome-flags="--headless=new --no-sandbox" --quiet && break
-                rm -f "sonuc/$ad-$n.json"
-              done
-            done
-            if python3 araclar/istemci/ayrinti.py araclar/istemci/siteler.json sonuc --yakin "$ad"; then
-              for n in 1 2 3; do
-                npx -y lighthouse@12 "$url" --only-categories=performance --throttling-method=devtools --output=json \
-                  --output-path="sonuc/gercek/$ad-$n.json" --chrome-flags="--headless=new --no-sandbox" --quiet || rm -f "sonuc/gercek/$ad-$n.json"
-              done
+            olc "$ad" "$url" 1
+            olc "$ad" "$url" 2
+            if python3 araclar/istemci/ayrinti.py araclar/istemci/siteler.json sonuc --ucuncu "$ad"; then
+              olc "$ad" "$url" 3
             fi
             ls sonuc/"$ad"-*.json >/dev/null 2>&1 || echo "::warning::$ad ölçülemedi"
             echo "::endgroup::"
