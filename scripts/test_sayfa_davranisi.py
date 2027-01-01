@@ -178,6 +178,24 @@ class Sayfa(unittest.TestCase):
         self.git('/tr/projeler/pusula/'); self.p.locator('.dogrulama summary').click(); self.p.locator('.dog-alt a[href*="nasil-calisiyorum"]').click()
         self.p.wait_for_url('**/nasil-calisiyorum/#pusula'); self.assertTrue(self.p.locator('#pusula .ic').is_visible())
 
+    def test_kalite_araclari_kaydedilemeyince_soyler(self):
+        """1 Ocak 2027: depo dolu ya da kapalıyken "yalnız bu tarayıcıda saklanır" yazıyordu; yenileyince satır gidiyordu."""
+        dolu = "Storage.prototype.setItem = function () { if (window.__dolu !== false) throw new DOMException('dolu', 'QuotaExceededError'); }"
+        kapali = "Object.defineProperty(window, 'localStorage', { configurable: true, get() { throw new DOMException('kapalı', 'SecurityError'); } })"
+        for betik in (dolu, kapali):
+            for yol, once, sonra in (('/tr/rehber/fmea-nedir/', 'saklanır', 'Kaydedilemedi'), ('/en/guides/8d-problem-solving/', 'stays in this browser', 'Not saved')):
+                q = self.c.new_page(); hatalar = []; q.on('pageerror', lambda e: hatalar.append(str(e))); q.add_init_script(betik); q.goto(self.kok + yol, wait_until='load')
+                self.assertIn(once, q.locator('.ka-not').inner_text())   # daha yazılan bir şey yok
+                if '/en/' in yol: q.locator('.ka textarea').first.fill('x')
+                else: q.fill('.ka [name=hata]', 'Yanlış ürün'); q.locator('.ka').get_by_role('button', name='Satırı tabloya ekle').click(); self.assertIn('Yanlış ürün', q.locator('.ka-tablo').inner_text())
+                self.assertIn(sonra, q.locator('.ka-not').inner_text()); self.assertEqual(hatalar, [])
+                if betik is dolu:   # yer açılınca uyarı kalkar
+                    q.evaluate('window.__dolu = false')
+                    if '/en/' in yol: q.locator('.ka textarea').last.fill('y')
+                    else: q.fill('.ka [name=hata]', 'İkinci'); q.locator('.ka').get_by_role('button', name='Satırı tabloya ekle').click()
+                    self.assertIn(once, q.locator('.ka-not').inner_text())
+                q.close()
+
     def test_kalite_araclari_iki_sekme(self):
         """31 Aralık 2026: ikinci sekmede eklenen tek satır, birincinin bütün FMEA tablosunu siliyordu. storage olayı gelmeyen (dondurulmuş) sekme de denenir."""
         hatalar = []; self.cevap = True

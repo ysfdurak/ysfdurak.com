@@ -686,6 +686,7 @@ dialog.ara-pencere[open] { display: flex; }
 .guide .ka-aksiyon-gir { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr); }
 @media (max-width: 640px) { .guide .ka-aksiyon-gir { grid-template-columns: 1fr; } }
 .guide .ka-uyari { color: #92400e; }
+.guide .ka-not.ka-saklanamadi { padding: 0.5rem 0.7rem; border-radius: 10px; background: #fee2e2; color: #991b1b; font-weight: 700; }
 .guide .ka-tablo tr.ka-tamam strong { text-decoration: line-through; opacity: 0.6; }
 .ka-imza { margin-top: 2.5rem; white-space: pre; }
 .ka-kunye { white-space: pre-wrap; }
