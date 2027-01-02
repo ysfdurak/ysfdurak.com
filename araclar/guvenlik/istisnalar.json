@@ -115,6 +115,11 @@
   ],
   "ShiftFlow": [
     {
+      "kural": "sinirsiz-ifade",
+      "yer": "^shiftflow/engine/mailer\\.py$",
+      "neden": "Masaüstü uygulaması: alıcı listesini kullanıcı kendi bilgisayarında yazar; bekleyen başka kullanıcı ve sunucu yok."
+    },
+    {
       "kural": "postmessage",
       "yer": "web/vendor/pyodide/",
       "neden": "Pyodide'ın kendi derlenmiş dosyası (üçüncü taraf, SHA256SUMS ile doğrulanıyor); kendi worker iletişimi, bizim kodumuz değil."
@@ -201,6 +206,27 @@
       "kural": "sirali-engelleyen-betik",
       "yer": "^index\\.html$",
       "neden": "Kök sayfa yalnız yönlendirme: tasima.js (adres taşıma) ve yonlendir.js (docs/'a location.replace) çizimden önce çalışmak için engelleyendir; sayfada çizilecek içerik yok."
+    }
+  ],
+  "measure-sieve": [
+    {
+      "kural": "sinirsiz-ifade",
+      "yer": "^web/js/health\\.js$",
+      "neden": "Kullanıcının kendi modelindeki rol ifadesi kendi tarayıcısında okunur; sunucu yok."
+    }
+  ],
+  "sorgu-haritasi": [
+    {
+      "kural": "sinirsiz-ifade",
+      "yer": "^web/js/ortak/health\\.js$",
+      "neden": "measure-sieve ile ortak dosya: kullanıcının kendi modeli kendi tarayıcısında okunur; sunucu yok."
+    }
+  ],
+  "ysfdurak.com": [
+    {
+      "kural": "sinirsiz-ifade",
+      "yer": "^sunucu/olcum/src/haber\\.js$",
+      "neden": "Denetlenen iki adres sunucunun kendi ayarından gelir (açılışta bir kez); dışarıdan metin almaz."
     }
   ]
 }
