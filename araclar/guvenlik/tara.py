@@ -630,6 +630,54 @@ def yuklenmeyen_yazi_tipleri(metin, ek=None):
     return sonuc
 
 
+# 1 Ocak 2027 (hata defteri: "Uzun metin sunucuyu bekletti"): kullanıcı metnine, uzunluğuna bakılmadan geri izleyebilen ifade uygulanıyordu.
+# Bir metnin kullanıcıdan gelip gelmediği ve sınırının başka dosyada olup olmadığı koddan kesin bilinemez; her geri izleyebilen
+# ifadeyi yazan kural yanlış alarma boğulur. Bu yüzden yalnız portföyde gerçekten çıkan iki kalıp aranır:
+# e-posta biçimi (@'ten sonraki iki parça noktayı paylaşır) ve katalogdaki yer tutuculardan kurulan "her şeyi alan" ifade.
+_GI_DISARI = re.compile(r'(^|/)(tests?|testler|tools?|araclar|scripts?|docs|sablonlar|node_modules|vendor|dist)/|\.test\.|(^|/)test_[^/]*\.py$|_test\.py$|\.min\.js$')
+_GI_SINIF = r'(?:\[\^[^\]\n]*\]|\\S)'
+_GI_EPOSTA = re.compile(_GI_SINIF + r'[+*]@((?:\[\^[^\]\n]*\]|\\S))[+*]\\\.' + _GI_SINIF + r'[+*]')
+_GI_YER_TUTUCU = re.compile(r'[\'"`]\((?:\[\\\\s\\\\S\]|\.)[+*]\??\)[\'"`]')
+_GI_KIRP = r'(?:\.(?:slice|substring)\(\s*0\s*,|\[:\s*\d+\]|\b\w+\([^()\n]*,\s*\d{2,4}\))'
+
+
+def _gi_sinirli(satirlar, no, on, sonra):
+    """Denetlenen değerin sınırı ifadeden önce (aynı satırın başında ya da üstteki 8 satırda) görünüyor mu?"""
+    ust = '\n'.join(satirlar[max(0, no - 8):no]) + '\n' + on
+    m = re.match(r'[^(\n]*\(\s*\(?\s*(?:String\(|str\()?([\w.?]+)', sonra)
+    ad = m and m.group(1).replace('?', '').split('.')[-1]
+    if not ad:   # zincirde ya da adı okunamayan değer: herhangi bir kırpma yeter
+        return bool(re.search(_GI_KIRP, ust))
+    ad = re.escape(ad)
+    return bool(re.search(rf'\b{ad}\)?\??\.length\s*[<>]|\blen\([\w.]*\b{ad}\)\s*[<>]|\b{ad}\s*=[^=\n].*{_GI_KIRP}', ust))
+
+
+def geri_izleyen_ifadeler(metin):
+    """[(dosya, açıklama)]: uzunluk sınırı ifadeden önce görünmeyen e-posta denetimi ve yer tutuculardan kurulan ifade."""
+    out = []
+    for f, s in metin.items():
+        if _GI_DISARI.search(f) or not re.search(r'\.(m?[jt]sx?|cjs|py)$', f) or ('@' not in s and 'RegExp(' not in s and 're.compile(' not in s):
+            continue
+        satirlar = s.splitlines()
+        for no, satir in enumerate(satirlar):
+            m = _GI_EPOSTA.search(satir) if '@' in satir else None
+            if not m or satir.strip().startswith(('//', '*', '#')) or (m.group(1) != '\\S' and '.' in m.group(1)):
+                continue   # noktayı dışarıda bırakan parça geri izlemez
+            ad = re.match(r'\s*(?:export\s+)?(?:(?:const|let|var)\s+)?(\w+)\s*=\s*(?:/|re\.compile)', satir)
+            if ad:   # adı verilmiş ifade: kullanıldığı her yere bakılır
+                kul = re.compile(r'\b' + re.escape(ad.group(1)) + r'\.(?:test|exec|match|fullmatch|search)(?=\()')
+                yerler = [(i, x[:k.start()], x[k.end():]) for i, x in enumerate(satirlar) for k in kul.finditer(x)]
+            else:
+                yerler = [(no, satir[:m.start()], satir[m.end():])]
+            if any(not _gi_sinirli(satirlar, *y) for y in yerler):
+                out.append((f, 'E-posta biçimi uzunluğa bakılmadan denetleniyor: önce uzunluk sınırı (254), sonra ifade'))
+                break
+        if _GI_YER_TUTUCU.search(s) and re.search(r'new RegExp\(|re\.compile\(', s) and re.search(r'\\\{\(?\\d', s) \
+                and not re.search(r'(?:\.length|\blen\(\w+\))\s*>=?\s*(?:\d{3,}|_?[A-Z][A-Z_]{2,})', s):
+            out.append((f, 'Yer tutuculardan kurulan ifade uzunluğa bakılmadan uygulanıyor: uzunluk sınırı koy, sabit sözleri metin aramasıyla bul'))
+    return out
+
+
 def tara(d, audit=False):
     depo = os.path.basename(os.path.abspath(d))
     F = dosyalar(d)
@@ -664,6 +712,9 @@ def tara(d, audit=False):
     metin = {f: oku(os.path.join(d, f)) for f in F if not f.startswith(ATLA) and not f.endswith(IKILI)}
     for h, y, ad in eksik_ortak_betikler(metin):
         b('orta', 'ortak-betik-eksik', f'Sayfa {ad} parçasını yüklemiyor ama {y} kullanıyor: sayfa açılmaz; <script> satırını ekle', h)
+    # lib/ çoğu projede kendi kodumuz (Destek Merkezi): genel ATLA listesi bu kuralda uygulanmaz
+    for f, neden in geri_izleyen_ifadeler({f: metin.get(f) or oku(os.path.join(d, f)) for f in F if f.endswith(('.js', '.mjs', '.cjs', '.jsx', '.ts', '.tsx', '.py'))}):
+        b('orta', 'sinirsiz-ifade', neden, f)
     for h, engel in sirali_engelleyen_betikler(metin):
         b('orta', 'sirali-engelleyen-betik', f'<head>de CSP meta satırından sonra {len(engel)} engelleyen betik ({", ".join(engel[:6])}) sırayla iner, '
           'yavaş ağda her biri ~0,6 sn: defer yaz; ilk boyamadan önce çalışması gerekeni tek betikte topla, gerekçeyle istisna yaz', h)
