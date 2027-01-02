@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { tetikler, elleKalanYayin, mcpKaydi, dokumanDurumu, kitapcikDurumu, bekleyenler, siteEskime, rotaSurumFarki } from './portfoy-otomasyon-kural.mjs';
+import { tetikler, elleKalanYayin, mcpKaydi, dokumanDurumu, kitapcikDurumu, bekleyenler, siteEskime, rotaNotuGeride } from './portfoy-otomasyon-kural.mjs';
 
 test('tetikler: blok ve tek satır biçimi', () => {
   assert.deepEqual(tetikler('name: x\non:\n  workflow_dispatch:\npermissions:\n  contents: write\n'), ['workflow_dispatch']);
@@ -52,11 +52,9 @@ test('sitedeki durum bilgisi: tarama 7, test günü 14 günden eskiyse bulgu; ok
   assert.equal(siteEskime({ sonTarama: undefined, testGunu: undefined, simdi }).length, 2);
 });
 
-test('Rota notundaki sürüm: ara sürüm geride kalınca bulgu, yama farkı değil', () => {
-  const d = (v) => `| Alan | Değer |\n|---|---|\n| **Sürüm** | ${v} |\n`;
-  assert.match(rotaSurumFarki('Yayında (0.1.1); e-ticaret', d('0.6.1')), /0\.6\.1/);
-  assert.equal(rotaSurumFarki('Yayında (0.6.1)', d('0.6.4')), null);
-  assert.equal(rotaSurumFarki('Demo (3.14.0). Windows sürümü 3.12.0', d('3.14.0')), null);
-  assert.equal(rotaSurumFarki('Yayında', d('0.6.1')), null);
-  assert.equal(rotaSurumFarki('Yayında (0.6.1)', d('sürüm numarası yok')), null);
+test('Rota notu: ana ya da ara sürüm ilerleyince, ya da 10 yama birikince bulgu (Measure Sieve 1.4.4, 2 Ocak 2027)', () => {
+  assert.match(rotaNotuGeride('1.4.4', '1.11.0'), /1\.4\.4.*1\.11\.0/);
+  assert.match(rotaNotuGeride('0.9.9', '1.0.0'), /notu yenile/);
+  assert.match(rotaNotuGeride('2.0.20', '2.0.35'), /2\.0\.35/);
+  for (const [n, g] of [['0.6.1', '0.6.4'], ['0.6.1', '0.6.1'], [undefined, '1.0.0'], ['1.0.0', undefined], ['1.2.0', '1.1.9']]) assert.equal(rotaNotuGeride(n, g), null, `${n} ${g}`);
 });

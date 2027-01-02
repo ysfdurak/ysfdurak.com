@@ -4,7 +4,7 @@
 // Rota kaydının guid'i id + tarih + durumdan oluşur: "durumları güncelle" bir kaydın tarihini ya da
 // durumunu değiştirince okuyucu bunu YENİ bir haber olarak görür; değişmeyen kayıt tekrar düşmez.
 import data from './rota.json';
-import { DURUM_ETIKET, type RotaKaydi } from './rota';
+import { DURUM_ETIKET, surumYaz, type RotaKaydi } from './rota';
 import { PROJECTS, projectPath, type Lang } from './projects';
 import { NAV } from '../i18n/ui';
 import { SITE } from './site';
@@ -18,6 +18,8 @@ export interface Oge {
   /** Sayfada gösterilecek kısa ad (durum etiketi olmadan) ve durum. */
   name: string;
   durum?: string;
+  /** Projenin şimdiki sürümü (surumler.mjs); guid'e girmez, yalnız sürüm değişince okuyucuya yeni haber düşmez. */
+  surum?: string;
   description: string;
   category: string;
 }
@@ -57,6 +59,7 @@ function rotaOgeleri(lang: Lang): Oge[] {
         title: `${k.ad[lang]} · ${DURUM_ETIKET[k.durum][lang]}`,
         name: k.ad[lang],
         durum: k.durum,
+        surum: surumYaz(k.id, lang),
         link,
         guid: `${SITE.url}/rota/${k.id}/${k.son_guncelleme}/${k.durum}`,
         permalink: false,

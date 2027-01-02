@@ -3,6 +3,7 @@
 // Derleme sırasında dosya kontrol edilir; hatalı kayıt varsa site yayınlanmaz.
 import data from './rota.json';
 import { PROJECTS, type Category, type Lang } from './projects';
+import { SURUMLER } from './surumler.mjs'; // üretilir: projelerin kendi DURUM.md dosyasından (docs/SAYILAR.md)
 
 export type Durum = 'canli' | 'pilot' | 'gelistiriliyor' | 'beklemede' | 'fikir';
 export const DURUMLAR: Durum[] = ['canli', 'pilot', 'gelistiriliyor', 'beklemede', 'fikir'];
@@ -31,6 +32,8 @@ export interface RotaKaydi {
   repo?: string;
   son_guncelleme: string;
   durum_notu: Metin;
+  /** Not yazılırken projenin sürümü. Sayfada görünmez; günlük denetim notun geride kalıp kalmadığına bundan bakar. */
+  not_surumu?: string;
   /** Yalnız kişisel not; sayfada asla gösterilmez. */
   ozel_not?: string;
 }
@@ -50,6 +53,11 @@ for (const k of data.projeler as RotaKaydi[]) {
   for (const alan of ['ad', 'aciklama'] as const) {
     if (!k[alan]?.tr || !k[alan]?.en) hata(`${alan} için TR ve EN dolu olmalı`);
   }
+  for (const l of ['tr', 'en'] as const) {
+    const v = k.durum_notu?.[l]?.match(/(?<![\d.])\d+\.\d+\.\d+(?![\d.])/);
+    if (v) hata(`durum_notu.${l} içinde sürüm (${v[0]}) var: nottan sil, "not_surumu" alanına yaz; sayfadaki sürüm projeden kendiliğinden gelir`);
+  }
+  if (k.not_surumu !== undefined && !/^\d+\.\d+(\.\d+)?$/.test(k.not_surumu)) hata(`not_surumu "${k.not_surumu}" 1.2.3 biçiminde olmalı`);
   if (k.proje && !slugs.has(k.proje)) hata(`proje "${k.proje}" projects.ts içinde yok`);
   if (!k.proje && !k.kume) hata('proje sayfası olmayan kayıtta "kume" zorunlu (operasyon | veri | ekip | ogrenme | yan)');
   // Aynı proje Projeler'de bir kümede, Rota'da başka kümede görünmesin (Emanet: 16 Aralık 2026).
@@ -58,6 +66,13 @@ for (const k of data.projeler as RotaKaydi[]) {
   if (k.kume && !['operasyon', 'veri', 'ekip', 'ogrenme', 'yan'].includes(k.kume)) hata(`geçersiz kume "${k.kume}"`);
 }
 if (!tarih.test(data.son_tarama)) throw new Error('rota.json → son_tarama YYYY-AA-GG olmalı');
+
+/** Sayfada yazan sürüm: "Sürüm 1.11.0" ya da "Tarayıcı 1.16.0 · Windows 2.11.0"; sürümü olmayan projede undefined. */
+export function surumYaz(id: string, lang: Lang): string | undefined {
+  const s = (SURUMLER as Record<string, { ad?: Metin; surum: string }[]>)[id];
+  if (!s?.length) return undefined;
+  return s.map((x) => `${x.ad ? x.ad[lang] : lang === 'tr' ? 'Sürüm' : 'Version'} ${x.surum}`).join(' · ');
+}
 
 export const SON_TARAMA: string = data.son_tarama;
 

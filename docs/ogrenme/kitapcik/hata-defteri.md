@@ -8227,7 +8227,7 @@ Kayıt biçimi: `### Kısa başlık`, hemen altında **Etiket** satırı, sonra 
 **Nasıl yakalandı:** Kullanıcı söyledi; sayılar 16 deponun testleri yeniden koşularak, yük sonuçları gece testinin günlüğünden doğrulandı.
 **Düzeltme:** Rota notları, test sayıları, yük ve tarama metinleri güncellendi; "temiz" yerine "açık bulunmadı" yazılıyor.
 **Kural:** Elle yazılan her durum bilgisinin bir eskime sınırı ve onu denetleyen bir işi olur; aynı bilgi ikinci kez eskirse içerik değil denetim eksiktir.
-**Koruma:** `scripts/portfoy-otomasyon-kural.mjs` → `siteEskime` (tarama 7, test günü 14 gün) ve `rotaSurumFarki` (Rota notundaki sürüm deponun ara sürümünden geride), her gün `portfoy-otomasyon.yml`, bulgu "otomasyon-denetimi" issue'suna yorum olarak düşer; testi `scripts/portfoy-otomasyon-kural.test.mjs`.
+**Koruma:** `scripts/portfoy-otomasyon-kural.mjs` → `siteEskime` (tarama 7, test günü 14 gün) ve `rotaNotuGeride` (Rota notunun yazıldığı sürüm projenin sürümünden geride; 2 Ocak 2027'den beri sayfadaki sürüm `scripts/surumler.mjs` ile projeden gelir), her gün `portfoy-otomasyon.yml`, bulgu "otomasyon-denetimi" issue'suna yorum olarak düşer; testi `scripts/portfoy-otomasyon-kural.test.mjs`.
 **Türdeş:** Elle tarihlenen öteki yerler: proje durum kartları (`durum.ts`, 120 gün sınırı `scripts/durum-kontrolu.mjs`'de), içerik sayıları (`araclar/portfoy/sayilar.py`, haftalık) ve proje dokümanları (aynı günlük iş) zaten denetleniyor; eksik olan yalnız bu üç kaynaktı.
 **Anahtar:** Yenilikler, Rota, durum notu, test sayısı, eskime, elle güncelleme, ysfdurak.com
 
