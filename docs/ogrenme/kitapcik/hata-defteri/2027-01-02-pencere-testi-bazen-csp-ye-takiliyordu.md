@@ -1,4 +1,4 @@
-<!-- bolum: Bağımlılık ve CI -->
+<!-- bolum: Sunucu, yük ve yayın -->
 ### Pencere testi bazen CSP'ye takılıyordu
 **Etiket:** proje=measure-sieve · tarih=2027-01-02 · ciddiyet=düşük · bulan=ci · uygulanir=claude-ortami
 **Nerede:** `tests/ekran/desktop_dugmesi_testi.py`
