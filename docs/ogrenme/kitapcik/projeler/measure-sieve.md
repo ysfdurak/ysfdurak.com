@@ -97,6 +97,16 @@ measure-sieve/belgele-iliskiler.webp | İlişki diyagramı ve devir belgesi
 **Ne işe yarar:** Araçlar kullanıcının bilgisayarındaki dosyaları ve açık Desktop'ı okuyor; sunucu yerelde stdio ile çalışıyor ve yalnız başlatırken verilen klasörleri görüyor. Araçlardan biri devir belgesini diske yazıyor ama var olan dosyanın üzerine yazmıyor.
 **Anahtar:** yerel stdio, izinli klasör, üzerine yazmaz
 
+### Açık modelden silme: neden önce deniyor?
+**Ne işe yarar:** Kullanıcı gereksizi bulmakta değil, silmekte çekinir. Program silmeyi motorda geçici bir işlem (transaction) içinde yapar, raporun sorgularını silmeden önce ve sonra kayıtlı süzgeçleriyle çalıştırır. Bir sayı bile değişirse işlem geri alınır. Aynıysa kesinleşir ve tek sayfalık özet verir. Silmeden önce rapor dosyasının kopyası alınır; kopya alınamazsa silme başlamaz.
+**Alternatifler:** Yalnız bağımlılık listesine güvenmek (okuyucunun kaçırdığı kullanım görülmez), silip kullanıcıya baktırmak (bütün sayfaları elle gezmek gerekir).
+**Dikkat:** Ölçü pencereden geri alınır, sütun alınmaz. Sütun, Power Query'ye eklenen adım silinip sorgu uygulanınca geri gelir. Modeli kullanan ama elde olmayan rapor bu karşılaştırmada yoktur.
+**Anahtar:** transaction, önce-sonra karşılaştırma, rapor süzgeçleri, yedek
+
+### Önce gizle, sonra karar ver
+**Ne işe yarar:** Modeli başkaları da kullanıyorsa "kullanılmıyor" sonucu kesin olmayabilir. Öğe gizlenir, tarihi modelin içine not edilir. Yalın çalışmadaki kırmızı etiket gibi: bir süre kimse aramazsa silinir. Kararı kullanıcı verir, program kendiliğinden silmez.
+**Anahtar:** kırmızı etiket, gizleme, modeldeki not (annotation)
+
 ### Adım adım sınama: neden sorgu üretiyor, modele bağlanmıyor?
 **Ne işe yarar:** Bir ölçünün ara değeri dışarıdan okunamaz. Program her değişkeni, payı ve paydayı, yalnız o sorguda yaşayan ayrı bir ölçü (`DEFINE MEASURE`) olarak yazar; CALCULATE süzgeçlerini sırayla çıkarır. Hangisi çıkınca değer geliyorsa boşluğu o süzgeç yapıyordur. Sorgu Power BI Desktop'ın sorgu görünümünde çalışır, model değişmez.
 **Alternatifler:** Modele canlı bağlanan hata ayıklayıcı (kurulum ve yetki ister, tarayıcıda çalışmaz), modele geçici ölçü eklemek (silinmesi unutulursa modelde kalır).
@@ -110,7 +120,7 @@ measure-sieve/belgele-iliskiler.webp | İlişki diyagramı ve devir belgesi
 **Anahtar:** birim testleri CI, Desktop testi Windows, benzersiz anahtar, farkı adlandır
 
 ### Sınırlar
-**Ne işe yarar:** PBIX'e yazılmaz (temiz kopya PBIT ve PBIP için); sayısal doğrulama yalnız Windows'ta Desktop açıkken; veri sütunları otomatik kaldırılmaz (Power Query adımı üretilir); Q&A önerileri izlenmez; rol üyeleri dosyada değil Service'te, "üyesi olmayan rol" denetimi ancak Service API ile.
+**Ne işe yarar:** PBIX'e yazılmaz (temiz kopya PBIT ve PBIP için); sayısal doğrulama yalnız Windows'ta Desktop açıkken; veri sütunu yalnız Desktop penceresinden silinir (sitede Power Query adımı üretilir); Q&A önerileri izlenmez; rol üyeleri dosyada değil Service'te, "üyesi olmayan rol" denetimi ancak Service API ile.
 **Anahtar:** PBIX'e yazılmaz, Windows Desktop, Service API
 
 ### Gerçek veriyle sınama
