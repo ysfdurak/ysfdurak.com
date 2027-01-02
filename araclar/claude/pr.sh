@@ -202,7 +202,8 @@ beklenen_isler() {
 # İlk kırmızıda durur: 30 Aralık 2026'da kırmızı 2. dakikada belliydi, bekleyen döngü en uzun iş bitene kadar 10 dakika bekledi.
 bekle() {
   local no=$1 sha satirlar kirmizi bitis=$((SECONDS + ${BEKLE_SINIR:-1200}))
-  sha=$(gh api "repos/$(depo)/pulls/$no" --jq .head.sha)
+  # Gönderimden hemen sonra API bir süre eski commit'i döndürür; gonder yerel commit'i verir (2 Ocak 2027: eski kırmızı yeni sanıldı).
+  sha=${2:-$(gh api "repos/$(depo)/pulls/$no" --jq .head.sha)}
   sleep "${BEKLE_ILK:-30}"
   while :; do
     satirlar=$(gh api "repos/$(depo)/commits/$sha/check-runs?per_page=100" --jq '.check_runs[] | "\(.status)\t\(.conclusion)\t\(.name)"')
@@ -221,7 +222,7 @@ case $KOMUT in
     on_kontrol "$(gh api "repos/$(depo)/pulls/$NO" --jq .base.ref)"
     git push -q origin "HEAD:$(gh api "repos/$(depo)/pulls/$NO" --jq .head.ref)"
     yuk_baslat "$NO"
-    bekle "$NO" ;;
+    bekle "$NO" "$(git rev-parse HEAD)" ;;
   ac)
     BASLIK=${2:?başlık}; DOSYA=${3:?açıklama dosyası}; TABAN=${4:-main}
     [[ -s $DOSYA ]] || { echo "Açıklama dosyası boş ya da yok: $DOSYA" >&2; exit 1; }
