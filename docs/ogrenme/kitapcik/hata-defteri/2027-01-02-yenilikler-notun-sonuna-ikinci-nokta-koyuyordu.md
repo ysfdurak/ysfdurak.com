@@ -1,0 +1,12 @@
+<!-- bolum: Belge ve içerik doğruluğu -->
+### Yenilikler notun sonuna ikinci nokta koyuyordu
+**Etiket:** proje=ysfdurak.com · tarih=2027-01-02 · ciddiyet=orta · bulan=claude · uygulanir=statik
+**Nerede:** `src/data/rss.ts` › rotaOgeleri; `/tr/yenilikler/`, `/en/updates/` ve iki RSS akışı
+**Ne oldu:** Notu noktayla biten kayıtlarda not ile açıklama arasında iki nokta yazıyordu: "PBIX dosyalarını tarayıcıda okuyor.. Power BI raporlarında…".
+**Kök neden:** Kod notun noktasız bittiğini varsayıp her zaman nokta ekliyordu; `rota.json` notlarının kimi noktalı, kimi noktasız. Testler sayfanın metnine bakmıyordu.
+**Nasıl yakalandı:** Rota notları tazelenirken derlenmiş sayfanın ekran görüntüsüne bakınca.
+**Düzeltme:** Nokta yalnız not cümle sonu işaretiyle bitmiyorsa eklenir (`cumle`).
+**Kural:** Elle yazılan iki metin birleştirilirken aradaki işaret koşulsuz eklenmez; ilk metnin nasıl bittiğine bakılır.
+**Koruma:** `scripts/test_sayfa_davranisi.py` › test_yenilikler_cift_nokta_yok (TR ve EN Yenilikler ve Rota sayfaları); düzeltmeden önce kırmızıydı.
+**Türdeş:** Serbest metin alanının arkasına koşulsuz nokta koyan şablon metinleri arandı. `git grep -E "(not|note|aciklama|desc|description|metin|mesaj)[A-Za-z.]*(\[[a-z]+\])?\}\. "`: ysfdurak.github.io@235c73bc5a: 0 dosya eşleşti (kalıp yok) · kiyas@38b6d2d79a: 0 dosya eşleşti (kalıp yok) · sorgu-haritasi@10239303b7: 0 dosya eşleşti (kalıp yok) · sentetik-veri-atolyesi@3ee50c6831: 0 dosya eşleşti (kalıp yok) · tesvik-laboratuvari@2ad70545bb: 0 dosya eşleşti (kalıp yok) · measure-sieve@7a59778a09: 0 dosya eşleşti (kalıp yok) · sirdas@e257551d69: 0 dosya eşleşti (kalıp yok) · durus-ergonomi@3642e67bc4: 0 dosya eşleşti (kalıp yok) · video-zaman-etudu@670abf1337: 0 dosya eşleşti (kalıp yok) · butce-sapmasi-rapor-otomasyonu@3e723689b8: 0 dosya eşleşti (kalıp yok) · kivilcim-zihin-oyunlari@01015d3717: 0 dosya eşleşti (kalıp yok) · kesit-sql@1666772b0e: 0 dosya eşleşti (kalıp yok) · kesit-python@99d4e8e9c9: 0 dosya eşleşti (kalıp yok) · kesit-powerbi@f317363a1e: 0 dosya eşleşti (kalıp yok) · kesit-istatistik@fe68db9843: 0 dosya eşleşti (kalıp yok) · kesit-excel@0ba4477669: 0 dosya eşleşti (kalıp yok) · ingilizce-ogrenme-atolyesi@4ec583b88c: 0 dosya eşleşti (kalıp yok) · ShiftFlow@d670d94b41: 0 dosya eşleşti (kalıp yok) · warehouse-decision-lab@29b74115b5: 0 dosya eşleşti (kalıp yok) · otopano@04d41ebeee: 0 dosya eşleşti (kalıp yok)
+**Anahtar:** çift nokta, Yenilikler, RSS, Rota, durum notu, metin birleştirme

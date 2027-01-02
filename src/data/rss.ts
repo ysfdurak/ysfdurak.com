@@ -25,6 +25,8 @@ export interface Oge {
 const xml = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const mutlak = (u: string) => new URL(u, SITE.url).href;
+// Rota notlarının kimi noktayla biter, kimi bitmez; nokta yalnız yoksa eklenir.
+const cumle = (x: string) => (/[.!?…]$/.test(x.trim()) ? x.trim() : `${x.trim()}.`);
 // Saat bilgisi yok; okuyucularda gün kaymasın diye öğlen (UTC) kabul edilir.
 const rfc822 = (iso: string) => new Date(`${iso}T12:00:00Z`).toUTCString();
 
@@ -59,7 +61,7 @@ function rotaOgeleri(lang: Lang): Oge[] {
         guid: `${SITE.url}/rota/${k.id}/${k.son_guncelleme}/${k.durum}`,
         permalink: false,
         date: k.son_guncelleme,
-        description: not ? `${not}. ${k.aciklama[lang]}` : k.aciklama[lang],
+        description: not ? `${cumle(not)} ${k.aciklama[lang]}` : k.aciklama[lang],
         category: METIN[lang].rota,
       };
     });

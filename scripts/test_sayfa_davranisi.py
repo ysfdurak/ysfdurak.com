@@ -165,6 +165,11 @@ class Sayfa(unittest.TestCase):
         self.git('/tr/projeler/'); self.p.locator('[data-kat=yan]').click(); self.p.locator('[data-plat=sunucu]').click(); self.assertIn('uyan proje yok', self.p.locator('.filtre-sonuc').inner_text())
         self.p.locator('[data-filtre-temizle]').click(); self.assertTrue(self.p.locator('.project-card').first.is_visible()); self.assertFalse(self.p.locator('[data-filtre-temizle]').is_visible())
 
+    def test_yenilikler_cift_nokta_yok(self):
+        # Notu noktayla biten kayda bir nokta daha ekleniyordu ("okuyor.. Power BI"); RSS aynı metni kullanır (2 Ocak 2027)
+        for yol in ('/tr/yenilikler/', '/en/updates/', '/tr/rota/', '/en/roadmap/'):
+            m = self.git(yol).locator('main').inner_text(); self.assertGreater(len(m), 500); self.assertNotRegex(m, r'[^.]\.\.(?!\.)', yol)
+
     def test_nasil_calisiyorum_listesi(self):
         for yol in ('/tr/nasil-calisiyorum/', '/en/how-i-work/'):
             self.git(yol); satir = self.p.locator('.nasil-proje'); toplam = satir.count(); self.assertGreaterEqual(toplam, 20)
