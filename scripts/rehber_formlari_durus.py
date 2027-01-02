@@ -57,7 +57,7 @@ def _uret(p, s, g, hedef, sayfalar):
             pg = b.new_context(locale='tr-TR' if dil == 'tr' else 'en-GB', service_workers='block', bypass_csp=True).new_page(); hata = []; pg.on('pageerror', lambda e: hata.append(str(e)))
             def ver(r):   # form modeli sayfanın kapalı kapsamında; betik yalnız burada, yayınlanan dosyaya dokunmadan içeri alınır
                 q = r.fetch(); t = q.text(); assert t.count('window.__durus=') == 1; r.fulfill(response=q, body=t.replace('window.__durus=', "DOLGU.gir='#fff8df';\n" + JS + '\nwindow.__durus='))
-            pg.route(url, ver); pg.goto(url); pg.wait_for_function('!!window.bosForm')
+            pg.route(url + 'uygulama.js*', ver); pg.goto(url); pg.wait_for_function('!!window.bosForm')   # betik sayfadan uygulama.js'e taşındı
             for k, (is_, once, sonra) in ORNEK.items():
                 ad = f'{k}-{D("formu", "worksheet")}'; adres = f'ysfdurak.com/{D("tr/rehber", "en/guides")}/{ADRES[dil][k]}'
                 pdf = base64.b64decode(pg.evaluate('([k,a])=>formPdf(bosForm(k,a),a)', [k, adres])); (hedef / f'{ad}.pdf').write_bytes(pdf)

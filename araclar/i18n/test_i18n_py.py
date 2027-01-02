@@ -113,6 +113,23 @@ class Calisma(unittest.TestCase):
             katalog(onceki)
             i18n.dil_geri_al(j)
 
+    def test_satir_oneki_ad_sanilmaz(self):
+        """i18n.test.mjs'teki ONEK denemeleri: iki çalışma zamanı aynı sonucu verir."""
+        js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'i18n.test.mjs'), encoding='utf-8').read()
+        govde = js[js.index('const ONEK = {') + 13:]
+        kat = dict(re.findall(r"'([^']+)': '([^']*)'", govde[:govde.index('};')]))
+        ornek = [(a, b) for a, b in re.findall(r"assert\.equal\(g\.__d\('([^']+)'\), '([^']+)'\)", govde)]
+        self.assertEqual((len(kat), len(ornek)), (9, 5))
+        onceki = dict(i18n._KATALOG)
+        j = i18n.dil_ayarla('en')
+        try:
+            for k in (kat, onceki):
+                i18n._KATALOG.clear(), i18n._KATALOG.update(k), i18n._DESENLER.clear(), i18n._ONBELLEK.clear()
+                for a, b in ornek if k is kat else ():
+                    self.assertEqual(i18n.desen_cevir(a), b)
+        finally:
+            i18n.dil_geri_al(j)
+
     def test_eksik_listelenir(self):
         j = i18n.dil_ayarla('en')
         self.assertEqual(i18n.__('Katalogda olmayan ileti'), 'Katalogda olmayan ileti')

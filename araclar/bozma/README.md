@@ -12,7 +12,7 @@ yerine 65, iznin son günü sayılmaz… Kurallar doğru çalışıyordu, bozuls
 
 | Bölüm | Ne yapar | Sonuç |
 |---|---|---|
-| `kural` | `tests/bozma.json`'daki her iş kuralını tek tek bozar | Korunmayan (`AÇIK`) ya da koda uymayan (`BAYAT`) kural kırmızıdır |
+| `kural` | `tests/bozma.json`'daki her iş kuralını tek tek bozar | Korunmayan (`AÇIK`), koda uymayan (`BAYAT`) ya da testi atlanan (`DENETLENEMEDİ`) kural kırmızıdır |
 | `rastgele` | Seçili dosyalarda her hafta başka yerlere küçük yanlış yazar (`>=` → `>`, `ve` → `veya`) | Rapordur, kırmızı yapmaz: bir kısmı davranışı değiştirmez, onu insan ayırır |
 
 Rastgele bölümde `AÇIK` çıkan satır gerçek bir kuralsa testi yazılır ve kural listesine taşınır.
@@ -47,6 +47,11 @@ Rastgele bölümde `AÇIK` çıkan satır gerçek bir kuralsa testi yazılır ve
    - `test` (kural başına, isteğe bağlı): yalnız o komut koşar. Takım yavaşsa her kurala onu yakalayan dosyayı yaz: Emanet'te 200 sn süren kural 10-30 sn'ye indi, dört dilim
      20 dakikayı aşarken üç dilim yetti.
    - `denk` (kural başına): bozmak davranışı değiştirmiyorsa gerekçesi. Aynı kural iki yerde yazılıysa olur.
+   - **Atlanan test kuralı sınamaz.** Kuralın komutu temiz kodda atlanan test bildirirse (pytest `skipped`, unittest `skipped=`,
+     `node --test` `skipped` ve `todo`) ya da hiç test toplanmazsa kural `DENETLENEMEDİ` olur, iş kırmızı biter (çıkış 2). Önce eksik
+     kurulumu (ör. tarayıcı) çağıran iş akışının `kur` komutuna ekle. O işte hiç koşamayacak test varsa kurala onu içermeyen bir
+     `test` komutu yaz. Yalnız ortamı görmek için: `bozma.py --temiz` (hiçbir şeyi bozmaz, atlanan testleri adıyla yazar).
+     Düz betik gibi test sayısı yazmayan komutta araç "test sayısı okunamadı" der; orada atlamayı göremez.
 3. Yerelde koş: `python3 ../ysfdurak.com/araclar/bozma/bozma.py`. `AÇIK` çıkanlara test yaz, yeniden koş.
 4. Çağıran iş akışını ekle (örneği `.github/workflows/bozma.yml` başında), iş akışı ana dala girince
    `takvim.txt`'ye satır yaz (ana dalda olmayan iş tetiklenemez). Her dilim 20 dakikaya sığmalı.

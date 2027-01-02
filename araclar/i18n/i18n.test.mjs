@@ -186,3 +186,19 @@ test('__d: iki satırlı katalog iletisi bölünmez; başka iletinin içinde ve 
   assert.equal(g.__d('Kişi bekledi.\n    5 saat'), 'The person waited.\n    5 hours');
   assert.equal(g.__d('Devir: Hesap açıldı\nŞifre gönderildi\n3. satır: 5 saat'), 'Handover: Account unlocked\nPassword sent\nRow 3: 5 hours');
 });
+
+// 1 Ocak 2027: uzun kalıp önce denenince satır öneki ad sanılıyordu: "Shift Row 7: Q1: times …" (Arıza Defteri, Nabız, Emanet, Depo Karar Lab.)
+const ONEK = { '{0}. satır: {1}': 'Row {0}: {1}', 'Satır {0}: {1}': 'Row {0}: {1}', '{0}. vardiya: saat SS:DD biçiminde olmalı.': 'Shift {0}: times must be HH:MM.',
+  '{0} için geçersiz değer: {1}': 'Invalid value for {0}: {1}', '# Devir dosyası: {0}': '# Handover file: {0}', '#{0} numaralı çağrınız için: {1}': 'About your call #{0}: {1}',
+  '{0} ile {1} arasında olmalı.': '{0} must be between {1}.', 'Konveyör': 'Conveyor', 'kayıt yok': 'no record' };
+test('__d: satır öneki ad sanılmaz, iki noktalı ileti içeride de tam çevrilir', () => {
+  const g = yukle(ONEK);
+  assert.equal(g.__d('7. satır: Q1. vardiya: saat SS:DD biçiminde olmalı.'), 'Row 7: Shift Q1: times must be HH:MM.');
+  assert.equal(g.__d('Satır 7: Ali için geçersiz değer: 55'), 'Row 7: Invalid value for Ali: 55');
+  assert.equal(g.__d('# Devir dosyası: #12 numaralı çağrınız için: kayıt yok'), '# Handover file: About your call #12: no record');
+  assert.equal(g.__d('Satır 2: Ali için geçersiz değer: 3. vardiya: saat SS:DD biçiminde olmalı.'), 'Row 2: Invalid value for Ali: Shift 3: times must be HH:MM.');
+});
+test('__d: eklenen değer bölünüp çevrilmez', () => {
+  const g = yukle(ONEK);
+  assert.equal(g.__d('Satır A: Hat 2: Konveyör'), 'Row A: Hat 2: Konveyör');
+});

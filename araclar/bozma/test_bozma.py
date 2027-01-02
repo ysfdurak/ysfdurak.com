@@ -3,6 +3,7 @@ import contextlib
 import io
 import json
 import os
+import shutil
 import sys
 import tempfile
 import unittest
@@ -74,6 +75,70 @@ class Bozma(unittest.TestCase):
 
     def test_temiz_kod_kirmiziysa_denetlenemedi(self):
         self.assertEqual(self.kos(self.proje([self.IZIN], TEST.replace('kirmizi(7)', 'kirmizi(70)')))[0], 2)
+
+    ATLANAN = '''
+
+class Ekran(unittest.TestCase):
+    @unittest.skip('Chromium yok')
+    def test_ekran(self):
+        self.fail()
+'''
+
+    def test_atlanan_test_denetlenemedi(self):
+        """Atlanan test "geçti" sayılırsa kural sınanmadan yeşil ya da nedensiz AÇIK görünür."""
+        d = self.proje([dict(self.SINIR, id='ekran', test=f'"{sys.executable}" -m unittest -q test_ekran'), self.IZIN])
+        bozma.yaz(os.path.join(d, 'test_ekran.py'), TEST + self.ATLANAN)
+        kod, c = self.kos(d)
+        self.assertEqual(kod, 2)
+        self.assertIn('DENETLENEMEDİ ekran', c)
+        self.assertIn('1 test atlandı', c)
+        self.assertIn('1 yakalandı, 0 açık', c)   # öteki kural yine denenir
+        self.assertIn('1 denetlenemedi', c)
+        kod, c = self.kos(d, '--temiz')
+        self.assertEqual((kod, '2 kuralın 1 tanesinin' in c, 'ekran' in c), (2, True, True))
+        self.assertEqual(self.kos(d, '--temiz', '--sec', 'izin')[0], 0)
+        self.assertEqual(self.kos(self.proje([self.IZIN], TEST + self.ATLANAN, rastgele=dict(kaynak=['kural.py'])), '--yalniz', 'rastgele')[0], 2)
+
+    def test_kisa_takimda_atlanan_zarar_vermez(self):
+        d = self.proje([self.IZIN], hizli=f'"{sys.executable}" -m unittest -q test_ekran')
+        bozma.yaz(os.path.join(d, 'test_ekran.py'), 'import unittest\n' + self.ATLANAN)
+        self.assertEqual(self.kos(d)[0], 0)
+
+    def test_hic_test_toplanmazsa_denetlenemedi(self):
+        for bos in ('import unittest\n', 'x = 1\n'):
+            self.assertEqual(self.kos(self.proje([self.IZIN], bos))[0], 2)
+
+    def test_cikti_sayimi(self):
+        for ad, komut, cikti, beklenen in [
+            ('pytest', 'pytest -q', '.s\nSKIPPED [1] tests/test_a.py:5: Chromium yok\n1 passed, 1 skipped in 0.12s\n', (2, 1)),
+            ('pytest uzun', 'pytest', '==== 3 passed, 2 warnings in 1.20s ====\n', (3, 0)),
+            ('pytest dakika', 'pytest', '506 passed, 68 skipped in 256.97s (0:04:16)\n', (574, 68)),
+            ('pytest modül atlandı', 'pytest', '1 skipped in 0.01s\n', (1, 1)),
+            ('pytest boş', 'pytest', 'no tests ran in 0.00s\n', (0, 0)),
+            ('pytest süzüldü', 'pytest -k x', '5 deselected in 0.10s\n', (0, 0)),
+            ('unittest', 'python -m unittest', 'Ran 9 tests in 0.1s\n\nOK (skipped=2)\n', (9, 2)),
+            ('unittest iki takım', 'a && b', 'Ran 3 tests in 0.1s\n\nOK\nRan 2 tests in 0.1s\n\nOK (expected failures=1, skipped=1)\n', (5, 1)),
+            ('unittest boş', 'python -m unittest', 'Ran 0 tests in 0.0s\n\nNO TESTS RAN\n', (0, 0)),
+            ('node', 'node --test', '✔ a (1ms)\n﹣ b (0.1ms) # neden\nℹ tests 5\nℹ skipped 2\nℹ todo 1\n', (5, 3)),
+            ('node tap', 'node --test', 'ok 1 - a\nok 2 - b # SKIP\n# tests 2\n# skipped 1\n# todo 0\n', (2, 1)),
+            ('node boş', 'node --test', 'ℹ tests 0\nℹ skipped 0\n', (0, 0)),
+            ('node ad uymadı', 'node --test --test-name-pattern=zz a.test.mjs', '✔ a.test.mjs (60.3ms)\nℹ tests 1\nℹ skipped 0\n', (0, 0)),
+            ('renkli', 'node --test', '\x1b[34mℹ tests 4\x1b[39m\n\x1b[34mℹ skipped 1\x1b[39m\n', (4, 1)),
+            ('tanınmayan', './denet.sh', 'hepsi tamam\n', (None, 0)),
+            ('iletide geçen söz', 'node --test', '✔ 2 skipped in 3s yazısı (1ms)\nℹ tests 1\nℹ skipped 0\n', (1, 0))]:
+            self.assertEqual(bozma.sayim(komut, cikti)[:2], beklenen, ad)
+        self.assertIn('Chromium yok', bozma.sinanmayan('pytest', 'SKIPPED [1] tests/test_a.py:5: Chromium yok\n1 skipped in 0.01s\n'))
+
+    @unittest.skipUnless(shutil.which('node'), 'node yok')
+    def test_node_atlanan(self):
+        d = self.proje([dict(self.IZIN, dosya='k.mjs', eski='g <= b', yeni='g < b', test='node --test k.test.mjs')])
+        bozma.yaz(os.path.join(d, 'k.mjs'), 'export const izinli = (g, b) => g <= b;\n')
+        test = "import test from 'node:test';\nimport { izinli } from './k.mjs';\ntest('son gün', {AYAR}, () => { if (!izinli(5, 5)) throw Error('x'); });\n"
+        bozma.yaz(os.path.join(d, 'k.test.mjs'), test.replace('{AYAR}', '{}'))
+        self.assertEqual(self.kos(d)[0], 0)
+        bozma.yaz(os.path.join(d, 'k.test.mjs'), test.replace('{AYAR}', "{ skip: 'Chrome yok' }"))
+        kod, c = self.kos(d)
+        self.assertEqual((kod, 'Chrome yok' in c), (2, True))
 
     def test_bos_ve_eksik_ayar_yesil_sayilmaz(self):
         self.assertEqual(self.kos(self.proje([]))[0], 2)

@@ -228,9 +228,9 @@
       ],
       ornek: { alan: 7, ort: 660, enaz: 480 },
       hesap: function (g) {
-        var r = isik(g), x = [[D('Referans (EN 12464-1)', 'Reference (EN 12464-1)'), s(r.ref, 0) + ' lx'], [D('Ortalama / referans', 'Average / reference'), D('%' + s(r.oran * 100, 0), s(r.oran * 100, 0) + '%')]];
-        if (r.u != null) x.push([D('Düzgünlük U₀', 'Uniformity U₀'), s(r.u, 2) + (r.uDusuk ? ' < ' : ' ≥ ') + s(r.uRef, 2)]);
-        return { uyari: r.supheli ? D('En düşük ölçüm ortalamadan büyük olamaz: değerleri kontrol et.', 'The lowest reading cannot be above the average: check the values.') : '', ana: D('Ortalama = ', 'Average = ') + s(g.ort, 0) + ' lx', renk: ['', 'dusuk', 'orta', 'yuksek', 'yuksek'][r.duzey],
+        var r = isik(g), x = [[D('Referans (EN 12464-1)', 'Reference (EN 12464-1)'), s(r.ref, 0) + ' lx'], [D('Ortalama / referans', 'Average / reference'), (function (o) { return D('%' + o, o + '%'); })(ss(r.oran * 100, 0, [50, 80, 100]))]];
+        if (r.u != null) x.push([D('Düzgünlük U₀', 'Uniformity U₀'), ss(r.u, 2, [r.uRef]) + (r.uDusuk ? ' < ' : ' ≥ ') + s(r.uRef, 2)]);
+        return { uyari: r.supheli ? D('En düşük ölçüm ortalamadan büyük olamaz: değerleri kontrol et.', 'The lowest reading cannot be above the average: check the values.') : '', ana: D('Ortalama = ', 'Average = ') + ss(g.ort, 0, [r.ref, r.ref * 0.8, r.ref * 0.5]) + ' lx', renk: ['', 'dusuk', 'orta', 'yuksek', 'yuksek'][r.duzey],
           rozet: ['', D('Yeterli', 'Adequate'), r.oran >= 1 ? D('Düzeyi yeterli ama düzgünlük düşük: dağılımı düzelt', 'Level adequate but uniformity low: even out the lighting') : D('Biraz yetersiz: armatür temizliği ve arızalı lambalar', 'Slightly low: clean luminaires, replace failed lamps'), D('Yetersiz: armatür ekle ya da lokal aydınlatma koy', 'Low: add luminaires or task lighting'), D('Çok yetersiz: aydınlatma yeniden tasarlanmalı', 'Very low: the lighting needs redesigning')][r.duzey], satir: x };
       }
     },
