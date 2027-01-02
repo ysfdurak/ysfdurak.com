@@ -1,0 +1,12 @@
+<!-- bolum: Ürün ve iş mantığı -->
+### Adım sorgusunda bir adım hata verince bütün tablo düşüyordu, hücre değeri de görselden farklıydı
+**Etiket:** proje=measure-sieve · tarih=2027-01-02 · ciddiyet=orta · bulan=claude · uygulanir=claude-ortami
+**Nerede:** `web/js/sorgu-uret.js` (`stepQuery`, `cellOf`, `compareQuery`), `web/js/app.js`, `mcp/server.mjs`
+**Ne oldu:** Yayından önce yakalandı (1.12.0). Üç hata: (1) Ölçü çalıştığı hâlde, içinde tek başına çalışmayan bir adım varsa hiçbir adımın değeri görünmüyordu. (2) Yalnız yorumdan oluşan ölçüde sorgu yazım hatası veriyordu. (3) "Bu hücreyi aç" beş ölçüde görselin gösterdiğinden başka sayı veriyordu.
+**Kök neden:** (1) Bütün adımlar tek sorguda; motor birinin hatasında sorgunun tamamını bırakır. Ölçünün kendisi o dalı hiç çalıştırmadığı için hata görünmez. (2) Boş formül düşünülmemişti. (3) Hücre, görselin kendi sorgusu yerine süzgeçle taklit ediliyordu; ALLSELECTED, ISINSCOPE ve yıl başından beri hesapları ikisinde farklı çalışır.
+**Nasıl yakalandı:** Kullanıcı "testler hâlâ küçük veriyle" dedi. 38–235 tablolu beş açık modele 8,5–10,3 milyon satır üretilip gerçek motorda denenince ilk ikisi, sekiz ağır raporda hücreler kırılımla karşılaştırılınca üçüncüsü çıktı. Birim testler ve küçük modeller üçünü de göstermemişti.
+**Düzeltme:** Sorgu düşerse adımlar tek tek denenir, çalışmayan adıyla ve nedeniyle yazılır, kalanı gösterilir (`runStepQuery`). Yalnız yorum taşıyan formül boş sayılır. Hücre, görselin sorgusunun tek satıra süzülmüş hâlidir.
+**Kural:** Birden çok bağımsız parçayı tek sorguda çalıştıran özellik, bir parça hata verince kalanını gösterebilmelidir. Başka bir ekranın sayısını açıklayan özellik o sayıyı aynı sorguyla üretir, benzeriyle değil. Motora sorgu yazan özellik çok tablolu ve milyonlarca satırlı modelde denenmeden bitti sayılmaz.
+**Koruma:** `tests/hata-ayiklama.test.mjs` (çalışmayan adım, yorumdan oluşan ölçü) ve measure-sieve deposunun "Büyük ve karmaşık modeller" iş akışı (haftalık ve ilgili PR'da beş büyük model; hücre ile kırılım karşılaştırılır).
+**Türdeş:** `olcu_testleri` aynı hatayı taşıyordu: hesaplanamayan bir ölçü bütün sınama listesini düşürüyordu; aynı sürümde düzeltildi (`runTestQuery`). `gorsel_sureleri` her görseli ayrı soruyor, etkilenmiyor. Sorgu Haritası sorgu çalıştırmıyor.
+**Anahtar:** DAX, SUMMARIZECOLUMNS, ALLSELECTED, SWITCH, adım adım sınama, büyük veri, gerçek motor, Measure Sieve
