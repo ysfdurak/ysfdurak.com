@@ -199,3 +199,8 @@ bekle_dene 'completed\tfailure\tkontrol\nin_progress\tnull\taltyapi\n' 1 "Kırm�
 bekle_dene 'completed\tsuccess\tkontrol\nin_progress\tnull\taltyapi\n' 1 "hâlâ süren: altyapi"
 bekle_dene 'completed\tsuccess\tkontrol\ncompleted\tskipped\tx\n' 0 "Yeşil"
 bekle_dene '' 1 "Süre doldu"
+# gonder (2 Ocak 2027): API gönderimden sonra eski commit'i döndürür; sonucu yerel commit'ten okunmalı.
+GONDER_SHA=$(git -C "$T/ac" rev-parse HEAD); export GONDER_SHA BEKLE_ILK=0 BEKLE_ARA=0 BEKLE_SINIR=0
+gh() { case "$*" in *"$GONDER_SHA/check-runs"*) printf 'completed\tsuccess\tkontrol\n' ;; *check-runs*) printf 'completed\tfailure\teski\n' ;;
+  *.base.ref*) echo main ;; *.head.ref*) echo gonder-deneme ;; *.head.sha*) echo eskicommit ;; *) echo '{}' ;; esac; }; export -f gh
+CIKTI=$(cd "$T/ac" && bash "$BETIK" gonder 1 2>&1) && [[ $CIKTI == *"Yeşil"* ]] && echo "ok   gonder: eski commit'in kırmızısını okumadı" || { echo "HATA: gonder eski commit'i okudu: $CIKTI"; exit 1; }
