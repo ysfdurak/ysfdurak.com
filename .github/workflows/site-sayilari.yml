@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: '47 5 * * *'   # yedek: 08:47 TR (asıl tetik sunucudan)
   workflow_dispatch:
+    inputs:
+      derlet:
+        description: Site güncel olsa da yeniden derlet (derleme adresini denemek için)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -29,7 +34,7 @@ jobs:
         if: always()
         run: node scripts/surumler.mjs --denetle
       - name: Cloudflare'e yeniden derlet
-        if: always() && (steps.bak.outputs.geride == 'true' || steps.surum.outputs.geride == 'true')
+        if: always() && (steps.bak.outputs.geride == 'true' || steps.surum.outputs.geride == 'true' || inputs.derlet)
         env:
           SITE_DERLEME_ADRESI: ${{ secrets.SITE_DERLEME_ADRESI }}
         run: |
