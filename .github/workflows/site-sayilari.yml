@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: '47 5 * * *'   # yedek: 08:47 TR (asıl tetik sunucudan)
   workflow_dispatch:
+    inputs:
+      derlet:
+        description: Site güncel olsa da yeniden derlet (derleme adresini denemek için)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -21,13 +26,15 @@ jobs:
           node-version: 26
       - name: Canlı site geride mi
         id: bak
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/proje-sayilari.mjs --denetle
       - name: Canlı sitede sürümler geride mi
         id: surum
         if: always()
         run: node scripts/surumler.mjs --denetle
       - name: Cloudflare'e yeniden derlet
-        if: always() && (steps.bak.outputs.geride == 'true' || steps.surum.outputs.geride == 'true')
+        if: always() && (steps.bak.outputs.geride == 'true' || steps.surum.outputs.geride == 'true' || inputs.derlet)
         env:
           SITE_DERLEME_ADRESI: ${{ secrets.SITE_DERLEME_ADRESI }}
         run: |
