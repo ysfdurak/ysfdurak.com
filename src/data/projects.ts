@@ -2,6 +2,7 @@
 // Proje sayfaları (/tr/projeler/<slug>/ ve /en/projects/<slug>/) otomatik üretilir.
 
 import { PROJE_SAYILARI } from './proje-sayilari.mjs'; // üretilir: projelerin kendi sayilar.json dosyalarından
+import { sayiEn, sayiTr } from './sayi-yaz.ts';
 import { testSayisi } from './guvence.ts'; // uzantı: bu dosya düz node ile de okunur (scripts/*.mjs)
 
 export type Lang = 'tr' | 'en';
@@ -2016,11 +2017,11 @@ export const PROJECTS: Project[] = [
       problem:
         'Veri alanına geçmek isteyenler araçları dağınık, çoğu İngilizce kaynaklardan öğreniyor; kurulum ve hesap engeline takılıyor, yazdıkları kodun doğru olup olmadığını göremiyor. Bu araçları aynı iş senaryosu üzerinde birbirine bağlayan bir çalışma alanı da yok.',
       solution: [
-        'Kesit SQL: 297 ders ve 2.015 alıştırma; tarayıcıda çalışan veritabanı, kendi veritabanına kurulan 7 veri seti paketi, altı SQL türünün yazımı (SQL Server, PostgreSQL, MySQL, Oracle, BigQuery, SQLite), SQL Arena ve dedektif vakaları',
-        'Kesit Power BI: 161 ders ve 1.459 alıştırma (görsel ve model kurma dahil); DAX’ı benzeten 260 fonksiyonlu motor, adım adım anlatılan 24 örnek rapor, Desktop çalışma paketi, PL-300 ve DP-600 hazırlığı',
-        'Kesit Python: 159 ders ve 3.288 alıştırma; tarayıcıda gerçek Python (Pyodide), otomasyondan makine öğrenmesine ve LLM uygulamalarına, 250 Arena problemi',
-        'Kesit İstatistik: 30 modülde 120 ders; her derste Kesit verisiyle en az 3 uygulamalı görev (toplam 363), ders başına Python defteri ve modül başına Excel kitabı; sonucu iş kararına çevirme, her açılışta yeni sayı üreten alıştırma atölyesi',
-        'Kesit Excel: 167 ders ve 607 alıştırma; tarayıcıdaki Excel ızgarasında Türkçe formül adları, özet tablo, Power Query, veritabanı işlevleri, grafik, makro ve Çözücü; her dersin alıştırmaları Excel kitabı olarak da iner; işlev adları gerçek Türkçe Excel’de doğrulandı',
+        `Kesit SQL: ${sayiTr('kesit-sql', 'ders')} ders ve ${sayiTr('kesit-sql', 'alistirma')} alıştırma; tarayıcıda çalışan veritabanı, kendi veritabanına kurulan 7 veri seti paketi, altı SQL türünün yazımı (SQL Server, PostgreSQL, MySQL, Oracle, BigQuery, SQLite), SQL Arena ve dedektif vakaları`,
+        `Kesit Power BI: ${sayiTr('kesit-powerbi', 'ders')} ders ve ${sayiTr('kesit-powerbi', 'alistirma')} alıştırma (görsel ve model kurma dahil); DAX’ı benzeten 260 fonksiyonlu motor, adım adım anlatılan ${sayiTr('kesit-powerbi', 'rapor')} örnek rapor, Desktop çalışma paketi, PL-300 ve DP-600 hazırlığı`,
+        `Kesit Python: ${sayiTr('kesit-python', 'ders')} ders ve ${sayiTr('kesit-python', 'alistirma')} alıştırma; tarayıcıda gerçek Python (Pyodide), otomasyondan makine öğrenmesine ve LLM uygulamalarına, 250 Arena problemi`,
+        `Kesit İstatistik: ${sayiTr('kesit-istatistik', 'modul')} modülde ${sayiTr('kesit-istatistik', 'ders')} ders; her derste Kesit verisiyle en az 3 uygulamalı görev (toplam ${sayiTr('kesit-istatistik', 'gorev')}), ders başına Python defteri ve modül başına Excel kitabı; sonucu iş kararına çevirme, her açılışta yeni sayı üreten alıştırma atölyesi`,
+        `Kesit Excel: ${sayiTr('kesit-excel', 'ders')} ders ve ${sayiTr('kesit-excel', 'alistirma')} alıştırma; tarayıcıdaki Excel ızgarasında Türkçe formül adları, özet tablo, Power Query, veritabanı işlevleri, grafik, makro ve Çözücü; her dersin alıştırmaları Excel kitabı olarak da iner; işlev adları gerçek Türkçe Excel’de doğrulandı`,
         'SQL, Power BI, Python ve İstatistik’te ortak kurgusal veri setleri (Anadolu Market, Ilgaz Bank, Kanat Havayolları, Lezzet Kurye, Pusula İK, Pedal İzmir); aynı soru farklı araçlarla çözülür',
         'Role göre öğrenme yolları, seviye testi, aralıklı tekrar, sınavlar ve mülakat soruları',
         'Sunucu ve hesap yok: ilerleme tarayıcıda, dosyaya yedeklenir; çevrimdışı çalışır. Alıştırma çözümleri otomatik denetimlerle doğrulanır',
@@ -2031,11 +2032,11 @@ export const PROJECTS: Project[] = [
       problem:
         'People moving into data roles learn the tools from scattered, mostly English sources, get stuck on setup and sign-ups, and cannot tell whether their code is right. There is also no workspace that ties these tools together on the same business scenario.',
       solution: [
-        'Kesit SQL: 297 lessons and 2,015 exercises; an in-browser database, 7 dataset packs to install in your own database, six SQL dialects (SQL Server, PostgreSQL, MySQL, Oracle, BigQuery, SQLite), SQL Arena and detective cases',
-        'Kesit Power BI: 161 lessons and 1,459 exercises (including building visuals and models); a DAX-emulating engine with 260 functions, 24 sample reports explained step by step, a Desktop practice pack, PL-300 and DP-600 prep',
-        'Kesit Python: 159 lessons and 3,288 exercises; real Python in the browser (Pyodide), from automation to machine learning and LLM apps, 250 Arena problems',
-        'Kesit Statistics: 120 lessons in 30 modules; at least 3 hands-on tasks on Kesit data in every lesson (363 in total), a Python notebook per lesson and an Excel workbook per module; turning results into business decisions, a practice workshop that generates new numbers each time',
-        'Kesit Excel: 167 lessons and 607 exercises; Turkish formula names, pivots, Power Query, database functions, charts, macros and Solver on an in-browser Excel grid; each lesson’s exercises also download as an Excel workbook; function names verified in real Turkish Excel',
+        `Kesit SQL: ${sayiEn('kesit-sql', 'ders')} lessons and ${sayiEn('kesit-sql', 'alistirma')} exercises; an in-browser database, 7 dataset packs to install in your own database, six SQL dialects (SQL Server, PostgreSQL, MySQL, Oracle, BigQuery, SQLite), SQL Arena and detective cases`,
+        `Kesit Power BI: ${sayiEn('kesit-powerbi', 'ders')} lessons and ${sayiEn('kesit-powerbi', 'alistirma')} exercises (including building visuals and models); a DAX-emulating engine with 260 functions, ${sayiEn('kesit-powerbi', 'rapor')} sample reports explained step by step, a Desktop practice pack, PL-300 and DP-600 prep`,
+        `Kesit Python: ${sayiEn('kesit-python', 'ders')} lessons and ${sayiEn('kesit-python', 'alistirma')} exercises; real Python in the browser (Pyodide), from automation to machine learning and LLM apps, 250 Arena problems`,
+        `Kesit Statistics: ${sayiEn('kesit-istatistik', 'ders')} lessons in ${sayiEn('kesit-istatistik', 'modul')} modules; at least 3 hands-on tasks on Kesit data in every lesson (${sayiEn('kesit-istatistik', 'gorev')} in total), a Python notebook per lesson and an Excel workbook per module; turning results into business decisions, a practice workshop that generates new numbers each time`,
+        `Kesit Excel: ${sayiEn('kesit-excel', 'ders')} lessons and ${sayiEn('kesit-excel', 'alistirma')} exercises; Turkish formula names, pivots, Power Query, database functions, charts, macros and Solver on an in-browser Excel grid; each lesson’s exercises also download as an Excel workbook; function names verified in real Turkish Excel`,
         'Shared fictional datasets across the SQL, Power BI, Python and Statistics apps (Anadolu Market, Ilgaz Bank, Kanat Airlines, Lezzet Kurye, Pusula HR, Pedal İzmir); the same question is solved with different tools',
         'Role-based learning paths, placement tests, spaced review, exams and interview questions',
         'No server or account: progress stays in the browser, backs up to a file and works offline. Exercise solutions are verified by automated checks',
@@ -2182,11 +2183,11 @@ export const PROJECTS: Project[] = [
       en: 'No account needed: open it and start the three-game daily mix, or pick a game from the library. Every game has an unsaved practice round. Progress stays in your browser; it can be installed on a phone like an app. From this page it opens in English; the language can be switched in Game preferences.',
     },
     tr: {
-      tagline: 'Telefonda ve tarayıcıda çalışan, 7 alanda 50 kısa oyunluk bir zihin oyunları uygulaması; eğlence için.',
+      tagline: `Telefonda ve tarayıcıda çalışan, ${sayiTr('kivilcim-zihin-oyunlari', 'alan')} alanda ${sayiTr('kivilcim-zihin-oyunlari', 'oyun')} kısa oyunluk bir zihin oyunları uygulaması; eğlence için.`,
       problem:
         'Kendi kısa molalarım için başladı: birkaç dakikada biten, reklamsız ve hesap istemeyen, zorluğu oynadıkça bana göre ayarlanan oyunlar istedim. Sonra hafızadan dinlemeye yedi alana ve 50 oyuna büyüdü.',
       solution: [
-        'Hafıza, dikkat, işlem, strateji, sözel, uzamsal ve dinleme alanlarında 50 kısa oyun',
+        `Hafıza, dikkat, işlem, strateji, sözel, uzamsal ve dinleme alanlarında ${sayiTr('kivilcim-zihin-oyunlari', 'oyun')} kısa oyun`,
         'Her oyunda 10 düzey: %85 ve üzeri başarı düzey atlatır, %55’in altı bir düzey geri götürür; ★ %60, ★★ %85, ★★★ %95',
         'Günün üç oyunluk karışımı, haftalık seri, favoriler ve kendi seansını kurma; düzeyin ve yıldızların saklanır',
         'Kaydedilmeyen deneme turu ve süre baskısı olmayan Sakin oyunlar',
@@ -2195,11 +2196,11 @@ export const PROJECTS: Project[] = [
       ],
     },
     en: {
-      tagline: 'A mind-games app with 50 short games in 7 areas that runs on phones and in the browser; made for fun.',
+      tagline: `A mind-games app with ${sayiEn('kivilcim-zihin-oyunlari', 'oyun')} short games in ${sayiEn('kivilcim-zihin-oyunlari', 'alan')} areas that runs on phones and in the browser; made for fun.`,
       problem:
         'It started with my own short breaks: I wanted games that end in a few minutes, have no ads or sign-up, and adjust their difficulty as I play. It then grew to 50 games in seven areas, from memory to listening.',
       solution: [
-        '50 short games across memory, attention, arithmetic, strategy, verbal, spatial and listening',
+        `${sayiEn('kivilcim-zihin-oyunlari', 'oyun')} short games across memory, attention, arithmetic, strategy, verbal, spatial and listening`,
         '10 levels in every game: 85% or more moves you up, below 55% moves you down; ★ 60%, ★★ 85%, ★★★ 95%',
         'A three-game daily mix, a weekly streak, favourites and your own session; your levels and stars are kept',
         'An unsaved practice round and calm games without time pressure',

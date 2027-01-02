@@ -49,3 +49,13 @@ test('GitHub açıklamasındaki eski ya da kaybolan sayı söylenir', () => {
   }
   assert.match(aciklamaFarki('sorgu-haritasi', null, { sqlKural: 109 }), /bulunamadı/);
 });
+
+test('üretilen her sayı sitede kullanılıyor, Kesit ve Kıvılcım satırında elle sayı yok', () => {
+  const ham = readFileSync(new URL('../src/data/projects.ts', import.meta.url), 'utf8');
+  for (const [depo, alanlar] of Object.entries(PROJE_SAYILARI)) for (const alan of Object.keys(alanlar))
+    assert.ok(ham.includes(`'${depo}', '${alan}'`) || ham.includes(`PROJE_SAYILARI['${depo}'].${alan}`), `${depo}.${alan} sitede geçmiyor`);
+  assert.doesNotMatch(ham, /Kesit [\p{L} ]+: [\d.,]+ (ders|lessons|modülde)|\d+ (ders|lessons) (ve|and) \d/u);
+  const metin = JSON.stringify(PROJECTS), s = PROJE_SAYILARI['kesit-sql'];
+  assert.ok(metin.includes(`Kesit SQL: ${s.ders} ders ve ${s.alistirma.toLocaleString('tr-TR')} alıştırma`));
+  assert.ok(metin.includes(`Kesit SQL: ${s.ders} lessons and ${s.alistirma.toLocaleString('en-US')} exercises`));
+});
