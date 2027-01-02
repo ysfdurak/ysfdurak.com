@@ -43,6 +43,15 @@ test('hata iletisi: kod adı kalır, kullanıcı verisi gider', () => {
   assert.ok(hataMetni('x'.repeat(1000)).length <= 160);
   assert.equal(hataYeri('https://ivme.ysfdurak.com/assets/app-3f2a.js?v=2:120:5'), 'app-3f2a.js:120:5');
   assert.equal(hataYeri(''), '');
+  for (const [g, b] of [['app.js:10:2', 'app.js:10:2'], ['app.js', 'app.js'], ['app.js:7 ', 'app.js:7'], ['https://a.b/x/y.js#k?z', 'y.js'], ['https://a.b/?q=ad', 'ad'], ['x::5', '5'], ['a.js:12345678', '12345678'], [null, ''], ['???', '']]) assert.equal(hataYeri(g), b, g);
+});
+
+test('hatanın yeri: uzun metin beklemez, sorgunun içi ad diye saklanmaz', () => {
+  const t = performance.now();
+  const harf = [...'a1:?#. /!'], ikili = harf.flatMap((x) => harf.map((y) => x + y));   // alfabenin her ikilisi yinelenir
+  for (const x of ikili) for (const n of [1000, 8000]) for (const son of ['', ...harf]) hataYeri(x.repeat(n) + son);
+  assert.ok(performance.now() - t < 2000, `${performance.now() - t} ms`);
+  assert.equal(hataYeri('https://a.b/app.js?' + 'gizli'.repeat(500) + ':1:2'), '');
 });
 
 test('hata yazılır: ayrı tabloda kimliksiz, olay olarak kişi sayılır, işlemlere karışmaz', async () => {

@@ -155,9 +155,26 @@ export function hataMetni(ham) {
 
 /** Hatanın yeri: yalnız dosya adı ve satır:sütun (ör. "app.js:120:5"); klasör, sorgu ve alan adı atılır. */
 export function hataYeri(ham) {
-  const m = String(ham ?? '').match(/([A-Za-z0-9._-]{1,60})(?:[?#][^:]*)?(?::(\d{1,7}))?(?::(\d{1,7}))?\s*$/);
-  if (!m) return '';
-  return m[1] + (m[2] ? ':' + m[2] : '') + (m[3] ? ':' + m[3] : '');
+  const t = String(ham ?? '');
+  if (t.length > 2000) return '';   // kesilmez: kalan parça sorgunun içi olabilir, ad diye saklanırdı
+  const g = t.trimEnd(), p = g.split(':');
+  // Sondaki en çok iki sayı satır ve sütundur; kalanda ad ya sorgunun önünde ya en sonda durur. Her adım metni bir kez okur.
+  for (let n = Math.min(2, p.length - 1); n >= 0; n--) {
+    const sayi = p.slice(p.length - n);
+    if (!sayi.every((x) => /^\d{1,7}$/.test(x))) continue;
+    const son = p[p.length - n - 1];
+    let ad = '';
+    for (let k = son.search(/[?#]/); k >= 0 && !ad; k = ilkSorgu(son, k + 1)) ad = sondakiAd(son.slice(0, k));
+    ad ||= sondakiAd(son);
+    if (ad) return [ad, ...sayi].join(':');
+  }
+  return '';
+}
+const ilkSorgu = (s, bas) => { while (bas < s.length && s[bas] !== '?' && s[bas] !== '#') bas++; return bas < s.length ? bas : -1; };
+function sondakiAd(s) {
+  let k = s.length;
+  while (k > 0 && s.length - k < 60 && /[A-Za-z0-9._-]/.test(s[k - 1])) k--;
+  return s.slice(k);
 }
 
 /**
