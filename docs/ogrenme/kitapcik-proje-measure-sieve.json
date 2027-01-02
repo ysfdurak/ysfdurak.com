@@ -836,12 +836,12 @@
       "id": "pm-projeler-measure-sieve-15",
       "tur": "yaz",
       "soru": "MCP: neden stdio ve izinli klasör?: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Araçlar kullanıcının bilgisayarındaki dosyaları ve açık Desktop'ı okuyor; sunucu yerelde stdio ile çalışıyor ve yalnız başlatırken verilen klasörleri görüyor. On bir araçtan biri devir belgesini diske yazıyor ama var olan dosyanın üzerine yazmıyor.",
+      "cevap": "Araçlar kullanıcının bilgisayarındaki dosyaları ve açık Desktop'ı okuyor; sunucu yerelde stdio ile çalışıyor ve yalnız başlatırken verilen klasörleri görüyor. Araçlardan biri devir belgesini diske yazıyor ama var olan dosyanın üzerine yazmıyor.",
       "ozet": {
         "konu": "MCP: neden stdio ve izinli klasör?",
-        "arka": "**Ne işe yarar:** Araçlar kullanıcının bilgisayarındaki dosyaları ve açık Desktop'ı okuyor; sunucu yerelde stdio ile çalışıyor ve yalnız başlatırken verilen klasörleri görüyor. On bir araçtan biri devir belgesini diske yazıyor ama var olan dosyanın üzerine yazmıyor.",
+        "arka": "**Ne işe yarar:** Araçlar kullanıcının bilgisayarındaki dosyaları ve açık Desktop'ı okuyor; sunucu yerelde stdio ile çalışıyor ve yalnız başlatırken verilen klasörleri görüyor. Araçlardan biri devir belgesini diske yazıyor ama var olan dosyanın üzerine yazmıyor.",
         "nerede": "",
-        "ne": "Araçlar kullanıcının bilgisayarındaki dosyaları ve açık Desktop'ı okuyor; sunucu yerelde stdio ile çalışıyor ve yalnız başlatırken verilen klasörleri görüyor. On bir araçtan biri devir belgesini diske yazıyor ama var olan dosyanın üzerine yazmıyor.",
+        "ne": "Araçlar kullanıcının bilgisayarındaki dosyaları ve açık Desktop'ı okuyor; sunucu yerelde stdio ile çalışıyor ve yalnız başlatırken verilen klasörleri görüyor. Araçlardan biri devir belgesini diske yazıyor ama var olan dosyanın üzerine yazmıyor.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -859,7 +859,6 @@
       "anahtar": [
         "yerel stdio",
         "izinli klasör",
-        "on bir araç",
         "üzerine yazmaz"
       ],
       "ipuclari": [
