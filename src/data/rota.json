@@ -482,10 +482,10 @@
       "durum": "canli",
       "kume": "veri",
       "yayinda": true,
-      "son_guncelleme": "2026-12-25",
+      "son_guncelleme": "2027-01-02",
       "durum_notu": {
-        "tr": "Yayında (1.4.4). Bir ölçü yüklediğin raporda kullanılmıyor olsa da başka bir raporda kullanılıyor olabilir; bu yüzden tek rapor yüklediysen silmeden önce başka rapor olup olmadığını soruyor. Microsoft’un 59 örnek dosyasıyla denendi, kullanılan bir ölçü için silme önerisi çıkmadı. PBIX dosyalarını tarayıcıda okuyor.",
-        "en": "Live (1.4.4). A measure that is unused in the report you loaded may still be used in another one, so if you loaded a single report it asks about other reports before deleting. It was tested with 59 Microsoft sample files and never suggested deleting a measure that was in use. Reads PBIX files in the browser."
+        "tr": "Yayında (1.11.0). Kullanılmayan ölçüleri bulmanın yanında formülü çalışan ama yanlış sayı veren ölçüleri de söylüyor: kopyalanıp değiştirilmemiş dal, hiç sağlanmayan koşul, yanlış döneme bölünen artış oranı gibi. Bir ölçü yüklediğin raporda kullanılmıyor olsa da başka bir raporda kullanılıyor olabilir; bu yüzden tek rapor yüklediysen silmeden önce başka rapor olup olmadığını soruyor. Microsoft’un 59 örnek dosyasıyla denendi, kullanılan bir ölçü için silme önerisi çıkmadı. PBIX dosyalarını tarayıcıda okuyor.",
+        "en": "Live (1.11.0). Besides unused measures, it now points out formulas that run but return the wrong number: a copied branch that was not changed, a condition that is never met, growth divided by the wrong period. A measure that is unused in the report you loaded may still be used in another one, so if you loaded a single report it asks about other reports before deleting. It was tested with 59 Microsoft sample files and never suggested deleting a measure that was in use. Reads PBIX files in the browser."
       },
       "ozel_not": "",
       "canli_url": "https://measure-sieve.ysfdurak.com/",

@@ -836,12 +836,12 @@
       "id": "pm-projeler-measure-sieve-15",
       "tur": "yaz",
       "soru": "MCP: neden stdio ve izinli klasör?: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "Araçlar kullanıcının bilgisayarındaki dosyaları ve açık Desktop'ı okuyor; sunucu yerelde stdio ile çalışıyor ve yalnız başlatırken verilen klasörleri görüyor. Dokuz araçtan biri devir belgesini diske yazıyor ama var olan dosyanın üzerine yazmıyor.",
+      "cevap": "Araçlar kullanıcının bilgisayarındaki dosyaları ve açık Desktop'ı okuyor; sunucu yerelde stdio ile çalışıyor ve yalnız başlatırken verilen klasörleri görüyor. Araçlardan biri devir belgesini diske yazıyor ama var olan dosyanın üzerine yazmıyor.",
       "ozet": {
         "konu": "MCP: neden stdio ve izinli klasör?",
-        "arka": "**Ne işe yarar:** Araçlar kullanıcının bilgisayarındaki dosyaları ve açık Desktop'ı okuyor; sunucu yerelde stdio ile çalışıyor ve yalnız başlatırken verilen klasörleri görüyor. Dokuz araçtan biri devir belgesini diske yazıyor ama var olan dosyanın üzerine yazmıyor.",
+        "arka": "**Ne işe yarar:** Araçlar kullanıcının bilgisayarındaki dosyaları ve açık Desktop'ı okuyor; sunucu yerelde stdio ile çalışıyor ve yalnız başlatırken verilen klasörleri görüyor. Araçlardan biri devir belgesini diske yazıyor ama var olan dosyanın üzerine yazmıyor.",
         "nerede": "",
-        "ne": "Araçlar kullanıcının bilgisayarındaki dosyaları ve açık Desktop'ı okuyor; sunucu yerelde stdio ile çalışıyor ve yalnız başlatırken verilen klasörleri görüyor. Dokuz araçtan biri devir belgesini diske yazıyor ama var olan dosyanın üzerine yazmıyor.",
+        "ne": "Araçlar kullanıcının bilgisayarındaki dosyaları ve açık Desktop'ı okuyor; sunucu yerelde stdio ile çalışıyor ve yalnız başlatırken verilen klasörleri görüyor. Araçlardan biri devir belgesini diske yazıyor ama var olan dosyanın üzerine yazmıyor.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -859,7 +859,6 @@
       "anahtar": [
         "yerel stdio",
         "izinli klasör",
-        "dokuz araç",
         "üzerine yazmaz"
       ],
       "ipuclari": [
@@ -876,6 +875,73 @@
     },
     {
       "id": "pm-projeler-measure-sieve-16",
+      "tur": "yaz",
+      "soru": "Adım adım sınama: neden sorgu üretiyor, modele bağlanmıyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Bir ölçünün ara değeri dışarıdan okunamaz. Program her değişkeni, payı ve paydayı, yalnız o sorguda yaşayan ayrı bir ölçü (`DEFINE MEASURE`) olarak yazar; CALCULATE süzgeçlerini sırayla çıkarır. Hangisi çıkınca değer geliyorsa boşluğu o süzgeç yapıyordur. Sorgu Power BI Desktop'ın sorgu görünümünde çalışır, model değişmez.",
+      "ozet": {
+        "konu": "Adım adım sınama: neden sorgu üretiyor, modele bağlanmıyor?",
+        "arka": "**Ne işe yarar:** Bir ölçünün ara değeri dışarıdan okunamaz. Program her değişkeni, payı ve paydayı, yalnız o sorguda yaşayan ayrı bir ölçü (`DEFINE MEASURE`) olarak yazar; CALCULATE süzgeçlerini sırayla çıkarır. Hangisi çıkınca değer geliyorsa boşluğu o süzgeç yapıyordur. Sorgu Power BI Desktop'ın sorgu görünümünde çalışır, model değişmez.\n\n**Alternatifler:** Modele canlı bağlanan hata ayıklayıcı (kurulum ve yetki ister, tarayıcıda çalışmaz), modele geçici ölçü eklemek (silinmesi unutulursa modelde kalır).",
+        "nerede": "",
+        "ne": "Bir ölçünün ara değeri dışarıdan okunamaz. Program her değişkeni, payı ve paydayı, yalnız o sorguda yaşayan ayrı bir ölçü (`DEFINE MEASURE`) olarak yazar; CALCULATE süzgeçlerini sırayla çıkarır. Hangisi çıkınca değer geliyorsa boşluğu o süzgeç yapıyordur. Sorgu Power BI Desktop'ın sorgu görünümünde çalışır, model değişmez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Modele canlı bağlanan hata ayıklayıcı (kurulum ve yetki ister, tarayıcıda çalışmaz), modele geçici ölçü eklemek (silinmesi unutulursa modelde kalır).",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-measure-sieve",
+      "bolum": "Mimari kararları",
+      "anahtar": [
+        "DEFINE MEASURE",
+        "yalnız o sorguda",
+        "süzgeci tek tek çıkar",
+        "model değişmez"
+      ],
+      "ipuclari": [
+        "Measure Sieve proje dosyası › Mimari kararları",
+        "Measure Sieve proje dosyası › Mimari kararları",
+        "Bir ölçünün ara değeri dışarıdan…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/measure-sieve.md",
+          "alinti": "### Adım adım sınama: neden sorgu üretiyor, modele bağlanmıyor?"
+        }
+      ]
+    },
+    {
+      "id": "pm-projeler-measure-sieve-16a",
+      "tur": "mulakatci",
+      "soru": "Adım adım sınama: neden sorgu üretiyor, modele bağlanmıyor?: başka hangi yollar var, neden bu?",
+      "cevap": "Modele canlı bağlanan hata ayıklayıcı (kurulum ve yetki ister, tarayıcıda çalışmaz), modele geçici ölçü eklemek (silinmesi unutulursa modelde kalır).",
+      "unite": "projeler-measure-sieve",
+      "bolum": "Mimari kararları",
+      "anahtar": [
+        "DEFINE MEASURE",
+        "yalnız o sorguda",
+        "süzgeci tek tek çıkar",
+        "model değişmez"
+      ],
+      "ipuclari": [
+        "Measure Sieve proje dosyası › Mimari kararları",
+        "Measure Sieve proje dosyası › Mimari kararları",
+        "Bir ölçünün ara değeri dışarıdan…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/measure-sieve.md",
+          "alinti": "### Adım adım sınama: neden sorgu üretiyor, modele bağlanmıyor?"
+        }
+      ]
+    },
+    {
+      "id": "pm-projeler-measure-sieve-17",
       "tur": "yaz",
       "soru": "Testler ve Windows testi: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Birim testleri (örnek rapor, çok modelli PBIP, TMDL, PBIX, DAX okuyucu, silme sırası, MCP protokolü, soyağacı, 20 measure'lık açıklama doğruluk seti) CI'da; Desktop testi Windows'ta zamanlanmış görevle oturum açılışında bir kez çalışıp raporu açıyor. Senin projelerinde: Windows testinden (1.2.1) üç ders: iki ekran \"görsel\"i farklı sayıyordu (çözüm sayıyı değil farkı adlandırmak); başlıksız iki kart aynı anahtarla birleşiyordu (doğrusu rapordaki benzersiz ad); tarayıcının dosya seçicisi klasör yolu vermediği için PBIP eşlenemiyordu (yarım okumak yerine kullanıcıya söylemek). Köprü veriyi Türkçe adlar bozulmasın diye konsol yerine UTF-8 geçici dosyalarla taşıyor.",
@@ -917,7 +983,7 @@
       ]
     },
     {
-      "id": "pm-projeler-measure-sieve-17",
+      "id": "pm-projeler-measure-sieve-18",
       "tur": "yaz",
       "soru": "Sınırlar: ne işe yarar, ne zaman kullanılır?",
       "cevap": "PBIX'e yazılmaz (temiz kopya PBIT ve PBIP için); sayısal doğrulama yalnız Windows'ta Desktop açıkken; veri sütunları otomatik kaldırılmaz (Power Query adımı üretilir); Q&A önerileri izlenmez; rol üyeleri dosyada değil Service'te, \"üyesi olmayan rol\" denetimi ancak Service API ile.",
@@ -958,7 +1024,7 @@
       ]
     },
     {
-      "id": "pm-projeler-measure-sieve-18",
+      "id": "pm-projeler-measure-sieve-19",
       "tur": "yaz",
       "soru": "Gerçek veriyle sınama: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Microsoft'un 59 örnek Power BI dosyasında 922 ölçü tarandı. \"Kullanılmıyor\" denen 1.923 ölçü ve sütun raporun ham içeriğinde ayrıca arandı, hiçbiri yanlış çıkmadı. Dikkat: Yanlış alarm olmaması, kaçırılan olmadığını göstermez; araç silme kararını sana bırakır.",

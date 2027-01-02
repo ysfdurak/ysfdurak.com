@@ -94,8 +94,13 @@ measure-sieve/belgele-iliskiler.webp | İlişki diyagramı ve devir belgesi
 **Anahtar:** bağımlılık yok, CSP, betiksiz belge
 
 ### MCP: neden stdio ve izinli klasör?
-**Ne işe yarar:** Araçlar kullanıcının bilgisayarındaki dosyaları ve açık Desktop'ı okuyor; sunucu yerelde stdio ile çalışıyor ve yalnız başlatırken verilen klasörleri görüyor. Dokuz araçtan biri devir belgesini diske yazıyor ama var olan dosyanın üzerine yazmıyor.
-**Anahtar:** yerel stdio, izinli klasör, dokuz araç, üzerine yazmaz
+**Ne işe yarar:** Araçlar kullanıcının bilgisayarındaki dosyaları ve açık Desktop'ı okuyor; sunucu yerelde stdio ile çalışıyor ve yalnız başlatırken verilen klasörleri görüyor. Araçlardan biri devir belgesini diske yazıyor ama var olan dosyanın üzerine yazmıyor.
+**Anahtar:** yerel stdio, izinli klasör, üzerine yazmaz
+
+### Adım adım sınama: neden sorgu üretiyor, modele bağlanmıyor?
+**Ne işe yarar:** Bir ölçünün ara değeri dışarıdan okunamaz. Program her değişkeni, payı ve paydayı, yalnız o sorguda yaşayan ayrı bir ölçü (`DEFINE MEASURE`) olarak yazar; CALCULATE süzgeçlerini sırayla çıkarır. Hangisi çıkınca değer geliyorsa boşluğu o süzgeç yapıyordur. Sorgu Power BI Desktop'ın sorgu görünümünde çalışır, model değişmez.
+**Alternatifler:** Modele canlı bağlanan hata ayıklayıcı (kurulum ve yetki ister, tarayıcıda çalışmaz), modele geçici ölçü eklemek (silinmesi unutulursa modelde kalır).
+**Anahtar:** DEFINE MEASURE, yalnız o sorguda, süzgeci tek tek çıkar, model değişmez
 
 ## Kalite
 
