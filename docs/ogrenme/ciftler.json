@@ -249,11 +249,11 @@
     {
       "proje": "Measure Sieve",
       "sol": "mcp/server.mjs",
-      "sag": "Aynı çekirdeği Claude'a dokuz araçla açar",
+      "sag": "Aynı çekirdeği Claude'a on bir araçla açar",
       "kaynak": {
         "depo": "measure-sieve",
         "dosya": "docs/PROJE.md",
-        "alinti": "`mcp/server.mjs`, aynı çekirdeği Claude'a dokuz araçla açar"
+        "alinti": "`mcp/server.mjs`, aynı çekirdeği Claude'a on bir araçla açar"
       }
     },
     {
