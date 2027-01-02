@@ -43,5 +43,9 @@ test('dosya üretilmiş biçimde; sitedeki metin sayıyı buradan alıyor, elle 
 test('GitHub açıklamasındaki eski ya da kaybolan sayı söylenir', () => {
   assert.equal(aciklamaFarki('sorgu-haritasi', 'lineage, 109 risk rules.', { sqlKural: 109 }), null);
   assert.match(aciklamaFarki('sorgu-haritasi', 'lineage, 38 risk rules.', { sqlKural: 109 }), /38 yazıyor, doğrusu 109/);
+  for (const y of ['+100', '100+']) {
+    for (const n of [100, 116, 199]) assert.equal(aciklamaFarki('sorgu-haritasi', `lineage, ${y} risk rules.`, { sqlKural: n }), null, `${y} ${n}`);
+    for (const n of [99, 200]) assert.match(aciklamaFarki('sorgu-haritasi', `lineage, ${y} risk rules.`, { sqlKural: n }), /doğrusu/, `${y} ${n}`);
+  }
   assert.match(aciklamaFarki('sorgu-haritasi', null, { sqlKural: 109 }), /bulunamadı/);
 });

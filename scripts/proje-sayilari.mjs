@@ -56,11 +56,14 @@ export const PROJE_SAYILARI = ${JSON.stringify(s, null, 2)};
 `;
 
 // Deponun GitHub'daki kısa açıklaması dosya değil ayardır: iş akışı yazamaz, yalnız eskidiğini söyler (2 Ocak 2027: 109 iken 38 yazıyordu).
-export const ACIKLAMA = { 'sorgu-haritasi': { desen: /(\d+) risk rules/, alan: 'sqlKural' } };
+// "+100" ya da "100+" yuvarlak yazımdır: sayı 100'ün altına inmedikçe ve 200'e varmadıkça doğrudur, her sürümde elle değişmez.
+export const ACIKLAMA = { 'sorgu-haritasi': { desen: /(\+?)(\d+)(\+?) risk rules/, alan: 'sqlKural' } };
 export function aciklamaFarki(depo, metin, sayilar) {
-  const { desen, alan } = ACIKLAMA[depo], m = desen.exec(metin ?? '');
+  const { desen, alan } = ACIKLAMA[depo], m = desen.exec(metin ?? ''), sayi = sayilar[alan];
   if (!m) return `${depo}: GitHub açıklamasında sayı bulunamadı`;
-  return Number(m[1]) === sayilar[alan] ? null : `${depo}: GitHub açıklamasında ${m[1]} yazıyor, doğrusu ${sayilar[alan]} (depo sayfası → About → dişli)`;
+  const yazan = Number(m[2]), yuvarlak = Boolean(m[1] || m[3]);
+  const dogru = yuvarlak ? sayi >= yazan && sayi < yazan * 2 : sayi === yazan;
+  return dogru ? null : `${depo}: GitHub açıklamasında ${m[1]}${yazan}${m[3]} yazıyor, doğrusu ${sayi} (depo sayfası → About → dişli)`;
 }
 
 async function calistir(kip) {
