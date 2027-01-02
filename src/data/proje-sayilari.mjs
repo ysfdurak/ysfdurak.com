@@ -2,6 +2,6 @@
 // Buradaki değer son bilinen sayıdır: Cloudflare derlemeden önce günceller, kaynağa ulaşamazsa bunu yayınlar.
 export const PROJE_SAYILARI = {
   "sorgu-haritasi": {
-    "sqlKural": 109
+    "sqlKural": 116
   }
 };
