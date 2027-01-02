@@ -517,6 +517,46 @@ class ApacheNotice(unittest.TestCase):
     def test_shield_notice_istemez(self):
         self.assertNotIn('lisans', [k for k, *_ in kurallar({'LICENSE.md': 'PolyForm Shield 1.0.0', 'index.html': '<p>x</p>'})])
 
+
+class SinirsizIfade(unittest.TestCase):
+    """Hata defteri "Uzun metin sunucuyu bekletti" (1 Ocak 2027): uzunluk sınırı ifadeden önce gelir."""
+    EPOSTA = r'/^[^\s@]+@[^\s@]+\.[^\s@]+$/'
+
+    def bul(self, kod, ad='server/a.js'):
+        return bool(tara.geri_izleyen_ifadeler({ad: kod}))
+
+    def test_eposta_sinirsiz_bulunur(self):
+        E = self.EPOSTA
+        for kod in (f"if (!{E}.test(b.email)) throw Error('x');\n", "if (!/^\\S+@\\S+\\.\\S+$/.test(email)) throw Error('x');\n",
+                    f"const BICIM = {E};\nexport const uygun = (v) => BICIM.test(v);\n",
+                    f"if (!ad.trim() || ad.length > 120 || !{E}.test(email)) return;\n",   # sınır başka alanın
+                    f"const uygun = (v) => {E}.test(v) && v.length <= 254;\n"):   # sınır ifadeden sonra
+            self.assertTrue(self.bul(kod), kod)
+        self.assertTrue(self.bul('BICIM = re.compile(r"^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")\n\n\ndef uygun(v):\n    return BICIM.match(v)\n', 'paket/a.py'))
+
+    def test_eposta_sinirli_temiz(self):
+        E = self.EPOSTA
+        for kod in (f"ensure(typeof v.email === 'string' && v.email.length <= 254 && {E}.test(v.email));\n",
+                    f"const iletisim = temiz(b.iletisim, 200);\nif (iletisim && !{E}.test(iletisim)) throw Error('x');\n",
+                    f"const i = g.i ? String(g.i).trim().slice(0, 200) : '';\nif (!{E}.test(i)) throw Error('x');\n",
+                    "const B = /^[^\\s@]+@[^\\s@][^\\s@.]*\\.[^\\s@]+$/;\nexport const u = (v) => B.test(v);\n",   # parçalar noktayı paylaşmaz
+                    "if (!/^[^@\\s]+@[^@\\s]+$/.test(v)) return;\n", f"// eski: {E}.test(v)\n"):
+            self.assertFalse(self.bul(kod), kod)
+        self.assertFalse(self.bul('B = re.compile(r"^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")\n\n\ndef uygun(v):\n    return len(v) <= 254 and B.match(v)\n', 'paket/a.py'))
+        self.assertFalse(self.bul(f"{E}.test(v)\n", 'tools/kullanici.js'), 'komut satırı aracı: bekleyen başka kullanıcı yok')
+
+    def test_yer_tutucudan_kurulan_ifade(self):
+        kur = ("const src = parts.map((x) => { const m = x.match(/^\\{(\\d+)\\}$/); return m ? '([\\\\s\\\\S]*)' : x; }).join('');\n"
+               "const re = new RegExp('^' + src + '$');\n")
+        self.assertTrue(self.bul(kur + 'const r = s.match(re);\n', 'lib/i18n/translate.mjs'))
+        self.assertTrue(self.bul(kur + 'if (lines.length > 1) r = s.match(re);\n'), 'satır sayısı uzunluk sınırı değil')
+        self.assertFalse(self.bul(kur + 'const EN_UZUN = 1000;\nif (s.length > EN_UZUN) return s;\nconst r = s.match(re);\n'))
+
+    def test_tara_lib_klasorunu_da_okur_ve_orta_yazar(self):
+        _, B = tara.tara(depo_kur({'lib/domain.mjs': f'ok({self.EPOSTA}.test(v.email));\n'}))
+        self.assertIn(('orta', 'sinirsiz-ifade', 'lib/domain.mjs'), {(s, k, y) for s, k, _, y in B})
+
+
 if __name__ == '__main__':
     unittest.main()
 

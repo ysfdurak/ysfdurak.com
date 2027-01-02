@@ -124,3 +124,65 @@ test('art arda eklenmiş cümleler ayrı ayrı çevrilir (Emanet: atama nedeni)'
     'Workload: Selin Koç has 3 open calls; Onur Yıldız was chosen. 3 of the 15 most similar past calls were resolved by them.');
   assert.equal(g.__d('Kullanıcının yazdığı not. İkinci cümle.'), 'Kullanıcının yazdığı not. İkinci cümle.');
 });
+
+// Süre denemelerinin metinleri katalogdan üretilir: her kalıbın sabit sözleri istenen uzunluğa kadar yinelenir.
+function* uzunMetinler(kat, n) {
+  for (const k of Object.keys(kat)) {
+    const P = k.split(/\{\d+\}/), tam = (s) => s.repeat(Math.ceil(n / s.length)).slice(0, n);
+    for (const u of [...new Set(P.filter((x) => x.trim())), P.join('5')]) for (const [bas, son] of [['', ''], ['5', ''], ['', '5'], [P[0] + '5', P.at(-1)]]) yield bas + tam(u) + son;
+    let ic = '5';
+    while (ic.length < n) ic = P[0] + ic + P.slice(1).join('5') + (P.length < 2 ? ' ' : '');
+    yield ic;
+  }
+}
+const SURE_KAT = { '{0}: {1} ara {2} bul {3} cam {4} dur {5} ek.': '{5}: {4} ara {3} bul {2} cam {1} dur {0} ek.', '{0}. satır: {1}': 'Row {0}: {1}', '{0} saat': '{0} hours', 'Devir: {0}': 'Handover: {0}',
+  '{0} ile {1} arasında olmalı.': '{0} must be between {1}.', '{0} · {1} için {2} gün': '{2} days for {0} · {1}', 'Seçilen kişi ({0})': 'Selected person ({0})', 'Dosya okunamadı.': 'Could not read the file.' };
+
+test('__d: süre metnin uzunluğuyla patlamaz; tek satırda ve çok satırda', () => {
+  const g = yukle(SURE_KAT), bas = performance.now();
+  assert.equal(g.__d('1: 2 ara 3 bul 4 cam 5 dur 6 ek.'), '6: 5 ara 4 bul 3 cam 2 dur 1 ek.');
+  for (const n of [400, 1900, 1e5]) for (const m of uzunMetinler(SURE_KAT, n)) for (const metin of [m, m.replace(/(.{60})/g, '$1\n')]) {
+    const t = performance.now(); g.__d(metin);
+    const d = performance.now() - t; assert.ok(d < 250, `${d.toFixed()} ms: ${n} harf`);
+  }
+  assert.ok(performance.now() - bas < 10_000);
+});
+
+test('__d: 2.000 harften uzun satır olduğu gibi döner; eksik listeleri sınırlıdır', () => {
+  const g = yukle(SURE_KAT), [uzun] = uzunMetinler({ 'Devir: ş {0}': '' }, 2100);
+  assert.equal(g.__d(uzun), uzun);
+  g.__(uzun);
+  for (let i = 0; i < 5200; i++) { g.__d('kullanıcı notu ' + i); g.__('kullanıcı notu ' + i); }
+  assert.deepEqual([g.i18nSunucuEksik().length, g.i18nEksik().length], [5000, 5000]);
+  assert.ok(!g.i18nEksik().includes(uzun));
+});
+
+test('__d: bir satırın toplam işi sınırlı; aşan satır çevrilmeden ve hep aynı biçimde döner', () => {
+  const g = yukle(SURE_KAT), ic = (n) => { let m = '7'; for (let i = 0; i < n; i++) m += ' saat'; return m; };
+  assert.equal(g.__d(ic(2)), '7 hours hours');
+  assert.equal(g.__d(ic(300)), ic(300));
+  g.__d(ic(20));
+  assert.equal(g.__d(ic(300)), ic(300));
+  // aşan satır öbürlerini etkilemez
+  assert.equal(g.__d(`Dosya okunamadı.\n1. satır: ${ic(300)}\n2. satır: ${ic(1)}`), `Could not read the file.\n1. satır: ${ic(300)}\nRow 2: 7 hours`);
+});
+
+test('__d: çok satırlı hata iletisi satır satır, tam çevrilir; girinti ve boş satır korunur', () => {
+  const g = yukle(SURE_KAT), satir = (n, f) => Array.from({ length: n }, (_, i) => f(i + 1)).join('\n');
+  for (const n of [1, 20, 50, 150]) {
+    assert.equal(g.__d('Dosya okunamadı.\n' + satir(n, (i) => `${i}. satır: Ali ile ${i} saat arasında olmalı.`)), 'Could not read the file.\n' + satir(n, (i) => `Row ${i}: Ali must be between ${i} hours.`), `${n} satır`);
+  }
+  assert.equal(g.__d('  Dosya okunamadı.\r\n\n\t5 saat\nserbest not'), '  Could not read the file.\r\n\n\t5 hours\nserbest not');
+  // 200 satırdan sonrası ve toplam iş aşılınca kalanı özgün kalır, çevrilen satırlar kaybolmaz
+  const l = g.__d(satir(260, (i) => `${i} saat`)).split('\n');
+  assert.deepEqual([l.length, l[0], l[199], l[200], l[259]], [260, '1 hours', '200 hours', '201 saat', '260 saat']);
+  const agir = satir(150, (i) => `${i}. satır: ${i}${' saat'.repeat(10)}`), c = g.__d(agir).split('\n');
+  assert.match(c[0], /^Row 1: 1 hours/); assert.equal(c[149], agir.split('\n')[149]); assert.equal(c.length, 150);
+});
+
+test('__d: iki satırlı katalog iletisi bölünmez; başka iletinin içinde ve satır listesinde de', () => {
+  const g = yukle({ ...SURE_KAT, 'Hesap açıldı\nŞifre gönderildi': 'Account unlocked\nPassword sent', 'Kişi bekledi.\n    {0}': 'The person waited.\n    {0}', 'Şifre gönderildi': 'WRONG' });
+  assert.equal(g.__d('Hesap açıldı\nŞifre gönderildi'), 'Account unlocked\nPassword sent');
+  assert.equal(g.__d('Kişi bekledi.\n    5 saat'), 'The person waited.\n    5 hours');
+  assert.equal(g.__d('Devir: Hesap açıldı\nŞifre gönderildi\n3. satır: 5 saat'), 'Handover: Account unlocked\nPassword sent\nRow 3: 5 hours');
+});

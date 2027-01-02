@@ -8,5 +8,5 @@
 **Düzeltme:** Üye kaydından önce ve sonra erişim karşılaştırılıyor; değiştiyse oturumlar, bekleyen izin/kod, erişim ve yenileme anahtarları ve izin kaydı siliniyor. Başka alanda üyeliği sürenin oturumu kapanmaz.
 **Kural:** Erişimi kapatan işlem oturumu ve bütün uzun ömürlü anahtarları aynı anda iptal eder; "sonraki istekte bakarız" iptal değildir. Test, arada istek yapmadan kapat-aç dener.
 **Koruma:** tests/server/server.test.js (PUS-03, iki test), tests/server/oauth.test.js (PUS-03)
-**Türdeş:** destek-merkezi (tests/tur2-19-aralik.test.mjs) ve ivme-oneri-kaizen (tests/pasif-oturum.integration.cjs): 19 Aralık 2026'da düzeltilmiş, testi var. termin-olasiligi: oturum yok. Zimmet, Kalkan ve Nabız'da yalnız anahtar sözcük arandı, davranış denenmedi.
+**Türdeş:** destek-merkezi (tests/tur2-19-aralik.test.mjs) ve ivme-oneri-kaizen (tests/pasif-oturum.integration.cjs): 19 Aralık 2026'da düzeltilmiş, testi var. termin-olasiligi: oturum yok. Zimmet, Kalkan ve Nabız'da yalnız anahtar sözcük arandı, davranış denenmedi. 1 Ocak 2027: Nabız'da aynı hata çıktı, nabiz#119 ile düzeltildi; Zimmet ve Kalkan'da oturum kapatmayla birlikte silinir (kod okundu).
 **Anahtar:** oturum, pasif, yeniden etkinleştirme, çerez, OAuth, iptal

@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/proje-sayilari.mjs --derleme && astro build",
+    "build": "node scripts/proje-sayilari.mjs --derleme && node scripts/surumler.mjs --derleme && astro build",
     "preview": "astro preview",
     "deploy": "npm run build && wrangler deploy"
   },

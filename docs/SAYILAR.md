@@ -23,3 +23,17 @@ projenin kodu ──► sayilar.json ──► site (derlenirken okur) ──►
 
 **Yeni proje ya da sayı eklemek:** projede `sayilar.json` + testi, `src/data/proje-sayilari.mjs`'e alan, `projects.ts`'te yer tutucu,
 `araclar/portfoy/sayilar.json`'da o sayının eski satırı silinir. Yalnız herkese açık depolar okunur.
+
+## Sürüm numaraları (Rota ve Yenilikler)
+
+Sorun (2 Ocak 2027): Rota'da 13 kayıtta eski sürüm yazıyordu; Measure Sieve 1.11.0 iken sitede 1.4.4 görünüyordu.
+
+1. **Kaynak:** projenin `DURUM.md` dosyasındaki "Sürüm" satırı. Projenin kendi testi bunun gerçek sürümle aynı olmasını denetler.
+   Duruş'un Windows sürümü `RELEASE_NOTES.md`'den okunur. İstisnalar ve sürümsüz projeler: `scripts/surumler.mjs` → `OZEL`, `SURUMSUZ`.
+2. **Sitede:** `npm run build` Astro'dan önce `scripts/surumler.mjs --derleme` çalıştırır, `src/data/surumler.mjs` güncellenir. Ulaşılamayan kaynakta son bilinen sürüm kalır.
+3. **Yeniden derleme:** aynı günlük iş (`site-sayilari.yml`), canlı `https://ysfdurak.com/surumler.json` ile karşılaştırır.
+4. **Not yazarken:** `rota.json` → `durum_notu` içine 1.2.3 biçiminde sürüm yazılmaz (derleme durur). Notun yazıldığı sürüm `not_surumu` alanına girer.
+5. **Geride kalan not:** ara sürüm ilerlediyse ya da 10 yama biriktiyse günlük `portfoy-otomasyon.yml` "notu yenile" der.
+
+**Emniyet:** Düşen sürüm yayınlanmaz, günlük iş kırmızı olur; doğruysa `node scripts/surumler.mjs --yaz --onayla`.
+Sürüm değişince Yenilikler'deki tarih ve sıra değişmez: tarih notun tarihidir.

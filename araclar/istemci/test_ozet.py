@@ -51,6 +51,14 @@ class Ozet(unittest.TestCase):
         self.assertIn("gerçek kısıtlamada LCP 1886 ms", md)
         self.assertNotIn("sınıra yakın", md)
 
+    def test_kaldirilan_alan_sifir_diye_yazilmaz(self):
+        with tempfile.TemporaryDirectory() as t:
+            t = pathlib.Path(t)
+            (t / "ayar.json").write_text(json.dumps(AYAR))
+            (t / "a-1.json").write_text(json.dumps(lh(1000)))  # server-response-time alanı yok
+            cikti = subprocess.run([sys.executable, KLASOR / "ayrinti.py", t / "ayar.json", t, "--hepsi"], check=True, capture_output=True, text=True).stdout
+        self.assertIn("yanıt ? ms", cikti)
+
     def test_gercek_de_asarsa_bulgu(self):
         k, _, _ = self.kos([4100, 4200, 4300], [4500, 4600, 4700])
         self.assertTrue(k["bulgu"])

@@ -71,6 +71,8 @@ jobs:
           node-version: '26'
       # Sürüm ve alt paketler kilitli (1 Ocak 2027): `npx lighthouse@12` her seferinde en yeni alt paketi arıyordu; üç dakika önce
       # çıkmış netmask 2.1.4'ün dosyası npm'de henüz yokken hiçbir ölçüm yapılamadı, iş yine yeşil bitti.
+      # 12 → 13 (2 Ocak 2027, 15 güvenlik uyarısı): karar veren gerçek kısıtlama ölçümü değişmedi; yalnız bu incelemedeki TAHMİNİ
+      # LCP'nin hesabı değişti (aynı sayfada 4,6 sn → 1,1 sn), 12 ile yazılmış tahminlerle karşılaştırılmaz.
       - name: Lighthouse kur
         run: |
           cd araclar/istemci

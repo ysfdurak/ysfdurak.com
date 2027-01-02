@@ -10,7 +10,8 @@
 // Yerelde deneme (issue açmaz):  GH_CLI=1 ISSUE_AC=false node scripts/portfoy-otomasyon.mjs
 import { readFileSync, existsSync, appendFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { elleKalanYayin, mcpKaydi, dokumanDurumu, kitapcikDurumu, siteEskime, rotaSurumFarki, KOD_DEGIL } from './portfoy-otomasyon-kural.mjs';
+import { elleKalanYayin, mcpKaydi, dokumanDurumu, kitapcikDurumu, siteEskime, rotaNotuGeride, KOD_DEGIL } from './portfoy-otomasyon-kural.mjs';
+import { kaynaklar, oku as surumleriOku } from './surumler.mjs';
 
 const SAHIP = 'ysfdurak';
 const TOKEN = process.env.GITHUB_TOKEN;
@@ -42,7 +43,11 @@ const bulgular = [];   // { depo, tur, not }
 const bakilamayan = [];
 const oku = (yol) => readFileSync(new URL(`../${yol}`, import.meta.url), 'utf8');
 const rota = JSON.parse(oku('src/data/rota.json'));
-const rotaNotu = new Map(rota.projeler.filter((k) => k.yayinda && k.repo).map((k) => [k.repo.split('/')[1], k.durum_notu?.tr]));
+const surumler = await surumleriOku(kaynaklar(rota.projeler));
+for (const k of rota.projeler) {
+  const not = rotaNotuGeride(k.not_surumu, surumler[k.id]?.[0]?.surum);
+  if (not) bulgular.push({ depo: k.repo.split('/')[1], tur: 'site', not });
+}
 for (const not of siteEskime({ sonTarama: rota.son_tarama, testGunu: oku('src/data/guvence.ts').match(/TEST_GUNU = '([\d-]+)'/)?.[1] })) bulgular.push({ depo: 'ysfdurak.com', tur: 'site', not });
 for (const depo of DEPOLAR) {
   try {
@@ -59,9 +64,6 @@ for (const depo of DEPOLAR) {
     const mcp = dosyalar.includes('server.json') ? await icerik(depo, '.github/workflows/mcp-kayit.yml') : '';
     const m = mcpKaydi(dosyalar, mcp);
     if (m) bulgular.push({ depo, tur: 'MCP', not: m });
-
-    const sf = rotaNotu.has(depo) && dosyalar.includes('DURUM.md') ? rotaSurumFarki(rotaNotu.get(depo), await icerik(depo, 'DURUM.md')) : null;
-    if (sf) bulgular.push({ depo, tur: 'site', not: sf });
 
     if (DOKUMANSIZ.has(depo)) continue;
     const durum0 = dokumanDurumu({ dosyalar, dokumanTarihi: null, kodDegisen: 0, commitSayisi: 0 });
