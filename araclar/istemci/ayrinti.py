@@ -18,9 +18,10 @@ def oku(yol):
     lcp = json.dumps([a.get(k, {}).get("details") for k in ("lcp-breakdown-insight", "largest-contentful-paint-element")])
     kesim = lcp.find('"snippet": "')
     oge = json.JSONDecoder().raw_decode(lcp[kesim + 11:])[0] if kesim >= 0 else "?"
+    yanit = a.get("server-response-time", {}).get("numericValue")   # araç alanı kaldırırsa "0 ms" değil "?" yazılır
     return {"lcp": round(a["largest-contentful-paint"]["numericValue"]), "fcp": round(a["first-contentful-paint"]["numericValue"]),
             "gozlenen_lcp": m.get("observedLargestContentfulPaint"), "gozlenen_fcp": m.get("observedFirstContentfulPaint"),
-            "yanit": round(a.get("server-response-time", {}).get("numericValue") or 0), "oge": oge,
+            "yanit": round(yanit) if yanit is not None else "?", "oge": oge,
             "istekler": (a.get("network-requests", {}).get("details", {}) or {}).get("items", [])}
 
 
