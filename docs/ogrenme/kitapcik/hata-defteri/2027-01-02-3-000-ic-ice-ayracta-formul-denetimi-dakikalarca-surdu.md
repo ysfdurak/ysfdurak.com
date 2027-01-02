@@ -1,6 +1,6 @@
 <!-- bolum: Sunucu, yük ve yayın -->
 ### 3.000 iç içe ayraçta formül denetimi dakikalarca sürdü
-**Etiket:** proje=measure-sieve · tarih=2027-01-02 · ciddiyet=orta · bulan=test · uygulanir=claude-ortami
+**Etiket:** proje=measure-sieve · tarih=2027-01-02 · ciddiyet=orta · bulan=ci-test · uygulanir=claude-ortami
 **Nerede:** `web/js/is-hatasi.js` (`conditions`), yayından önce
 **Ne oldu:** Yeni koşul denetimi 3.000 iç içe ayraçlı formülde iki dakikada bitmedi; tarayıcıda olsaydı sayfa donardı.
 **Kök neden:** Her ayraç içi kendi parçası olarak işleniyor, dıştaki parça da içeri girip aynı yeri yeniden işliyordu. Derinlik arttıkça iş küpüyle büyüyordu.
