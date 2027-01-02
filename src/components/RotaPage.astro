@@ -3,7 +3,7 @@
 // Üstte durum kutuları (tıklayınca o duruma süzer), altında küme çipleri ve arama, sonra duruma göre gruplar.
 import Base from '../layouts/Base.astro';
 import { PROJECTS, projectPath, tryHref, type Lang } from '../data/projects';
-import { DURUMLAR, DURUM_ETIKET, SON_DEGISIKLIK, YAYINDAKILER, kumeOf, rotaGruplari, tarihYaz, type Durum } from '../data/rota';
+import { DURUMLAR, DURUM_ETIKET, surumYaz, SON_DEGISIKLIK, YAYINDAKILER, kumeOf, rotaGruplari, tarihYaz, type Durum } from '../data/rota';
 import { KUMELER, YAN_KUME, kumeAd, kumeBul } from '../data/kumeler';
 import { sade } from '../data/sade';
 import { NAV, useT } from '../i18n/ui';
@@ -85,6 +85,7 @@ const KAPALI: Durum[] = ['beklemede', 'fikir'];
                 </div>
                 <h3>{detay ? <a href={detay}>{k.ad[lang]}</a> : k.ad[lang]}</h3>
                 <p class="rota-aciklama">{k.aciklama[lang]}</p>
+                {surumYaz(k.id, lang) && <p class="rota-surum">{surumYaz(k.id, lang)}</p>}
                 {k.durum_notu[lang] && <p class="rota-not">{k.durum_notu[lang]}</p>}
                 {(detay || dene || kod) && (
                   <p class="card-actions">
@@ -194,6 +195,7 @@ const KAPALI: Durum[] = ['beklemede', 'fikir'];
   .rota-kart h3 a { color: var(--ink); text-decoration: none; }
   .rota-kart h3 a:hover { color: var(--accent); }
   .rota-aciklama { font-size: 0.92rem; line-height: 1.55; }
+  .rota-surum { margin-top: 0.7rem !important; font-size: 0.82rem !important; font-weight: 600; color: var(--ink-soft) !important; }
   .rota-not { margin-top: 0.9rem !important; padding: 0.6rem 0.8rem; border-left: 3px solid var(--k); border-radius: 0 8px 8px 0; background: var(--bg-soft); color: var(--ink) !important; font-size: 0.88rem !important; line-height: 1.5; }
   .rota-kart .card-actions { justify-content: space-between; margin-top: auto !important; padding-top: 1rem; border-top: 1px solid var(--line); }
   .rota-kart .rota-not + .card-actions, .rota-kart .rota-aciklama + .card-actions { margin-top: 1rem !important; }

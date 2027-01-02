@@ -88,13 +88,11 @@ export function siteEskime({ sonTarama, testGunu, simdi = Date.now() }) {
   return n;
 }
 
-// Rota notunda yazan sürüm, deponun DURUM.md'sindeki sürümün ana ya da ara numarasından geride mi? Yama farkı sayılmaz.
-// Notta birden çok sürüm olabilir (tarayıcı + Windows): biri tutuyorsa yeter. Notta ya da DURUM.md'de sürüm yoksa bakılmaz.
-export function rotaSurumFarki(not, durumMd) {
-  const satir = (durumMd || '').split('\n').find((x) => /^\|\s*\*\*Sürüm\*\*/.test(x)) || '';
-  const depo = satir.match(/\d+\.\d+(?:\.\d+)?/)?.[0];
-  const notta = [...(not || '').matchAll(/(?<![\d.])(\d+\.\d+)\.\d+/g)].map((m) => m[1]);
-  if (!depo || !notta.length) return null;
-  const ara = depo.split('.').slice(0, 2).join('.');
-  return notta.includes(ara) ? null : `Rota notunda ${notta.join(', ')} yazıyor, depo ${depo}`;
+// Rota notu hangi sürümde yazılmış (rota.json → not_surumu), proje şimdi hangi sürümde? Sayfadaki sürüm kendiliğinden güncellenir
+// ama not eski özellikleri anlatmayı sürdürebilir. Ana ya da ara sürüm ilerlediyse, yalnız yama çıkan projede 10 yama biriktiyse bulgu.
+export function rotaNotuGeride(notSurumu, guncel) {
+  if (!notSurumu || !guncel) return null;
+  const [n, g] = [notSurumu, guncel].map((x) => x.split('.').map(Number));
+  const ileri = g[0] > n[0] || (g[0] === n[0] && g[1] > n[1]) || (g[0] === n[0] && g[1] === n[1] && (g[2] ?? 0) - (n[2] ?? 0) >= 10);
+  return ileri ? `Rota notu ${notSurumu} sürümünde yazılmış, proje ${guncel}: notu yenile ("durumları güncelle")` : null;
 }

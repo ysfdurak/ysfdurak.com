@@ -22,8 +22,12 @@ jobs:
       - name: Canlı site geride mi
         id: bak
         run: node scripts/proje-sayilari.mjs --denetle
+      - name: Canlı sitede sürümler geride mi
+        id: surum
+        if: always()
+        run: node scripts/surumler.mjs --denetle
       - name: Cloudflare'e yeniden derlet
-        if: always() && steps.bak.outputs.geride == 'true'
+        if: always() && (steps.bak.outputs.geride == 'true' || steps.surum.outputs.geride == 'true')
         env:
           SITE_DERLEME_ADRESI: ${{ secrets.SITE_DERLEME_ADRESI }}
         run: |
