@@ -3,6 +3,8 @@
   "iddialar": [
     {"ad": "Rota: Sorgu Haritası SQL kuralı", "site": "([0-9]+) SQL kuralıyla", "yer": {"depo": "ysfdurak.com", "dosya": "src/data/rota.json"}, "depo": "sorgu-haritasi", "kaynak": {"dosya": "sayilar.json", "json": "sqlKural"}},
     {"ad": "Rota (EN): Sorgu Haritası SQL kuralı", "site": "with ([0-9]+) rules for SQL", "yer": {"depo": "ysfdurak.com", "dosya": "src/data/rota.json"}, "depo": "sorgu-haritasi", "kaynak": {"dosya": "sayilar.json", "json": "sqlKural"}},
+    {"ad": "Measure Sieve sağlık kuralı", "site": "Belgele, Sağlık: ([0-9]+) kural", "depo": "measure-sieve", "kaynak": {"dosya": "README.md", "desen": "\\| Sağlık \\| ([0-9]+) kural"}},
+    {"ad": "Measure Sieve sağlık kuralı (EN)", "site": "Document, Health: ([0-9]+) rules", "depo": "measure-sieve", "kaynak": {"dosya": "README.md", "desen": "\\*\\*Health check:\\*\\* ([0-9]+) rules"}},
     {"ad": "GitHub profili: Sorgu Haritası kuralı", "site": "sayi:sorgu-haritasi\\.sqlKural -->([0-9]+)<", "yer": {"depo": "ysfdurak", "dosya": "README.md"}, "depo": "sorgu-haritasi", "kaynak": {"dosya": "sayilar.json", "json": "sqlKural"}},
     {"ad": "Kesit İstatistik uygulamalı görev", "site": "uygulamalı görev \\(toplam ([0-9]+)\\)", "depo": "kesit-istatistik", "kaynak": {"dosya": "README.md", "desen": "uygulamalı görev \\(toplam ([0-9]+)\\)"}},
     {"ad": "Kesit SQL ders", "site": "Kesit SQL: ([0-9.]+) ders", "depo": "kesit-sql", "kaynak": {"dosya": "README.md", "desen": "\\*\\*([0-9.]+) ders"}},

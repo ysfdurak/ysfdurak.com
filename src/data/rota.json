@@ -1,5 +1,5 @@
 {
-  "son_tarama": "2026-12-26",
+  "son_tarama": "2027-01-02",
   "projeler": [
     {
       "id": "video-zaman-etudu",
@@ -38,10 +38,10 @@
       "yayinda": true,
       "canli_url": "https://durus.ysfdurak.com/",
       "repo": "ysfdurak/durus-ergonomi",
-      "son_guncelleme": "2026-12-25",
+      "son_guncelleme": "2027-01-01",
       "durum_notu": {
-        "tr": "Windows sürümü (2.0.20) artık tarayıcıdakiyle aynı işleri yapıyor. REBA ve RULA puanlarının doğruluğu, yöntemlerin yayımlanmış tablolarıyla tek tek karşılaştırılarak denetlendi. Tarayıcının depolama alanı dolduğunda çekilen fotoğraf ve kayıtlar silinmiyor. Türkçe ve İngilizce.",
-        "en": "The Windows version (2.0.20) now does the same work as the browser version. REBA and RULA scores were checked one by one against the published tables of each method. Photos and records are no longer lost when the browser’s storage fills up. In Turkish and English."
+        "tr": "Windows sürümü (2.0.35) tarayıcıdakiyle aynı işleri yapıyor. Artık işi yapan kol ölçülüyor: öteki kol belirgin biçimde daha zor duruştaysa program bunu söyleyip hangisinin değerlendirileceğini soruyor. Diz görünmediğinde uyarıyor; önden çekilmiş karede noktayı düzeltmek açıyı bozmuyor. Telefonda daha hızlı açılıyor. Türkçe ve İngilizce.",
+        "en": "The Windows version (2.0.35) does the same work as the browser version. It now measures the arm doing the work: if the other arm is in a clearly harder posture, the program says so and asks which one to assess. It warns you when the knee is not visible, and correcting a point on a photo taken from the front no longer distorts the angle. It opens faster on phones. In Turkish and English."
       },
       "ozel_not": "MCP gerekmiyor kararı; senaryo (what-if) özellikleri uygulamanın içine."
     },
@@ -60,10 +60,10 @@
       "yayinda": true,
       "canli_url": "https://destek.ysfdurak.com/",
       "repo": "ysfdurak/destek-merkezi",
-      "son_guncelleme": "2026-12-25",
+      "son_guncelleme": "2026-12-29",
       "durum_notu": {
-        "tr": "1.10.0: bölüm \"5 kişi lazım\" diye talep açıyor, birkaç bölüm birlikte karşılıyor; bir yıllık kayıtta listeler saniyenin altında açılıyor",
-        "en": "1.10.0: a department can ask for \"5 people\" and several departments can fill the request together; lists open in under a second with a year of records"
+        "tr": "1.11.0: dosyadan yüklenen puantaj ve destek listesinde sütunu kaymış satır sessizce geçmiyor, satır numarasıyla söyleniyor; kurumun saat dilimi ayarlanabiliyor. Bölüm \"5 kişi lazım\" diye talep açıyor, birkaç bölüm birlikte karşılıyor.",
+        "en": "1.11.0: when a timesheet or support list is loaded from a file, a row with shifted columns is no longer accepted silently; it is reported with its line number. The organisation’s time zone can be set. A department can ask for \"5 people\" and several departments can fill the request together."
       },
       "ozel_not": "Proje hâkimiyet rehberi konuşulacak."
     },
@@ -82,10 +82,10 @@
       "yayinda": true,
       "canli_url": "https://ivme.ysfdurak.com/",
       "repo": "ysfdurak/ivme-oneri-kaizen",
-      "son_guncelleme": "2026-12-26",
+      "son_guncelleme": "2026-12-30",
       "durum_notu": {
-        "tr": "2.4.0. Bir önerinin kazancını hesaplayıp giren kişi, o kazancı kendisi onaylayamıyor; onayı başka bir yetkili veriyor. Öneri sahibi, değerlendirme başlamadan önce önerisini düzeltebiliyor ya da geri çekebiliyor. Türkçe ve İngilizce canlı demo.",
-        "en": "2.4.0. The person who calculates and enters the gain of a suggestion cannot approve it; someone else with the authority does. Authors can correct or withdraw a suggestion before its evaluation starts. Live demo in Turkish and English."
+        "tr": "2.7.0. Bölüm sorumlusu kabul ederken öneri tipini seçiyor ve önerinin uygulandığı öteki bölümleri yazıyor. Müdür kazancı gerekçe yazarak değiştirebiliyor; eski tutar geçmişte kalıyor. Anonim öneride önerenin departmanı da gizli. Listeler ve raporlar gerçek Excel dosyası olarak iniyor. Türkçe ve İngilizce canlı demo.",
+        "en": "2.7.0. The unit owner picks the type of a suggestion when accepting it and records the other units where it was applied. A manager can change the gain by giving a reason; the old amount stays in the history. Anonymous suggestions now hide the author’s department too. Lists and reports download as real Excel files. Live demo in Turkish and English."
       },
       "ozel_not": "Para birimi ayardan seçilebilir olacak."
     },
@@ -126,10 +126,10 @@
       "yayinda": true,
       "canli_url": "https://aday.ysfdurak.com/",
       "repo": "ysfdurak/aday_atolyesi",
-      "son_guncelleme": "2026-12-26",
+      "son_guncelleme": "2026-12-29",
       "durum_notu": {
-        "tr": "0.26.0. Cevapları puanlayan kişi, yönetici de olsa, geri bildirim yayımlanana kadar adayın kim olduğunu görmüyor. Yanlış dosya yükleyen aday, değerlendirme taslağı açılmadan dosyasını geri çekebiliyor. Yönetici, yanına ikinci bir yönetici atayabiliyor.",
-        "en": "0.26.0. Whoever scores the answers, administrators included, does not see who the candidate is until the feedback is published. A candidate who uploaded the wrong file can withdraw it before the feedback draft is opened. An administrator can appoint a second administrator."
+        "tr": "0.26.1. Cevapları puanlayan kişi, yönetici de olsa, geri bildirim yayımlanana kadar adayın kim olduğunu görmüyor. Yanlış dosya yükleyen aday, değerlendirme taslağı açılmadan dosyasını geri çekebiliyor. Yönetici, yanına ikinci bir yönetici atayabiliyor.",
+        "en": "0.26.1. Whoever scores the answers, administrators included, does not see who the candidate is until the feedback is published. A candidate who uploaded the wrong file can withdraw it before the feedback draft is opened. An administrator can appoint a second administrator."
       },
       "ozel_not": ""
     },
@@ -193,10 +193,10 @@
       "yayinda": true,
       "canli_url": "https://diyalog.ysfdurak.com/",
       "repo": "ysfdurak/diyalog-atolyesi",
-      "son_guncelleme": "2026-12-25",
+      "son_guncelleme": "2026-12-29",
       "durum_notu": {
-        "tr": "Canlı (0.1.11). Günlük konuşma hakkı kişi başına sayılıyor ve ekranı açınca değil, ilk soruyu sorunca kullanılmış oluyor. Sayfa yenilense de yarım kalan konuşmaya devam edilebiliyor, sonuç raporu indirilebiliyor. 166 senaryo, 5 sektör, Türkçe ve İngilizce.",
-        "en": "Live (0.1.11). The daily conversation limit is counted per person and is used up when you ask the first question, not when you open the screen. You can continue an unfinished conversation even after the page reloads, and download the result report. 166 scenarios, 5 sectors, Turkish and English."
+        "tr": "Canlı (0.1.12). Günlük konuşma hakkı kişi başına sayılıyor ve ekranı açınca değil, ilk soruyu sorunca kullanılmış oluyor. Sayfa yenilense de yarım kalan konuşmaya devam edilebiliyor, sonuç raporu indirilebiliyor. 166 senaryo, 5 sektör, Türkçe ve İngilizce.",
+        "en": "Live (0.1.12). The daily conversation limit is counted per person and is used up when you ask the first question, not when you open the screen. You can continue an unfinished conversation even after the page reloads, and download the result report. 166 scenarios, 5 sectors, Turkish and English."
       },
       "ozel_not": "Yapay zekâ kredisi bitince/azalınca ziyaretçi ve ben bilgilendirilmeli."
     },
@@ -213,10 +213,10 @@
       },
       "durum": "canli",
       "yayinda": true,
-      "son_guncelleme": "2026-12-26",
+      "son_guncelleme": "2026-12-31",
       "durum_notu": {
-        "tr": "Yayında (1.3.2). Bağlantı koptuğu için çağrının gidip gitmediğinden emin olamayıp düğmeye yeniden basarsan kopya çağrı oluşmuyor; ilk çağrın açılıyor. Aynı sorun ileride tekrarlanırsa yeni çağrı açabiliyorsun. Çalışan yalnız kendi çağrılarını, ekip lideri ekibininkileri, yönetici hepsini görüyor. Türkçe ve İngilizce.",
-        "en": "Live (1.3.2). If the connection drops and you press the button again because you are not sure your call went through, no duplicate is created; your first call opens instead. If the same problem comes back later, you can still open a new call. Employees see only their own calls, team leaders see their team’s, administrators see all. In Turkish and English."
+        "tr": "Yayında (1.3.4). Bağlantı koptuğu için çağrının gidip gitmediğinden emin olamayıp düğmeye yeniden basarsan kopya çağrı oluşmuyor; ilk çağrın açılıyor. Aynı sorun ileride tekrarlanırsa yeni çağrı açabiliyorsun. Çalışan yalnız kendi çağrılarını, ekip lideri ekibininkileri, yönetici hepsini görüyor. Türkçe ve İngilizce.",
+        "en": "Live (1.3.4). If the connection drops and you press the button again because you are not sure your call went through, no duplicate is created; your first call opens instead. If the same problem comes back later, you can still open a new call. Employees see only their own calls, team leaders see their team’s, administrators see all. In Turkish and English."
       },
       "ozel_not": "Usta adı kesinleşmedi. Site proje sayfası pilot bitince eklenecek.",
       "repo": "ysfdurak/emanet"
@@ -253,10 +253,10 @@
       },
       "durum": "canli",
       "yayinda": true,
-      "son_guncelleme": "2026-12-26",
+      "son_guncelleme": "2026-12-29",
       "durum_notu": {
-        "tr": "Yayında (0.4.0). MS Project’ten alınan iş listesi, elle düzenlemeye gerek kalmadan okunuyor. Proje dönemine denk gelen bir resmî tatil takvime girilmemişse sonuç ekranı bunu hatırlatıyor.",
-        "en": "Live (0.4.0). A task list taken from MS Project is read without manual editing. If a public holiday that falls within the project has not been entered in the calendar, the result screen points it out."
+        "tr": "Yayında (0.5.1). MS Project dosyasındaki özet satırların bağları ile “birlikte başlar”, “birlikte biter” türü bağlar artık hesaba katılıyor; eskiden bitiş tarihi olduğundan erken çıkabiliyordu. Okunamayan bir bağ varsa adıyla söyleniyor.",
+        "en": "Live (0.5.1). Links on summary rows in MS Project files, and links such as “start together” or “finish together”, are now part of the calculation; before, the finish date could come out too early. A link that cannot be read is reported by name."
       },
       "ozel_not": "Pusula'ya isteğe bağlı bağlantı.",
       "proje": "termin-olasiligi",
@@ -360,10 +360,10 @@
       "yayinda": true,
       "canli_url": "https://sirdas.ysfdurak.com/",
       "repo": "ysfdurak/sirdas",
-      "son_guncelleme": "2026-12-25",
+      "son_guncelleme": "2026-12-30",
       "durum_notu": {
-        "tr": "Yayında (1.3.11). Maskelemek için seçmediğin bir sütunda kişisel veri olabilecek değerler varsa program seni uyarıp soruyor. Bir sütunun yalnız bir kısmı gizlendiyse bunu da söylüyor. Tarih biçimli bazı hücrelerin gizlenmeden kalmasına yol açan hata giderildi. Excel eklentisi var.",
-        "en": "Live (1.3.11). If a column you did not select for masking seems to hold personal data, the program warns you and asks. It also tells you when only part of a column was masked. A bug that left some date-formatted cells unmasked has been fixed. Excel add-in available."
+        "tr": "Yayında (1.4.1). Soyadı önce yazılmış (“Demir, Ayşe”), kesmeli ya da tireli adlar da gizleniyor; adın açık kalan bir parçası varsa yerini söylüyor. Uzun yanıtı geri açarken sayfa donmuyor. Maskelemek için seçmediğin bir sütunda kişisel veri olabilecek değerler varsa uyarıp soruyor. Excel eklentisi var.",
+        "en": "Live (1.4.1). Names written surname first (“Demir, Ayşe”), with an apostrophe or a hyphen are hidden too; if part of a name is still visible, it tells you where. The page no longer freezes while a long answer is unmasked. If a column you did not select seems to hold personal data, it warns you and asks. Excel add-in available."
       },
       "ozel_not": ""
     },
@@ -607,10 +607,10 @@
       "durum": "pilot",
       "kume": "operasyon",
       "yayinda": true,
-      "son_guncelleme": "2026-12-26",
+      "son_guncelleme": "2026-12-28",
       "durum_notu": {
-        "tr": "Pilot (Nabız 0.5.2, Arıza Defteri 0.8.1). Yapılan onarım kabul edilmezse yeni kayıt açılmıyor, aynı arıza kaydı yeniden açılıyor; böylece toplam duruş süresi eksik hesaplanmıyor. Telefonda bağlantı kesilirse yazılan arıza bildirimi kaybolmuyor. Vardiya saatleri işletmeye göre ayarlanabiliyor. Nabız Analiz ile birlikte kendi sunucumda; Türkçe ve İngilizce.",
-        "en": "Pilot (Nabız 0.5.2, Arıza Defteri 0.8.1). If a repair is not accepted, the same failure record is reopened instead of a new one, so total downtime is not understated. A failure report written on a phone is not lost if the connection drops. Shift hours can be set to match the site. Runs with Nabız Analiz on my own server; in Turkish and English."
+        "tr": "Pilot (Nabız 0.6.0, Arıza Defteri 0.9.0). Yapılan onarım kabul edilmezse yeni kayıt açılmıyor, aynı arıza kaydı yeniden açılıyor; böylece toplam duruş süresi eksik hesaplanmıyor. Telefonda bağlantı kesilirse yazılan arıza bildirimi kaybolmuyor. Vardiya saatleri ve saat dilimi işletmeye göre ayarlanabiliyor. Nabız Analiz ile birlikte kendi sunucumda; Türkçe ve İngilizce.",
+        "en": "Pilot (Nabız 0.6.0, Arıza Defteri 0.9.0). If a repair is not accepted, the same failure record is reopened instead of a new one, so total downtime is not understated. A failure report written on a phone is not lost if the connection drops. Shift hours and the time zone can be set to match the site. Runs with Nabız Analiz on my own server; in Turkish and English."
       },
       "ozel_not": "Uygulama adı (Nabız) kesinleşmedi.",
       "canli_url": "https://nabiz.ysfdurak.com/",
@@ -629,10 +629,10 @@
       "durum": "pilot",
       "kume": "operasyon",
       "yayinda": true,
-      "son_guncelleme": "2026-12-26",
+      "son_guncelleme": "2026-12-29",
       "durum_notu": {
-        "tr": "Pilot (0.8.2). İSG uzmanı, hatalı bir risk kaydını gerekçesini yazarak düzeltebiliyor ya da geçersiz sayabiliyor; eski hâli silinmiyor. Yanlış değerlendirilen bir ramak kala bildirimi geri alınabiliyor. Bildirim sayfası daha önce açıldıysa internet yokken de açılıyor. İSG uzmanı görüşü bekleniyor.",
-        "en": "Pilot (0.8.2). The occupational safety expert can correct a wrong risk record or mark it as no longer valid by giving a reason; the old version is kept. A near-miss report that was processed wrongly can be undone. If the report page has been opened before, it also opens without internet. Awaiting review by an occupational safety expert."
+        "tr": "Pilot (0.8.3). İSG uzmanı, hatalı bir risk kaydını gerekçesini yazarak düzeltebiliyor ya da geçersiz sayabiliyor; eski hâli silinmiyor. Yanlış değerlendirilen bir ramak kala bildirimi geri alınabiliyor. Bildirim sayfası daha önce açıldıysa internet yokken de açılıyor. İSG uzmanı görüşü bekleniyor.",
+        "en": "Pilot (0.8.3). The occupational safety expert can correct a wrong risk record or mark it as no longer valid by giving a reason; the old version is kept. A near-miss report that was processed wrongly can be undone. If the report page has been opened before, it also opens without internet. Awaiting review by an occupational safety expert."
       },
       "canli_url": "https://kalkan.ysfdurak.com/",
       "repo": "ysfdurak/kalkan"
@@ -670,10 +670,10 @@
       "durum": "pilot",
       "kume": "operasyon",
       "yayinda": true,
-      "son_guncelleme": "2026-12-26",
+      "son_guncelleme": "2026-12-28",
       "durum_notu": {
-        "tr": "Pilot (0.8.0). Güvenlik nedeniyle kullanım dışı bırakılan bir aracı yalnız İSG uzmanı yeniden kullanıma açabiliyor. Ekipman, telefon kamerasının yanında el tipi etiket okuyucuyla da bulunabiliyor. Bir çalışanın yetki belgesi iptal edilebiliyor. Dolap sayımında beklenen ekipman listesi gösterilmiyor; sayan kişi gördüğünü tek tek okutuyor. Saha ve İK/İSG görüşü bekleniyor.",
-        "en": "Pilot (0.8.0). A vehicle taken out of use can only be returned to use by the safety expert. Equipment can be found with a handheld label scanner as well as a phone camera. An employee’s certificate can be revoked. During a cabinet count the list of expected equipment is not shown; the person counting scans what is actually there. Awaiting feedback from the floor and HR/safety."
+        "tr": "Pilot (0.8.1). Güvenlik nedeniyle kullanım dışı bırakılan bir aracı yalnız İSG uzmanı yeniden kullanıma açabiliyor. Ekipman, telefon kamerasının yanında el tipi etiket okuyucuyla da bulunabiliyor. Bir çalışanın yetki belgesi iptal edilebiliyor. Dolap sayımında beklenen ekipman listesi gösterilmiyor; sayan kişi gördüğünü tek tek okutuyor. Saha ve İK/İSG görüşü bekleniyor.",
+        "en": "Pilot (0.8.1). A vehicle taken out of use can only be returned to use by the safety expert. Equipment can be found with a handheld label scanner as well as a phone camera. An employee’s certificate can be revoked. During a cabinet count the list of expected equipment is not shown; the person counting scans what is actually there. Awaiting feedback from the floor and HR/safety."
       },
       "canli_url": "https://zimmet.ysfdurak.com/",
       "repo": "ysfdurak/zimmet"
@@ -767,10 +767,10 @@
       },
       "durum": "canli",
       "yayinda": true,
-      "son_guncelleme": "2026-12-25",
+      "son_guncelleme": "2027-01-01",
       "durum_notu": {
-        "tr": "Yayında: kural ve çalışan tipi ayarları tarayıcıda saklanıyor, iki sekmede taslak kaybolmuyor; sonuç cümlesi bunun bir model çıktısı olduğunu söylüyor",
-        "en": "Live: rule and worker-type settings are kept in the browser and drafts survive two open tabs; the result sentence says it is a model output"
+        "tr": "Yayında (0.2.3). Kendi dökümünü yüklediğinde “TOPLAM” satırı çalışan sayılmıyor, dakika yazılmış süre saate çevriliyor. Kural ve çalışan tipi ayarları tarayıcıda saklanıyor; sonuç cümlesi bunun bir model çıktısı olduğunu söylüyor.",
+        "en": "Live (0.2.3). When you load your own report, a “TOTAL” row is not counted as a worker and times given in minutes are converted to hours. Rule and worker-type settings are kept in the browser; the result sentence says it is a model output."
       },
       "proje": "tesvik-laboratuvari",
       "canli_url": "https://tesvik.ysfdurak.com/",
@@ -788,7 +788,7 @@
       },
       "durum": "canli",
       "yayinda": true,
-      "son_guncelleme": "2026-12-30",
+      "son_guncelleme": "2027-01-01",
       "durum_notu": {
         "tr": "Yayında (0.16.0). SQL Server, PostgreSQL gibi sekiz veritabanının SQL yazımını tanıyor; sorguda sık yapılan hataları 116 SQL kuralıyla, Power BI modelindekileri 8 kuralla arıyor. Okuyamadığı bir sorgu için \"sorun yok\" demiyor, okuyamadığını söylüyor. Çok uzun betikler de hızlı açılıyor. VS Code eklentisi var.",
         "en": "Live (0.16.0). It understands the SQL of eight databases, such as SQL Server and PostgreSQL, and looks for common mistakes with 116 rules for SQL and 8 for Power BI models. If it cannot read a query, it says so instead of reporting no problems. Very long scripts also open quickly. A VS Code extension is available."
@@ -809,10 +809,10 @@
       },
       "durum": "canli",
       "yayinda": true,
-      "son_guncelleme": "2026-12-25",
+      "son_guncelleme": "2027-01-01",
       "durum_notu": {
-        "tr": "Yayında (0.6): birçok ayın raporu yan yana konup hangi ayda ne sıçradı görülüyor; birleştirilmiş hücreler ve hata veren hücreler artık söyleniyor",
-        "en": "Live (0.6): several months of the same report are lined up to show what jumped in which month; merged cells and cells with errors are now reported"
+        "tr": "Yayında (0.8.2). Kodu değişen kayıt (ör. sicil numarası) “kalktı” ve “eklendi” diye iki ayrı satırda kalmıyor, ikisinin aynı kayıt olabileceği söyleniyor. Başka rafa geçen mal “yeri değişti” görünüyor. Aylar ekranı eksik ayı ve yıl sonunu doğru sıralıyor, sıfıra düşen kalemi de gösteriyor.",
+        "en": "Live (0.8.2). When a record’s code changes (an employee number, for example), it is still listed as removed and added, but you are told the two may be the same record. Goods moved to another shelf show as “location changed”. The Months screen orders files correctly across missing months and the year end, and also shows items that drop to zero."
       },
       "proje": "kiyas",
       "canli_url": "https://kiyas.ysfdurak.com/",
