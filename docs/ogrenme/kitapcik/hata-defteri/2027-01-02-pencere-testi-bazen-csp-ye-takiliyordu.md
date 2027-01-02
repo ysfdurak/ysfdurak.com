@@ -1,6 +1,6 @@
 <!-- bolum: Sunucu, yük ve yayın -->
 ### Pencere testi bazen CSP'ye takılıyordu
-**Etiket:** proje=measure-sieve · tarih=2027-01-02 · ciddiyet=düşük · bulan=ci · uygulanir=claude-ortami
+**Etiket:** proje=measure-sieve · tarih=2027-01-02 · ciddiyet=dusuk · bulan=ci-test · uygulanir=claude-ortami
 **Nerede:** `tests/ekran/desktop_dugmesi_testi.py`
 **Ne oldu:** Aynı kod bir koşuda geçti, sonrakinde `unsafe-eval` hatasıyla kırmızı oldu.
 **Kök neden:** `wait_for_function` metin ifadeyi sayfanın içinde tekrar tekrar değerlendirir. İlk bakışta doğruysa sorun çıkmaz; değilse ikinci bakış sayfanın CSP'sine takılır. Sonuç, sayfanın ne kadar hızlı hazır olduğuna bağlıydı.
