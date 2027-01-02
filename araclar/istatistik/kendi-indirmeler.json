@@ -428,6 +428,27 @@
       "hedef": "measure-sieve/v1.9.0/measure-sieve-1.9.0-desktop.zip",
       "adet": 1,
       "neden": "Windows denemesi: Claude kurulum için bağlantıyı verdi; kullanıcı bilgisayarına indirip kuracak."
+    },
+    {
+      "tarih": "2027-01-02",
+      "tur": "release",
+      "hedef": "video-zaman-etudu/v2.11.0/VideoZamanEtudu_Windows_x64.zip",
+      "adet": 1,
+      "neden": "Kullanıcı: 2 Ocak 2027 Windows denemesi; Claude'un verdiği bağlantıdan kendi bilgisayarına indirdi."
+    },
+    {
+      "tarih": "2027-01-02",
+      "tur": "release",
+      "hedef": "durus-ergonomi/v2.0.35/Durus-2.0.35-kurulum.exe",
+      "adet": 1,
+      "neden": "Kullanıcı: 2 Ocak 2027 Windows denemesi; Claude'un verdiği bağlantıdan kendi bilgisayarına indirdi."
+    },
+    {
+      "tarih": "2027-01-02",
+      "tur": "release",
+      "hedef": "destek-merkezi/v1.11.0/destek-merkezi-1.11.0-windows-x64.zip",
+      "adet": 1,
+      "neden": "Kullanıcı: 2 Ocak 2027 Windows denemesi; Claude'un verdiği bağlantıdan kendi bilgisayarına indirdi."
     }
   ]
 }
