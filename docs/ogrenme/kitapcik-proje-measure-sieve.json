@@ -876,6 +876,114 @@
     {
       "id": "pm-projeler-measure-sieve-16",
       "tur": "yaz",
+      "soru": "Açık modelden silme: neden önce deniyor?: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Kullanıcı gereksizi bulmakta değil, silmekte çekinir. Program silmeyi motorda geçici bir işlem (transaction) içinde yapar, raporun sorgularını silmeden önce ve sonra kayıtlı süzgeçleriyle çalıştırır. Bir sayı bile değişirse işlem geri alınır. Aynıysa kesinleşir ve tek sayfalık özet verir. Silmeden önce rapor dosyasının kopyası alınır; kopya alınamazsa silme başlamaz. Dikkat: Ölçü pencereden geri alınır, sütun alınmaz. Sütun, Power Query'ye eklenen adım silinip sorgu uygulanınca geri gelir. Modeli kullanan ama elde olmayan rapor bu karşılaştırmada yoktur.",
+      "ozet": {
+        "konu": "Açık modelden silme: neden önce deniyor?",
+        "arka": "**Ne işe yarar:** Kullanıcı gereksizi bulmakta değil, silmekte çekinir. Program silmeyi motorda geçici bir işlem (transaction) içinde yapar, raporun sorgularını silmeden önce ve sonra kayıtlı süzgeçleriyle çalıştırır. Bir sayı bile değişirse işlem geri alınır. Aynıysa kesinleşir ve tek sayfalık özet verir. Silmeden önce rapor dosyasının kopyası alınır; kopya alınamazsa silme başlamaz.\n\n**Alternatifler:** Yalnız bağımlılık listesine güvenmek (okuyucunun kaçırdığı kullanım görülmez), silip kullanıcıya baktırmak (bütün sayfaları elle gezmek gerekir).\n\n**Dikkat:** Ölçü pencereden geri alınır, sütun alınmaz. Sütun, Power Query'ye eklenen adım silinip sorgu uygulanınca geri gelir. Modeli kullanan ama elde olmayan rapor bu karşılaştırmada yoktur.",
+        "nerede": "",
+        "ne": "Kullanıcı gereksizi bulmakta değil, silmekte çekinir. Program silmeyi motorda geçici bir işlem (transaction) içinde yapar, raporun sorgularını silmeden önce ve sonra kayıtlı süzgeçleriyle çalıştırır. Bir sayı bile değişirse işlem geri alınır. Aynıysa kesinleşir ve tek sayfalık özet verir. Silmeden önce rapor dosyasının kopyası alınır; kopya alınamazsa silme başlamaz.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "Yalnız bağımlılık listesine güvenmek (okuyucunun kaçırdığı kullanım görülmez), silip kullanıcıya baktırmak (bütün sayfaları elle gezmek gerekir).",
+        "proje": "",
+        "dikkat": "Ölçü pencereden geri alınır, sütun alınmaz. Sütun, Power Query'ye eklenen adım silinip sorgu uygulanınca geri gelir. Modeli kullanan ama elde olmayan rapor bu karşılaştırmada yoktur."
+      },
+      "unite": "projeler-measure-sieve",
+      "bolum": "Mimari kararları",
+      "anahtar": [
+        "transaction",
+        "önce-sonra karşılaştırma",
+        "rapor süzgeçleri",
+        "yedek"
+      ],
+      "ipuclari": [
+        "Measure Sieve proje dosyası › Mimari kararları",
+        "Measure Sieve proje dosyası › Mimari kararları",
+        "Kullanıcı gereksizi bulmakta değil,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/measure-sieve.md",
+          "alinti": "### Açık modelden silme: neden önce deniyor?"
+        }
+      ]
+    },
+    {
+      "id": "pm-projeler-measure-sieve-16a",
+      "tur": "mulakatci",
+      "soru": "Açık modelden silme: neden önce deniyor?: başka hangi yollar var, neden bu?",
+      "cevap": "Yalnız bağımlılık listesine güvenmek (okuyucunun kaçırdığı kullanım görülmez), silip kullanıcıya baktırmak (bütün sayfaları elle gezmek gerekir).",
+      "unite": "projeler-measure-sieve",
+      "bolum": "Mimari kararları",
+      "anahtar": [
+        "transaction",
+        "önce-sonra karşılaştırma",
+        "rapor süzgeçleri",
+        "yedek"
+      ],
+      "ipuclari": [
+        "Measure Sieve proje dosyası › Mimari kararları",
+        "Measure Sieve proje dosyası › Mimari kararları",
+        "Kullanıcı gereksizi bulmakta değil,…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/measure-sieve.md",
+          "alinti": "### Açık modelden silme: neden önce deniyor?"
+        }
+      ]
+    },
+    {
+      "id": "pm-projeler-measure-sieve-17",
+      "tur": "yaz",
+      "soru": "Önce gizle, sonra karar ver: ne işe yarar, ne zaman kullanılır?",
+      "cevap": "Modeli başkaları da kullanıyorsa \"kullanılmıyor\" sonucu kesin olmayabilir. Öğe gizlenir, tarihi modelin içine not edilir. Yalın çalışmadaki kırmızı etiket gibi: bir süre kimse aramazsa silinir. Kararı kullanıcı verir, program kendiliğinden silmez.",
+      "ozet": {
+        "konu": "Önce gizle, sonra karar ver",
+        "arka": "**Ne işe yarar:** Modeli başkaları da kullanıyorsa \"kullanılmıyor\" sonucu kesin olmayabilir. Öğe gizlenir, tarihi modelin içine not edilir. Yalın çalışmadaki kırmızı etiket gibi: bir süre kimse aramazsa silinir. Kararı kullanıcı verir, program kendiliğinden silmez.",
+        "nerede": "",
+        "ne": "Modeli başkaları da kullanıyorsa \"kullanılmıyor\" sonucu kesin olmayabilir. Öğe gizlenir, tarihi modelin içine not edilir. Yalın çalışmadaki kırmızı etiket gibi: bir süre kimse aramazsa silinir. Kararı kullanıcı verir, program kendiliğinden silmez.",
+        "olay": "",
+        "kok": "",
+        "yakalama": "",
+        "duzeltme": "",
+        "kural": "",
+        "koruma": "",
+        "zaman": "",
+        "nasil": "",
+        "alternatif": "",
+        "proje": "",
+        "dikkat": ""
+      },
+      "unite": "projeler-measure-sieve",
+      "bolum": "Mimari kararları",
+      "anahtar": [
+        "kırmızı etiket",
+        "gizleme",
+        "modeldeki not (annotation)"
+      ],
+      "ipuclari": [
+        "Measure Sieve proje dosyası › Mimari kararları",
+        "Measure Sieve proje dosyası › Mimari kararları",
+        "Modeli başkaları da kullanıyorsa…"
+      ],
+      "kaynak": [
+        {
+          "dosya": "docs/ogrenme/kitapcik/projeler/measure-sieve.md",
+          "alinti": "### Önce gizle, sonra karar ver"
+        }
+      ]
+    },
+    {
+      "id": "pm-projeler-measure-sieve-18",
+      "tur": "yaz",
       "soru": "Adım adım sınama: neden sorgu üretiyor, modele bağlanmıyor?: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Bir ölçünün ara değeri dışarıdan okunamaz. Program her değişkeni, payı ve paydayı, yalnız o sorguda yaşayan ayrı bir ölçü (`DEFINE MEASURE`) olarak yazar; CALCULATE süzgeçlerini sırayla çıkarır. Hangisi çıkınca değer geliyorsa boşluğu o süzgeç yapıyordur. Sorgu Power BI Desktop'ın sorgu görünümünde çalışır, model değişmez.",
       "ozet": {
@@ -916,7 +1024,7 @@
       ]
     },
     {
-      "id": "pm-projeler-measure-sieve-16a",
+      "id": "pm-projeler-measure-sieve-18a",
       "tur": "mulakatci",
       "soru": "Adım adım sınama: neden sorgu üretiyor, modele bağlanmıyor?: başka hangi yollar var, neden bu?",
       "cevap": "Modele canlı bağlanan hata ayıklayıcı (kurulum ve yetki ister, tarayıcıda çalışmaz), modele geçici ölçü eklemek (silinmesi unutulursa modelde kalır).",
@@ -941,7 +1049,7 @@
       ]
     },
     {
-      "id": "pm-projeler-measure-sieve-17",
+      "id": "pm-projeler-measure-sieve-19",
       "tur": "yaz",
       "soru": "Testler ve Windows testi: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Birim testleri (örnek rapor, çok modelli PBIP, TMDL, PBIX, DAX okuyucu, silme sırası, MCP protokolü, soyağacı, 20 measure'lık açıklama doğruluk seti) CI'da; Desktop testi Windows'ta zamanlanmış görevle oturum açılışında bir kez çalışıp raporu açıyor. Senin projelerinde: Windows testinden (1.2.1) üç ders: iki ekran \"görsel\"i farklı sayıyordu (çözüm sayıyı değil farkı adlandırmak); başlıksız iki kart aynı anahtarla birleşiyordu (doğrusu rapordaki benzersiz ad); tarayıcının dosya seçicisi klasör yolu vermediği için PBIP eşlenemiyordu (yarım okumak yerine kullanıcıya söylemek). Köprü veriyi Türkçe adlar bozulmasın diye konsol yerine UTF-8 geçici dosyalarla taşıyor.",
@@ -983,15 +1091,15 @@
       ]
     },
     {
-      "id": "pm-projeler-measure-sieve-18",
+      "id": "pm-projeler-measure-sieve-20",
       "tur": "yaz",
       "soru": "Sınırlar: ne işe yarar, ne zaman kullanılır?",
-      "cevap": "PBIX'e yazılmaz (temiz kopya PBIT ve PBIP için); sayısal doğrulama yalnız Windows'ta Desktop açıkken; veri sütunları otomatik kaldırılmaz (Power Query adımı üretilir); Q&A önerileri izlenmez; rol üyeleri dosyada değil Service'te, \"üyesi olmayan rol\" denetimi ancak Service API ile.",
+      "cevap": "PBIX'e yazılmaz (temiz kopya PBIT ve PBIP için); sayısal doğrulama yalnız Windows'ta Desktop açıkken; veri sütunu yalnız Desktop penceresinden silinir (sitede Power Query adımı üretilir); Q&A önerileri izlenmez; rol üyeleri dosyada değil Service'te, \"üyesi olmayan rol\" denetimi ancak Service API ile.",
       "ozet": {
         "konu": "Sınırlar",
-        "arka": "**Ne işe yarar:** PBIX'e yazılmaz (temiz kopya PBIT ve PBIP için); sayısal doğrulama yalnız Windows'ta Desktop açıkken; veri sütunları otomatik kaldırılmaz (Power Query adımı üretilir); Q&A önerileri izlenmez; rol üyeleri dosyada değil Service'te, \"üyesi olmayan rol\" denetimi ancak Service API ile.",
+        "arka": "**Ne işe yarar:** PBIX'e yazılmaz (temiz kopya PBIT ve PBIP için); sayısal doğrulama yalnız Windows'ta Desktop açıkken; veri sütunu yalnız Desktop penceresinden silinir (sitede Power Query adımı üretilir); Q&A önerileri izlenmez; rol üyeleri dosyada değil Service'te, \"üyesi olmayan rol\" denetimi ancak Service API ile.",
         "nerede": "",
-        "ne": "PBIX'e yazılmaz (temiz kopya PBIT ve PBIP için); sayısal doğrulama yalnız Windows'ta Desktop açıkken; veri sütunları otomatik kaldırılmaz (Power Query adımı üretilir); Q&A önerileri izlenmez; rol üyeleri dosyada değil Service'te, \"üyesi olmayan rol\" denetimi ancak Service API ile.",
+        "ne": "PBIX'e yazılmaz (temiz kopya PBIT ve PBIP için); sayısal doğrulama yalnız Windows'ta Desktop açıkken; veri sütunu yalnız Desktop penceresinden silinir (sitede Power Query adımı üretilir); Q&A önerileri izlenmez; rol üyeleri dosyada değil Service'te, \"üyesi olmayan rol\" denetimi ancak Service API ile.",
         "olay": "",
         "kok": "",
         "yakalama": "",
@@ -1024,7 +1132,7 @@
       ]
     },
     {
-      "id": "pm-projeler-measure-sieve-19",
+      "id": "pm-projeler-measure-sieve-21",
       "tur": "yaz",
       "soru": "Gerçek veriyle sınama: ne işe yarar, ne zaman kullanılır?",
       "cevap": "Microsoft'un 59 örnek Power BI dosyasında 922 ölçü tarandı. \"Kullanılmıyor\" denen 1.923 ölçü ve sütun raporun ham içeriğinde ayrıca arandı, hiçbiri yanlış çıkmadı. Dikkat: Yanlış alarm olmaması, kaçırılan olmadığını göstermez; araç silme kararını sana bırakır.",
